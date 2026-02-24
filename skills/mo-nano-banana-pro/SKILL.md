@@ -660,6 +660,19 @@ Learned through 4 live iterations on Loma dishwasher box UGC shots:
 - Pass 3 (if needed): --input-image (v2 output) + --ref-image, address remaining text/color issues
 - Stop at 3 passes max — further passes rarely improve significantly
 
+## Model Upgrade Log
+
+- **2026-02-24:** Upgraded generate.sh from `gemini-2.0-flash-exp-image-generation` → `nano-banana-pro-preview`
+  - Result: packaging accuracy 7→9, text legibility 4→8, UGC feel 7→9, lighting 8→9
+  - The Flash model was incapable of accurate packaging reproduction. Nano Banana Pro handles it well.
+  - Always use `nano-banana-pro-preview` for any production image generation.
+  - Available image-capable models confirmed on this API key:
+    - `nano-banana-pro-preview` ← USE THIS (best all-round)
+    - `gemini-3-pro-image-preview` (alternative Gemini 3 image model)
+    - `gemini-2.5-flash-image` (faster/cheaper, lower quality)
+    - `imagen-4.0-ultra-generate-001` (Imagen 4 Ultra — uses `predict` endpoint, different API)
+    - `gemini-2.0-flash-exp-image-generation` ← DO NOT USE (inferior quality)
+
 ## Sources & Lineage
 
 This skill synthesizes:
