@@ -627,6 +627,39 @@ In a tech context, "nano" = circuit-level precision.
 
 ---
 
+## UGC Product Photography — Recursive Learnings (2026-02-24)
+
+Learned through 4 live iterations on Loma dishwasher box UGC shots:
+
+### What actually works
+- **Always use the real product photo as --ref-image.** Without it, packaging colors drift badly (e.g., white vs kraft).
+- **Box texture is critical detail.** If the box is recycled kraft (#EFECE8 warm off-white) vs pure white — this single fact makes or breaks realism. Analyze the ref image first.
+- **Target f/4.0, not f/2.2.** Shallow DOF (f/2.2) blurs the product text which triggers hallucination. f/4.0 keeps the whole front face sharp while still blurring the background.
+- **20-25 degree horizontal rotation** is the sweet spot for UGC product angle. Front face fully visible, slight 3D depth, text naturally off-axis (readable at brand level, not hallucinated at small sizes).
+- **UGC feel vs text accuracy is a real tradeoff.** You cannot maximize both simultaneously with current models. Choose your priority:
+  - Max UGC feel → accept some text softness on body copy (natural in real UGC anyway)
+  - Max text accuracy → looks more studio, less candid
+- **9/10 UGC authenticity is achievable** with: wood counter, mug + plant background, f/4, 24mm, casual slightly-off-center framing, warm daylight.
+
+### Text rendering rules for product shots
+- Large brand name (LOMA, Cascade, etc): usually renders cleanly at slight angle
+- Medium text (product category, count badges): renders 6-7/10 accuracy
+- Small body copy (ingredients, claims, weight): always garbles — do not try to enforce it; instead instruct the model to show it at a natural oblique angle where imperfection is expected
+- **The fix:** `"Small body copy text on the packaging should appear at the natural slight oblique angle of the box — it does not need to be pixel-perfect, as in a real UGC photo"`
+
+### Reference image protocol
+1. Get the highest quality reference image possible (official brand/Amazon)
+2. Analyze it with image tool before prompting — extract exact hex colors, textures, all text verbatim
+3. Pass it as --ref-image in every generation
+4. In the prompt, explicitly describe the packaging using the analyzed details — do not rely on the model to infer from the ref alone
+5. The combination of ref-image + detailed prompt description = best packaging accuracy
+
+### Iteration ladder for UGC product shots
+- Pass 1: --ref-image only, establish scene and composition
+- Pass 2: --input-image (v1 output) + --ref-image, surgical fix: DOF, sealed box, white balance
+- Pass 3 (if needed): --input-image (v2 output) + --ref-image, address remaining text/color issues
+- Stop at 3 passes max — further passes rarely improve significantly
+
 ## Sources & Lineage
 
 This skill synthesizes:
