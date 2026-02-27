@@ -1,6 +1,11 @@
 ---
 name: hormozi-goated-ads
-description: Build and scale winning ad creative using Hormozi's GOATed Ads framework — volume-based creative testing, the "creative is the new targeting" philosophy, and systematic scaling of winners. Use when someone needs to improve paid ads, test ad creative, scale ad campaigns, or understand ad strategy.
+description: >
+  Build and scale winning ad creative using Hormozi's GOATed Ads framework — volume-based
+  creative testing, the "creative is the new targeting" philosophy, and systematic scaling
+  of winners.
+  Use when someone needs to improve paid ads, test ad creative, scale ad campaigns, or
+  understand ad strategy.
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: GOATed Ads"

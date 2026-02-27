@@ -1,6 +1,10 @@
 ---
 name: hormozi-closing
-description: Hormozi's complete system for closing sales — the CLOSER framework, conviction-based selling, the 3 core objections, looping, and ACQ team methodology. Trigger phrases: "how to close", "handle objections", "increase close rate", "sales script", "people not buying", "objections".
+description: >
+  Hormozi's complete system for closing sales — the CLOSER framework, conviction-based
+  selling, the 3 core objections, looping, and ACQ team methodology.
+  Trigger phrases: "how to close", "handle objections", "increase close rate", "sales script",
+  "people not buying", "objections".
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: Closing (2025) & ACQ Closer Handbook (2025)"

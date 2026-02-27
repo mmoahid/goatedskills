@@ -1,6 +1,11 @@
 ---
 name: hormozi-retention
-description: Hormozi's system for keeping customers — The 5 Horsemen of Retention, the 9-step Churn Checklist, LTV maximization, activation points, community linking, and ascension models. Trigger phrases: "reduce churn", "keep customers longer", "lifetime value", "customer retention", "people canceling", "LTV", "subscription churn".
+description: >
+  Hormozi's system for keeping customers — The 5 Horsemen of Retention, the 9-step
+  Churn Checklist, LTV maximization, activation points, community linking, and ascension
+  models.
+  Trigger phrases: "reduce churn", "keep customers longer", "lifetime value",
+  "customer retention", "people canceling", "LTV", "subscription churn".
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: Retention / Churn Checklist (2025)"

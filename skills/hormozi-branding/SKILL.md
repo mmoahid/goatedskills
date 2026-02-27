@@ -1,6 +1,12 @@
 ---
 name: hormozi-branding
-description: Hormozi's framework for building a brand deliberately — the pairing model, measuring brand (reach, influence, direction), the 4-step brand building process, the Bouquet Metaphor, and how brand translates into pricing power and compounding returns. Trigger phrases: "build a brand", "brand strategy", "become well known", "brand vs direct response", "positioning", "reputation", "become famous", "how to be known for something".
+description: >
+  Hormozi's framework for building a brand deliberately — the pairing model, measuring
+  brand (reach, influence, direction), the 4-step brand building process, the Bouquet
+  Metaphor, and how brand translates into pricing power and compounding returns.
+  Trigger phrases: "build a brand", "brand strategy", "become well known", "brand vs
+  direct response", "positioning", "reputation", "become famous", "how to be known
+  for something".
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: Branding (2025)"

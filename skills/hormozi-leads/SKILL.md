@@ -1,6 +1,10 @@
 ---
 name: hormozi-leads
-description: Hormozi's system for generating and nurturing leads — Core 4 framework, lead magnets, warm vs cold outreach, the Four Pillars of lead nurture, and throughput optimization. Trigger phrases: "get more leads", "lead generation", "how do I find clients", "increase show rates", "appointment booking".
+description: >
+  Hormozi's system for generating and nurturing leads — Core 4 framework, lead magnets,
+  warm vs cold outreach, the Four Pillars of lead nurture, and throughput optimization.
+  Trigger phrases: "get more leads", "lead generation", "how do I find clients",
+  "increase show rates", "appointment booking".
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Leads & $100M Playbook: Lead Nurture (2025)"
