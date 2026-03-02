@@ -1,0 +1,9 @@
+{
+  "name": "knowledge-base",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local knowledge base with semantic search",
+  "dependencies": {
+    "better-sqlite3": "^11.0.0"
+  }
+}
