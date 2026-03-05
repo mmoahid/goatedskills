@@ -7,6 +7,21 @@ description: RED TEAM the newest docs/planning/phase-N plan to find gaps/weak sp
 
 Read all references in `references/` before using this skill.
 
+## Skill Availability Check (Mandatory)
+
+Before editing root plans and every subphase during RED TEAM passes:
+
+1. Run `find-local-skills` to see exactly which local skills can execute here.
+2. Run `find-skills` to find implementable skills available globally.
+
+In every reviewed plan (root and subphase), include:
+
+- A short section listing skills discovered as immediately available.
+- A short section listing requested-but-missing skills and fallback handling.
+- A brief note that the agent is running these checks continuously while refining.
+
+If a skill required by the plan is unavailable, escalate as a coordination gap and update assumptions.
+
 ## Original User Request Preservation
 
 Preserve the exact prompt that started this phase and use it as the anchor for all RED TEAM judgments.

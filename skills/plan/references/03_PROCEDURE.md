@@ -26,13 +26,22 @@ Before creating any files, check for concurrent work:
    - Specify which phases are working on related areas
    - Note any coordination requirements (e.g., "Must complete after Phase 35")
 
-## Step 1 — Create the phase directory
+## Step 1 — Skill Discovery for Feasibility
+
+Before creating any files, run:
+
+- `find-local-skills` to identify locally available skills.
+- `find-skills` to identify implementation-capable skills.
+
+Document only these available skills in the plan sections below.
+
+## Step 2 — Create the phase directory
 
 Create:
 
 - `docs/planning/phase-<N>/`
 
-## Step 2 — Write the root plan
+## Step 3 — Write the root plan
 
 Create and write:
 
@@ -46,7 +55,7 @@ Use the template from `04_TEMPLATES.md` and fill it from the **current conversat
 - Prefer 2–6 subphases. Use more only if clearly justified by the discussion.
 - Each subphase should be independently completable and produce a tangible output.
 
-## Step 3 — Create subphase directories and scaffolds
+## Step 4 — Create subphase directories and scaffolds
 
 For each listed letter in the Subphase Index:
 

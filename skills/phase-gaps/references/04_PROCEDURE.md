@@ -13,6 +13,15 @@ Read:
 - `docs/planning/phase-<N>/plan.md`
 - every `docs/planning/phase-<N>/<letter>/plan.md`
 
+## Step 2.5 — Validate Skill Availability (must run before scoring assumptions)
+
+Run both:
+
+- `find-local-skills`
+- `find-skills`
+
+Record available and unavailable skills in each plan section using the new `Skill Feasibility` and `Skills Available for This Subphase` templates.
+
 ## Step 3 — RED TEAM: repo reality check
 
 Your goal is to catch plan assumptions that don’t match the repo.

@@ -11,8 +11,23 @@ Use these templates when refining plans. Prefer patching existing sections over 
   - <bullet list of current files/flows relevant to this phase>
 - What the plan assumes:
   - <bullets>
+- Skills discovered via `find-local-skills`:
+  - <list local skills confirmed available for this phase>
+- Skills discovered via `find-skills`:
+  - <list global skills confirmed available for this phase>
 - Verified touch points:
   - <list of key files + identifiers you confirmed exist>
+```
+
+## Root plan section: Skill Feasibility
+
+```md
+## Skill Feasibility (RED TEAM)
+
+- Critical skill check:
+  - <required skill> → <available/missing>
+- Missing but required:
+  - <skill> → <fallback plan>
 ```
 
 ## Root plan section: RED TEAM Findings
@@ -65,6 +80,15 @@ Use these templates when refining plans. Prefer patching existing sections over 
 
 - <command or manual check>
 - <expected outcome>
+```
+
+## Subphase plan patch: skills availability
+
+```md
+## Skills Available for This Subphase
+- `find-local-skills`: <result summary relevant to this subphase>
+- `find-skills`: <result summary relevant to this subphase>
+- Planned invocations: <only include confirmed available skills>
 ```
 
 ## Subphase plan patch: assumptions / open questions (optional)

@@ -14,6 +14,11 @@
 ## Context
 (Extract key reasoning from the conversation so intent/rationale is preserved)
 
+## Skills Available for Implementation
+- `find-local-skills`: <run and summarize relevant skills>
+- `find-skills`: <run and summarize relevant skills>
+- Selected implementable skills: <list>
+
 ## Concurrent Phases
 (Optional — include if overlaps detected during conflict check)
 
@@ -49,6 +54,11 @@
 
 ## Inputs
 (Artifacts or reasoning from prior subphases or root context)
+
+## Skills Available for This Subphase
+- `find-local-skills` output: <high-signal skills that can be invoked>
+- `find-skills` output: <high-signal skills that can be invoked>
+- Planned invocations: <only include confirmed available skills>
 
 ## Work
 (Steps/decisions needed; include any checks or validations)

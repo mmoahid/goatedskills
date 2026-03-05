@@ -7,6 +7,21 @@ description: Convert the current conversation into a new numbered planning phase
 
 Read all references in `references/` before using this skill.
 
+## Skill Discovery (Required)
+
+Before creating a new phase and before drafting each subphase, run:
+
+1. `find-local-skills` — identify which skills are available in the local skill set.
+2. `find-skills` — identify which skills are available for broader invocation.
+
+Use both outputs to:
+
+- Keep only implementable skills in the plan.
+- Add a short "Skills available for implementation" note in the root plan and each subphase plan.
+- If a desired skill is missing, add it to risks/assumptions and propose a fallback path.
+
+The agent should call these skill-discovery tools at planning time and again during execution-time updates when scope changes, so RED TEAM passes and subsequent subphases use current capability signals.
+
 ## Multi-Agent Awareness
 
 **IMPORTANT:** Multiple agents may be working on different phases concurrently. Before creating a new phase:
