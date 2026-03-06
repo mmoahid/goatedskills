@@ -1,3 +1,8 @@
+---
+name: hormozi
+description: Action-oriented operating references distilled from Hormozi summaries/text extracts.
+---
+
 # Hormozi Skill Pack
 
 Action-oriented operating references distilled from Hormozi summaries/text extracts.

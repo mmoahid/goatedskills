@@ -1,7 +1,7 @@
 ---
 name: lastXdays
 description: Research a topic from the last X days on Reddit + X + Web. Specify number of days as first argument.
-argument-hint: "<days> [topic]" or "[topic]" (defaults to 30 days)
+argument-hint: "<days> [topic] or [topic] (defaults to 30 days)"
 context: fork
 agent: Explore
 disable-model-invocation: true

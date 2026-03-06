@@ -1,5 +1,6 @@
 ---
-skill: browser-automation
+name: browser-automation
+description: Use when the task involves browser automation with Playwright or Chromium, including login flows, scraping, session profiles, anti-bot handling, and repeatable browser recipes.
 version: 1.0.0
 updated: 2026-02-21
 tags: [browser, playwright, automation, web-scraping, login, anti-bot]
