@@ -1,68 +1,90 @@
-# Loma — Browse Abandonment
+# Browse Abandonment
 
 ## Overview
 
-**Trigger:** Viewed Loma product page or Pureplate review site → no cart add → session ended
-**Goal:** Recapture curiosity-level interest without over-pressuring
+**Trigger:** Viewed a product page (or category page) → session ended without cart add → no purchase
+**Goal:** Re-capture curiosity-level interest without over-pressuring. They were browsing, not buying.
 **Length:** 2-3 emails over 48 hours
-**Exit:** Cart add or purchase
+**Exit:** Cart add or purchase → cart flow or post-purchase
 **CVR target:** 2-5%
 
 ---
 
-## Email 1 — 1 hour after browse
-**Subject:** Noticed you checking out Loma
-**Preview:** Here's the one thing most people want to know first
+## Email 1 — 1 hour after browse session ends
+**Subject angle:** Gentle reminder / "you were looking at this"
+**Preview text:** Product name or benefit teaser
 
 **Copy angle:**
-- Low-pressure, conversational — they were browsing, not buying
-- Answer the most common first question before they ask: "Does phosphate-free actually clean?"
-- Short answer with proof (cleaning test reference, review snippet)
-- Product block: Loma tablet image, key benefit, link back to PDP
+- Low-pressure, conversational tone — "Noticed you checking this out"
+- Show the specific product they viewed (dynamic product block)
+- Lead with one benefit or use case — give them a reason to care
+- No urgency yet — they weren't ready; don't push
+- Answer the most common first question about the product category
+- Make it feel like helpful information, not a sales email
 
-**Nadia variant:** "You were looking at Loma. We think you were asking: is it safe? Yes — and here's the proof."
-**Elena variant:** "Curious about Loma? Here's the full ingredient breakdown you were probably looking for."
-**Priya variant:** "Quick answer: Loma cleans as well as Cascade, without the phosphates. Here's the comparison."
-
-**CTA:** Take another look at Loma / See how Loma cleans
+**CTA:** Take another look / See [Product Name] again
 
 ---
 
 ## Email 2 — 24 hours later
-**Subject:** What [X] customers said after switching to Loma
-**Preview:** "I'll never go back to Cascade" — real Loma customer
+**Subject angle:** Social proof / "others are loving this"
+**Preview text:** Specific review or star rating
 
 **Copy angle:**
-- Lead with persona-matched social proof
-- Nadia reviews: safety + family + baby bottles
-- Elena reviews: ingredient purity + cleaning performance
-- Priya reviews: comparison wins vs. major brands
-- Light scarcity if genuine
-- Objection handle: guarantee / returns
+- Lead with outcome-based customer reviews for the specific product they viewed
+- 2-3 result-driven quotes (what changed after buying)
+- Introduce scarcity if genuine (low stock, limited batch)
+- Light urgency: "Others have been looking at this too"
+- Objection handling: returns, guarantee, shipping
 
-**CTA:** Read more Loma reviews / Shop Loma
+**CTA:** Read more reviews / See what others are saying / Shop [Product]
 
 ---
 
-## Email 3 — 48 hours (high-intent browse only)
-**Subject:** Still thinking? Here's a little nudge
-**Preview:** Free shipping on your first Loma order
+## Email 3 — 48 hours later (optional — higher-intent visitors only)
+**Subject angle:** Last nudge / small offer to break hesitation
+**Preview text:** "Still thinking about it? Here's a little help."
 
 **Copy angle:**
-- Acknowledge the hesitation: "Still deciding? Totally get it."
-- Remove risk: free shipping or small first-order discount
-- "If Loma's not for you after trying it, we'll make it right."
-- No pressure close
+- Acknowledge the hesitation without pressure
+- Offer a small incentive if margin allows (free shipping, small discount, bonus gift)
+- If no discount available: re-lead with the strongest use case or bundle angle
+- Soft close: "If it's not right for you, no worries — we're here when you're ready"
 
-**CTA:** Try Loma — free shipping / Get [X]% off your first box
+**CTA:** Get [X]% off your first order / Try it risk-free
 
 ---
 
-## Segmentation Note
+## Suppression Logic
 
-Only trigger Email 3 for:
-- First-time visitors (no prior purchase history)
-- Visitors who spent 2+ minutes on product/review page
-- Visitors who arrived from high-intent paid search (already had buying intent)
+- Suppress if customer purchased in the last 30 days
+- Suppress if they're currently in an active cart abandonment flow
+- Suppress if they've gone through browse abandonment in the last 7 days for the same product
+- Suppress VIP customers from Email 3 discount (they don't need incentivization)
 
-Skip Email 3 for: previous customers browsing (move to cross-sell instead)
+---
+
+## Segmentation Notes
+
+- **First-time visitor** → Full 3-email sequence, lean on brand trust in Email 1
+- **Previous customer** → Skip brand trust copy, lead with product benefit and loyalty acknowledgment
+- **High-intent page** (bestseller, limited edition) → Move urgency earlier in the sequence
+
+---
+
+## A/B Test Priorities
+
+1. Email 1 delay: 1 hour vs. 3 hours vs. same-day end-of-day
+2. Email 1 subject: Curiosity ("Still thinking about it?") vs. direct ("You left [Product] behind")
+3. Email 3: Discount vs. free shipping vs. value-add content (how-to, usage guide, recipe)
+
+---
+
+## Success Metrics
+
+| Metric | Benchmark | Good |
+|--------|-----------|------|
+| Flow CVR | 2% | 4-5%+ |
+| Email 1 open rate | 35-45% | 50%+ |
+| Email 1 CTR | 5-8% | 10-12%+ |
+| Email 2 open rate | 25-35% | 40%+ |

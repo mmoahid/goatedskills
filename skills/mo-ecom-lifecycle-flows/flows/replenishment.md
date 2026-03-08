@@ -1,96 +1,116 @@
-# Loma — Replenishment
+# Replenishment
 
 ## Overview
 
-**Trigger:** 18 days after purchase (based on 26 tablets at 1/day = 26-day cycle. Email 7-8 days before depletion)
-**Goal:** Reorder before they run out and default to Cascade at the grocery store
-**Length:** 3 emails centered around Day 18-26
-**Exit:** Reorder or subscription signup
+**Trigger:** Time-based — calculated from purchase date + average product usage cycle
+**Goal:** Drive a reorder before the customer runs out and defaults to a competitor or grocery store alternative
+**Length:** 3 emails centered around the predicted depletion date
+**Exit:** Repeat purchase or subscription signup exits immediately
+**CVR target:** 20-35%
 
-**The core insight:** Loma customers are lost at the grocery store. When they run out and don't have a Loma box, they grab Cascade. Replenishment wins by eliminating that decision.
-
-**CVR target:** 25-35%
+**Primary insight:** Customers are lost at the point of running out. If you don't reach them before depletion, they make a passive decision — and it's usually not you.
 
 ---
 
 ## Timing Calculation
 
-| Purchase quantity | Usage rate | Depletion day | Email 1 | Email 2 | Email 3 |
-|-------------------|-----------|---------------|---------|---------|---------|
-| 1 box (26 tablets) | 1/day | Day 26 | Day 18 | Day 22 | Day 27 |
-| 1 box (26 tablets) | 5/week | Day 37 | Day 28 | Day 33 | Day 38 |
-| 2 boxes (52 tablets) | 1/day | Day 52 | Day 44 | Day 48 | Day 53 |
+Before building this flow, establish:
 
-Default to 1/day if no data. Allow ESP profile property override for tracked usage rate.
+1. **Average usage rate** — how often does a typical customer use the product?
+2. **Units per package** — how many uses per unit purchased?
+3. **Predicted depletion day** — units ÷ usage rate = days until empty
+4. **Email trigger point** — send first email 7-10 days before predicted depletion
+
+**Example framework:**
+- Product lasts 30 days at average usage → Email 1 at Day 20, Email 2 at Day 27, Email 3 at Day 32
+
+**Build this as a profile property in your ESP** so timing adjusts dynamically per customer based on quantity purchased.
 
 ---
 
-## Email 1 — Day 18 (8 days before depletion)
-**Subject:** Loma check-in — you're probably at about half a box
-**Preview:** Time to think about your next order
+## Email 1 — 7-10 days before predicted depletion
+**Subject angle:** Anticipatory reminder — "You might be getting low"
+**Preview text:** "Based on typical use, you're probably running low on [product]"
 
 **Copy angle:**
-- Helpful framing: "Based on normal use, you've got about 8 days of Loma left"
+- Helpful framing: "Based on normal use, you've got about [X] days of [product] left"
 - No urgency yet — informational and friendly
-- "Most customers who loved their first box order now so they don't have a gap"
-- Subscribe-and-save pitch: primary CTA (converts to subscription = customer for life)
+- "Most customers who loved their first [package] order now so they don't have a gap"
+- Subscribe-and-save pitch: primary CTA (highest-leverage subscription conversion moment)
 - Easy one-click reorder: secondary CTA
 
-**Nadia:** "Keep your family's dishes clean — no gaps in your clean routine"
-**Elena:** "Stay consistent with clean. Here's your easy reorder."
-**Priya:** "Running low? One click to reorder. Or save [X]% on auto-ship."
-
 **CTA (primary):** Subscribe and save [X]% / Never run out
-**CTA (secondary):** Reorder 1 box
+**CTA (secondary):** Reorder [product]
 
 ---
 
-## Email 2 — Day 22 (4 days before depletion)
-**Subject:** Almost out of Loma — order today to avoid a gap
-**Preview:** Ships in [X] days — arrives just in time
+## Email 2 — 2-4 days before predicted depletion
+**Subject angle:** Urgency — "You're almost out"
+**Preview text:** "Ships in [X] days — arrives just in time"
 
 **Copy angle:**
-- Now add real urgency: shipping lead time vs. days remaining
-- "Order today and it arrives before you run out"
-- Loss framing: "Going back to [Cascade / grocery store detergent] for a week = the residue you ditched"
-- Subscribe-and-save as primary option (this is peak conversion for subscriptions)
-- Progress/results reinforcement: "You've been clean-label for [X] days. Don't break the streak."
+- Direct: "Order today and it arrives before you run out"
+- Loss framing: what happens when they run out (lose progress, break routine, restart from scratch)
+- Results reinforcement: "You've been [benefit] for [X] days. Don't break the streak."
+- Subscribe-and-save as primary option
+- Shipping timeline clarity
 
 **CTA:** Reorder now — ships today / Subscribe and never run out
 
 ---
 
-## Email 3 — Day 27 (1 day after predicted depletion)
-**Subject:** Did you run out of Loma?
-**Preview:** We're ready to ship today
+## Email 3 — 1-2 days after predicted depletion
+**Subject angle:** "Did you run out?" / Last call
+**Preview text:** "We're ready to ship today"
 
 **Copy angle:**
-- Acknowledge they've probably already run out (or are on their last tablet)
+- Acknowledge they've probably already run out
 - No guilt — practical and helpful
-- "If you're back on Cascade while you wait — we get it. But we're ready to ship today."
-- Best offer of the sequence: free shipping or small discount for the "I ran out" moment
-- Re-subscribe pitch: "Solve this permanently — auto-ship delivers before you run low"
+- "If you're using [competitor] while you wait — we get it. But we're ready to ship today."
+- Best offer of the sequence: free shipping or small discount
+- Subscribe-and-save pitch: "Solve this permanently — auto-ship delivers before you run low"
 
-**CTA:** Reorder Loma — ships today / Get auto-ship set up
+**CTA:** Reorder [product] — ships today / Get auto-ship set up
 
 ---
 
 ## Subscribe-and-Save Conversion Strategy
 
-Every replenishment email should ladder toward subscription, not just reorder:
+Replenishment flow is the highest-converting moment to turn one-time buyers into subscribers:
 
 | Email | Subscription pitch |
 |-------|-------------------|
 | Email 1 | Lead with subscription as primary CTA |
 | Email 2 | "Most customers who reorder twice switch to auto-ship" |
-| Email 3 | Final offer: discount OR free shipping unlocked with subscription sign-up |
+| Email 3 | Offer: discount OR free shipping unlocked with subscription signup |
 
-Frame subscription as: convenience over savings. "Never run out" beats "save 15%."
+Frame subscription around **convenience**, not savings: "Never run out" converts better than "Save 15%."
 
 ---
 
 ## Suppression Logic
 
-- Suppress anyone already on auto-ship/subscription for Loma
-- Suppress if they reordered between Emails 1 and 2
-- Suppress if they entered winback flow (different journey — prioritize winback)
+- Suppress anyone already on active auto-ship / subscription for this product
+- Suppress if they've already placed a repeat order for this product
+- Suppress if they've been in this sequence in the last 90 days
+- Suppress if they've entered the winback flow (prioritize winback)
+
+---
+
+## A/B Test Priorities
+
+1. Email 1 timing: 10 days before depletion vs. 7 days before
+2. Email 2 framing: Loss ("don't lose your progress") vs. Gain ("keep your results going")
+3. Email 3: Discount vs. free shipping vs. bonus product
+4. Subscribe-and-save CTA: Primary vs. secondary position in Email 1
+
+---
+
+## Success Metrics
+
+| Metric | Benchmark | Good |
+|--------|-----------|------|
+| Flow CVR | 20% | 30-35%+ |
+| Subscribe-and-save conversion | 5-10% | 15%+ |
+| Time-to-next-order vs. baseline | Baseline | Shortening |
+| Email 1 open rate | 40-50% | 55%+ |

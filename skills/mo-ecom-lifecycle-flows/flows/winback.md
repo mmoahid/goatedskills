@@ -1,86 +1,94 @@
-# Loma — Winback
+# Winback
 
 ## Overview
 
-**Trigger:** Last purchase 60+ days ago (at 26-day usage cycle, 60 days = they've been gone for 2+ cycles — they've moved on to something else)
-**Goal:** Bring them back before Cascade becomes their new habit
+**Trigger:** Last purchase date > 60/90/120 days ago (set threshold based on your average purchase cycle)
+**Goal:** Reactivate dormant customers before they forget you exist. Compete with inertia, not competitors.
 **Length:** 3 emails over 14-21 days
-**Exit:** Purchase → post-purchase; No engagement → sunset
-
-**CVR target:** 4-8%
-
----
-
-## Winback Threshold by Segment
-
-| Segment | Trigger |
-|---------|---------|
-| 1x buyer | 60 days no purchase |
-| 2-3x buyer | 75 days no purchase |
-| VIP (4+ orders) | 90 days + dedicated VIP winback copy |
+**Exit:** Any purchase exits the flow. No engagement after Email 3 → move to Sunset.
+**CVR target:** 3-8%
 
 ---
 
-## Email 1 — Day 0
-**Subject:** We haven't seen you in a while
-**Preview:** No guilt — just checking in
+## Setting Your Winback Threshold
+
+| Average purchase cycle | Winback trigger |
+|------------------------|-----------------|
+| < 30 days | 60 days no purchase |
+| 30-60 days | 90 days no purchase |
+| 60-120 days | 120-150 days no purchase |
+| 120+ days | 180+ days no purchase |
+
+Do not trigger winback before a customer has had a reasonable opportunity to repurchase naturally.
+
+---
+
+## Email 1 — Day 0 (trigger fires)
+**Subject angle:** "We miss you" — warm, no guilt, no pressure
+**Preview text:** Something human and genuine, not promotional
 
 **Copy angle:**
-- Warm, zero guilt. "It's been a couple months since Loma was in your kitchen."
-- No hard pitch. Genuinely curious: "We hope everything's great."
-- Brief reminder of what they had with Loma (clean dishes + clean conscience)
-- "Whenever you're ready, we're here"
-- Soft CTA: see what's new at Loma (new products, formulas, seasonal SKUs if applicable)
+- Open warmly — acknowledge their absence without accusation
+- Reference their history briefly: "It's been a while since [product] was part of your routine"
+- No hard pitch — this is the re-introduction
+- Remind them of what they had: what they bought, what it did for them
+- Soft invitation back: "When you're ready, we're here"
+- Make re-engagement effortless — one button, one action
 
-**Nadia variant:** "Your kitchen's still ours to help protect. No pressure — just checking in."
-**Elena variant:** "Still sourcing clean? Here's what's new at Loma since you last ordered."
-**Priya variant:** "Been a while. Here's what's new — and why Loma still wins."
+**CTA:** Come back and see what's new / Browse [brand] again
 
-**CTA:** See what's new / Come back and look around
+**Tone:** Warm, slightly vulnerable, human. Not promotional. Not guilt-tripping.
 
 ---
 
 ## Email 2 — Day 7
-**Subject:** A reason to come back (a real one)
-**Preview:** New from Loma + a welcome-back offer
+**Subject angle:** Genuine reason to return — new product, update, or best offer
+**Preview text:** Specific news hook or offer teaser
 
 **Copy angle:**
-- Give them a genuine hook: new product, reformulation, new scent/variant, seasonal item
-- If nothing new: lead with a customer transformation story (someone who left, came back, glad they did)
-- Welcome-back offer: [X]% discount or free shipping — exclusive for returning customers
-- Social proof refresh: "Since you were last here, [X] new customers made the switch"
-- "This offer is just for customers we miss — it won't last long"
+- Give them a real reason to come back: new product, updated formula, bestseller they haven't tried
+- If nothing new: a customer transformation story (someone who came back and is glad they did)
+- Introduce a winback offer: discount, free shipping, or free gift
+- Soft urgency: "This offer is for customers we haven't seen in a while — it won't be here forever"
 
-**CTA:** Claim your welcome-back offer / Shop Loma again
+**CTA:** Claim your welcome-back offer / See what's new
 
 ---
 
 ## Email 3 — Day 14-21
-**Subject:** Last one — then we'll leave you alone (for real)
-**Preview:** Your [X]% off expires in 48 hours
+**Subject angle:** Last chance — final attempt
+**Preview text:** "This is the last time we'll reach out for a while"
 
 **Copy angle:**
-- Honest and brief: "This is the last email in our winback series."
-- Best offer: highest discount or most generous bundle
-- 48-hour expiration is real
-- Preference option: "Not ready to shop? Update your preferences here" (saves the subscriber as low-frequency instead of losing them)
-- "We'll still be here when you're ready — you can always re-subscribe."
+- Brief and honest: this is the last email in this series
+- No hard sell — state clearly that you won't keep emailing if they're not interested
+- Best offer of the series (strongest discount or most generous incentive)
+- Alternative to unsubscribing: "Update your preferences here [link]" — moves them to low-frequency instead of losing them completely
 
-**CTA:** Claim [X]% off — expires in 48hrs / Update email preferences
-
----
-
-## VIP Winback (4+ orders)
-
-Run a separate VIP-specific sequence:
-- Email 1: Personal tone, reference their order history ("You've been a Loma customer since [date]")
-- Higher offer threshold (free box with reorder, or significant % off)
-- Consider SMS alongside email for VIP winback
-- Skip standard Email 3 sunset threat — VIPs get more grace
+**CTA:** Claim your [X]% off before it expires / Update your preferences
 
 ---
 
-## Copy Guidance for All Winback Emails
+## Suppression Logic
+
+- Suppress anyone currently in replenishment flow (they're still active)
+- Suppress VIPs — run a separate VIP winback with a higher-value offer
+- Suppress if they've gone through a winback sequence in the last 6 months
+- Suppress if they previously unsubscribed
+
+---
+
+## Segmentation by Purchase History
+
+| Segment | Winback approach |
+|---------|-----------------|
+| 1x buyer | Brand re-introduction, lower offer threshold |
+| 2-3x buyer | Reference purchase history, stronger offer |
+| VIP (4+ orders) | Personal tone, most generous offer, dedicated sequence |
+
+---
+
+## Copy Rules
 
 **Never use:**
 - "Where did you go?" (accusatory)
@@ -90,4 +98,24 @@ Run a separate VIP-specific sequence:
 **Always use:**
 - "We miss having you around"
 - "Whenever you're ready"
-- "No pressure — here if you need us"
+- "No pressure — we're here if you need us"
+
+---
+
+## A/B Test Priorities
+
+1. Email 1: No offer vs. soft offer (test revenue vs. unsubscribe trade-off)
+2. Email 2: New product hook vs. social proof vs. discount hook
+3. Email 3: Hard expiration urgency vs. soft preferences-update angle
+4. Subject lines: Name personalization vs. curiosity gap vs. product reference
+
+---
+
+## Success Metrics
+
+| Metric | Benchmark | Good |
+|--------|-----------|------|
+| Flow CVR | 3% | 6-8%+ |
+| Email 1 open rate | 20-30% | 35%+ |
+| Email 3 CVR | 1-2% | 3-4%+ |
+| Post-winback LTV | Track vs. non-winback cohort | Increasing |

@@ -1,111 +1,112 @@
-# Loma — Welcome Series
+# Welcome Series
 
 ## Overview
 
-**Trigger:** New subscriber (pop-up opt-in, checkout opt-in, lead magnet, Pureplate review site CTA)
-**Goal:** Build enough trust to convert a first-time subscriber into a first-time Loma buyer
+**Trigger:** New subscriber added to list (opt-in form, lead magnet, checkout opt-in, pop-up)
+**Goal:** Build enough trust to convert a first-time subscriber into a first-time buyer
 **Length:** 5 emails over 10-14 days
-**Exit:** Any purchase → post-purchase flow immediately
+**Exit:** Any purchase → post-purchase flow immediately. Remove from welcome on purchase.
+**CVR target:** 8-15% of subscribers → first purchase
 
 ---
 
 ## Email 1 — Immediately
-**Subject:** Welcome to Loma (+ your [X]% off inside)
-**Preview:** The cleaner way to clean your dishes starts here
+**Subject angle:** Warm welcome + deliver the promise (discount code, lead magnet, or what they signed up for)
+**Preview text:** Reinforce the benefit, create anticipation
 
-**Copy angle (default — Elena-leaning):**
-- Deliver the signup incentive immediately (discount code or content download)
-- 2-sentence brand intro: Loma = nature + technology. Phosphate-free tablets that actually clean.
-- What they'll hear from you: honest info about clean dishes, new drops, no spam
-- One clear CTA: use the code
+**Copy angle:**
+- Deliver what was promised instantly (discount code, free guide, etc.)
+- Brief brand introduction — who you are, why you exist, what you stand for
+- What makes your product different in one or two sentences
+- Set expectations: what they'll hear from you and how often
+- One clear CTA: use the code / download / shop now
 
-**Nadia variant:** "Your dishes — and your family — deserve better than chemical residue. That's why we made Loma."
-**Priya variant:** Skip the story. Deliver the code. Show bestseller. Move fast.
+**CTA:** Use your [X]% off / Shop now / Download your guide
 
-**CTA:** Shop Loma / Use your [X]% off
+**Tone:** Warm, personal, excited — like a handshake, not a pitch
 
 ---
 
 ## Email 2 — Day 2
-**Subject:** What makes Loma different (it's the ingredients)
-**Preview:** No phosphates. No synthetic fragrance. And yes, it cleans.
+**Subject angle:** What makes you different (differentiation email)
+**Preview text:** Tease the key proof point, ingredient, or process
 
 **Copy angle:**
-- Address the elephant in the room: "Can clean-label actually clean?"
-- Short ingredient breakdown: what's NOT in Loma and why that matters
-- Nature+technology framing: not compromise, both
-- Link to ingredient transparency page or FAQ
-- Social proof: customer count or press mention if available
+- Address the obvious question: "Why you vs. everyone else?"
+- Highlight your #1 differentiator (ingredient, process, mission, sourcing, formula)
+- Use a short story or origin moment to make it human
+- Social proof signal (customer count, press mention, certification)
+- Soft CTA: invite them to explore, not to buy yet
 
-**Nadia variant:** "Safe enough for baby bottles. Strong enough for baked-on grease."
-**Elena variant:** "Here's the full ingredient list. No hidden fragrances, no synthetic dyes."
-
-**CTA:** See what's in Loma / Read our ingredient story
+**CTA:** See how we're different / Learn more / Read our story
 
 ---
 
 ## Email 3 — Day 4
-**Subject:** What [X] customers are saying about Loma
-**Preview:** "I threw out my Cascade after the first box" — actual customer
+**Subject angle:** Social proof / bestsellers (what everyone's buying)
+**Preview text:** Number-anchor or review snippet
 
 **Copy angle:**
-- 3 outcome-based customer reviews (clean + safe + family-tested angles)
-- Feature top SKU with brief benefit description
-- Discount code reminder — don't let it silently expire
-- Visual: coral/white brand aesthetic, product image
+- Feature your top 2-3 bestsellers with brief benefit descriptions
+- 2-3 outcome-based customer reviews
+- "People like you" framing — who buys this and why
+- Discount code reminder — don't let it expire silently
 
-**Nadia review:** "Finally feel good putting the dishes away after my kids eat"
-**Elena review:** "Same clean, zero guilt — I checked every ingredient"
-**Priya review:** "Switched from Cascade and never looked back. Way cleaner"
-
-**CTA:** Shop Loma bestsellers / See all reviews
+**CTA:** Shop bestsellers / See what [X] customers love
 
 ---
 
 ## Email 4 — Day 7
-**Subject:** Your discount expires in 3 days
-**Preview:** Plus: answers to the questions we hear most
+**Subject angle:** Soft urgency — the discount is expiring
+**Preview text:** "Your [X]% off expires in [X] days"
 
 **Copy angle:**
-- Urgency: the welcome discount window is closing
-- Objection block: address the top 2-3 hesitations directly
-  1. "Does it actually work?" → Yes. Here's the cleaning proof.
-  2. "Is it worth the price?" → Cost per load breakdown
-  3. "What if I don't like it?" → Return/satisfaction policy
-- Risk reversal front and center
+- Reminder that the welcome offer won't last forever
+- Objection handling: shipping info, return policy, guarantee
+- Answer the primary hesitation for your product — address it directly
+- Risk-free angle (free returns, satisfaction guarantee, money-back)
 
-**CTA:** Claim your [X]% off before it's gone
+**CTA:** Claim your discount before it expires
 
 ---
 
 ## Email 5 — Day 10-14
-**Subject:** Last call — then we'll stop mentioning it
-**Preview:** One more thing before we move on
+**Subject angle:** Last call / final nudge
+**Preview text:** "This is the last time I'll mention it"
 
 **Copy angle:**
-- Brief. Two paragraphs.
-- "This is the last time I'll bring up the welcome discount."
-- No pressure — "If Loma's not right for you right now, no worries."
-- Soft secondary CTA: follow @loma on social / join the community / read the review
-- Leave door open for return
+- Brief and direct — don't over-explain
+- Acknowledge they may not be ready now (remove pressure)
+- The offer disappears after this email
+- Leave the door open: "We'll still be here when you're ready"
+- Secondary ask if no purchase: follow on social, join community, read a piece of content
 
-**CTA:** Use your discount now / See Loma on [platform]
-
----
-
-## A/B Tests
-
-1. Email 1: 10% discount code vs. free shipping offer
-2. Email 3: Review carousel vs. single transformation story
-3. Subject lines: Ingredient-forward ("No phosphates. Real clean.") vs. social proof ("X customers switched to Loma")
+**CTA:** Use your discount now / Shop before it's gone
 
 ---
 
-## KPIs
+## Suppression Logic
 
-| Email | Open rate target | CVR contribution |
-|-------|-----------------|-----------------|
-| Email 1 | 60%+ | Highest (deliver offer) |
-| Email 3 | 40%+ | Second highest |
-| Email 5 | 25%+ | Last-chance conversion |
-| Flow CVR | 10-15% | First-purchase goal |
+- Suppress anyone who purchases at any point in the sequence
+- Do not add customers who purchased before subscribing — send them to post-purchase instead
+- Suppress returning subscribers who have already been through a welcome flow
+
+---
+
+## A/B Test Priorities
+
+1. Email 1: Discount offer vs. value-led welcome (no discount)
+2. Email 3: Bestseller grid vs. single hero product
+3. Subject lines: Curiosity vs. direct benefit vs. personalization (first name)
+4. Email 5 timing: Day 10 vs. Day 14
+
+---
+
+## Success Metrics
+
+| Metric | Benchmark | Good |
+|--------|-----------|------|
+| Flow CVR | 8% | 12-15%+ |
+| Email 1 open rate | 50%+ | 60-70% |
+| Email 1 CTR | 10-15% | 20%+ |
+| Unsubscribe rate per email | <0.5% | <0.2% |
