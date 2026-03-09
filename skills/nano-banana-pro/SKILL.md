@@ -6,6 +6,9 @@ description: >
   photography, illustrations, logos, app icons, brand assets, and multi-turn
   refinement workflows. Activated when the user asks to generate, create, draw,
   design, or edit an image, or mentions Imagen / Nano Banana / image generation.
+metadata:
+  author: community
+  version: 1.0.0
 ---
 
 # 🍌 Nano Banana Pro — Definitive Image Generation Skill

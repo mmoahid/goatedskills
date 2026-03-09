@@ -1,6 +1,15 @@
 ---
 name: content-research-writer
-description: Assists in writing high-quality content by conducting research, adding citations, improving hooks, iterating on outlines, and providing real-time feedback on each section. Transforms your writing process from solo effort to collaborative partnership.
+description: >
+  Collaborative writing partner for research-backed content: blog posts, articles,
+  newsletters, and thought leadership. Use when the user asks to write an article,
+  draft a blog post, research a topic for writing, improve a hook or introduction,
+  get feedback on a draft section, or add citations. Also use when the user says
+  "help me write," "review my draft," "find sources for," or "co-write this piece."
+  For marketing copy (landing pages, CTAs), see copywriting.
+metadata:
+  author: community
+  version: 1.1.0
 ---
 
 # Content Research Writer
@@ -525,6 +534,26 @@ Recommended structure for writing projects:
 - Specify tone preferences
 - Point out good matches: "That sounds like me!"
 - Flag mismatches: "Too formal for my style"
+
+## Troubleshooting
+
+### Research returns no relevant sources
+- **Cause:** Query too narrow or topic too niche
+- **Fix:** Broaden search terms, try adjacent topics, check if the topic has different terminology in different communities
+
+### Draft feels generic / AI-written
+- **Cause:** No voice samples provided, or too many cliches in the prompt
+- **Fix:** Share 2-3 examples of your existing writing. Point out specific phrases that sound like you vs. not.
+
+### Citations can't be verified
+- **Cause:** Source may have been hallucinated or is behind a paywall
+- **Fix:** Always verify URLs are accessible. For statistics, trace back to the primary source. Mark unverified claims for manual checking.
+
+### Outline feels scattered / no clear argument
+- **Cause:** Trying to cover too many points without a thesis
+- **Fix:** Start with one sentence: "This article argues that [X]." Cut anything that doesn't support that thesis.
+
+---
 
 ## Related Use Cases
 

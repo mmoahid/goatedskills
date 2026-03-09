@@ -1,11 +1,54 @@
 ---
 name: database-design
-description: Database schema design, optimization, and migration patterns for PostgreSQL, MySQL, and NoSQL databases. Use for designing schemas, writing migrations, or optimizing queries.
+description: >
+  Database schema design, optimization, and migration patterns for PostgreSQL,
+  MySQL, and NoSQL databases. Use when the user asks to design a database,
+  create a schema, write a migration, optimize queries, or plan indexes. Also
+  use when the user says "database architecture," "SQL optimization," "add an
+  index," or "zero-downtime migration." For broader backend architecture,
+  see backend-development.
+metadata:
+  author: wshobson
+  version: 1.1.0
 source: wshobson/agents
 license: MIT
 ---
 
 # Database Design
+
+## When to Use
+
+- User says "design a database" or "create a schema"
+- User says "write a migration" or "add a column safely"
+- User asks to "optimize this query" or "add an index"
+- User wants zero-downtime migration advice
+- User asks about normalization, denormalization, or constraints
+
+## Workflow: Designing a Schema
+
+### Step 1: Understand the Domain
+Ask the user:
+- What entities exist and how do they relate?
+- What are the read vs write patterns?
+- Expected data volume and growth rate?
+- Any multi-tenancy requirements?
+
+### Step 2: Normalize First
+Start with 3NF. Every entity gets its own table with proper foreign keys.
+
+### Step 3: Add Indexes for Access Patterns
+Index columns used in WHERE, JOIN, and ORDER BY clauses.
+
+### Step 4: Denormalize Selectively
+Only denormalize when read performance requires it and you accept write complexity.
+
+### Step 5: Write Migration
+Use safe migration patterns (see below). Always use transactions.
+
+### Step 6: Validate
+Run EXPLAIN ANALYZE on key queries. Check index usage.
+
+---
 
 ## Schema Design Principles
 
@@ -175,3 +218,51 @@ ALTER TABLE reservations ADD CONSTRAINT excl_no_overlap
 - Design for eventual consistency in distributed systems
 - Document schema decisions in migration files
 - Test migrations on production-size data before deploying
+
+---
+
+## Examples
+
+### Example: User asks to design a schema for a multi-tenant SaaS
+
+**User says:** "Design a database schema for a project management SaaS with teams and tasks"
+
+**Actions:**
+1. Identify entities: organizations, users, projects, tasks
+2. Design normalized schema with foreign keys and tenant isolation
+3. Add indexes for common queries (tasks by project, user assignments)
+4. Suggest row-level security or `org_id` filtering for multi-tenancy
+
+**Result:** Complete SQL schema with tables, relationships, indexes, and
+migration script.
+
+---
+
+## Troubleshooting
+
+### Query is slow despite having an index
+- **Cause:** Index not being used (wrong column order, type mismatch, or stale stats)
+- **Fix:** Run `EXPLAIN ANALYZE` to check. Run `ANALYZE tablename` to update stats. Verify composite index column order matches query.
+
+### Migration locks the table for too long
+- **Cause:** Adding NOT NULL column with default on large table (pre-PG 11) or non-concurrent index creation
+- **Fix:** Use `CREATE INDEX CONCURRENTLY`. For column changes, use the expand-contract pattern (add nullable → backfill → add constraint).
+
+### Foreign key constraint prevents deletion
+- **Cause:** Child rows exist that reference the parent
+- **Fix:** Add `ON DELETE CASCADE` or `ON DELETE SET NULL`, or delete child rows first. Choose based on business rules.
+
+### Deadlocks during concurrent updates
+- **Cause:** Transactions acquiring locks in different orders
+- **Fix:** Ensure consistent lock ordering across transactions. Use `SELECT ... FOR UPDATE` with `NOWAIT` or `SKIP LOCKED`.
+
+### JSONB queries are slow
+- **Cause:** Missing GIN index on JSONB column
+- **Fix:** `CREATE INDEX idx_data_gin ON table USING GIN(data_column);`
+
+---
+
+## Related Skills
+
+- **backend-development**: For API design, auth, and caching patterns
+- **code-review**: For reviewing schema and migration changes

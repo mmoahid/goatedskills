@@ -1,10 +1,13 @@
 ---
 name: browser-automation
-description: Use when the task involves browser automation with Playwright or Chromium, including login flows, scraping, session profiles, anti-bot handling, and repeatable browser recipes.
-version: 1.0.0
-updated: 2026-02-21
-tags: [browser, playwright, automation, web-scraping, login, anti-bot]
-summary: Definitive reference for OpenClaw browser automation — setup, profiles, agent tool usage, login best practices, anti-bot bypass, and common recipes.
+description: >
+  Use when the task involves browser automation with Playwright or Chromium,
+  including login flows, scraping, session profiles, anti-bot handling, and
+  repeatable browser recipes. Also use when the user says "open a browser,"
+  "scrape this site," "automate this page," or "log into this service."
+metadata:
+  author: community
+  version: 1.1.0
 ---
 
 # 🌐 Browser Automation Skill

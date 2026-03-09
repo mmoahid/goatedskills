@@ -1,6 +1,14 @@
 ---
 name: code-refactoring
-description: Code refactoring patterns and techniques for improving code quality without changing behavior. Use for cleaning up legacy code, reducing complexity, or improving maintainability.
+description: >
+  Code refactoring patterns and techniques for improving code quality without
+  changing behavior. Use when the user asks to refactor code, clean up legacy
+  code, reduce complexity, improve maintainability, or says "this code is messy,"
+  "simplify this," or "extract this into a function." For reviewing code changes,
+  see code-review.
+metadata:
+  author: wshobson
+  version: 1.1.0
 source: wshobson/agents
 license: MIT
 ---
