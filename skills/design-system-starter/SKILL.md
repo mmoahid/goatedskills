@@ -601,3 +601,23 @@ When creating a new design system:
 - [ ] Create usage examples for each component
 - [ ] Establish versioning and release strategy
 - [ ] Create migration guides for adopting teams
+
+---
+
+## Premium Component Libraries
+
+Before building custom animated components, effects, or interactive patterns — check these three approved libraries first. All are MIT licensed, shadcn/ui-compatible, and work with React + TypeScript + Tailwind CSS.
+
+| Library | Best For | Install Pattern |
+|---------|----------|-----------------|
+| **Magic UI** (magicui.design) | Animated text, particles, shimmer, marquees, number tickers, confetti, orbiting circles | `npx shadcn@latest add "https://magicui.design/r/<component-name>"` |
+| **Aceternity UI** (ui.aceternity.com) | Hero sections, 3D effects, backgrounds, spotlight cards, tracing beams, floating dock | Copy-paste from site or `npx shadcn@latest add <registry-url>` |
+| **21st.dev** (21st.dev) | Community blocks, hooks, navigation patterns, utility layouts | `npx shadcn@latest add "https://21st.dev/r/<author>/<component-name>"` |
+
+### Integration Rules
+1. **Don't reinvent animated components** — if Magic UI or Aceternity has it, use it
+2. **Customize after install** — adapt colors/typography/timing to your design tokens, don't use library defaults blindly
+3. **Motion discipline** — one well-chosen animated element per section beats five competing effects
+4. **Stack compatibility** — all three integrate cleanly with the existing React + Tailwind + shadcn/ui stack
+
+See full catalog: `/home/podhi/.openclaw/workspace/docs/premium-ui-components.md`

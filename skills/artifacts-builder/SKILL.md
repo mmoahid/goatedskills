@@ -19,6 +19,43 @@ To build powerful frontend claude.ai artifacts, follow these steps:
 
 VERY IMPORTANT: To avoid what is often referred to as "AI slop", avoid using excessive centered layouts, purple gradients, uniform rounded corners, and Inter font.
 
+## Premium Component Libraries
+
+Before hand-coding any animated component, visual effect, or interactive UI pattern — check Magic UI, Aceternity UI, and 21st.dev first. These are copy-paste registries with production-quality implementations. **Never reinvent animated components from scratch when one of these libraries already has it.**
+
+| Use Case | Recommended Library |
+|---|---|
+| Marquees, animated text, shimmer cards | Magic UI |
+| Spotlight backgrounds, aurora, 3D tilt cards | Aceternity UI |
+| Animated borders, beam effects, orbiting elements | Magic UI or Aceternity UI |
+| Community components, specialized widgets | 21st.dev |
+
+### Install Patterns
+
+Run these commands **inside your artifact project directory** (after `cd <project-name>`):
+
+**Magic UI** (`magicui.design`) — MIT licensed:
+```bash
+npx shadcn@latest add "https://magicui.design/r/<component-name>"
+# Example — Marquee component:
+npx shadcn@latest add "https://magicui.design/r/marquee"
+```
+
+**Aceternity UI** (`ui.aceternity.com`) — MIT licensed:
+```bash
+npx shadcn@latest add <component-url-from-aceternity>
+# Or copy-paste the component source from the page directly
+```
+
+**21st.dev** (open source community registry):
+```bash
+npx shadcn@latest add "https://21st.dev/r/<author>/<component-name>"
+```
+
+> These are copy-paste registries — the install command drops the component source into your project. Customize colors, timing, and props from there. Don't ship defaults unchanged.
+
+See `/home/podhi/.openclaw/workspace/docs/premium-ui-components.md` for the full component catalog across all three libraries.
+
 ## Quick Start
 
 ### Step 1: Initialize Project

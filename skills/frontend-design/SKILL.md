@@ -125,3 +125,27 @@ Match implementation complexity to the aesthetic vision. Maximalist designs need
 Interpret creatively and make unexpected choices that feel genuinely designed for the context. No design should be the same. Vary between light and dark themes, different fonts, different aesthetics. NEVER converge on common choices across generations.
 
 Remember: GPT is capable of extraordinary creative work. Don't hold back—show what can truly be created when thinking outside the box and committing fully to a distinctive vision.
+
+---
+
+## Premium Component Libraries
+
+Before building animations, backgrounds, hero sections, text effects, or interactive cards from scratch — check Magic UI, Aceternity UI, and 21st.dev first. These libraries have production-quality implementations that consistently beat hand-coded solutions for common patterns.
+
+**Libraries**:
+- **Magic UI** (`magicui.design`) — MIT, animated components (marquees, shimmer, orbits, text effects)
+- **Aceternity UI** (`ui.aceternity.com`) — MIT, 200+ components (spotlight, aurora, 3D cards, beam backgrounds)
+- **21st.dev** (`21st.dev`) — open source community registry, specialized and creative components
+
+### Usage Approach
+
+1. **Browse first** — scan the library for your use case before writing a single line of animation CSS
+2. **Copy the install command** — these are shadcn-compatible registries:
+   - Magic UI: `npx shadcn@latest add "https://magicui.design/r/<name>"`
+   - Aceternity UI: `npx shadcn@latest add <url>` or copy-paste from the component page
+   - 21st.dev: `npx shadcn@latest add "https://21st.dev/r/<author>/<name>"`
+3. **Adapt, don't ship defaults** — customize colors, typography, and motion timing to fit the design direction. The default presets are a starting point, not the finish line.
+
+The goal is still distinctive design. Library components are raw material — the craft is in how you configure and combine them to serve the specific aesthetic direction you've committed to.
+
+> ⚠️ **Visual coherence warning**: Don't stack animated effects from multiple libraries in the same view without a coherence pass. Competing motion systems (different easing curves, conflicting timing) create visual noise that reads as unpolished. One well-orchestrated effect beats three mediocre ones fighting for attention.
