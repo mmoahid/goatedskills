@@ -1,38 +1,78 @@
 ---
 name: x-thread-fetcher
-description: Detect Twitter (X) links in user queries and automatically fetch the full thread and associated comments using a Grok sub-agent for accurate, real-time context. Use when the user provides an X-link (twitter.com or x.com) or requests to fetch a Twitter thread. This skill enables a permanent behavior shift for handling X-links.
+description: >
+  Detect X or Twitter links and fetch the full thread, article context, and substantive outbound links using research-scout by default, with browser and web-fetch fallbacks. Use when the user provides an x.com or twitter.com link or asks to analyze an X thread/article. Does not depend on a dedicated X-only bot.
 ---
 
 # X Thread Fetcher
 
-This skill implements an automatic trigger for fetching Twitter threads and comments whenever an X-link is detected in the user's message.
+This skill handles X links as a research problem, not as a dedicated bot lane.
 
 ## Trigger Conditions
-- Scan the user's query for URLs containing 'twitter.com' or 'x.com'.
-- If found, and the context suggests discussion, analysis, or need for full content (e.g., not just sharing a link), proceed.
-- Do not trigger if the link is incidental or if fetching isn't relevant to the task.
+- User message contains `x.com/` or `twitter.com/`
+- The link is relevant to the task, not incidental
+- The user wants analysis, summary, relevance, extraction, or downstream action
+
+## Default Routing
+
+1. **Route through `research-scout` by default** if that lane exists in the current environment.
+2. If no dedicated research-scout lane is available, use the browser tool to pull the thread/article directly.
+3. Use `web_fetch` for linked articles and substantive outbound references.
+4. Spawn a focused child lane only when the thread/article is genuinely large, anti-bot handling is needed, or the follow-on synthesis is heavy enough to justify it.
 
 ## Workflow
-1. **Extract Link**: Identify the primary X-link from the query.
-2. **Spawn Sub-Agent**: Use `sessions_spawn` to create a sub-agent:
-   - model: "xai/grok-4"
-   - task: "Fetch the full Twitter thread and all associated comments for this URL: [EXTRACTED_URL]. Provide the content word-for-word, including usernames, timestamps, text, and any media descriptions. Structure as a markdown thread."
-   - mode: "run" (one-shot)
-   - thinking: "low" (efficient)
-3. **Incorporate Results**: Once the sub-agent announces completion, integrate the fetched content into your response context.
-4. **Fallback**: If sub-agent fails (e.g., rate limits), use `browser` tool with action="snapshot" on the URL to capture the thread visually/textually.
-5. **Respond**: Use the full context to answer the user's query, referencing the thread as needed.
 
-## Architecture Considerations
-- **Sub-Agent for Fetching**: Isolates Grok model usage for Twitter-specific knowledge (Grok has native Twitter integration via xAI).
-- **X.com Integration Hook**: Future enhancement could add direct API calls if X API credentials are provided (check TOOLS.md). Currently relies on Grok's capabilities.
-- **Repeatability**: This skill is scanned before every reply; it will auto-activate on matching queries without explicit invocation.
+### 1. Extract the X link
+Identify the primary X/Twitter URL from the user message.
+
+### 2. Pull the thread/article context
+Preferred order:
+- `research-scout`
+- browser snapshot/evaluate on the X page
+- broader web fallback only if the above fail
+
+If the X post is an article-style post, pull the full article text, not just the opener.
+
+### 3. Expand linked sources
+If the post or article contains outbound URLs:
+- extract them
+- skip obvious tracking/share junk
+- fetch each substantive linked resource
+- fold those sources into the summary
+
+### 4. Return the useful answer
+Respond with:
+- key claims
+- important quoted evidence when needed
+- relevance to the user's project/question
+- recommendation or next move
+
+## What Changed From The Old Pattern
+
+Do **not** assume:
+- a Grok-only sub-agent
+- a dedicated X bot lane
+- that comments are always required
+
+The goal is reliable thread/article analysis with the lightest viable path.
+
+## Fallbacks
+
+### Browser capture is incomplete
+- Scroll, snapshot again, or use page evaluation to extract article text
+- If there is an embedded article, fetch it separately with `web_fetch`
+
+### Thread is huge
+- Spawn a focused child lane only for extraction or synthesis that is too large for one pass
+
+### X page is noisy or blocked
+- Use available article links, quoted text, and broader web coverage to reconstruct the important context
 
 ## Verification
-After fetching, cross-check a sample quote from the thread against public sources if possible.
+After extraction, cross-check at least one key quote or claim against the pulled page/article text before final synthesis.
 
-## Risks
-- Grok may have rate limits or incomplete access.
-- Privacy: Ensure fetched content isn't sensitive before incorporating.
-
-Always confirm with the user if the fetch seems unnecessary.
+## Output Standard
+Prefer compact output:
+- what the post says
+- why it matters here
+- what to do with it

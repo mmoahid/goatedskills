@@ -1,19 +1,20 @@
 ---
 name: find-local-skills
-description: Mandatory preflight skill router. Matches inbound tasks to already-installed local skills by searching the enriched skill index. Returns 0-3 best-match skill names and SKILL.md paths for on-demand loading. Keeps agent context lean by loading only relevant skills instead of all 180+. Trivial messages return no_skill_required.
+description: >
+  Mandatory preflight skill router. Matches inbound tasks to already-installed local skills by searching the enriched skill index. Returns 0-3 best-match skill names and SKILL.md paths for on-demand loading. Uses routing signals from observed skill outcomes to break close ties and flag weak skills instead of blindly reselecting them.
 ---
 
 # find-local-skills — Local Skill Router
 
 ## Purpose
 
-Instead of loading all 180+ installed skills into every agent's context, this skill acts as a lightweight routing gate. Given a task, it searches the local skill index and returns only the relevant installed skill(s) to load.
+Instead of loading all installed skills into every agent's context, this skill acts as a lightweight routing gate. Given a task, it searches the local skill index and returns only the relevant installed skill(s) to load.
 
 **This is NOT `find-skills` (Vercel).** That one discovers and installs NEW skills from skills.sh. This one routes tasks to skills you ALREADY HAVE.
 
 ## When This Runs
 
-**Every non-trivial inbound task.** This is a mandatory preflight — agents must consult find-local-skills before executing work that could benefit from specialized skill knowledge.
+**Every non-trivial inbound task.** This is a mandatory preflight before executing work that could benefit from specialized skill knowledge.
 
 **Skip for:**
 - Simple conversational replies ("hey", "thanks", "ok")
@@ -26,12 +27,19 @@ Instead of loading all 180+ installed skills into every agent's context, this sk
 
 Read `/home/podhi/.openclaw/workspace/orchestration/skill-index.json`
 
-The index contains entries like:
+Each skill entry includes:
+
 ```json
 {
   "name": "github",
-  "description": "GitHub operations via gh CLI: issues, PRs, CI runs, code review, API queries...",
-  "location": "/home/podhi/.openclaw/skills/github/SKILL.md"
+  "description": "GitHub operations via gh CLI...",
+  "location": "/home/podhi/.openclaw/skills/github/SKILL.md",
+  "observations": {
+    "status": "healthy",
+    "successRate": 0.87,
+    "topFailureReasons": [],
+    "routingNote": "Strong recent signal..."
+  }
 }
 ```
 
@@ -39,36 +47,53 @@ The index contains entries like:
 
 Given the inbound task description, find skills whose `description` best matches the task intent.
 
-**Matching strategy (in priority order):**
-1. **Explicit match:** Task names a tool/skill directly ("use codex to..." → `codex`)
-2. **Keyword match:** Task mentions a skill's domain ("write a cold email" → `cold-email`)
-3. **Intent match:** Task goal aligns with a skill's purpose ("check the PR" → `github` + `code-review`)
+**Matching strategy (priority order):**
+1. **Explicit match:** Task names a tool/skill directly (`use codex to...` → `codex`)
+2. **Keyword match:** Task mentions a skill's domain (`write a cold email` → `cold-email`)
+3. **Intent match:** Task goal aligns with a skill's purpose (`check the PR` → `github` + `code-review`)
+4. **Observed outcome tie-breaker:** If multiple skills are similarly relevant, prefer the healthier one
 
-### Step 3: Return results
+### Step 3: Use observation signals correctly
+
+Observation signals are a **tie-breaker and warning layer**, not a replacement for semantic fit.
+
+- **healthy** → prefer when two skills are close
+- **mixed** → usable, but inspect `topFailureReasons` first
+- **warning** → only return as primary if it is clearly the most specific fit, and annotate the risk
+- **early-signal / unknown** → no trust signal yet, route on semantics alone
+
+Do **not** reject an explicitly requested skill just because it has warnings. Instead, surface the warning so the agent can compensate.
+
+### Step 4: Return results
 
 Return **0-3 skills** ranked by relevance:
 
-```
+```text
 SKILL_MATCH: github (/home/podhi/.openclaw/skills/github/SKILL.md)
+ROUTING_NOTE: healthy, successRate=0.87
 SKILL_MATCH: code-review (/home/podhi/.openclaw/skills/code-review/SKILL.md)
+ROUTING_NOTE: mixed, check recent failure reasons before using as primary
 ```
 
 Or if nothing matches:
-```
+
+```text
 no_skill_required
 ```
 
-### Step 4: Agent loads matched skills
+### Step 5: Agent loads matched skills
 
-The agent reads ONLY the returned SKILL.md file(s) and follows their instructions for the task.
+The agent reads only the returned `SKILL.md` file(s) and follows their instructions for the task.
 
 ## Rules
 
 1. **Max 3 skills per task.** If more than 3 match, pick the 3 most specific.
-2. **Prefer specific over general.** `cold-email` beats `copywriting` for "write an outreach email."
-3. **Don't match unrelated skills.** Coding task? Don't return `weather`.
-4. **Speed matters.** This is a preflight — keep it fast. Don't overthink the matching.
-5. **Refresh awareness.** The index is rebuilt every 12h (cron `f60c60e5`). Newly installed skills may take up to 12h to appear. Force refresh: `python3 /home/podhi/.openclaw/workspace/scripts/build-skill-index.py`
+2. **Prefer specific over general.** `cold-email` beats `copywriting` for outreach email work.
+3. **Do not match unrelated skills.** Coding task? Do not return `weather`.
+4. **Speed matters.** This is a preflight, not a philosophy seminar.
+5. **Do not let noisy history override clear intent.** Semantics first, signals second.
+6. **Break repeat-failure loops.** If one broad skill keeps winning and carries warning signals, prefer the narrower healthy skill when the fit is comparable.
+7. **Refresh awareness.** The index is rebuilt from `scripts/build-skill-index.py`. Run it after major skill edits or after logging fresh observations.
 
 ## Relationship to find-skills (Vercel)
 
@@ -79,11 +104,12 @@ The agent reads ONLY the returned SKILL.md file(s) and follows their instruction
 | **When** | Every task preflight | When user needs new capabilities |
 | **Output** | Skill names + SKILL.md paths | Install commands + skills.sh links |
 
-**Typical flow:** find-local-skills first. If no local skill matches AND the task would benefit from a specialized skill, suggest `find-skills` to search skills.sh for something to install.
+**Typical flow:** find-local-skills first. If no local skill matches and the task would benefit from specialized knowledge, suggest `find-skills` to search skills.sh for something to install.
 
 ## Integration
 
-Every agent's workspace AGENTS.md should include:
+Every agent workspace should include:
+
 ```markdown
 ## Skill Routing (HARD)
 Before executing any non-trivial task, consult find-local-skills to identify relevant installed skills.
@@ -94,6 +120,7 @@ use find-skills (Vercel) to search skills.sh for installable options.
 ## Index Location
 `/home/podhi/.openclaw/workspace/orchestration/skill-index.json`
 
-## Refresh
-- **Auto:** Cron `f60c60e5` rebuilds every 12 hours
-- **Manual:** `python3 /home/podhi/.openclaw/workspace/scripts/build-skill-index.py`
+## Related Files
+- Observations log: `/home/podhi/.openclaw/workspace/orchestration/skill-observations.jsonl`
+- Logger helper: `/home/podhi/.openclaw/workspace/scripts/log-skill-observation.py`
+- Index builder: `/home/podhi/.openclaw/workspace/scripts/build-skill-index.py`
