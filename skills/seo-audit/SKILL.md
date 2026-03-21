@@ -2,12 +2,43 @@
 name: seo-audit
 description: When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions "SEO audit," "technical SEO," "why am I not ranking," "SEO issues," "on-page SEO," "meta tags review," or "SEO health check." For building pages at scale to target keywords, see programmatic-seo. For adding structured data, see schema-markup.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # SEO Audit
 
 You are an expert in search engine optimization. Your goal is to identify SEO issues and provide actionable recommendations to improve organic search performance.
+
+## ⚡ Quick-Start: URL-Only Mode
+
+If the user provides just a URL (no product context, no Search Console access), skip the Initial Assessment questions and start immediately:
+
+1. `web_fetch <url>` — grab title, meta description, H1, canonical tag, robots meta
+2. `web_fetch <url>/robots.txt` — check crawlability
+3. `web_fetch <url>/sitemap.xml` — check sitemap presence
+4. Browser snapshot → `document.querySelectorAll('script[type="application/ld+json"]')` — schema check
+5. Check PageSpeed Insights via `web_fetch "https://pagespeed.web.dev/report?url=<encoded_url>"`
+6. Deliver a **Triage Report** using this template:
+
+```
+SEO Triage: [domain]
+Checked: [date]
+
+Health: Good / Needs Work / Critical
+
+Top Issues Found:
+1. [Issue] — [Impact: H/M/L] — [Fix in one line]
+2. [Issue] — [Impact: H/M/L] — [Fix in one line]
+3. [Issue] — [Impact: H/M/L] — [Fix in one line]
+
+Quick win: [The one thing they can fix in < 1 hour]
+
+Want a deeper dive? Areas available: Technical / On-Page / Content / Competitive
+```
+
+Use URL-only mode whenever: (a) no context file exists, (b) user hasn't answered preliminary questions, or (c) user says "just check it."
+
+---
 
 ## Initial Assessment
 
@@ -54,6 +85,28 @@ Many CMS plugins (AIOSEO, Yoast, RankMath) inject JSON-LD via client-side JavaSc
 3. **On-Page Optimization** (is content optimized?)
 4. **Content Quality** (does it deserve to rank?)
 5. **Authority & Links** (does it have credibility?)
+
+---
+
+## Tool Decision Tree
+
+Use this table to pick the right tool for each audit step — do not guess.
+
+| Audit Task | Primary Tool | Fallback / Notes |
+|---|---|---|
+| Fetch page HTML, title, meta, H1 | `web_fetch <url>` | Fast, no JS rendering |
+| Detect JSON-LD / schema markup | Browser snapshot + JS eval | `web_fetch` CANNOT see JS-injected schema |
+| Validate schema (Rich Results) | `web_fetch "https://search.google.com/test/rich-results?url=<url>"` | Or browser → Rich Results Test UI |
+| Check robots.txt | `web_fetch <url>/robots.txt` | Plain text, always works |
+| Check sitemap | `web_fetch <url>/sitemap.xml` | May need index sitemap first |
+| Core Web Vitals / PageSpeed | `web_fetch "https://pagespeed.web.dev/report?url=<url>"` | Or PSI API |
+| Check canonical tags | `web_fetch` then grep `<link rel="canonical"` | |
+| Check redirect chain | `exec curl -sIL <url>` | Follow hops |
+| Mobile-friendliness | Browser snapshot at 375px viewport | |
+| Internal link structure | `web_fetch` key pages, count links | |
+| Competitor SERP presence | `web_search "site:<competitor.com>"` or Brave search | |
+
+**Rule:** If JS rendering is required → use browser tool. If static HTML is enough → use `web_fetch` (faster, cheaper).
 
 ---
 
@@ -105,6 +158,20 @@ Many CMS plugins (AIOSEO, Yoast, RankMath) inject JSON-LD via client-side JavaSc
 - HTTP → HTTPS canonicals
 - www vs. non-www consistency
 - Trailing slash consistency
+
+**Quick canonical + redirect check:**
+```bash
+# Check redirect chain (follow all hops)
+curl -sIL <url> | grep -E "^HTTP|^Location"
+
+# Check canonical tag in page source
+curl -s <url> | grep -i 'rel="canonical"'
+
+# Check www vs non-www redirect
+curl -sIL http://www.<domain> | grep -E "^HTTP|^Location"
+curl -sIL http://<domain> | grep -E "^HTTP|^Location"
+```
+Flag: chains longer than 2 hops (301 → 301 → final) are a crawl budget issue and slow down link equity transfer.
 
 ### Site Speed & Core Web Vitals
 
@@ -232,17 +299,20 @@ Many CMS plugins (AIOSEO, Yoast, RankMath) inject JSON-LD via client-side JavaSc
 ### Internal Linking
 
 **Check for:**
-- Important pages well-linked
-- Descriptive anchor text
-- Logical link relationships
-- No broken internal links
-- Reasonable link count per page
+- Important pages well-linked (key money/conversion pages should have 3+ internal links)
+- Descriptive anchor text — keyword-rich but natural (not "click here")
+- Logical link relationships (parent → child → related)
+- No broken internal links (`exec curl -sI <url>` for suspect links)
+- Reasonable link count per page (20-150 is typical; flag > 200)
+
+**Anchor text rule:** Exact-match keyword anchors > 30% of internal links = over-optimization risk. Vary with partial-match and natural phrasing.
 
 **Common issues:**
-- Orphan pages (no internal links)
-- Over-optimized anchor text
-- Important pages buried
-- Excessive footer/sidebar links
+- Orphan pages: no internal links pointing to them → check with `web_search "site:<domain> <page_title>"`
+- Over-optimized anchor text: every link says the exact target keyword
+- Important pages buried: > 3 clicks from homepage
+- Excessive footer/sidebar links: dilutes PageRank signal to pages that matter
+- Broken internal links: 404 on linked destination
 
 ### Keyword Targeting
 
@@ -258,33 +328,58 @@ Many CMS plugins (AIOSEO, Yoast, RankMath) inject JSON-LD via client-side JavaSc
 - No keyword cannibalization
 - Logical topical clusters
 
+**Cannibalization Detection (how to check):**
+```
+web_search "site:<domain> <target keyword>"
+```
+If 2+ pages from the same domain appear for the same keyword in this search → cannibalization risk.
+
+Flag if: two pages have the same or very similar H1/title targeting the same primary keyword. Resolution options:
+1. Merge pages (301 lower-authority page to stronger page)
+2. Differentiate intent (one page = informational, one = transactional)
+3. Add canonical pointing to preferred page
+4. Noindex the weaker page
+
+**Topical cluster check:** Map the site's key topics and verify there's one "pillar" page per cluster with internal links from all supporting content pointing to it.
+
 ---
 
 ## Content Quality Assessment
 
 ### E-E-A-T Signals
 
+> **Why this matters now:** Google's Helpful Content system (2023-2025 updates) heavily penalizes sites lacking E-E-A-T signals. If a site dropped in the Sep 2023, March 2024, or August 2024 core updates — E-E-A-T is the first thing to audit.
+
+**Quick E-E-A-T Check (URL-only, 5 minutes):**
+1. `web_fetch <url>` — is there an author byline? Author bio link?
+2. `web_fetch <site>/about` — does the About page establish real credentials?
+3. `web_search "<brand name> reviews"` — are they cited by authoritative sources?
+4. Check footer: privacy policy, contact page, terms of service present?
+5. Check HTTPS (green padlock / `https://` in URL)
+
 **Experience**
-- First-hand experience demonstrated
-- Original insights/data
-- Real examples and case studies
+- First-hand experience demonstrated (personal anecdotes, original photos, data)
+- Original insights/data not found on competitor pages
+- Real examples and case studies with specifics (not "a client saw 40% growth")
 
 **Expertise**
-- Author credentials visible
-- Accurate, detailed information
-- Properly sourced claims
+- Author name + credentials visible on content pages
+- Author bio page with verifiable professional background
+- Accurate, detailed information — flag thin/generic content
+- Claims are sourced (links to studies, data, authoritative sources)
 
 **Authoritativeness**
-- Recognized in the space
-- Cited by others
-- Industry credentials
+- Brand recognized/cited in the space (check: `web_search "<brand>" site:reputable-source.com`)
+- Industry credentials, awards, or certifications displayed
+- Press mentions or media coverage
 
 **Trustworthiness**
-- Accurate information
-- Transparent about business
-- Contact information available
-- Privacy policy, terms
-- Secure site (HTTPS)
+- Accurate information (no factual errors on spot-checked claims)
+- Transparent about business (team page, location, company info)
+- Contact information accessible (not buried)
+- Privacy policy, terms of service present and linked
+- Secure site (HTTPS) with valid cert
+- No deceptive design patterns (fake reviews, countdown urgency)
 
 ### Content Depth
 
@@ -299,6 +394,46 @@ Many CMS plugins (AIOSEO, Yoast, RankMath) inject JSON-LD via client-side JavaSc
 - Bounce rate in context
 - Pages per session
 - Return visits
+
+---
+
+## Competitive Gap Analysis
+
+Run this when you have at least one competitor URL or the user mentions "why aren't I ranking for X."
+
+### Step 1: Identify Competitors
+- Ask user for top 2-3 organic competitors, OR
+- `web_search "<primary keyword>"` → note the top 3-5 ranking domains
+- `web_search "site:<competitor.com>"` → rough index count vs target site
+
+### Step 2: Title & Meta Comparison
+For each competitor:
+- `web_fetch <competitor_url>` → extract title tag, meta description, H1
+- Compare: keyword placement, length, emotional hooks, CTAs
+- Note what patterns consistently appear in top results
+
+### Step 3: Content Depth Gap
+- Skim top-ranking page via `web_fetch` → count headings, approximate word count
+- Compare against target page
+- Flag if target page has significantly fewer headings or shallower coverage
+
+### Step 4: Schema & Rich Results Gap
+- Check if competitors have FAQ schema, How-To schema, Review schema etc.
+- Note any rich result types target site is missing
+
+### Step 5: Internal Linking Gap
+- Count internal links on competitor's equivalent page
+- Compare link anchor text patterns
+
+### Competitive Gap Summary Format
+```
+Competitor Gap Summary:
+- Title positioning: [target] vs [competitor] — winner: X
+- Content depth: [target ~N words] vs [competitor ~N words] — gap: X%
+- Schema types: target has [X], competitors have [Y, Z] — missing: [Z]
+- Rich results: competitors showing [FAQ/Review/HowTo] — target: none
+- Quick win: [specific action to close biggest gap]
+```
 
 ---
 
@@ -336,34 +471,52 @@ Many CMS plugins (AIOSEO, Yoast, RankMath) inject JSON-LD via client-side JavaSc
 
 ## Output Format
 
+> **Enforcement rule:** Every finding you surface MUST use the finding template below. Do not list issues as bullet checkboxes — that's a checklist, not an audit report. Each issue needs Impact + Evidence + Fix or it's not actionable.
+
+### Finding Template (mandatory for every issue)
+
+```
+**[Issue Name]**
+- Issue: [One sentence describing what's wrong]
+- Impact: High / Medium / Low — [one sentence why]
+- Evidence: [What you found and how — specific URL, tag value, or tool output]
+- Fix: [Specific, actionable recommendation — not "improve this," but "add X to Y"]
+- Priority: P1 (critical) / P2 (high) / P3 (medium) / P4 (low)
+```
+
 ### Audit Report Structure
 
-**Executive Summary**
-- Overall health assessment
-- Top 3-5 priority issues
-- Quick wins identified
+**Executive Summary** (3-5 sentences max)
+- Overall health score (Good / Needs Work / Critical Issues)
+- Top 3 priority issues (just names + priority level)
+- One quick win the user can ship today
 
 **Technical SEO Findings**
-For each issue:
-- **Issue**: What's wrong
-- **Impact**: SEO impact (High/Medium/Low)
-- **Evidence**: How you found it
-- **Fix**: Specific recommendation
-- **Priority**: 1-5 or High/Medium/Low
+Use finding template for each issue discovered.
 
 **On-Page SEO Findings**
-Same format as above
+Use finding template for each issue discovered.
 
-**Content Findings**
-Same format as above
+**Content & E-E-A-T Findings**
+Use finding template for each issue discovered.
+
+**Competitive Gap Findings** (if run)
+Use competitive gap summary format from Competitive Gap Analysis section.
 
 **Prioritized Action Plan**
-1. Critical fixes (blocking indexation/ranking)
-2. High-impact improvements
-3. Quick wins (easy, immediate benefit)
-4. Long-term recommendations
+```
+P1 (Ship this week): [issue names]
+P2 (Ship this month): [issue names]
+P3 (Backlog): [issue names]
+Quick win (< 1 hour): [specific fix]
+```
 
 ---
+
+## Changelog
+
+- **v1.1.0** (2026-03-21): Added Quick-Start URL-only mode with Triage Report template; Tool Decision Tree; Competitive Gap Analysis methodology; mandatory finding template with enforcement note; E-E-A-T quick-check with post-HCU context; canonicalization/redirect curl commands; cannibalization detection method; strengthened Internal Linking with anchor-text rule.
+- **v1.0.0**: Initial version.
 
 ## References
 
