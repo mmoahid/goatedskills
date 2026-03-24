@@ -68,7 +68,7 @@ def best_sentence(chunk_text: str, question: str) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--question", required=True)
-    ap.add_argument("--db", default=str(Path.home() / ".openclaw/skills/podhi-book-quote-rag/data/books.db"))
+    ap.add_argument("--db", default=str(Path.home() / ".openclaw/skills/hormozi-book-brain/data/books.db"))
     ap.add_argument("--top", type=int, default=5)
     args = ap.parse_args()
 

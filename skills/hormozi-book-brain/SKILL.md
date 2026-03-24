@@ -1,11 +1,18 @@
 ---
 name: hormozi-book-brain
-description: Query a Google Drive book folder (PDF/EPUB) and answer questions with exact, verifiable quotes and citations. Use when the user asks questions across the Hormozi books and wants strict quote-backed answers.
+description: >
+  Query the local Hormozi books and playbooks folder (PDF/EPUB/Markdown) and
+  answer questions with exact, verifiable quotes and citations. Use when the
+  user asks questions across the Hormozi books, playbooks, or Z2A Hormozi
+  library and wants strict quote-backed answers.
+metadata:
+  author: podhi
+  version: 1.1.0
 ---
 
 # Hormozi Book Brain
 
-Use this skill when the user asks questions about books stored in the shared Drive folder and wants exact quotes.
+Use this skill when the user asks questions about the local Hormozi library in `Z2A/Hormozi` and wants exact quotes.
 
 ## Behavior Contract
 - Never guess.
@@ -24,17 +31,18 @@ Run:
 ~/.openclaw/skills/hormozi-book-brain/scripts/setup.sh
 ```
 
-## Build / refresh index from Drive
+## Build / refresh index from local Hormozi files
 Run:
 
 ```bash
-~/.openclaw/skills/hormozi-book-brain/.venv/bin/python \
-  ~/.openclaw/skills/hormozi-book-brain/scripts/ingest_drive.py \
-  --drive-url "<GOOGLE_DRIVE_FOLDER_URL>"
+~/.openclaw/skills/hormozi-book-brain/.venv/bin/python   ~/.openclaw/skills/hormozi-book-brain/scripts/ingest_drive.py   --source-dir "/home/podhi/.openclaw/workspace/Z2A/Hormozi"
 ```
 
 Default database output:
 `~/.openclaw/skills/hormozi-book-brain/data/books.db`
+
+Default source folder:
+`/home/podhi/.openclaw/workspace/Z2A/Hormozi`
 
 ## Ask a question
 Run:
@@ -51,4 +59,5 @@ Run:
 
 ## Notes
 - This system is extractive-first (quote-locked), not generative-first.
-- Drive access must remain valid for refreshes.
+- Source documents are local. No Google Drive access is required for refreshes.
+- Prefer the local Markdown files when available for cleaner quote extraction; PDFs/EPUBs remain fallback sources.

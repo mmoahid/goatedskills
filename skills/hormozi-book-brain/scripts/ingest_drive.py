@@ -7,7 +7,6 @@ import sqlite3
 from pathlib import Path
 from typing import Iterable, List, Tuple
 
-import gdown
 from ebooklib import epub, ITEM_DOCUMENT
 from pypdf import PdfReader
 
@@ -105,6 +104,15 @@ def ingest_pdf(cur, path: Path, doc_id: int):
             chunk_idx += 1
 
 
+def ingest_markdown(cur, path: Path, doc_id: int):
+    raw = path.read_text(encoding="utf-8", errors="ignore")
+    chunk_idx = 0
+    for start, end, ch in chunk_text(raw):
+        location = json.dumps({"type": "markdown", "file": path.name, "char_start": start, "char_end": end})
+        add_chunk(cur, doc_id, chunk_idx, ch, location)
+        chunk_idx += 1
+
+
 def ingest_epub(cur, path: Path, doc_id: int):
     book = epub.read_epub(str(path))
     chunk_idx = 0
@@ -121,21 +129,18 @@ def ingest_epub(cur, path: Path, doc_id: int):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--drive-url", required=True)
-    ap.add_argument("--download-dir", default=str(Path.home() / ".openclaw/skills/podhi-book-quote-rag/data/books_raw"))
-    ap.add_argument("--db", default=str(Path.home() / ".openclaw/skills/podhi-book-quote-rag/data/books.db"))
+    ap.add_argument("--source-dir", default="/home/podhi/.openclaw/workspace/Z2A/Hormozi")
+    ap.add_argument("--db", default=str(Path.home() / ".openclaw/skills/hormozi-book-brain/data/books.db"))
     args = ap.parse_args()
 
-    download_dir = Path(args.download_dir)
-    download_dir.mkdir(parents=True, exist_ok=True)
-
-    print("Downloading folder from Drive...")
-    gdown.download_folder(url=args.drive_url, output=str(download_dir), quiet=False, use_cookies=False, remaining_ok=True)
+    source_dir = Path(args.source_dir)
+    if not source_dir.exists():
+        raise SystemExit(f"Source directory not found: {source_dir}")
 
     conn = init_db(Path(args.db))
     cur = conn.cursor()
 
-    files = sorted([p for p in download_dir.rglob("*") if p.is_file() and p.suffix.lower() in {".pdf", ".epub"}])
+    files = sorted([p for p in source_dir.rglob("*") if p.is_file() and p.suffix.lower() in {".pdf", ".epub", ".md"}])
     print(f"Found {len(files)} files to ingest")
 
     for fp in files:
@@ -149,6 +154,8 @@ def main():
                 ingest_pdf(cur, fp, doc_id)
             elif fmt == "epub":
                 ingest_epub(cur, fp, doc_id)
+            elif fmt == "md":
+                ingest_markdown(cur, fp, doc_id)
         except Exception as e:
             print(f"WARN: failed to ingest {title}: {e}")
     conn.commit()
