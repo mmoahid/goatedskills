@@ -6,6 +6,6 @@ VENV_DIR="$SKILL_DIR/.venv"
 
 python3 -m venv "$VENV_DIR"
 "$VENV_DIR/bin/pip" install --upgrade pip
-"$VENV_DIR/bin/pip" install ebooklib pypdf rapidfuzz
+"$VENV_DIR/bin/pip" install pypdf rapidfuzz
 
 echo "Setup complete: $VENV_DIR"
