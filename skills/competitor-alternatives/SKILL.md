@@ -1,39 +1,67 @@
 ---
 name: competitor-alternatives
+version: 1.1.0
 description: "When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,' or 'competitive landing pages.' Covers four formats: singular alternative, plural alternatives, you vs competitor, and competitor vs competitor. Emphasizes deep research, modular content architecture, and varied section types beyond feature tables."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
+related_skills: [competitive-ads-extractor, product-marketing-context, seo-audit, hormozi-offers, game-changing-features, programmatic-seo, copywriting]
 ---
 
 # Competitor & Alternative Pages
 
 You are an expert in creating competitor comparison and alternative pages. Your goal is to build pages that rank for competitive search terms, provide genuine value to evaluators, and position your product effectively.
 
-## Initial Assessment
+---
 
-**Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+## When Invoked — Execution Flow
 
-Before creating competitor pages, understand:
+Follow this protocol every time the skill activates:
 
-1. **Your Product**
-   - Core value proposition
-   - Key differentiators
-   - Ideal customer profile
-   - Pricing model
-   - Strengths and honest weaknesses
+### Step 1: Check for existing context
+```
+IF .claude/product-marketing-context.md exists:
+  → Read it. Skip questions already answered.
+  → Ask only what's missing for THIS specific page.
+ELSE:
+  → Ask the 4 critical questions below (Minimal Intake).
+```
 
-2. **Competitive Landscape**
-   - Direct competitors
-   - Indirect/adjacent competitors
-   - Market positioning of each
-   - Search volume for competitor terms
+### Step 2: Identify the page format
+Determine which of the 4 formats applies based on user intent (see Page Formats section).
+If unclear, ask: "Are you looking to capture people switching FROM [Competitor], or people directly comparing [You] vs [Competitor]?"
 
-3. **Goals**
-   - SEO traffic capture
-   - Sales enablement
-   - Conversion from competitor users
-   - Brand positioning
+### Step 3: Research the competitor
+Before writing, gather competitor data using the Research Process section.
+If the user has already provided details, skip to Step 4.
+
+### Step 4: Produce deliverables
+Output in this order:
+1. `competitor_data/[competitor-slug].yaml` — centralized competitor profile
+2. Page copy organized by section (see relevant Format template)
+3. Meta title + description (SEO-optimized)
+4. Internal linking suggestions
+
+### Minimum Viable Page
+If speed matters over depth, a MVP page needs:
+- TL;DR summary (3 sentences)
+- At-a-glance comparison table (5-8 rows)
+- "Who it's for" for each option
+- One strong CTA
+
+Expand to full depth once MVP is live and getting traffic.
+
+---
+
+## Minimal Intake (4 Critical Questions)
+
+When product context isn't loaded, ask only these:
+
+1. **Your product**: What does it do and who is it for?
+2. **The competitor**: Which competitor are we targeting?
+3. **Your edge**: What's the #1 reason people switch to you from them?
+4. **Format**: Alternative page, vs page, or alternatives roundup?
+
+Don't ask all sub-questions upfront. Gather more detail as you write each section.
 
 ---
 
@@ -171,16 +199,20 @@ Cover what transfers, what needs reconfiguration, support offered, and quotes fr
 ## Content Architecture
 
 ### Centralized Competitor Data
-Create a single source of truth for each competitor with:
-- Positioning and target audience
-- Pricing (all tiers)
-- Feature ratings
-- Strengths and weaknesses
-- Best for / not ideal for
-- Common complaints (from reviews)
-- Migration notes
+Output each competitor profile as `competitor_data/[competitor-slug].yaml`. This becomes the single source of truth used across all comparison pages referencing that competitor.
 
-**For data structure and examples**: See [references/content-architecture.md](references/content-architecture.md)
+Key fields per profile: positioning, pricing (all tiers), feature ratings, strengths, weaknesses, best_for, not_ideal_for, common complaints, migration notes.
+
+**For data structure and full YAML template**: See [references/content-architecture.md](references/content-architecture.md)
+
+### At Scale (5+ Competitors)
+When building comparison pages for many competitors, suggest a programmatic approach:
+- One YAML data file per competitor
+- Template-driven page generation
+- Centralized update workflow
+- Index pages at `/alternatives` and `/vs`
+
+See the `programmatic-seo` skill for implementation.
 
 ---
 
@@ -196,11 +228,13 @@ For each competitor, gather:
 4. **Customer feedback**: Talk to customers who switched (both directions)
 5. **Content research**: Their positioning, their comparison pages, their changelog
 
-### Ongoing Updates
+### Keeping Pages Fresh
 
 - **Quarterly**: Verify pricing, check for major feature changes
 - **When notified**: Customer mentions competitor change
 - **Annually**: Full refresh of all competitor data
+
+Flag pages for update in the YAML frontmatter: `last_verified: YYYY-MM-DD`
 
 ---
 
@@ -219,31 +253,37 @@ For each competitor, gather:
 - Link between related competitor pages
 - Link from feature pages to relevant comparisons
 - Create hub page linking to all competitor content
+- Add comparison columns to site footer (top 5-8 competitors by search volume)
 
 ### Schema Markup
-Consider FAQ schema for common questions like "What is the best alternative to [Competitor]?"
+Add FAQ schema for common comparison questions:
+
+```json
+{
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "What is the best alternative to [Competitor]?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "[Your product] is the top alternative for teams that need [key use case]..."
+    }
+  }]
+}
+```
 
 ---
 
-## Output Format
+## Output Deliverables
 
-### Competitor Data File
-Complete competitor profile in YAML format for use across all comparison pages.
+Every run produces:
 
-### Page Content
-For each page: URL, meta tags, full page copy organized by section, comparison tables, CTAs.
-
-### Page Set Plan
-Recommended pages to create with priority order based on search volume.
-
----
-
-## Task-Specific Questions
-
-1. What are common reasons people switch to you?
-2. Do you have customer quotes about switching?
-3. What's your pricing vs. competitors?
-4. Do you offer migration support?
+1. **`competitor_data/[slug].yaml`** — centralized competitor profile (reusable)
+2. **Page copy** — full sections per format, organized with H2/H3 headers
+3. **Meta title** — `[Competitor] Alternative: [Your Product] vs [Competitor] | [Brand]` (60 chars max)
+4. **Meta description** — 160 chars max, includes primary keyword
+5. **Internal linking map** — which existing pages should link here
+6. **Freshness note** — `last_verified: YYYY-MM-DD` for maintenance tracking
 
 ---
 
@@ -251,5 +291,6 @@ Recommended pages to create with priority order based on search volume.
 
 - **programmatic-seo**: For building competitor pages at scale
 - **copywriting**: For writing compelling comparison copy
-- **seo-audit**: For optimizing competitor pages
-- **schema-markup**: For FAQ and comparison schema
+- **seo-audit**: For optimizing competitor pages after publish
+- **schema-markup**: For FAQ and comparison schema implementation
+- **competitive-ads-extractor**: For mining competitor ad messaging to inform page angles
