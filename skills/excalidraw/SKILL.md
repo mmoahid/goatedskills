@@ -1,6 +1,12 @@
 ---
 name: excalidraw
 description: "Use when working with *.excalidraw or *.excalidraw.json files, user mentions diagrams/flowcharts, or requests architecture visualization - delegates all Excalidraw operations to subagents to prevent context exhaustion from verbose JSON (single files: 4k-22k tokens, can exceed read limits)"
+related_skills:
+  - draw-io
+  - mermaid-diagrams
+  - c4-architecture
+  - artifacts-builder
+  - algorithmic-art
 ---
 
 # Excalidraw Subagent Delegation

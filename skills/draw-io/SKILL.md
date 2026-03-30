@@ -1,6 +1,11 @@
 ---
 name: draw-io
 description: draw.io diagram creation, editing, and review. Use for .drawio XML editing, PNG conversion, layout adjustment, and AWS icon usage.
+related_skills:
+  - excalidraw
+  - mermaid-diagrams
+  - c4-architecture
+  - artifacts-builder
 ---
 
 # draw.io Diagram Skill

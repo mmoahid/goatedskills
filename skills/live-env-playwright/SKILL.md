@@ -1,6 +1,7 @@
 ---
 name: live-env-playwright
 description: "Use when asked to check the live app, run QA, verify deploy, or log in and test. Hard constraint: live-only (never localhost); always test against NEXT_PUBLIC_APP_URL using Playwright MCP."
+related_skills: [playwright-testing, webapp-testing, browse-qa, browser-automation, qa-regression]
 ---
 
 # Live Env Playwright (MCP)

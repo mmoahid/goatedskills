@@ -7,6 +7,13 @@ description: >
   "make it look better", "add animations", "landing page components",
   "fancy buttons", "background effects", "text animation", "hero section components".
   All three libraries are MIT-licensed, shadcn/ui-compatible, React + Tailwind + Framer Motion.
+related_skills:
+  - ui-skills
+  - frontend-design
+  - mui
+  - react-dev
+  - artifacts-builder
+  - design-system-starter
 ---
 
 # Premium UI Component Libraries

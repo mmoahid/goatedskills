@@ -1,6 +1,7 @@
 ---
 name: impeccable-bolder
 description: Amplify safe or boring designs to make them more visually interesting and stimulating. Increases impact while maintaining usability.
+related_skills: [frontend-design, impeccable-adapt, impeccable-animate, impeccable-audit, impeccable-clarify, impeccable-colorize, impeccable-critique, impeccable-delight, impeccable-extract, impeccable-harden, impeccable-normalize, impeccable-onboard, impeccable-optimize, impeccable-polish, impeccable-quieter, impeccable-rams, impeccable-simplify, impeccable-teach-impeccable]
 ---
 
 # Impeccable Bolder

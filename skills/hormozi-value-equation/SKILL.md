@@ -4,6 +4,7 @@ description: Apply Alex Hormozi's Value Equation to increase perceived value, ju
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Offers"
+related_skills: [hormozi, hormozi-offers, hormozi-pricing, hormozi-closing, hormozi-proof]
 ---
 
 # Hormozi Value Equation

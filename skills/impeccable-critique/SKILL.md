@@ -1,6 +1,7 @@
 ---
 name: impeccable-critique
 description: Evaluate design effectiveness from a UX perspective. Assesses visual hierarchy, information architecture, emotional resonance, and overall design quality with actionable feedback.
+related_skills: [frontend-design, impeccable-adapt, impeccable-animate, impeccable-audit, impeccable-bolder, impeccable-clarify, impeccable-colorize, impeccable-delight, impeccable-extract, impeccable-harden, impeccable-normalize, impeccable-onboard, impeccable-optimize, impeccable-polish, impeccable-quieter, impeccable-rams, impeccable-simplify, impeccable-teach-impeccable]
 ---
 
 # Impeccable Critique

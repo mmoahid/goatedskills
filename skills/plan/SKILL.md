@@ -1,6 +1,7 @@
 ---
 name: phase-plan
 description: Convert the current conversation into a new numbered planning phase; creates docs/planning/phase-N/ with root and subphase plan.md scaffolds.
+related_skills: [phase-gaps, phase-review, execute, terminus-maximus, gepetto, requirements-clarity]
 ---
 
 # Instructions

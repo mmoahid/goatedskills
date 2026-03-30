@@ -3,6 +3,12 @@ name: mo-book-email-corrections-apology
 description: "Framework for writing and sending email corrections and apology emails. Covers timing, structure, copy formulas, audience segmentation, compensation guidelines, and post-send monitoring. Use when an email mistake has been made and a correction or apology needs to go out quickly."
 metadata:
   version: 1.0.0
+related_skills:
+  - mo-book-email-qa-checklist
+  - mo-book-email-subject-line-optimizer
+  - professional-communication
+  - email-sequence
+
 ---
 
 # Email Corrections and Apology Framework

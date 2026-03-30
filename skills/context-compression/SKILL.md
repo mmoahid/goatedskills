@@ -1,6 +1,7 @@
 ---
 name: context-compression
 description: Design and evaluate context compression strategies for long-running agent sessions. Use when agents exhaust memory, need to summarize conversation history, or when optimizing tokens-per-task rather than tokens-per-request.
+related_skills: [context-optimization, context-degradation, context-fundamentals, memory-systems, reducing-entropy]
 ---
 
 # Context Compression Strategies

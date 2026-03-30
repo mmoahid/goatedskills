@@ -13,6 +13,7 @@ triggers:
   - what do I know about
   - memory tree
   - curate memory
+related_skills: [memory-systems, context-optimization, agent-md-refactor, session-handoff]
 ---
 
 # Memory Tree Skill

@@ -1,6 +1,7 @@
 ---
 name: audit-inline-complexity
 description: Audit inline complexity and recommend variable extraction; produces a report with flattening suggestions for nested expressions.
+related_skills: [code-refactoring, code-review, naming-analyzer, semantic-noise]
 ---
 
 # Instructions

@@ -8,6 +8,7 @@ description: >
 metadata:
   author: community
   version: 1.1.0
+related_skills: [playwright-testing, browse-qa, live-env-playwright, webapp-testing, course-certification-pipeline]
 ---
 
 # 🌐 Browser Automation Skill

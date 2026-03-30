@@ -1,6 +1,7 @@
 ---
 name: playwright-testing
 description: Test any web tool, dashboard, or page we build using Playwright MCP via mcporter. Use when verifying UI, API endpoints, screenshots, form flows, or end-to-end behavior after building or modifying a web app.
+related_skills: [live-env-playwright, webapp-testing, browse-qa, browser-automation, qa-regression]
 ---
 
 # Playwright Testing (via MCP)

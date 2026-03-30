@@ -3,6 +3,13 @@ name: mo-email-subject-line-optimizer
 description: "Subject line generation and A/B testing skill for e-commerce email flows. Generates subject lines using 8 proven formulas, paired preview text, and a testing protocol. Use when writing or optimizing subject lines for any lifecycle email — welcome, cart, post-purchase, winback, or campaign."
 metadata:
   version: 1.1.0
+related_skills:
+  - mo-book-email-corrections-apology
+  - copywriting
+  - hormozi-hooks
+  - email-sequence
+  - ab-test-setup
+
 ---
 
 # E-Commerce Email Subject Line Optimizer

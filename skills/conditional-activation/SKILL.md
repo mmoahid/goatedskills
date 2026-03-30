@@ -1,6 +1,7 @@
 ---
 name: conditional-activation
 description: "Convention for declaring environment-conditional skill activation via YAML frontmatter fields. Use when building or auditing skills that should only appear when certain tools, binaries, or platforms are present."
+related_skills: [find-local-skills, skill-creator, skill-judge, agent-md-refactor]
 ---
 
 # Conditional Skill Activation

@@ -2,6 +2,12 @@
 name: ai-video-scroll-animation
 description: >
   Create scroll-stopping website hero and section animations using AI-generated video clips (Higgsfield, Kling, Sora, WAN). Covers the full pipeline: browser-driven generation on Higgsfield, prompt and model selection, variation strategy, quality/export/download, ffmpeg web conversion, and wiring the resulting clips into GSAP ScrollTrigger scroll-synced animations (Apple-style video scrubbing and image-sequence playback). Use when the user wants to: (1) generate cinematic AI video for website hero sections, (2) build Apple-style scroll-synced video animations, (3) set up a Higgsfield generation workflow via browser, (4) convert AI video for web use, (5) wire video into GSAP/ScrollTrigger. Related: browser-automation (login), video-frames (frame extraction), canvas-design (visual design).
+related_skills:
+  - remotion
+  - video-editing
+  - frontend-design
+  - premium-ui-components
+  - artifacts-builder
 ---
 
 # AI Video Scroll Animation

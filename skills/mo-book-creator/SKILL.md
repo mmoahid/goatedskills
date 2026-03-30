@@ -3,6 +3,12 @@ name: mo-book-creator
 description: "Convert any book (PDF, URL, or raw text) into a comprehensive, LLM-optimized Goated Skill. Runs a multi-phase pipeline: TOC extraction → parallel chapter summarization → knowledge synthesis → skill assembly → local install + repo push. Output skills are named mo-book-[title] and structured with chapter summary files as reference knowledge. Use whenever Mo sends a book and says 'build a skill from this' or 'do the same.'"
 metadata:
   version: 1.0.0
+related_skills:
+  - mo-book-email-diagnostic-audit
+  - mo-book-ecom-lifecycle-flows
+  - hormozi-book-brain
+  - skill-creator
+
 ---
 
 # Mo-Book-Creator

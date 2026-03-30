@@ -6,6 +6,7 @@ context: fork
 agent: Explore
 disable-model-invocation: true
 allowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch
+related_skills: [perplexity, x-thread-fetcher, web-to-markdown, context7-docs, knowledge-base]
 ---
 
 # lastXdays: Research Any Topic from a Custom Time Range

@@ -3,6 +3,11 @@ name: algorithmic-art
 description: Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems.
 source: anthropics/skills
 license: Apache-2.0
+related_skills:
+  - canvas-design
+  - frontend-design
+  - artifacts-builder
+  - excalidraw
 ---
 
 # Algorithmic Art

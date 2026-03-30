@@ -2,6 +2,7 @@
 name: qa-test-planner
 description: Generate comprehensive test plans, manual test cases, regression test suites, and bug reports for QA engineers. Includes Figma MCP integration for design validation.
 trigger: explicit
+related_skills: [qa-regression, playwright-testing, webapp-testing, evaluation, requirements-clarity]
 ---
 
 # QA Test Planner

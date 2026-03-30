@@ -7,6 +7,7 @@ description: >
   authentication, implement caching, or architect a microservices system. Also
   use when the user says "API design," "backend architecture," "rate limiting,"
   or "build a server." For database-specific work, see database-design.
+related_skills: [database-design, database-schema-designer, backend-coding-agent, backend-to-frontend-handoff-docs, frontend-to-backend-requirements]
 metadata:
   author: wshobson
   version: 1.1.0

@@ -1,6 +1,7 @@
 ---
 name: multi-agent-patterns
 description: Design multi-agent architectures for complex tasks. Use when single-agent context limits are exceeded, when tasks decompose naturally into subtasks, or when specializing agents improves quality.
+related_skills: [context-optimization, memory-systems, llm-application-dev, c4-architecture, gepetto]
 ---
 
 # Multi-Agent Architecture Patterns

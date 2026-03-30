@@ -1,6 +1,7 @@
 ---
 name: naming-analyzer
 description: Suggest better variable, function, and class names based on context and conventions.
+related_skills: [lexical-ontology, module-stutter, semantic-noise, code-review, inline-complexity]
 ---
 
 # Naming Analyzer Skill

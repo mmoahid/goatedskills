@@ -18,6 +18,7 @@ metadata:
   requires:
     - browser (openclaw profile or equivalent)
     - poppler-utils (pdfinfo, pdftoppm)
+related_skills: [browser-automation, playwright-testing, qa-regression]
 ---
 
 # Course Certification Pipeline

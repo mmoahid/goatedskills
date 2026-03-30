@@ -3,6 +3,12 @@ name: mo-email-diagnostic-audit
 description: "Structured email system diagnostic for e-commerce brands. Runs a pre-build or performance audit — finds exactly where revenue leaks before applying fixes. Use before any major email system build, when performance is underperforming, or as a quarterly health check."
 metadata:
   version: 1.1.0
+related_skills:
+  - mo-book-email-deliverability-setup
+  - mo-book-email-lifecycle-analytics
+  - mo-book-email-qa-checklist
+  - mo-book-email-frequency-strategy
+
 ---
 
 # E-Commerce Email Diagnostic Audit

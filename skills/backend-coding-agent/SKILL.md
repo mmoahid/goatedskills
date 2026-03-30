@@ -9,6 +9,7 @@ description: >
   Triggers: "build an API", "design a schema", "backend service", "server-side",
   "database", "auth", "rate limiting", "observability", "production bug",
   "write tests", "Docker", "deploy", "migration".
+related_skills: [database-design, database-schema-designer, backend-development, backend-to-frontend-handoff-docs, frontend-to-backend-requirements]
 metadata:
   author: podhi
   version: 1.0.0
@@ -377,3 +378,101 @@ Attach context files:
 - **`skill-oracle`** ← to discover skills not in this list
 - **`karpathy-guidelines`** ← the discipline layer, always active
 - **`coding-agent`** ← for delegating to Codex/Claude Code as execution engine
+
+## Pre-Flight Checklist
+
+Before writing a single line of code:
+
+```
+□ Requirements: What resources? Who consumes? Auth required? Scale?
+□ Tech stack: Language, framework, DB, auth method, hosting target
+□ Skill oracle: Query for task-specific backend skills (see Phase 2)
+□ Load backend-development: Always. It is the baseline.
+□ Existing patterns: Check project for API conventions, error formats, auth
+□ Schema impact: New tables? Migrations? Existing indexes affected?
+```
+
+---
+
+## Execution Flow
+
+### Phase 1 — Requirements and Architecture
+
+Clarify before designing. Ask or infer from context:
+- **Resources**: What entities does this API expose?
+- **Consumers**: Internal service? Mobile client? Third-party? Public?
+- **Auth**: JWT? OAuth2? API key? Session? None?
+- **Scale**: Requests/sec? Burst patterns? DB size?
+- **Constraints**: Existing stack, team conventions, deployment target
+
+Design: entities -> relationships -> API surface before touching code.
+
+### Phase 2 — Skill Discovery
+
+Query skill-oracle immediately after requirements are clear.
+
+Example queries:
+- skill-oracle "build REST API with JWT auth and PostgreSQL"
+- skill-oracle "database schema design with migrations and indexing"
+- skill-oracle "add rate limiting and Redis caching to Express"
+- skill-oracle "FastAPI async endpoints with SQLAlchemy ORM"
+- skill-oracle "set up Datadog observability for Node.js service"
+- skill-oracle "build MCP server with tool registration"
+
+**Always load**: backend-development (baseline for all backend work)
+
+**Load based on task** (full map: references/skill-routing-table.md):
+- SQL/schema work -> database-design, database-schema-designer
+- Python stack -> python-development
+- Node.js/TypeScript -> javascript-typescript
+- LLM/AI features -> llm-application-dev
+- Production errors -> sentry-debugger
+- API testing -> webapp-testing
+- Observability/metrics -> datadog-cli
+- MCP servers -> mcp-builder
+- API spec to TS types -> openapi-to-typescript
+- Framework docs -> context7-docs
+- Code quality pass -> code-review, code-refactoring
+
+Mid-execution: when hitting a capability gap, re-query skill-oracle before guessing.
+
+### Phase 3 — Design
+
+Before implementation, produce this design block:
+
+```
+Endpoints:
+  POST /api/v1/users          -> 201 + user object
+  GET  /api/v1/users/:id      -> 200 or 404
+  PATCH /api/v1/users/:id     -> 200 or 404
+  DELETE /api/v1/users/:id    -> 204 or 404
+
+Schema:
+  users(id UUID PK, email UNIQUE NOT NULL, password_hash, created_at, updated_at)
+  sessions(id UUID PK, user_id FK->users.id, token_hash, expires_at)
+  INDEX sessions(user_id)
+
+Error format: { "error": { "code": "VALIDATION_FAILED", "message": "...", "details": {} } }
+Auth: JWT Bearer HS256, 15m access + 7d refresh tokens, rotate refresh on use
+```
+
+Get this right before coding. Changing API contracts mid-build is expensive.
+
+### Phase 4 — Implementation
+
+Delegate to Codex or Claude Code. Main session never runs long tasks directly.
+
+**Codex** (preferred for complex multi-file backend work):
+Spawn via sessions_spawn with runtime acp, agentId codex, pty true.
+Inject backend-development rules + discovered skill context into the task prompt.
+Include the Phase 3 design block and instruct agent to follow existing project patterns.
+
+**Claude Code** (for surgical targeted edits):
+claude --print --permission-mode bypassPermissions
+Prepend instructions to read existing patterns before writing new code.
+
+**Key patterns**:
+- Inject skill context into agent prompts explicitly; never assume agent knows project conventions
+- Git worktrees for parallel feature work: git worktree add ../repo-feature-x feature/x
+- Monitor with process tool; do not busy-poll
+- Fire openclaw system event --mode now on phase completion

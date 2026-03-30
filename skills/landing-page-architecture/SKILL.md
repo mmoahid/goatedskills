@@ -1,6 +1,12 @@
 ---
 name: landing-page-architecture
 description: Build or optimize conversion-focused landing pages using an 8-section architecture (hero, success, problem-agitate, value stack, social proof, transformation, secondary CTA, footer). Use when creating new landing pages, restructuring weak pages, or rewriting section-level copy with clear conversion intent.
+related_skills:
+  - page-cro
+  - pete-bowen-landing-page-guide
+  - frontend-design
+  - copywriting
+  - hormozi-offers
 ---
 
 # Landing Page Architecture (8-Section Conversion System)

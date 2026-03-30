@@ -1,6 +1,7 @@
 ---
 name: content-strategy
 description: When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also use when the user mentions "content strategy," "what should I write about," "content ideas," "blog strategy," "topic clusters," or "content planning." For writing individual pieces, see copywriting. For SEO-specific audits, see seo-audit.
+related_skills: [ad-creative, copywriting, cold-email, content-research-writer, copy-editing, brand-guidelines]
 metadata:
   author: community
   version: 1.1.0

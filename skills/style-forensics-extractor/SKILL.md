@@ -1,6 +1,7 @@
 ---
 name: style-forensics-extractor
 description: Extracts an author's writing style at deep linguistic and psychological levels and outputs a replication-ready JSON blueprint. Use when the user asks to analyze writing style, deconstruct voice/tone, build a style guide from samples, or recreate an author's communication fingerprint.
+related_skills: [humanizer, writers-studio, mo-writing-voice-system, copywriting, writing-clearly-and-concisely]
 ---
 
 # Style Forensics Extractor

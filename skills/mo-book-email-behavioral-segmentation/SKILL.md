@@ -3,6 +3,12 @@ name: mo-email-behavioral-segmentation
 description: "Behavioral segmentation framework for e-commerce email marketing. Maps customer behavior to list segments, defines RFM tiers, and routes each segment to the correct lifecycle flow. Use when building or auditing email segments in any ESP (Klaviyo, Mailchimp, HubSpot)."
 metadata:
   version: 1.1.0
+related_skills:
+  - mo-book-email-frequency-strategy
+  - mo-book-ecom-lifecycle-flows
+  - mo-book-email-lifecycle-analytics
+  - analytics-tracking
+
 ---
 
 # E-Commerce Email Behavioral Segmentation

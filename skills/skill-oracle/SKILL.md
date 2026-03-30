@@ -8,6 +8,7 @@ description: >
 argument-hint: "<capability or task description>"
 context: fork
 allowed-tools: Bash, Read, Write, WebSearch
+related_skills: [find-local-skills, find-skills, skill-creator, skill-judge]
 ---
 
 # skill-oracle: Skill Discovery & Recommendation

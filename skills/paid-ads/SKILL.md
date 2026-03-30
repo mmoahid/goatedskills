@@ -3,6 +3,12 @@ name: paid-ads
 description: "When the user wants help with paid advertising campaigns on Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X, or other ad platforms. Also use when the user mentions 'PPC,' 'paid media,' 'ROAS,' 'CPA,' 'ad campaign,' 'retargeting,' or 'audience targeting.' This skill covers campaign strategy, audience targeting, and optimization. For bulk ad creative generation and iteration, see ad-creative."
 metadata:
   version: 1.0.0
+related_skills:
+  - ad-creative
+  - hormozi-goated-ads
+  - competitive-ads-extractor
+  - analytics-tracking
+  - landing-page-architecture
 ---
 
 # Paid Ads

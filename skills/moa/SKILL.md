@@ -7,6 +7,7 @@ description: >
 metadata:
   author: podhi
   version: 1.2.0
+related_skills: [comparative-analysis-orchestrator, advanced-evaluation, evaluation, llm-application-dev]
 ---
 
 # Mixture of Agents (MoA)

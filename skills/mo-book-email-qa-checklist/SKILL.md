@@ -3,6 +3,12 @@ name: mo-book-email-qa-checklist
 description: "Pre-send quality assurance workflow for e-commerce email campaigns and lifecycle flows. Runs a structured check across subject line, personalization, links, rendering, accessibility, and deliverability before any email goes out. Use before sending any campaign or activating any new flow."
 metadata:
   version: 1.0.0
+related_skills:
+  - mo-book-email-rendering-design
+  - mo-book-email-deliverability-setup
+  - mo-book-email-corrections-apology
+  - mo-book-email-diagnostic-audit
+
 ---
 
 # Email Pre-Send QA Checklist

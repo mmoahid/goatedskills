@@ -3,6 +3,7 @@ name: brand-guidelines
 description: Apply brand colors and typography to artifacts. Use when brand colors, style guidelines, visual formatting, or company design standards apply. Ensures consistency across branded content.
 source: anthropics/skills
 license: Apache-2.0
+related_skills: [ad-creative, copywriting, cold-email, content-strategy, content-research-writer, copy-editing]
 ---
 
 # Brand Guidelines Application

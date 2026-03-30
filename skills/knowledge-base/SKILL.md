@@ -1,6 +1,7 @@
 ---
 name: knowledge-base
 description: Local knowledge base with semantic search. Ingest URLs, files, and text. Query via natural language. Use when user wants to save, search, or manage reference material.
+related_skills: [perplexity, context7-docs, memory-systems, web-to-markdown, lastXdays]
 ---
 
 # Knowledge Base

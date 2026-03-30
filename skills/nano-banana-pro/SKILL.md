@@ -9,6 +9,7 @@ description: >
 metadata:
   author: community
   version: 1.0.0
+related_skills: [mo-nano-banana-pro, image-enhancer, screenshot-to-code]
 ---
 
 # 🍌 Nano Banana Pro — Definitive Image Generation Skill

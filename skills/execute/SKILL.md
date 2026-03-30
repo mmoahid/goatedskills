@@ -1,6 +1,7 @@
 ---
 name: phase-implement
 description: Execute an existing docs/planning/phase-N plan sequentially; completes subphases in order, appending outputs and handoffs.
+related_skills: [plan, phase-review, terminus-maximus, build, karpathy-guidelines]
 ---
 
 # Instructions

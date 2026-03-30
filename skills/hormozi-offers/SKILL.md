@@ -4,6 +4,7 @@ description: Build Grand Slam Offers using Hormozi's step-by-step system from $1
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Offers"
+related_skills: [hormozi, hormozi-pricing, hormozi-value-equation, hormozi-leads, hormozi-proof]
 ---
 
 # Hormozi Grand Slam Offers

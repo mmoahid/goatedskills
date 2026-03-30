@@ -1,6 +1,7 @@
 ---
 name: perplexity
 description: Web search and research using Perplexity AI. Use when user says "search", "find", "look up", "ask", "research", or "what's the latest" for generic queries. NOT for library/framework docs (use Context7) or workspace questions.
+related_skills: [context7-docs, lastXdays, web-to-markdown, knowledge-base, autoresearch]
 ---
 
 # Perplexity Tools

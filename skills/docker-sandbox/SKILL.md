@@ -10,6 +10,7 @@ description: >
 metadata:
   author: podhi
   version: 1.0.0
+related_skills: [code-sandbox, python-development, backend-development, sentry-debugger]
 ---
 
 # Docker Sandbox

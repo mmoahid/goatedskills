@@ -1,6 +1,7 @@
 ---
 name: audit-structural-duplication
 description: Identify structurally duplicate logic (pipeline-spine duplication) across semantically distinct modules; produces a duplication map and safe extraction/refactor plan.
+related_skills: [code-refactoring, reducing-entropy, inline-complexity, semantic-noise]
 ---
 
 # Instructions

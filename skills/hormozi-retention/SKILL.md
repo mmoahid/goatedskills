@@ -9,6 +9,7 @@ description: >
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: Retention / Churn Checklist (2025)"
+related_skills: [hormozi, churn-prevention, hormozi-value-equation, hormozi-offers, ecom-lifecycle-flows]
 ---
 
 # Hormozi Retention & Churn Reduction System

@@ -2,6 +2,7 @@
 name: find-local-skills
 description: >
   Mandatory preflight skill router. Matches inbound tasks to already-installed local skills by searching the enriched skill index. Returns 0-3 best-match skill names and SKILL.md paths for on-demand loading. Uses routing signals from observed skill outcomes to break close ties and flag weak skills instead of blindly reselecting them.
+related_skills: [find-skills, skill-oracle, skill-judge, skill-creator]
 ---
 
 # find-local-skills — Local Skill Router
@@ -64,14 +65,25 @@ Observation signals are a **tie-breaker and warning layer**, not a replacement f
 
 Do **not** reject an explicitly requested skill just because it has warnings. Instead, surface the warning so the agent can compensate.
 
+### Step 2.5: Related-skills chaining
+
+After selecting the primary matches, inspect each matched skill's `related_skills` field from the skill index.
+
+- Evaluate whether any of those related skills are also meaningfully applicable to the current task using the same semantic, keyword, and intent signals
+- Expand the final result set with applicable related skills, but keep the total cap at 5 skills combined
+- Annotate each returned skill as either a `primary_match` or a `related_match` so the caller knows why it was included
+- Do not auto-include unrelated companions just because they are linked. Relevance still matters
+
 ### Step 4: Return results
 
-Return **0-3 skills** ranked by relevance:
+Return **0-5 skills** ranked by relevance, including related expansions when justified:
 
 ```text
 SKILL_MATCH: github (/home/podhi/.openclaw/skills/github/SKILL.md)
+MATCH_TYPE: primary_match
 ROUTING_NOTE: healthy, successRate=0.87
 SKILL_MATCH: code-review (/home/podhi/.openclaw/skills/code-review/SKILL.md)
+MATCH_TYPE: related_match
 ROUTING_NOTE: mixed, check recent failure reasons before using as primary
 ```
 
@@ -87,7 +99,7 @@ The agent reads only the returned `SKILL.md` file(s) and follows their instructi
 
 ## Rules
 
-1. **Max 3 skills per task.** If more than 3 match, pick the 3 most specific.
+1. **Max 5 skills per task.** Count both primary matches and related-skill expansions toward the cap. If more than 5 match, keep the most specific set.
 2. **Prefer specific over general.** `cold-email` beats `copywriting` for outreach email work.
 3. **Do not match unrelated skills.** Coding task? Do not return `weather`.
 4. **Speed matters.** This is a preflight, not a philosophy seminar.

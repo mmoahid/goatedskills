@@ -4,6 +4,7 @@ description: Smart dependency management for any language. Auto-detects project 
 license: MIT
 metadata:
   version: 1.0.0
+related_skills: [javascript-typescript, python-development, code-review, changelog-generator]
 ---
 
 # Dependency Updater

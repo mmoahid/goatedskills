@@ -12,6 +12,7 @@ description: >
 metadata:
   author: podhi
   version: 1.0.0
+related_skills: [browser-automation, mcp-builder]
 ---
 
 # Home Assistant

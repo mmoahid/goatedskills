@@ -9,6 +9,11 @@ description: >
 metadata:
   author: itsAR-VR
   version: 1.0.0
+related_skills:
+  - mo-book-supply-chain-resilience-evaluator
+  - mo-book-systemic-risk-interconnection-mapper
+  - mo-book-stakeholder-decision-scorecard
+
 ---
 
 # Crisis Scenario Stress Testing

@@ -4,6 +4,7 @@ description: Set, raise, and optimize prices using Hormozi's frameworks from the
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: Pricing & $100M Playbook: Price Raise"
+related_skills: [hormozi, hormozi-offers, hormozi-value-equation, pricing-strategy, hormozi-closing]
 ---
 
 # Hormozi Pricing

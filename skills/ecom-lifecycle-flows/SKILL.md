@@ -3,6 +3,12 @@ name: ecom-lifecycle-flows
 description: "Build and optimize the 7 core e-commerce email lifecycle flows: Welcome Series, Browse Abandonment, Abandoned Cart, Post-Purchase, Replenishment, Winback, and Sunset. Use when building email automation systems, auditing existing flows, or writing copy for any lifecycle stage. Produces complete sequences with triggers, timing, email-by-email copy angles, CTAs, and KPI targets. ESP-agnostic (Klaviyo, Mailchimp, HubSpot compatible)."
 metadata:
   version: 1.0.0
+related_skills:
+  - email-sequence
+  - churn-prevention
+  - hormozi-retention
+  - mo-book-ecom-lifecycle-flows
+  - onboarding-cro
 ---
 
 # E-Commerce Email Lifecycle Flows

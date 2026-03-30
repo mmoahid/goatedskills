@@ -1,6 +1,7 @@
 ---
 name: datadog-cli
 description: Datadog CLI for searching logs, querying metrics, tracing requests, and managing dashboards. Use this when debugging production issues or working with Datadog observability.
+related_skills: [sentry-debugger, analytics-tracking, backend-development, jam-mcp-debugger]
 ---
 
 # Datadog CLI

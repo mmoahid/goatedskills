@@ -9,6 +9,7 @@ description: >
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: GOATed Ads"
+related_skills: [hormozi, hormozi-hooks, ad-creative, paid-ads, hormozi-leads]
 ---
 
 # Hormozi GOATed Ads

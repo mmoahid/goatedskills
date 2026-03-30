@@ -1,6 +1,7 @@
 ---
 name: impeccable-optimize
 description: Improve interface performance across loading speed, rendering, animations, images, and bundle size. Makes experiences faster and smoother.
+related_skills: [frontend-design, impeccable-adapt, impeccable-animate, impeccable-audit, impeccable-bolder, impeccable-clarify, impeccable-colorize, impeccable-critique, impeccable-delight, impeccable-extract, impeccable-harden, impeccable-normalize, impeccable-onboard, impeccable-polish, impeccable-quieter, impeccable-rams, impeccable-simplify, impeccable-teach-impeccable]
 ---
 
 # Impeccable Optimize

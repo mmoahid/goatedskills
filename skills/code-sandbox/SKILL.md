@@ -5,6 +5,7 @@ description: >
   and structured JSON output. Use when you need to run data processing, analysis,
   file operations, or multi-step computations that are easier as scripts than
   individual tool calls.
+related_skills: [docker-sandbox, python-development, javascript-typescript, playwright-testing]
 ---
 
 # Code Sandbox

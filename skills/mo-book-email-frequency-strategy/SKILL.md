@@ -3,6 +3,12 @@ name: mo-book-email-frequency-strategy
 description: "Email frequency and cadence strategy for e-commerce brands. Builds engagement-based frequency tiers, frequency caps, preference center options, and suppression rules to reduce fatigue without losing revenue. Use when setting send cadence, diagnosing high unsubscribe rates, or building frequency governance for a growing email program."
 metadata:
   version: 1.0.0
+related_skills:
+  - mo-book-email-behavioral-segmentation
+  - mo-book-email-lifecycle-analytics
+  - mo-book-ecom-lifecycle-flows
+  - churn-prevention
+
 ---
 
 # Email Frequency Strategy

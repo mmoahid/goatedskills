@@ -1,6 +1,7 @@
 ---
 name: audit-lexical-ontology
 description: Audit identifiers and namespaces for lexical-semantic and ontological correctness; output a Markdown report with actionable fixes.
+related_skills: [naming-analyzer, semantic-noise, module-stutter, code-review]
 ---
 
 # Instructions

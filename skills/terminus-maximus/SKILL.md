@@ -1,6 +1,7 @@
 ---
 name: terminus-maximus
 description: Relentless end-to-end execution loop for coding tasks. Always resume the latest docs/planning/phase-N (highest N unless user specifies) and keep working until the phase is complete or truly blocked. On every turn, update phase docs with progress and run a RED TEAM pass (phase-gaps) to surface next steps, assumptions, and targeted user questions. Use when the user says "Terminus Maximus", "Ralph Loop", "never stop", "keep going", "continue", or wants full completion with explicit blocker handling and phase-plan/gaps/implement/review discipline.
+related_skills: [plan, execute, phase-gaps, phase-review, build, karpathy-guidelines]
 ---
 
 # Instructions

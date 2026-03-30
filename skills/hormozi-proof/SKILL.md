@@ -4,6 +4,7 @@ description: Build and present proof using Hormozi's 13-point proof checklist â€
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: Proof Checklist"
+related_skills: [hormozi, hormozi-closing, hormozi-branding, hormozi-offers]
 ---
 
 # Hormozi Proof Checklist

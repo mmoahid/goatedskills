@@ -1,6 +1,7 @@
 ---
 name: context-fundamentals
 description: Understand the components, mechanics, and constraints of context in agent systems. Use when designing agent architectures, debugging context-related failures, or optimizing context usage.
+related_skills: [context-compression, context-degradation, context-optimization, multi-agent-patterns, llm-application-dev]
 ---
 
 # Context Engineering Fundamentals

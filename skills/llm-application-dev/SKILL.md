@@ -3,6 +3,7 @@ name: llm-application-dev
 description: Building applications with Large Language Models - prompt engineering, RAG patterns, and LLM integration. Use for AI-powered features, chatbots, or LLM-based automation.
 source: wshobson/agents
 license: MIT
+related_skills: [multi-agent-patterns, context-optimization, mcp-builder, autoresearch, advanced-evaluation]
 ---
 
 # LLM Application Development

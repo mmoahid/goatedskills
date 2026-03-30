@@ -4,6 +4,12 @@ description: When the user wants to create or optimize an email sequence, drip c
 metadata:
   version: 1.1.0
   changelog: "v1.1.0 — Added scope detection, diagnosis protocol, deliverability section, post-purchase/win-back sequence frameworks, inline output templates, pre-flight checklist, benchmark tables, A/B testing guidance, segmentation logic, behavioral branching, and ESP platform decision tree."
+related_skills:
+  - ecom-lifecycle-flows
+  - cold-email
+  - copywriting
+  - churn-prevention
+  - hormozi-leads
 ---
 
 # Email Sequence Design

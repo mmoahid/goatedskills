@@ -8,6 +8,7 @@ description: |
   writing patterns, then runs a mandatory humanizer pass to strip AI-generated
   patterns before output. Every piece of writing that leaves this skill sounds
   like AR wrote it by hand.
+related_skills: [humanizer, writing-clearly-and-concisely, style-forensics-extractor, mo-writing-voice-system, copywriting]
 ---
 
 # Writers Studio

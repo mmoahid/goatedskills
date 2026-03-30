@@ -10,6 +10,7 @@ triggers:
   - val_bpb
   - hyperparameter search
   - Karpathy autoresearch
+related_skills: [karpathy-guidelines, evaluation, advanced-evaluation, llm-application-dev, python-development]
 ---
 
 # Autoresearch — Autonomous ML Experimentation

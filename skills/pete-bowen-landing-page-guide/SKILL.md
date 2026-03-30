@@ -5,6 +5,12 @@ metadata:
   version: 1.0.0
   source: "https://pete-bowen.com/i-m-paying-for-clicks-but-i-m-not-getting-enough-leads"
   author: "Pete Bowen"
+related_skills:
+  - landing-page-architecture
+  - page-cro
+  - form-cro
+  - copywriting
+  - frontend-design
 ---
 
 # Pete Bowen's Landing Page Guide

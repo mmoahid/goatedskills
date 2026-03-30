@@ -1,6 +1,7 @@
 ---
 name: context-degradation
 description: Recognize, diagnose, and mitigate patterns of context degradation in agent systems. Use when context grows large, agent performance degrades unexpectedly, or debugging agent failures.
+related_skills: [context-compression, context-fundamentals, context-optimization, memory-systems, session-handoff]
 ---
 
 # Context Degradation Patterns

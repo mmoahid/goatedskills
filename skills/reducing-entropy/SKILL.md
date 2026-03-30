@@ -1,6 +1,7 @@
 ---
 name: reducing-entropy
 description: Manual-only skill for minimizing total codebase size. Only activate when explicitly requested by user. Measures success by final code amount, not effort. Bias toward deletion.
+related_skills: [code-refactoring, structural-duplication, semantic-noise, context-compression]
 ---
 
 # Reducing Entropy

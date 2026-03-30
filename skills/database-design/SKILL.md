@@ -7,6 +7,7 @@ description: >
   use when the user says "database architecture," "SQL optimization," "add an
   index," or "zero-downtime migration." For broader backend architecture,
   see backend-development.
+related_skills: [database-schema-designer, backend-development, backend-coding-agent, backend-to-frontend-handoff-docs, frontend-to-backend-requirements]
 metadata:
   author: wshobson
   version: 1.1.0

@@ -8,6 +8,7 @@ description: >
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: Closing (2025) & ACQ Closer Handbook (2025)"
+related_skills: [hormozi, hormozi-offers, hormozi-pricing, hormozi-proof, hormozi-value-equation]
 ---
 
 # Hormozi Closing System

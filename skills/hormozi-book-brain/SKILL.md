@@ -8,6 +8,7 @@ description: >
 metadata:
   author: podhi
   version: 1.1.0
+related_skills: [hormozi, hormozi-offers, hormozi-leads, hormozi-hooks]
 ---
 
 # Hormozi Book Brain

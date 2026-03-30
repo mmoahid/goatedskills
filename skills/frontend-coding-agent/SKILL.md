@@ -8,6 +8,7 @@ description: >
   landing page", "design the UI", "make it look better", "add animations", "screenshot
   to code", "CRO this page", "design system", "frontend", "React component",
   "landing page", "hero section", "make this responsive".
+related_skills: [code-review, code-refactoring, code-documentation, commit-work, backend-development, backend-coding-agent]
 metadata:
   author: podhi
   version: 1.0.0

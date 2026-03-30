@@ -5,6 +5,7 @@ description: >
   logical commits, and write clear commit messages (including Conventional Commits).
   Use when the user asks to commit, craft a commit message, stage changes, or
   split work into multiple commits.
+related_skills: [code-review, code-refactoring, code-documentation, backend-development, backend-coding-agent, frontend-coding-agent]
 metadata:
   author: community
   version: 1.2.0

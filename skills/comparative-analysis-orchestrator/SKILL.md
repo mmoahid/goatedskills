@@ -1,6 +1,7 @@
 ---
 name: comparative-analysis-orchestrator
 description: Orchestrate multi-item comparative analysis using parallel research lanes, then synthesize into one decision-ready recommendation with evidence, tradeoffs, and rollout plan.
+related_skills: [advanced-evaluation, evaluation, recursive-reasoning-operator, autoresearch]
 ---
 
 # Comparative Analysis Orchestrator

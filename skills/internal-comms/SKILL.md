@@ -3,6 +3,7 @@ name: internal-comms
 description: Write internal communications using company formats. Use when writing status reports, leadership updates, company newsletters, FAQs, incident reports, project updates, or any internal communications.
 source: anthropics/skills
 license: Apache-2.0
+related_skills: [professional-communication, difficult-workplace-conversations, feedback-mastery, daily-meeting-update]
 ---
 
 # Internal Communications

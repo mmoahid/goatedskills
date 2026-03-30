@@ -4,6 +4,7 @@ description: Transform learning content (like YouTube transcripts, articles, tut
 allowed-tools:
   - Read
   - Write
+related_skills: [build, terminus-maximus, execute, karpathy-guidelines, changelog-generator]
 ---
 
 # Ship-Learn-Next Action Planner

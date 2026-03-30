@@ -9,6 +9,7 @@ description: >
 metadata:
   author: podhi
   version: 1.0.0
+related_skills: [playwright-testing, live-env-playwright, webapp-testing, browser-automation, qa-regression]
 ---
 
 # browse-qa

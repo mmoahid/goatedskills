@@ -1,6 +1,7 @@
 ---
 name: audit-semantic-noise
 description: Audit semantic noise and namespace integrity; produces a severity-grouped report with namespace/rename suggestions.
+related_skills: [naming-analyzer, lexical-ontology, module-stutter, reducing-entropy, code-refactoring]
 ---
 
 # Instructions

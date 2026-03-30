@@ -2,6 +2,7 @@
 name: qa-regression
 description: Automate QA regression testing with reusable test skills. Create login flows, dashboard checks, user creation, and other common test scenarios that run consistently.
 license: MIT
+related_skills: [qa-test-planner, playwright-testing, webapp-testing, browse-qa, live-env-playwright]
 ---
 
 # QA Regression Testing

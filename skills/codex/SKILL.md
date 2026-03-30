@@ -7,6 +7,7 @@ description: >
 metadata:
   author: community
   version: 1.1.0
+related_skills: [gemini, build, terminus-maximus, code-review, javascript-typescript]
 ---
 
 # Codex Skill Guide

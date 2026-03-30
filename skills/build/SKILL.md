@@ -10,6 +10,7 @@ aliases: [phase-build]
 metadata:
   author: podhi
   version: 2.0.0
+related_skills: [terminus-maximus, execute, plan, codex, browse-qa, code-review]
 ---
 
 # Build

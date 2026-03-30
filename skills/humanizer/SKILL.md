@@ -17,6 +17,7 @@ allowed-tools:
   - Grep
   - Glob
   - AskUserQuestion
+related_skills: [writers-studio, writing-clearly-and-concisely, style-forensics-extractor, mo-writing-voice-system, copy-editing]
 ---
 
 # Humanizer: Remove AI Writing Patterns

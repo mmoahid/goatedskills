@@ -10,6 +10,7 @@ description: >
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: Branding (2025)"
+related_skills: [hormozi, brand-guidelines, hormozi-proof, hormozi-hooks, marketing-psychology]
 ---
 
 # Hormozi Branding System

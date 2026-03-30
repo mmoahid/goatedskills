@@ -9,6 +9,11 @@ description: >
 metadata:
   author: itsAR-VR
   version: 1.0.0
+related_skills:
+  - mo-book-stakeholder-decision-scorecard
+  - mo-book-crisis-scenario-stress-testing
+  - multi-agent-patterns
+
 ---
 
 # Digital Acceleration Readiness

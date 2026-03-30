@@ -11,6 +11,7 @@ metadata:
   version: 2.0.0
 source: anthropics/skills
 license: Apache-2.0
+related_skills: [skill-judge, find-local-skills, find-skills, skill-oracle, agent-md-refactor]
 ---
 
 # Skill Creator

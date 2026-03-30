@@ -2,6 +2,7 @@
 name: context7-docs
 description: Use Context7 MCP to fetch up-to-date documentation (and code examples) whenever questions involve platform/library usage or documentation (e.g., Supabase, Vercel, Next.js).
 source: local
+related_skills: [perplexity, web-to-markdown, lastXdays, llm-application-dev, mcp-builder]
 ---
 
 # Context7 Docs First

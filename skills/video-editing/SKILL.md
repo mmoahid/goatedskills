@@ -1,6 +1,11 @@
 ---
 name: video-editing
 description: AI-driven video editing pipeline for short-form content (Reels/TikTok/Shorts). Handles multi-source footage ingestion, transcription, sentence-boundary clipping, scene assembly, caption generation, and Remotion rendering. Use when editing video, creating reels, clipping footage, or building video content from raw files.
+related_skills:
+  - remotion
+  - video-downloader
+  - ai-video-scroll-animation
+  - image-enhancer
 ---
 
 # Video Editing Pipeline

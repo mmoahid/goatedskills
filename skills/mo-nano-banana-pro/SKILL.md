@@ -6,6 +6,7 @@ description: >
   Amalgamates the official Gemini API docs, the full Nano Banana Colab cookbook, and Mo's
   private prompt-engineering analysis document. Activated when Mo asks to generate, create,
   draw, design, or edit any image, or mentions Nano Banana / Imagen / image generation.
+related_skills: [nano-banana-pro, image-enhancer, screenshot-to-code]
 ---
 
 # 🍌 Mo-Nano Banana Pro — Master Image Generation Skill

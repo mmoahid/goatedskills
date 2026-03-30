@@ -1,6 +1,7 @@
 ---
 name: sentry-debugger
 description: 'Triage and fix production errors using Sentry. Use when you need to pull live Sentry issues/events/stack traces, correlate them to code in the repo, and ship + verify fixes. Triggers include: Sentry issue, Sentry logs, event id, stack trace, @sentry/nextjs, captureException, startSpan, instrumentation-client, sentry.server.config, or sentry.edge.config.'
+related_skills: [datadog-cli, jam-mcp-debugger, qa-regression, code-review, backend-development]
 ---
 
 # Sentry Debugger

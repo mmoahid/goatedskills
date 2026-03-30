@@ -4,6 +4,7 @@ description: Write scroll-stopping hooks for ads, content, emails, and outreach 
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Playbook: Hooks That Get Clicks"
+related_skills: [hormozi, hormozi-goated-ads, ad-creative, copywriting, cold-email, hormozi-leads]
 ---
 
 # Hormozi Hooks

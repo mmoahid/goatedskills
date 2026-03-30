@@ -3,6 +3,11 @@ name: remotion-best-practices
 description: Best practices for Remotion - Video creation in React. Use when building or improving Remotion compositions, animations, scene transitions, or video generators.
 metadata:
   tags: remotion, video, react, animation, composition
+related_skills:
+  - video-editing
+  - video-downloader
+  - ai-video-scroll-animation
+  - react-dev
 ---
 
 ## When to use

@@ -2,6 +2,7 @@
 name: jira-issues
 description: Create, update, and manage Jira issues from natural language. Use when the user wants to log bugs, create tickets, update issue status, or manage their Jira backlog.
 license: MIT
+related_skills: [jira, gh-issues, qa-test-planner, requirements-clarity]
 ---
 
 # Jira Issue Management

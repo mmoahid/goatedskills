@@ -7,6 +7,7 @@ description: >
   get feedback on a draft section, or add citations. Also use when the user says
   "help me write," "review my draft," "find sources for," or "co-write this piece."
   For marketing copy (landing pages, CTAs), see copywriting.
+related_skills: [ad-creative, copywriting, cold-email, content-strategy, copy-editing, brand-guidelines]
 metadata:
   author: community
   version: 1.1.0

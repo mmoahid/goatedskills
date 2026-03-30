@@ -3,6 +3,7 @@ name: webapp-testing
 description: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.
 source: anthropics/skills
 license: Apache-2.0
+related_skills: [playwright-testing, live-env-playwright, browse-qa, qa-regression, qa-test-planner]
 ---
 
 # Web App Testing with Playwright

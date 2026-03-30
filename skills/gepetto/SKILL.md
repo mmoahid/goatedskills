@@ -1,6 +1,7 @@
 ---
 name: gepetto
 description: Creates detailed, sectionized implementation plans through research, stakeholder interviews, and multi-LLM review. Use when planning features that need thorough pre-implementation analysis.
+related_skills: [plan, requirements-clarity, c4-architecture, phase-gaps, multi-agent-patterns]
 ---
 
 # Gepetto

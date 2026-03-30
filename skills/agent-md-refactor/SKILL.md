@@ -2,6 +2,7 @@
 name: agent-md-refactor
 description: Refactor bloated AGENTS.md, CLAUDE.md, or similar agent instruction files to follow progressive disclosure principles. Splits monolithic files into organized, linked documentation.
 license: MIT
+related_skills: [memory-tree, memory-systems, openclaw-guide-synthesis, skill-creator]
 ---
 
 # Agent MD Refactor

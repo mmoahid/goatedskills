@@ -1,6 +1,7 @@
 ---
 name: context-optimization
 description: Apply optimization techniques to extend effective context capacity. Use when context limits constrain agent performance, when optimizing for cost or latency, or when implementing long-running agent systems.
+related_skills: [context-compression, context-degradation, context-fundamentals, memory-systems, multi-agent-patterns]
 ---
 
 # Context Optimization Techniques

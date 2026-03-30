@@ -2,6 +2,7 @@
 name: jam-mcp-debugger
 description: Automatically pull Jam (jam.dev) report context via Jam MCP tools and use it to reproduce, diagnose, and fix issues in the repo whenever “Jam/jam” is mentioned or a jam.dev link is present.
 source: local
+related_skills: [sentry-debugger, datadog-cli, qa-regression, browser-automation]
 ---
 
 # Jam MCP Debugger

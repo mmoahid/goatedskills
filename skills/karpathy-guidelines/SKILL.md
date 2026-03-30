@@ -3,6 +3,7 @@ name: karpathy-guidelines
 description: Karpathy-inspired behavioral guardrails to reduce common LLM coding mistakes (wrong assumptions, overengineering, drive-by edits, missing verification loops).
 source: forrestchang/andrej-karpathy-skills
 license: MIT
+related_skills: [code-review, build, terminus-maximus, execute, plan]
 ---
 
 # Karpathy-Inspired Coding Guardrails

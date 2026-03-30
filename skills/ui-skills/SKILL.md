@@ -1,6 +1,12 @@
 ---
 name: ui-skills
 description: Opinionated constraints for building better interfaces with agents.
+related_skills:
+  - premium-ui-components
+  - frontend-design
+  - mui
+  - artifacts-builder
+  - design-system-starter
 ---
 
 # UI Skills

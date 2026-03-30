@@ -2,6 +2,7 @@
 name: x-thread-fetcher
 description: >
   Detect X or Twitter links and fetch the full thread, article context, and substantive outbound links using research-scout by default, with browser and web-fetch fallbacks. Use when the user provides an x.com or twitter.com link or asks to analyze an X thread/article. Does not depend on a dedicated X-only bot.
+related_skills: [lastXdays, web-to-markdown, perplexity, social-content]
 ---
 
 # X Thread Fetcher

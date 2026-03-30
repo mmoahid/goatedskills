@@ -1,6 +1,7 @@
 ---
 name: plugin-forge
 description: Create and manage Claude Code plugins with proper structure, manifests, and marketplace integration. Use when creating plugins for a marketplace, adding plugin components (commands, agents, hooks), bumping plugin versions, or working with plugin.json/marketplace.json manifests.
+related_skills: [mcp-builder, command-creator, skill-creator, javascript-typescript]
 ---
 
 # CC Plugin Forge

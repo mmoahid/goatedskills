@@ -1,6 +1,7 @@
 ---
 name: memory-systems
 description: Design and implement memory architectures for agent systems. Use when building agents that need to persist state across sessions, maintain entity consistency, or reason over structured knowledge.
+related_skills: [memory-tree, context-optimization, context-compression, multi-agent-patterns, session-handoff]
 ---
 
 # Memory System Design

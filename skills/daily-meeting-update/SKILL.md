@@ -2,6 +2,7 @@
 name: daily-meeting-update
 description: "Interactive daily standup/meeting update generator. Use when user says 'daily', 'standup', 'scrum update', 'status update', 'what did I do yesterday', 'prepare for meeting', 'morning update', or 'team sync'. Pulls activity from GitHub, Jira, and Claude Code session history. Conducts 4-question interview (yesterday, today, blockers, discussion topics) and generates formatted Markdown update."
 user-invocable: true
+related_skills: [meeting-insights-analyzer, internal-comms, professional-communication, session-handoff]
 ---
 
 # Daily Meeting Update

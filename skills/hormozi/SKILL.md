@@ -1,6 +1,7 @@
 ---
 name: hormozi
 description: Action-oriented operating references distilled from Hormozi summaries/text extracts.
+related_skills: [hormozi-offers, hormozi-leads, hormozi-hooks, hormozi-pricing, hormozi-proof, hormozi-retention, hormozi-value-equation, hormozi-book-brain]
 ---
 
 # Hormozi Skill Pack

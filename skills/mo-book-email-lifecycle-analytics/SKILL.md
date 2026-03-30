@@ -3,6 +3,13 @@ name: mo-email-lifecycle-analytics
 description: "Email analytics framework for e-commerce lifecycle marketing. Tracks the 4 KPIs that reflect true system health instead of vanity metrics. Use when reviewing email performance, diagnosing underperforming flows, or building a monthly reporting dashboard."
 metadata:
   version: 1.1.0
+related_skills:
+  - mo-book-email-frequency-strategy
+  - mo-book-email-behavioral-segmentation
+  - mo-book-ecom-lifecycle-flows
+  - analytics-tracking
+  - mo-book-email-diagnostic-audit
+
 ---
 
 # E-Commerce Email Lifecycle Analytics

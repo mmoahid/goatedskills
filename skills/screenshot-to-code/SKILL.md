@@ -12,6 +12,12 @@ metadata:
   version: 1.0.0
   upstream: https://github.com/abi/screenshot-to-code
   license: MIT
+related_skills:
+  - frontend-design
+  - frontend-coding-agent
+  - react-dev
+  - ui-skills
+  - artifacts-builder
 ---
 
 # Screenshot to Code

@@ -8,6 +8,7 @@ description: >
 metadata:
   author: community
   version: 1.1.0
+related_skills: [codex, build, code-review, perplexity, advanced-evaluation]
 ---
 
 # Gemini Skill Guide

@@ -10,6 +10,7 @@ description: >
 metadata:
   author: podhi
   version: 1.0.0
+related_skills: [pull-skills, find-local-skills, skill-creator, find-skills]
 ---
 
 # push-skills

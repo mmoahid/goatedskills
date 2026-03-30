@@ -3,6 +3,12 @@ name: mo-email-deliverability-setup
 description: "Email deliverability setup and maintenance guide for e-commerce brands. Covers DNS configuration (SPF/DKIM/DMARC), domain warm-up, list hygiene, compliance, and sender reputation monitoring. Use when setting up a new sending domain, diagnosing inbox placement issues, or running quarterly deliverability audits."
 metadata:
   version: 1.1.0
+related_skills:
+  - mo-book-email-diagnostic-audit
+  - mo-book-email-qa-checklist
+  - mo-book-email-rendering-design
+  - analytics-tracking
+
 ---
 
 # E-Commerce Email Deliverability Setup

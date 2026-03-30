@@ -3,6 +3,12 @@ name: mo-book-email-preference-center
 description: "Design and implement an email preference center and unsubscribe flow for e-commerce brands. Converts full unsubscribes into managed subscriptions, ensures compliance, and captures consent data. Use when designing an unsubscribe experience, building a preference center, or reducing unsubscribe rates."
 metadata:
   version: 1.0.0
+related_skills:
+  - mo-book-email-frequency-strategy
+  - mo-book-email-behavioral-segmentation
+  - churn-prevention
+  - mo-book-email-deliverability-setup
+
 ---
 
 # Email Preference Center and Unsubscribe Flow

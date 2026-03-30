@@ -3,6 +3,7 @@ name: code-documentation
 description: Writing effective code documentation - API docs, README files, inline comments, and technical guides. Use for documenting codebases, APIs, or writing developer guides.
 source: wshobson/agents
 license: MIT
+related_skills: [code-review, code-refactoring, commit-work, backend-development, backend-coding-agent, frontend-coding-agent]
 ---
 
 # Code Documentation

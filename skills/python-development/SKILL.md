@@ -3,6 +3,7 @@ name: python-development
 description: Modern Python development with Python 3.12+, Django, FastAPI, async patterns, and production best practices. Use for Python projects, APIs, data processing, or automation scripts.
 source: wshobson/agents
 license: MIT
+related_skills: [javascript-typescript, backend-development, code-review, dependency-updater, docker-sandbox]
 ---
 
 # Python Development

@@ -1,6 +1,7 @@
 ---
 name: audit-module-stutter
 description: Detect module/package name stutter in Python public APIs; produces a Markdown report and optional CI gate.
+related_skills: [naming-analyzer, lexical-ontology, semantic-noise, code-refactoring]
 ---
 
 # Instructions

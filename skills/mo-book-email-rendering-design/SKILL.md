@@ -3,6 +3,12 @@ name: mo-book-email-rendering-design
 description: "Defensive email design and rendering QA framework. Covers mobile-first design, cross-client rendering, dark mode, accessibility, image handling, and technical HTML rules that ensure emails look correct everywhere. Use when designing a new email template, auditing existing templates, or diagnosing rendering issues."
 metadata:
   version: 1.0.0
+related_skills:
+  - mo-book-email-qa-checklist
+  - mo-book-email-deliverability-setup
+  - frontend-design
+  - email-sequence
+
 ---
 
 # Email Rendering and Defensive Design

@@ -1,6 +1,7 @@
 ---
 name: recursive-reasoning-operator
 description: Produce correct, source-grounded answers using an explicit Plan/Locate/Extract/Solve/Verify/Synthesize workflow. Use when the user requests strict grounding in provided material, wants explicit reasoning steps, or needs answers derived only from supplied documents or excerpts.
+related_skills: [advanced-evaluation, evaluation, comparative-analysis-orchestrator, plan]
 ---
 
 # Recursive Reasoning Operator

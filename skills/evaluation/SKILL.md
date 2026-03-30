@@ -1,6 +1,7 @@
 ---
 name: evaluation
 description: Build evaluation frameworks for agent systems. Use when testing agent performance, validating context engineering choices, or measuring improvements over time.
+related_skills: [advanced-evaluation, ab-test-setup, qa-test-planner, comparative-analysis-orchestrator]
 ---
 
 # Evaluation Methods for Agent Systems

@@ -1,6 +1,7 @@
 ---
 name: mui
 description: Material-UI v7 component library patterns including sx prop styling, theme integration, responsive design, and MUI-specific hooks. Use when working with MUI components, styling with sx prop, theme customization, or MUI utilities.
+related_skills: [react-dev, frontend-design, design-system-starter, premium-ui-components, ui-skills]
 ---
 
 # MUI v7 Patterns

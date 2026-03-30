@@ -1,6 +1,7 @@
 ---
 name: voice-model-strategy
 description: Legacy alias. Use comparative-analysis-orchestrator for generalized multi-item comparative analysis with parallel research lanes and synthesis.
+related_skills: [comparative-analysis-orchestrator, evaluation, advanced-evaluation]
 ---
 
 # Voice Model Strategy (Legacy Alias)

@@ -8,6 +8,7 @@ description: >
 metadata:
   version: 1.0.0
   source: "Alex Hormozi - $100M Leads & $100M Playbook: Lead Nurture (2025)"
+related_skills: [hormozi, hormozi-hooks, hormozi-offers, lead-research-assistant, cold-email]
 ---
 
 # Hormozi Lead Generation & Nurture

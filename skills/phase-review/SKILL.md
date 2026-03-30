@@ -1,6 +1,7 @@
 ---
 name: phase-review
 description: Review the newest docs/planning/phase-N after implementation; verify outcomes (lint/build), map evidence to success criteria, and write a post-implementation review.
+related_skills: [plan, phase-gaps, execute, terminus-maximus, qa-test-planner]
 ---
 
 # Instructions

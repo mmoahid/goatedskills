@@ -2,6 +2,7 @@
 name: database-schema-designer
 description: Design robust, scalable database schemas for SQL and NoSQL databases. Provides normalization guidelines, indexing strategies, migration patterns, constraint design, and performance optimization. Ensures data integrity, query performance, and maintainable data models.
 license: MIT
+related_skills: [database-design, backend-development, backend-coding-agent, backend-to-frontend-handoff-docs, frontend-to-backend-requirements]
 ---
 
 # Database Schema Designer

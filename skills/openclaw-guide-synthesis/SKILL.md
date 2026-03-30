@@ -1,6 +1,7 @@
 ---
 name: openclaw-guide-synthesis
 description: Synthesize OpenClaw setup and operating guides from source material (tweets, playbooks, prior guides, notes), then produce production-ready onboarding, hardening, and operations guides with consistent structure, evidence mapping, and verification steps.
+related_skills: [agent-md-refactor, memory-systems, skill-creator, doc-coauthoring]
 ---
 
 # OpenClaw Guide Synthesis
