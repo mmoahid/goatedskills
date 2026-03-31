@@ -2,7 +2,7 @@
 name: form-cro
 description: When the user wants to optimize any form that is NOT signup/registration — including lead capture forms, contact forms, demo request forms, application forms, survey forms, or checkout forms. Also use when the user mentions "form optimization," "lead form conversions," "form friction," "form fields," "form completion rate," or "contact form." For signup/registration forms, see signup-flow-cro. For popups containing forms, see popup-cro.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 related_skills:
   - page-cro
   - signup-flow-cro
@@ -41,6 +41,53 @@ Before providing recommendations, identify:
    - What happens with form submissions?
    - Which fields are actually used in follow-up?
    - Are there compliance/legal requirements?
+
+### 60-Second Quick Wins (Before Deep Analysis)
+
+Run this checklist immediately — these are zero-risk wins:
+
+- [ ] Phone required? Make optional immediately
+- [ ] 6+ fields? Remove the last one added first
+- [ ] No privacy copy near submit? Add "We'll never share your info"
+- [ ] Submit button says "Submit" or "Send"? Change to action-based copy
+- [ ] No single-column check on mobile? Verify layout is 1 column
+
+---
+
+## Form Field Audit (Start Here)
+
+Before any recommendations, audit every field the user lists. For each field, answer three questions:
+
+1. **Is this needed BEFORE we can help them?** (Can the demo proceed without it?)
+2. **Can we get it POST-submit?** (Email follow-up, enrichment, onboarding step)
+3. **Can we INFER it?** (Email domain to company, job board data, enrichment APIs)
+
+Decision:
+- All No: **KEEP** (genuinely required)
+- Any Yes: **DEFER** (ask later or enrich) or **REMOVE** (if not used)
+
+### Field Removal Priority Stack
+
+When you need to cut fields, remove in this order:
+
+1. **Required phone number** — make optional first, remove if less than 20% of sales team uses it
+2. **Job title / role** — low-value for routing, usually inferrable or askable in the first call
+3. **Company size (dropdown)** — can be enriched from email domain (Clearbit, Apollo, etc.)
+4. **"Biggest challenge?" textarea** — high abandonment; defer to post-submit follow-up email or discovery call
+5. **Duplicate name fields** — First + Last should become a single "Name" field
+
+### Industry Benchmarks (SaaS Demo Forms)
+
+Use these to set expectations and justify field cuts:
+
+| Fields | Avg Completion (Desktop) | Avg Completion (Mobile) |
+|--------|--------------------------|-------------------------|
+| 3      | ~40%                     | ~30%                    |
+| 4-5    | ~25-35%                  | ~18-25%                 |
+| 6-7    | ~12-18%                  | ~6-12%                  |
+| 8+     | <10%                     | <6%                     |
+
+If a form is at 6-7 fields and 12% desktop / 6% mobile, that is at the low end of benchmark. Removing 2 fields typically pushes to 20-30% desktop.
 
 ---
 
@@ -107,7 +154,7 @@ For each field, ask:
 ### Dropdown Selects
 - "Select one..." placeholder
 - Searchable if many options
-- Consider radio buttons if < 5 options
+- Consider radio buttons if fewer than 5 options
 - "Other" option with text field
 
 ### Checkboxes (Multi-select)
@@ -130,15 +177,15 @@ For each field, ask:
 - Placeholders: Examples, not labels
 - Help text: Only when genuinely helpful
 
-**Good:**
+Good:
 ```
 Email
 [name@company.com]
 ```
 
-**Bad:**
+Bad:
 ```
-[Enter your email address]  ← Disappears on focus
+[Enter your email address]  (disappears on focus)
 ```
 
 ### Visual Design
@@ -176,6 +223,13 @@ Email
 3. Qualifying questions
 4. Contact preferences
 
+### Progressive Disclosure (Advanced)
+Start with a single high-intent field (email or "What are you looking for?"), then reveal additional fields only after first submission or interaction. This captures the most valuable leads even when users abandon mid-form.
+
+Tools: Typeform, HubSpot progressive profiling, custom JS field reveal on submit.
+
+Best for: Demo requests, high-value lead capture, complex qualification flows.
+
 ---
 
 ## Error Handling
@@ -191,8 +245,8 @@ Email
 - Positioned near the field
 - Don't clear their input
 
-**Good:** "Please enter a valid email address (e.g., name@company.com)"
-**Bad:** "Invalid input"
+Good: "Please enter a valid email address (e.g., name@company.com)"
+Bad: "Invalid input"
 
 ### On Submit
 - Focus on first error field
@@ -205,7 +259,7 @@ Email
 ## Submit Button Optimization
 
 ### Button Copy
-Weak: "Submit" | "Send"
+Weak: "Submit" or "Send"
 Strong: "[Action] + [What they get]"
 
 Examples:
@@ -214,6 +268,8 @@ Examples:
 - "Request Demo"
 - "Send Message"
 - "Start Free Trial"
+- "Book My Demo"
+- "Get Instant Access"
 
 ### Button Placement
 - Immediately after last field
@@ -246,6 +302,7 @@ Examples:
 - "No spam, unsubscribe anytime"
 - "We won't share your number"
 - "No credit card required"
+- "We respond within 1 business day"
 
 ---
 
@@ -292,13 +349,28 @@ Examples:
 - Sticky submit button
 - Minimal typing (dropdowns, buttons)
 
+### Input Type Reference
+
+Always set correct `type` and `autocomplete` attributes — missing these prevents iOS/Android autofill and forces manual typing:
+
+| Field       | `type`   | `autocomplete`        |
+|-------------|----------|-----------------------|
+| Email       | `email`  | `email`               |
+| Phone       | `tel`    | `tel`                 |
+| First Name  | `text`   | `given-name`          |
+| Last Name   | `text`   | `family-name`         |
+| Full Name   | `text`   | `name`                |
+| Company     | `text`   | `organization`        |
+| Job Title   | `text`   | `organization-title`  |
+| Number/Qty  | `number` | —                     |
+
 ---
 
 ## Measurement
 
 ### Key Metrics
-- **Form start rate**: Page views → Started form
-- **Completion rate**: Started → Submitted
+- **Form start rate**: Page views to started form
+- **Completion rate**: Started to submitted
 - **Field drop-off**: Which fields lose people
 - **Error rate**: By field
 - **Time to complete**: Total and by field
@@ -312,6 +384,18 @@ Examples:
 - Submit attempts
 - Successful submissions
 
+### Decision Thresholds
+
+Use these to triage priorities:
+
+| Signal | Threshold | Action |
+|--------|-----------|--------|
+| Field drop-off | >15% on any field | Audit that field — label, placement, or requirement issue |
+| Completion rate | <15% | Too many fields OR wrong value prop — check both |
+| Mobile/Desktop gap | Mobile <50% of desktop rate | Mobile layout problem — check column, keyboards, tap targets |
+| Error rate on field | >10% | Validation or label clarity problem — rewrite label + error message |
+| Form start rate | <20% of page views | Value prop or form placement issue — not a field problem |
+
 ---
 
 ## Output Format
@@ -322,6 +406,17 @@ For each issue:
 - **Impact**: Estimated effect on conversions
 - **Fix**: Specific recommendation
 - **Priority**: High/Medium/Low
+
+### Quick Field Audit Table
+
+For every field the user lists, fill this table:
+
+| Field | Required? | Used in follow-up? | Can defer/infer? | Recommendation |
+|-------|-----------|-------------------|------------------|----------------|
+| Work Email | Yes | Yes (all comms) | No | **KEEP** |
+| Phone (required) | Yes | Sometimes | Defer to call | **MAKE OPTIONAL** — required phone is top abandonment driver |
+| Company Size | Sometimes | Routing only | Yes — enrich via Clearbit | **REMOVE** or enrich post-submit |
+| Biggest Challenge | No | Nice-to-have | Yes — ask in discovery | **DEFER** — high abandonment, better as first call question |
 
 ### Recommended Form Design
 - **Required fields**: Justified list
