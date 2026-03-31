@@ -1,12 +1,16 @@
 ---
 name: phase-implement
 description: Execute an existing docs/planning/phase-N plan sequentially; completes subphases in order, appending outputs and handoffs.
-related_skills: [plan, phase-review, terminus-maximus, build, karpathy-guidelines]
+related_skills: [skill-oracle, plan, phase-review, terminus-maximus, build, karpathy-guidelines]
 ---
 
 # Instructions
 
 Read all references in `references/` before using this skill.
+
+## Skill Discovery
+
+Before starting each subphase, run `/skill-oracle "<subphase task description>"` to discover relevant skills that can assist with implementation. Use matched skills as subroutines during execution. If a skill referenced in the plan is no longer available, note it in the subphase Output section and adapt.
 
 ## Multi-Agent Awareness
 

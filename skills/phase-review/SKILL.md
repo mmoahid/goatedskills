@@ -1,12 +1,16 @@
 ---
 name: phase-review
 description: Review the newest docs/planning/phase-N after implementation; verify outcomes (lint/build), map evidence to success criteria, and write a post-implementation review.
-related_skills: [plan, phase-gaps, execute, terminus-maximus, qa-test-planner]
+related_skills: [skill-oracle, plan, phase-gaps, execute, terminus-maximus, qa-test-planner]
 ---
 
 # Instructions
 
 Read all references in `references/` before using this skill.
+
+## Skill Discovery
+
+During review, run `/skill-oracle "<review concern>"` to discover skills that can assist with verification (e.g., qa-test-planner, code-review, seo-audit). Use matched skills to deepen the review where gaps are found.
 
 ## Multi-Agent Awareness
 

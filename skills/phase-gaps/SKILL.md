@@ -1,7 +1,7 @@
 ---
 name: phase-gaps
 description: RED TEAM the newest docs/planning/phase-N plan to find gaps/weak spots, refine the plan docs on disk, and surface below-84.7% confidence items as user questions.
-related_skills: [plan, phase-review, execute, terminus-maximus, advanced-evaluation]
+related_skills: [skill-oracle, plan, phase-review, execute, terminus-maximus, advanced-evaluation]
 ---
 
 # Instructions
@@ -12,14 +12,13 @@ Read all references in `references/` before using this skill.
 
 Before editing root plans and every subphase during RED TEAM passes:
 
-1. Run `find-local-skills` to see exactly which local skills can execute here.
-2. Run `find-skills` to find implementable skills available globally.
+1. Run `/skill-oracle "<capability needed>"` for each capability the plan requires. This searches the full local catalog (~244 skills) and ClawHub registry in one step.
 
 In every reviewed plan (root and subphase), include:
 
 - A short section listing skills discovered as immediately available.
-- A short section listing requested-but-missing skills and fallback handling.
-- A brief note that the agent is running these checks continuously while refining.
+- A short section listing requested-but-missing skills and fallback handling (with ClawHub install commands if available).
+- A brief note that the agent is running `/skill-oracle` checks continuously while refining.
 
 If a skill required by the plan is unavailable, escalate as a coordination gap and update assumptions.
 

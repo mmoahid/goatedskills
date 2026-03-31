@@ -1,7 +1,7 @@
 ---
 name: phase-plan
 description: Convert the current conversation into a new numbered planning phase; creates docs/planning/phase-N/ with root and subphase plan.md scaffolds.
-related_skills: [phase-gaps, phase-review, execute, terminus-maximus, gepetto, requirements-clarity]
+related_skills: [skill-oracle, phase-gaps, phase-review, execute, terminus-maximus, gepetto, requirements-clarity]
 ---
 
 # Instructions
@@ -12,16 +12,15 @@ Read all references in `references/` before using this skill.
 
 Before creating a new phase and before drafting each subphase, run:
 
-1. `find-local-skills` — identify which skills are available in the local skill set.
-2. `find-skills` — identify which skills are available for broader invocation.
+1. `/skill-oracle "<capability needed>"` — the primary tool for discovering relevant skills across the full local catalog (~244 skills) and ClawHub registry. Run once per distinct capability the plan requires.
 
-Use both outputs to:
+Use the output to:
 
 - Keep only implementable skills in the plan.
 - Add a short "Skills available for implementation" note in the root plan and each subphase plan.
-- If a desired skill is missing, add it to risks/assumptions and propose a fallback path.
+- If a desired skill is missing, add it to risks/assumptions and propose a fallback path (or install from ClawHub if available).
 
-The agent should call these skill-discovery tools at planning time and again during execution-time updates when scope changes, so RED TEAM passes and subsequent subphases use current capability signals.
+The agent should call `/skill-oracle` at planning time and again during execution-time updates when scope changes, so RED TEAM passes and subsequent subphases use current capability signals.
 
 ## Multi-Agent Awareness
 
