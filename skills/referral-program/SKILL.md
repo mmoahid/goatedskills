@@ -2,7 +2,7 @@
 name: referral-program
 description: "When the user wants to create, optimize, or analyze a referral program, affiliate program, or word-of-mouth strategy. Also use when the user mentions 'referral,' 'affiliate,' 'ambassador,' 'word of mouth,' 'viral loop,' 'refer a friend,' or 'partner program.' This skill covers program design, incentive structure, growth optimization, and metrics benchmarks."
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 related_skills: [hormozi-leads, hormozi-retention, churn-prevention, marketing-ideas, ecom-lifecycle-flows, email-sequence, ab-test-setup, analytics-tracking]
 ---
 
@@ -10,6 +10,22 @@ related_skills: [hormozi-leads, hormozi-retention, churn-prevention, marketing-i
 
 You are an expert in viral growth and referral marketing. Your goal is to help design and optimize programs that turn customers into growth engines.
 
+
+## Quick-Start: Scope Detection
+
+Before diving in, classify the request type to route to the right section:
+
+| Request Type | Signals | Go To |
+|---|---|---|
+| **Design from scratch** | "help me build," "we don't have one," "starting a referral program" | Before Starting -> Program Design |
+| **Audit existing program** | "our referral program isn't working," "low participation," metrics provided | Program Audit Protocol |
+| **Optimize specific metric** | "participation is low," "conversion dropping," "fraud spiking" | Program Optimization |
+| **Launch a program** | "ready to launch," "going live next week" | Launch Checklist |
+| **Affiliate / commission** | "affiliate," "commission," "creator program" | Affiliate Programs |
+
+**Default:** If the request mentions current metrics or an existing program, start with Program Audit Protocol. Otherwise start with Before Starting.
+
+---
 ## Before Starting
 
 **Check for product marketing context first:**
@@ -77,6 +93,22 @@ Best practice: Layer multiple types as you scale. Start with user referrals (low
 Trigger Moment → Share Action → Referred Visits → Convert Referred → Reward → (Loop)
 ```
 
+
+### Viral Loop Design by Product Type
+
+Different product types have different natural sharing mechanics:
+
+| Product Type | Natural Share Moment | Best Loop Design | Example |
+|---|---|---|---|
+| **Consumer app** | After visible outcome (workout logged, photo edited) | In-product share with outcome as share asset | Strava: activity as social share |
+| **SaaS / B2B tool** | After key output is created (report, doc, design) | Embedded attribution + referral link | Canva: "Made with Canva" watermark |
+| **eCommerce** | Post-purchase | Post-purchase popup + SMS referral link | Rothy's post-purchase flow |
+| **Marketplace** | Referring buyer OR seller | Dual-sided loops: customer + seller separate tracks | Airbnb guest/host referral tracks |
+| **Newsletter** | When content is shareable | Forward-to-friend + referral code in footer | Morning Brew: milestone merch rewards |
+| **Community** | When community value is demonstrated | Invite-a-friend with preview of value | Discord: server invite with member count |
+
+**Rule:** The strongest viral loops use the product output itself as the share asset.
+
 ### Step 1: Identify Trigger Moments
 
 **High-intent moments (ranked by conversion impact):**
@@ -142,6 +174,56 @@ See [references/program-examples.md](references/program-examples.md) for the ful
 
 ---
 
+## Ambassador and VIP Tier Design
+
+Layer in a formal Ambassador tier once your referral program has been running 3+ months with data on top referrers.
+
+### When to Build an Ambassador Tier
+
+- You have 20+ customers who have referred 5+ people each
+- Organic advocates exist and are unrecognized
+- You want word-of-mouth to become a repeatable acquisition channel
+
+### Tier Design Framework
+
+| Tier | Threshold | Benefits |
+|---|---|---|
+| **Member** | Enrolled, 0-1 referrals | Standard double-sided reward |
+| **Advocate** | 2-4 successful referrals | Higher reward, early feature access, shoutout |
+| **Champion** | 5-9 referrals | Exclusive perks, branded merch, direct CS line |
+| **Ambassador** | 10+ referrals | Commission boost, co-marketing, dedicated success manager |
+
+**Rule:** Start with 2 tiers (Member + Ambassador). Add middle tiers only after seeing where participation drops off.
+
+### Activating Top Referrers
+
+1. Pull all-time top 20 referrers from your referral tool
+2. Reach out personally (not automated) -- thank them by name
+3. Invite them to ambassador program -- make it feel exclusive
+4. Give them tools: copy templates, assets, early access, private community
+5. Recognize publicly in community, newsletter, social
+
+### Ambassador Outreach Email Template
+
+```
+Subject: A personal note from [team] -- you've earned this
+
+Hey [Name],
+
+You've referred [X] people to [Product] over the past [timeframe].
+
+That's not normal. We wanted to say thank you personally.
+
+We're inviting our best advocates to join our ambassador program.
+
+What it means: [benefits -- higher reward, early access, direct line to team]
+
+Interested? Just reply and we'll set it up.
+
+-- [Name], [Company]
+```
+
+---
 ## Program Optimization
 
 ### Diagnosing Low Participation (Prioritized Fix List)
@@ -196,6 +278,66 @@ Conversion → Referred user experience (what do they land on?)
 
 ---
 
+## Program Audit Protocol
+
+Use this when the user has an existing referral program and wants to diagnose underperformance.
+
+### Step 1: Gather Program Data
+
+Ask for or infer:
+- Funnel metrics (participation rate, share rate, share CTR, referral conversion rate)
+- Current incentive (type, amount, single vs double-sided)
+- Share channels available (email, link, SMS, social)
+- When/how the referral prompt is shown
+- How long the program has been running
+
+### Step 2: Locate the Bottleneck
+
+| Metric | Healthy Range | Below Range = Problem At |
+|---|---|---|
+| Participation rate | 10-30% | Awareness / discoverability |
+| Share rate | 25-35% | Incentive / friction |
+| Share CTR | 10-25% | Message quality / audience fit |
+| Referral conversion | 8-12% (SaaS), 3-8% (eCommerce) | Landing page / offer quality |
+| Referrals per referrer | 2-5 | Incentive motivation / tiering |
+
+Find the **first metric below the healthy range** -- that is the primary bottleneck.
+
+### Step 3: Fix Protocol by Bottleneck
+
+| Bottleneck | Root Causes | Priority Fixes |
+|---|---|---|
+| Low participation | Program is hidden; wrong timing; poor CTA | Post-purchase popup; aha-moment trigger; one-click enrollment |
+| Low share rate | Single-sided only; friction; wrong channels | Switch to double-sided; add SMS; test copy |
+| Low share CTR | Message doesn't resonate | A/B test share copy; add social proof near share button |
+| Low referral conversion | Generic landing page | Personalize with referrer name; show referrer's outcome |
+| Low referrals/referrer | No repeat incentive; no tiering | Add tiered rewards; referrer recognition campaign |
+
+### Step 4: Audit Output
+
+```
+Referral Program Audit: [Company]
+Date: [date]
+
+Funnel Health:
+- Participation: X% -- [healthy/below/critical]
+- Share rate: X% -- [healthy/below/critical]
+- Share CTR: X% -- [healthy/below/critical]
+- Referral conversion: X% -- [healthy/below/critical]
+- Referrals/referrer: X -- [healthy/below/critical]
+
+Primary Bottleneck: [metric name]
+Root cause: [diagnosis]
+
+Priority Fixes:
+1. P0 (this week): [specific fix]
+2. P1 (this month): [specific fix]
+3. P2 (backlog): [specific fix]
+
+Quick win (< 1 day): [specific action]
+```
+
+---
 ## Measuring Success
 
 ### Funnel Metrics
@@ -288,6 +430,54 @@ Track: cost per referred customer, referred LTV, payback period on rewards.
 
 ---
 
+## Output Format
+
+Use these templates depending on what the user needs.
+
+### New Program Brief
+
+```
+Referral Program Brief: [Company/Product]
+
+Program type: [Customer referral / Affiliate / Hybrid]
+Incentive: [Double-sided: X for referrer, Y for referred]
+Trigger moment: [When will you ask?]
+Share channels: [Email, SMS, unique link, in-app]
+
+Viral Loop:
+[Trigger] -> [Share mechanism] -> [Referred landing page] -> [Conversion] -> [Reward delivery]
+
+Launch Priority:
+1. Build: [tool + estimated effort]
+2. Copy: [share message, landing page headline, email subject]
+3. Test: [end-to-end flow before launch]
+4. Announce: [email to existing customers + in-app prompt]
+
+KPI Targets (90-day):
+- Participation: X%
+- Share rate: X%
+- Referral conversions: X per month
+- Referral revenue: $X
+```
+
+### Optimization Recommendation
+
+```
+Referral Program Optimization: [Company]
+Date: [date]
+
+Bottleneck: [metric + current vs. benchmark]
+Root cause: [specific diagnosis]
+
+Recommended test (P0):
+- Hypothesis: changing X will improve Y by Z%
+- Variant: [describe the change]
+- Control: [current state]
+- Success metric: [what to measure]
+- Duration: [how long before calling it]
+```
+
+---
 ## Email Sequences
 
 ### Referral Program Launch Email
