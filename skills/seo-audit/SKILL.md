@@ -226,6 +226,39 @@ Flag: chains longer than 2 hops (301 → 301 → final) are a crawl budget issue
 - No unnecessary parameters
 - Lowercase and hyphen-separated
 
+
+### International SEO & Hreflang (skip if single-language site)
+
+**When to check:** If the site has multiple language or country variants (`/en/`, `/fr/`, `/en-us/`, separate domains, or subdomains per locale).
+
+**Hreflang implementation check:**
+```bash
+# Check for hreflang tags on a page
+curl -s <url> | grep -i 'hreflang'
+
+# Or for XML sitemap hreflang
+curl -s <sitemap_url> | grep -i 'hreflang'
+```
+
+**Common hreflang errors:**
+- Missing return tags: if page A points to page B, page B must point back to page A
+- Wrong language codes: use BCP 47 format (`en-US`, `pt-BR`, not `en_US`)
+- Pointing to non-canonical URLs (redirecting or noindex pages)
+- Using hreflang on paginated pages (only needed on page 1 or canonical)
+- x-default tag missing (use `x-default` for the fallback/chooser page)
+
+**Quick validation:**
+- `web_fetch "https://technicalseo.com/tools/hreflang/"` — paste URLs to validate
+- Check Search Console → International Targeting → Language for reported errors
+
+**Site structure options (audit which one is in use):**
+1. ccTLDs (`example.de`) — strongest geo signal, most complex
+2. Subdomains (`de.example.com`) — easy to set up, weaker signal
+3. Subdirectories (`example.com/de/`) — easiest, recommended for most sites
+4. URL parameters (`example.com?lang=de`) — NOT recommended, canonicalization nightmare
+
+Flag if: different language pages share the same URL without hreflang → duplicate content risk across locales.
+
 ---
 
 ## On-Page SEO Audit
@@ -348,6 +381,22 @@ Flag if: two pages have the same or very similar H1/title targeting the same pri
 
 **Topical cluster check:** Map the site's key topics and verify there's one "pillar" page per cluster with internal links from all supporting content pointing to it.
 
+**Search Intent Classification (mandatory per page):**
+Before evaluating content, classify the target keyword's intent:
+- **Informational** (know): "how to", "what is", "why does" — needs educational depth, not conversion CTAs
+- **Navigational** (go): brand/site name — page must be the authoritative destination
+- **Transactional** (do): "buy", "download", "sign up" — needs clear CTAs, trust signals, price/features
+- **Commercial investigation** (compare): "best X", "X vs Y", "X review" — needs comparison, pros/cons, evidence
+
+**Intent mismatch = ranking ceiling.** If the page content type doesn't match the dominant SERP intent, no amount of optimization will fix it.
+
+Quick check: `web_search "<target keyword>"` → look at top 5 results. Are they blog posts? Product pages? Landing pages? The dominant format is the intent signal.
+
+If mismatch detected:
+1. Rewrite page to match dominant intent format, OR
+2. Create a new page targeting the correct intent and redirect/deindex the mismatched one
+
+
 ---
 
 ## Content Quality Assessment
@@ -402,6 +451,41 @@ Flag if: two pages have the same or very similar H1/title targeting the same pri
 - Return visits
 
 ---
+
+## SERP Feature Opportunities
+
+Check which SERP features are showing for the site's target keywords and whether the site is capturing them.
+
+### SERP Features to Check
+
+| Feature | How to Identify | How to Target |
+|---|---|---|
+| Featured Snippet | `web_search "<keyword>"` → blue highlighted box | Format answer as concise definition or numbered list; use exact keyword in H2/H3 |
+| People Also Ask (PAA) | `web_search "<keyword>"` → expandable Q&A boxes | Add FAQ section matching exact PAA questions; answer in 40-60 words |
+| Local Pack (3-Pack) | `web_search "<keyword> near me"` → map + 3 listings | Google Business Profile, local schema, NAP consistency |
+| Image Pack | Image-heavy results for keyword | Descriptive alt text, keyword in filename, image schema |
+| Video Carousel | Videos shown in results | YouTube embed + VideoObject schema |
+| Sitelinks | Brand name search → expanded domain links | Strong internal linking hierarchy, structured navigation |
+| Knowledge Panel | Brand entity searches | Structured data, Wikipedia, social profiles, consistent brand mentions |
+| Review Stars | Product/service searches | Review schema (aggregate rating), legitimate review acquisition |
+
+### Quick SERP Feature Audit (5 minutes)
+```
+1. web_search "<primary keyword>" — screenshot/note any SERP features present
+2. web_search "site:<domain>" — does the site appear in any features?
+3. For each target keyword with a Featured Snippet: is the site answering the question directly?
+4. web_search "<primary keyword> FAQ" / "how to <primary keyword>" — PAA opportunities
+```
+
+### Finding Template for SERP Features
+```
+**Missing SERP Feature: [Feature Name]**
+- Issue: Competitors capture [feature type] for "[keyword]"; site does not
+- Impact: High — [feature type] earns [X]% CTR lift on average
+- Evidence: web_search result showing competitor capturing it
+- Fix: [specific structural/schema/content change to target it]
+- Priority: P2
+```
 
 ## Competitive Gap Analysis
 
