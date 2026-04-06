@@ -1,260 +1,226 @@
 ---
 name: gitnexus
 description: >
-  Self-bootstrapping codebase knowledge graph. Installs GitNexus, configures MCP for
-  Claude Code + Codex, indexes the current repo, and exposes graph intelligence (call
-  chains, blast radius, execution flows, clusters) to all agents. Use when: "map this
-  repo", "repo graph", "index codebase", "gitnexus", "what depends on X", "blast radius",
-  "show me the call chain". Auto-activates on unfamiliar codebases and before deep-sweep.
+  Self-bootstrapping codebase knowledge graph. One command sets up everything:
+  installs GitNexus, configures MCP for all editors, indexes the current repo,
+  installs built-in skills + hooks, and verifies end-to-end. Use when: "map this
+  repo", "repo graph", "index codebase", "gitnexus", "set up gitnexus",
+  "what depends on X", "blast radius". Auto-activates on unfamiliar codebases.
 metadata:
   author: AR180
-  version: 1.0.0
+  version: 2.0.0
 ---
 
 # GitNexus — Codebase Knowledge Graph
 
-Self-bootstrapping skill that installs, configures, and leverages GitNexus to give
-every agent full architectural awareness of any repository. Handles setup on any new
-device automatically — check, install, configure, index, verify.
+**One invocation. Zero questions. Full setup.**
 
-**Core value:** Pre-computed relational intelligence. Instead of agents iteratively
-discovering dependencies by reading files, GitNexus builds the complete graph once
-and agents query it instantly via MCP tools.
+When this skill is invoked, the agent executes the procedure below top-to-bottom.
+No asking the user what to do — just check, install, configure, index, verify, report.
 
-## When to Activate
-
-| Signal | Example |
-|--------|---------|
-| Explicit invocation | "map this repo", "index codebase", "/gitnexus" |
-| Unfamiliar codebase | First time working in a project |
-| Pre-analysis | Before deep-sweep or deep-build |
-| Impact questions | "What depends on X?", "What will this change break?" |
-| Architecture questions | "How does data flow from A to B?" |
-| Refactoring | "Rename this safely", "What's the blast radius?" |
-| New device setup | First run after cloning goatedskills |
-
-## Composition
-
-| Subroutine | Purpose | Phase |
-|------------|---------|-------|
-| Setup protocol | Install GitNexus, configure MCP | 1 |
-| Tool patterns | Guide agent on which MCP tool to use | 3 |
-| `$deep-sweep` | Can invoke gitnexus for pre-analysis | consumer |
-| `$deep-build` | Can invoke gitnexus for impact checks | consumer |
-
-## Procedure
-
-> Detailed setup steps in `references/setup-protocol.md`.
-> MCP tool usage patterns in `references/tool-patterns.md`.
+> Detailed tool usage in `references/tool-patterns.md`.
+> Detailed setup troubleshooting in `references/setup-protocol.md`.
 > Design rationale in `references/intent.md`.
 
 ---
 
-### Phase 0 — Environment Check
+## Procedure — Execute Top-to-Bottom
 
-Run these checks **in parallel**:
+### Step 1 — Preflight (parallel)
+
+Run ALL of these in a single Bash call:
 
 ```bash
-# 1. Node.js version (>=20.0.0 required)
-node --version
-
-# 2. GitNexus installed?
-which gitnexus || npx gitnexus --version 2>/dev/null
-
-# 3. Current repo indexed?
-ls .gitnexus/meta.json 2>/dev/null
-
-# 4. MCP configured for current editor?
-# Claude Code:
-claude mcp list 2>/dev/null | grep -i gitnexus
-# Codex:
-grep -i gitnexus ~/.codex/config.toml 2>/dev/null
+echo "=== NODE ===" && node --version && \
+echo "=== GITNEXUS ===" && (which gitnexus 2>/dev/null && gitnexus --version || echo "NOT INSTALLED") && \
+echo "=== INDEX ===" && (ls .gitnexus/meta.json 2>/dev/null && echo "EXISTS" || echo "NO INDEX") && \
+echo "=== MCP ===" && (claude mcp list 2>/dev/null | grep -i gitnexus || echo "NOT CONFIGURED") && \
+echo "=== CODEX ===" && (grep -c "gitnexus" ~/.codex/config.toml 2>/dev/null || echo "NOT CONFIGURED")
 ```
 
-**Decision tree:**
+**If Node.js < 20:** STOP. Tell user: "GitNexus requires Node.js >= 20. Run: `nvm install 24`"
 
+**Read the output, then skip to whichever step is needed:**
+
+| Preflight result | Skip to |
+|-----------------|---------|
+| GitNexus NOT INSTALLED | Step 2 |
+| Installed but NO INDEX | Step 4 |
+| Installed, indexed, MCP NOT CONFIGURED | Step 3 |
+| Everything present but index STALE | Step 4 (re-index) |
+| Everything green | Step 5 (verify only) |
+
+---
+
+### Step 2 — Install GitNexus
+
+```bash
+npm install -g gitnexus 2>&1 | tail -3
+gitnexus --version
 ```
-Node.js < 20?
-  → STOP. Tell user to upgrade Node.js.
 
-GitNexus not installed?
-  → Phase 1: Bootstrap
-
-GitNexus installed but repo not indexed?
-  → Phase 2: Index
-
-GitNexus installed, repo indexed, MCP not configured?
-  → Phase 1b: Configure MCP only
-
-Everything ready?
-  → Phase 3: Leverage
+If npm global fails (permissions error), tell user to run:
+```bash
+sudo npm install -g gitnexus
 ```
 
 ---
 
-### Phase 1 — Bootstrap
+### Step 3 — Configure All Editors + MCP + Skills + Hooks
 
-#### 1a. Install GitNexus
+**One command does everything:**
 
 ```bash
-npm install -g gitnexus
+gitnexus setup
 ```
 
-If npm global install fails (permissions):
-```bash
-npx gitnexus --version  # Verify npx fallback works
-```
+This auto-detects all installed editors and configures:
+- MCP server registration (Claude Code, Codex, Cursor, Windsurf, OpenCode)
+- 7 built-in skills installed to each editor's skill directory
+- PreToolUse + PostToolUse hooks for Claude Code
+- CLAUDE.md updated with GitNexus usage rules (per-project)
 
-#### 1b. Configure MCP
-
-**Claude Code:**
-```bash
-claude mcp add gitnexus -- npx -y gitnexus@latest mcp
-```
-
-**Codex** — add to `~/.codex/config.toml`:
+If `gitnexus setup` does NOT configure Codex MCP, manually add to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.gitnexus]
 command = "npx"
 args = ["-y", "gitnexus@latest", "mcp"]
 ```
 
-**Auto-setup** (detects all installed editors):
-```bash
-gitnexus setup
-```
-
-#### 1c. Verify Installation
-
-```bash
-gitnexus --version
-claude mcp list 2>/dev/null | grep -i gitnexus
-```
-
-**Gate:** GitNexus installed AND MCP configured for at least one editor.
-
 ---
 
-### Phase 2 — Index Current Repository
+### Step 4 — Index Current Repository
 
 ```bash
-# Standard index (fast, no embeddings)
-gitnexus analyze
-
-# With embeddings (slower, enables semantic search)
-gitnexus analyze --embeddings
-
-# With per-cluster skill generation
-gitnexus analyze --skills
+gitnexus analyze --embeddings --skills 2>&1 | tail -15
 ```
 
-**Recommended for first index:** `gitnexus analyze --embeddings --skills`
+Flags used:
+- `--embeddings` — semantic search (finds code by meaning, not just keywords)
+- `--skills` — generates per-cluster skill files in `.claude/skills/generated/`
 
 This creates:
-- `.gitnexus/` directory with the graph database
-- `.gitnexus/meta.json` with index metadata
-- `AGENTS.md` updates (if not `--skip-agents-md`)
-- `.claude/skills/generated/` per-cluster skills (if `--skills`)
-
-**Staleness check:**
-```bash
-gitnexus status
-```
-
-If stale (commits since last index):
-```bash
-gitnexus analyze  # Re-index
-```
-
-**Gate:** `.gitnexus/meta.json` exists AND `gitnexus status` shows current.
+- `.gitnexus/` — graph database (gitignored, local per device)
+- `.gitnexus/meta.json` — index metadata
+- `.claude/skills/generated/` — auto-generated per-module skills
+- Updates to `CLAUDE.md` and `AGENTS.md` with usage rules
 
 ---
 
-### Phase 3 — Leverage the Graph
+### Step 5 — Verify (mandatory)
 
-Once indexed, agents use GitNexus MCP tools. The tools are exposed as:
+Run ALL checks:
 
-| Tool | Purpose | When to Use |
-|------|---------|-------------|
-| `mcp__gitnexus__list_repos` | List all indexed repos | First query, orientation |
-| `mcp__gitnexus__query` | Search execution flows by keyword | "How does login work?" |
-| `mcp__gitnexus__context` | 360-degree view of any symbol | "What calls this function?" |
-| `mcp__gitnexus__impact` | Blast radius analysis | "What breaks if I change X?" |
-| `mcp__gitnexus__detect_changes` | Map git diff to affected symbols | Pre-commit, PR review |
-| `mcp__gitnexus__rename` | Dry-run rename with all affected files | Safe refactoring |
-| `mcp__gitnexus__cypher` | Raw graph queries (Cypher language) | Advanced analysis |
-| `mcp__gitnexus__group_query` | Cross-repo execution flows | Multi-repo projects |
+```bash
+echo "=== 1. Binary ===" && gitnexus --version && \
+echo "=== 2. Index ===" && gitnexus status && \
+echo "=== 3. MCP ===" && claude mcp list 2>/dev/null | grep -i gitnexus && \
+echo "=== 4. Test Query ===" && gitnexus query "main entry point" 2>/dev/null | head -20
+```
 
-**MCP Resources** (read-only context):
-
-| Resource | Content |
-|----------|---------|
-| `gitnexus://repos` | All indexed repositories |
-| `gitnexus://repo/{name}/context` | Repo stats, staleness, available tools |
-| `gitnexus://repo/{name}/clusters` | Functional clusters with cohesion scores |
-| `gitnexus://repo/{name}/processes` | All execution flows |
-| `gitnexus://repo/{name}/schema` | Graph schema for Cypher queries |
-
-> See `references/tool-patterns.md` for detailed usage patterns and examples.
+**All 4 must pass.** If MCP shows "Failed to connect" — that's normal mid-session.
+Tell user: "GitNexus is fully set up. MCP tools activate on next session restart."
 
 ---
 
-### Phase 4 — Integration with Other Skills
+### Step 6 — Report to User
 
-**With deep-sweep:**
-- Run `gitnexus analyze` before Phase 1 (Opus Deep Analysis)
-- Agents use `mcp__gitnexus__context` to understand symbol relationships
-- Cross-comparison pair uses `mcp__gitnexus__impact` to find interaction effects
+Print a summary:
 
-**With deep-build:**
-- Gear 3 (Implement) agents use `mcp__gitnexus__impact` before modifying code
-- Gear 4 (Review) uses `mcp__gitnexus__detect_changes` on each diff
-- Gear 5 (QA) uses execution flow data to verify all affected paths tested
+```
+GitNexus setup complete.
 
-**With any coding task:**
-- Before modifying code: `impact` to understand blast radius
-- Before refactoring: `rename` for dry-run preview
-- Before PR review: `detect_changes` to map affected symbols
-- Exploring new codebase: `query` + `context` for orientation
+Installed: v{version}
+Indexed: {node_count} nodes, {edge_count} edges, {cluster_count} clusters, {flow_count} flows
+MCP: configured for {editors}
+Skills: 7 built-in + {generated_count} repo-specific
+Hooks: PreToolUse + PostToolUse (auto-index on commit)
+
+MCP tools available after session restart:
+  mcp__gitnexus__query       — search execution flows
+  mcp__gitnexus__context     — 360° symbol view
+  mcp__gitnexus__impact      — blast radius analysis
+  mcp__gitnexus__detect_changes — map diffs to affected symbols
+  mcp__gitnexus__rename      — safe multi-file rename
+  mcp__gitnexus__cypher      — raw graph queries
+
+Visual graph: run `gitnexus serve` then open http://localhost:4747
+```
+
+---
+
+## When to Activate
+
+| Signal | Action |
+|--------|--------|
+| `/gitnexus` or "map this repo" | Full procedure (Steps 1-6) |
+| "what depends on X?" | Check index exists → `mcp__gitnexus__impact` |
+| "how does X work?" | Check index exists → `mcp__gitnexus__query` |
+| Before deep-sweep or deep-build | Ensure index is current (Step 4 if stale) |
+| New device / fresh clone | Full procedure (Steps 1-6) |
+| "show me the graph" | `gitnexus serve` → open http://localhost:4747 |
+
+---
+
+## What `gitnexus setup` Installs
+
+The `setup` command auto-installs these into each editor:
+
+**7 Built-in Skills:**
+
+| Skill | Purpose |
+|-------|---------|
+| `gitnexus-exploring` | Navigate unfamiliar code via knowledge graph |
+| `gitnexus-debugging` | Trace bugs through call chains |
+| `gitnexus-impact-analysis` | Assess blast radius before changes |
+| `gitnexus-refactoring` | Plan safe renames, extracts, splits |
+| `gitnexus-guide` | Tool reference and query patterns |
+| `gitnexus-cli` | CLI commands (analyze, status, wiki) |
+| `gitnexus-pr-review` | PR review with graph-aware context |
+
+**Hooks (Claude Code):**
+- `PreToolUse` — suggests GitNexus tools when relevant
+- `PostToolUse` — auto-reindexes after git commit/merge
+
+**Project files:**
+- `CLAUDE.md` — usage rules (impact before edit, detect_changes before commit)
+- `AGENTS.md` — agent workflow guidance
+
+---
+
+## MCP Tools Quick Reference
+
+| Tool | Purpose | When |
+|------|---------|------|
+| `query` | Search execution flows by keyword | Exploring, understanding |
+| `context` | 360° view of one symbol (callers, callees, flows) | Deep dive |
+| `impact` | Blast radius — what breaks if you change X | Before ANY edit |
+| `detect_changes` | Map git diff to affected symbols | Before commit |
+| `rename` | Dry-run rename with all affected files | Refactoring |
+| `cypher` | Raw Cypher graph queries | Advanced analysis |
+| `list_repos` | List all indexed repos | Orientation |
+| `group_query` | Cross-repo flow analysis | Multi-repo projects |
+
+> Full usage patterns and examples in `references/tool-patterns.md`.
 
 ---
 
 ## Supported Languages
 
 TypeScript, JavaScript, Python, Java, Kotlin, C#, Go, Rust, PHP, Ruby, Swift,
-C, C++, Dart — 14 languages with full AST parsing via Tree-sitter.
+C, C++, Dart — 14 languages via Tree-sitter AST parsing.
 
 ---
 
 ## Hard Rules
 
-1. **Always check before installing.** Never reinstall if already present.
-2. **Prefer global install.** `npm install -g gitnexus` over npx for speed.
-3. **Index with embeddings on first run.** `--embeddings` enables semantic search.
-4. **Re-index on staleness.** Check `gitnexus status` before relying on graph data.
-5. **Never skip MCP configuration.** The graph is useless without MCP exposure.
-6. **Impact before modify.** Always run impact analysis before changing shared code.
-7. **.gitnexus/ is gitignored.** Index is local, not committed. Each device re-indexes.
-8. **Respect .gitnexusignore.** Add patterns for generated files, vendor dirs, etc.
-9. **Multi-repo aware.** Single MCP server serves all indexed repos via global registry.
-10. **Verify after setup.** Always run a test query to confirm the pipeline works end-to-end.
-
----
-
-## Quick Start (for humans)
-
-```bash
-# One-time setup (any new device)
-npm install -g gitnexus
-gitnexus setup
-
-# Per-repo (first time in a project)
-cd /path/to/project
-gitnexus analyze --embeddings --skills
-
-# Verify
-gitnexus status
-```
-
-Then just use Claude Code or Codex normally — GitNexus MCP tools are available
-automatically. Agents can query the graph without any explicit invocation.
+1. **Execute top-to-bottom.** Don't ask the user what to do. Check, act, report.
+2. **Skip steps that are already done.** Preflight tells you what's needed.
+3. **Always use `--embeddings --skills` on first index.** Semantic search + per-module skills.
+4. **Re-index on staleness.** `gitnexus status` before relying on graph data.
+5. **.gitnexus/ is local.** Never committed. Each device indexes independently.
+6. **Verify after every setup.** Step 5 is mandatory, not optional.
+7. **One command for MCP + skills + hooks:** `gitnexus setup`. Don't configure manually.
+8. **Mid-session MCP won't connect.** That's expected. Tools activate on restart.
+9. **Impact before modify.** Built into CLAUDE.md rules — agents must run impact before edits.
+10. **Visual graph:** `gitnexus serve` → http://localhost:4747 for browser visualization.
