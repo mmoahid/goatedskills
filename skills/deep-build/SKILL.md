@@ -38,12 +38,12 @@ Composes the full skill chain, enhanced with multi-model verification:
 
 | Gear | Primary Skill | Multi-Model Enhancement |
 |------|--------------|------------------------|
-| 0. Preflight | `$skill-oracle` + `$graphify` | Auto-resume + knowledge graph freshness check |
+| 0. Preflight | `$skill-oracle` + `$graphify` + `$gitnexus` | Auto-resume + dual graph freshness check |
 | 1. Validate | `$phase-gaps` | Quick plan validation (plan must already exist) |
-| 2. Eng Review | `$phase-gaps` | Parallel Opus RED TEAM + Codex verification |
+| 2. Eng Review | `$phase-gaps` + `mcp__gitnexus__impact` | RED TEAM + Codex + blast radius per subphase |
 | 3. Implement | `$terminus-maximus` | Opus implements, Codex verifies each diff |
-| 3b. Graph Sync | `$graphify --update` | Refresh knowledge graph after implementation |
-| 4. Review | `$phase-review` + `$code-review` | Multi-model code review + graph-aware context |
+| 3b. Graph Sync | `$graphify --update` + `gitnexus analyze` | Refresh both graphs after implementation |
+| 4. Review | `$phase-review` + `$code-review` + `mcp__gitnexus__detect_changes` | Multi-model review + symbol-level change mapping |
 | 5. QA | 4-layer: tests + visual + functional + Codex | Full-stack QA with browser control |
 | 6. Ship | `$commit-work` | Standard commit discipline |
 
@@ -61,10 +61,10 @@ Composes the full skill chain, enhanced with multi-model verification:
 1. Run `$skill-oracle` — discover skills for the problem domain
 2. `git status --porcelain` — check workspace state
 3. `ls -dt docs/planning/phase-* 2>/dev/null | head -10` — scan active phases
-4. **Graphify knowledge graph check:**
-   - If `graphify-out/graph.json` exists and is current → read `graphify-out/GRAPH_REPORT.md` for god nodes and community structure. Feed to implementation agents.
-   - If stale (>50 commits behind) → run `/graphify . --update` to refresh
-   - If missing → note absence, proceed without (graphify is optional for deep-build)
+4. **Dual graph check:**
+   - **Graphify:** If `graphify-out/graph.json` exists and is current → read `graphify-out/GRAPH_REPORT.md` for god nodes and community structure. If stale → `/graphify . --update`. Feed to implementation agents.
+   - **GitNexus:** Run `gitnexus status` — verify index is current. If stale → `gitnexus analyze --embeddings`. Run `mcp__gitnexus__impact` on the primary symbols referenced in the plan to pre-compute blast radius for Gear 2 eng review.
+   - Both are optional — deep-build proceeds without them, but with reduced structural awareness.
 5. **Auto-resume latest incomplete phase:**
    - Find the latest `docs/planning/phase-{N}/` directory
    - Read root `plan.md` — check if Phase Summary is empty (incomplete)
@@ -170,16 +170,21 @@ If Codex or cross-monitor finds CRITICAL/HIGH issues:
 
 ---
 
-### Gear 3b — Graph Sync
+### Gear 3b — Dual Graph Sync
 
-After all implementation subphases complete, refresh the knowledge graph so Gear 4 reviewers have current structural context:
+After all implementation subphases complete, refresh both graphs so Gear 4 reviewers have current structural context:
 
 ```bash
-# Update graphify knowledge graph with new code (AST only — no LLM cost)
+# Update graphify knowledge graph (AST only — no LLM cost)
 graphify . --update 2>/dev/null || true
+
+# Re-index GitNexus code graph
+gitnexus analyze --embeddings 2>/dev/null || true
 ```
 
-This runs AST extraction on changed files and rebuilds `graphify-out/graph.json`. If graphify is not installed, skip silently. The updated graph feeds into Gear 4 review agents via `GRAPH_REPORT.md`.
+Both are deterministic and free (no LLM calls). The updated graphs feed into Gear 4:
+- `GRAPH_REPORT.md` — community context for review agents
+- `mcp__gitnexus__detect_changes` — maps the implementation diff to all affected symbols, ensuring reviewers check every downstream dependency
 
 ---
 

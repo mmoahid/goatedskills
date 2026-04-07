@@ -39,7 +39,8 @@ This skill composes existing skills as subroutines:
 | Subroutine | Purpose | Phase |
 |------------|---------|-------|
 | `$skill-oracle` | Discover available skills for the problem domain | 0 |
-| `$graphify` | Knowledge graph — structural context for analysis agents | 0, 1, 5 |
+| `$graphify` | Knowledge graph — cross-document context for analysis agents | 0, 1, 5 |
+| `$gitnexus` | Code graph — impact analysis, symbol context, change detection | 0, 1, 4, 5 |
 | `$plan` | Create phase plan structure on disk | 3 |
 | `$phase-gaps` | RED TEAM each subphase | 4 |
 | `$codex` | Independent cross-verification via GPT-5.4 | 2, 4 |
@@ -64,10 +65,16 @@ This skill composes existing skills as subroutines:
    - If stale (>50 commits behind): run `/graphify . --update` to refresh
    - If current: read `graphify-out/GRAPH_REPORT.md` — extract god nodes, surprising connections, and community labels for use in Phase 1 agent prompts
    - **Feed every Opus agent in Phase 1 the god nodes list and community map** — this gives them structural awareness before they analyze
-5. Extract the **problem set** from conversation context
-6. Number each problem: P1, P2, P3, ...
+5. **GitNexus code graph:**
+   - Run `gitnexus status` — verify index exists and is current
+   - If stale or missing: run `gitnexus analyze --embeddings --skills` to index
+   - For each problem in the problem set, run `mcp__gitnexus__impact` on the primary symbols involved — this reveals blast radius before analysis begins
+   - **Feed every Opus agent the impact results** — they need to know what code depends on what before proposing changes
+   - GitNexus provides code-level precision; graphify provides doc-level context. Use both.
+6. Extract the **problem set** from conversation context
+7. Number each problem: P1, P2, P3, ...
 
-**Gate:** Proceed only with a clear, numbered problem set AND graphify context loaded.
+**Gate:** Proceed only with a clear, numbered problem set AND both graph contexts loaded.
 
 ---
 
@@ -196,6 +203,7 @@ This pair looks for:
 - **Gap coverage** — problems that fall between subphase boundaries
 - **Assumption conflicts** — subphase A assumes X, subphase B assumes NOT X
 - **Graphify community crossings** — use `/graphify query` to check if subphases cross community boundaries in the knowledge graph. Subphases that touch multiple communities have higher interaction risk.
+- **GitNexus blast radius** — for each subphase, run `mcp__gitnexus__impact` on the key symbols being modified. If two subphases have overlapping impact zones, flag as a resource conflict. Run `mcp__gitnexus__detect_changes` on the planned diff to map affected symbols that span subphase boundaries.
 
 **Gate:** Cross-comparison findings collected and severity-rated.
 
