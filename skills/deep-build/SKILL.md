@@ -38,11 +38,12 @@ Composes the full skill chain, enhanced with multi-model verification:
 
 | Gear | Primary Skill | Multi-Model Enhancement |
 |------|--------------|------------------------|
-| 0. Preflight | `$skill-oracle` | Auto-resume latest incomplete phase |
+| 0. Preflight | `$skill-oracle` + `$graphify` | Auto-resume + knowledge graph freshness check |
 | 1. Validate | `$phase-gaps` | Quick plan validation (plan must already exist) |
 | 2. Eng Review | `$phase-gaps` | Parallel Opus RED TEAM + Codex verification |
 | 3. Implement | `$terminus-maximus` | Opus implements, Codex verifies each diff |
-| 4. Review | `$phase-review` + `$code-review` | Multi-model code review |
+| 3b. Graph Sync | `$graphify --update` | Refresh knowledge graph after implementation |
+| 4. Review | `$phase-review` + `$code-review` | Multi-model code review + graph-aware context |
 | 5. QA | 4-layer: tests + visual + functional + Codex | Full-stack QA with browser control |
 | 6. Ship | `$commit-work` | Standard commit discipline |
 
@@ -60,7 +61,11 @@ Composes the full skill chain, enhanced with multi-model verification:
 1. Run `$skill-oracle` — discover skills for the problem domain
 2. `git status --porcelain` — check workspace state
 3. `ls -dt docs/planning/phase-* 2>/dev/null | head -10` — scan active phases
-4. **Auto-resume latest incomplete phase:**
+4. **Graphify knowledge graph check:**
+   - If `graphify-out/graph.json` exists and is current → read `graphify-out/GRAPH_REPORT.md` for god nodes and community structure. Feed to implementation agents.
+   - If stale (>50 commits behind) → run `/graphify . --update` to refresh
+   - If missing → note absence, proceed without (graphify is optional for deep-build)
+5. **Auto-resume latest incomplete phase:**
    - Find the latest `docs/planning/phase-{N}/` directory
    - Read root `plan.md` — check if Phase Summary is empty (incomplete)
    - Scan subphases — find first with empty Output/Handoff
@@ -162,6 +167,19 @@ If Codex or cross-monitor finds CRITICAL/HIGH issues:
 3. Re-verify after fix
 
 **Gate:** All subphases implemented. Each diff Codex-verified. No unresolved CRITICAL/HIGH.
+
+---
+
+### Gear 3b — Graph Sync
+
+After all implementation subphases complete, refresh the knowledge graph so Gear 4 reviewers have current structural context:
+
+```bash
+# Update graphify knowledge graph with new code (AST only — no LLM cost)
+graphify . --update 2>/dev/null || true
+```
+
+This runs AST extraction on changed files and rebuilds `graphify-out/graph.json`. If graphify is not installed, skip silently. The updated graph feeds into Gear 4 review agents via `GRAPH_REPORT.md`.
 
 ---
 

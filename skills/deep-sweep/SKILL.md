@@ -39,6 +39,7 @@ This skill composes existing skills as subroutines:
 | Subroutine | Purpose | Phase |
 |------------|---------|-------|
 | `$skill-oracle` | Discover available skills for the problem domain | 0 |
+| `$graphify` | Knowledge graph — structural context for analysis agents | 0, 1, 5 |
 | `$plan` | Create phase plan structure on disk | 3 |
 | `$phase-gaps` | RED TEAM each subphase | 4 |
 | `$codex` | Independent cross-verification via GPT-5.4 | 2, 4 |
@@ -57,10 +58,16 @@ This skill composes existing skills as subroutines:
 1. Run `$skill-oracle` — discover skills available for the problem domain
 2. `git status --porcelain` — check workspace state
 3. `ls -dt docs/planning/phase-* 2>/dev/null | head -10` — scan for active phases
-4. Extract the **problem set** from conversation context
-5. Number each problem: P1, P2, P3, ...
+4. **Graphify structural context:**
+   - Check if `graphify-out/graph.json` exists and is current
+   - If missing: run `/graphify .` to build the knowledge graph (provides god nodes, community structure, cross-document connections)
+   - If stale (>50 commits behind): run `/graphify . --update` to refresh
+   - If current: read `graphify-out/GRAPH_REPORT.md` — extract god nodes, surprising connections, and community labels for use in Phase 1 agent prompts
+   - **Feed every Opus agent in Phase 1 the god nodes list and community map** — this gives them structural awareness before they analyze
+5. Extract the **problem set** from conversation context
+6. Number each problem: P1, P2, P3, ...
 
-**Gate:** Proceed only with a clear, numbered problem set.
+**Gate:** Proceed only with a clear, numbered problem set AND graphify context loaded.
 
 ---
 
@@ -79,6 +86,7 @@ Agent(
 
 **Spawn independent problems in parallel.** Each agent:
 - Analyzes the problem with full extended thinking budget
+- **Uses graphify context** — include god nodes, community labels, and surprising connections from GRAPH_REPORT.md in every agent prompt. This tells the agent which code/doc modules are central, how they cluster, and what cross-cutting relationships exist.
 - Identifies risks, dependencies, edge cases, implementation approaches
 - Outputs structured findings (see references/agent-prompts.md §1 for format)
 
@@ -187,6 +195,7 @@ This pair looks for:
 - **Resource conflicts** — two subphases modifying the same files/APIs
 - **Gap coverage** — problems that fall between subphase boundaries
 - **Assumption conflicts** — subphase A assumes X, subphase B assumes NOT X
+- **Graphify community crossings** — use `/graphify query` to check if subphases cross community boundaries in the knowledge graph. Subphases that touch multiple communities have higher interaction risk.
 
 **Gate:** Cross-comparison findings collected and severity-rated.
 
