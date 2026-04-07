@@ -76,24 +76,50 @@ gitnexus setup
 
 This auto-detects all installed editors and configures:
 - MCP server registration (Claude Code, Codex, Cursor, Windsurf, OpenCode)
-- 7 built-in skills installed to each editor's skill directory
+- 7 built-in skills installed to each editor's skill directory:
+  - `~/.claude/skills/` (Claude Code)
+  - `~/.agents/skills/` (Codex + OpenClaw — shared directory)
+  - `~/.cursor/skills/` (Cursor)
+  - `~/.config/opencode/skill/` (OpenCode)
 - PreToolUse + PostToolUse hooks for Claude Code
 - CLAUDE.md updated with GitNexus usage rules (per-project)
 
-If `gitnexus setup` does NOT configure Codex MCP, manually add to `~/.codex/config.toml`:
-```toml
-[mcp_servers.gitnexus]
-command = "gitnexus"
-args = ["mcp"]
-```
+**OpenClaw note:** OpenClaw inherits MCP from Claude Code (no separate config needed).
+The `~/.agents/skills/` directory is shared between Codex and OpenClaw agents.
 
-**IMPORTANT:** Always use the global binary (`gitnexus mcp`), NOT `npx -y gitnexus@latest mcp`.
-npx caches break frequently and cause `MODULE_NOT_FOUND` errors. If Claude Code MCP
-shows "Failed to connect", check if the command uses npx and switch to the global binary:
+#### Step 3b — Fix MCP commands (MANDATORY after setup)
+
+`gitnexus setup` writes `npx -y gitnexus@latest mcp` as the MCP command.
+**This breaks.** npx caches corrupt and cause `MODULE_NOT_FOUND` errors.
+After running setup, fix ALL editors to use the global binary:
 
 ```bash
-claude mcp remove gitnexus -s user
+# Claude Code
+claude mcp remove gitnexus -s user 2>/dev/null
 claude mcp add -s user gitnexus -- gitnexus mcp
+
+# Codex — edit ~/.codex/config.toml, change to:
+# [mcp_servers.gitnexus]
+# command = "gitnexus"
+# args = ["mcp"]
+
+# Cursor — edit ~/.cursor/mcp.json, change gitnexus command to "gitnexus", args to ["mcp"]
+# OpenCode — edit ~/.config/opencode/config.json, same change
+```
+
+Or run this one-liner to fix all JSON configs at once:
+```bash
+for f in ~/.cursor/mcp.json ~/.config/opencode/config.json; do
+  [ -f "$f" ] && python3 -c "
+import json,sys
+d=json.load(open('$f'))
+key='mcpServers' if 'mcpServers' in d else 'mcp'
+if key in d and 'gitnexus' in d[key]:
+  d[key]['gitnexus']={'command':'gitnexus','args':['mcp']}
+  json.dump(d,open('$f','w'),indent=2)
+  print(f'Fixed: $f')
+"
+done
 ```
 
 ---
