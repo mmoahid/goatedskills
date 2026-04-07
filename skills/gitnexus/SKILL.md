@@ -83,8 +83,17 @@ This auto-detects all installed editors and configures:
 If `gitnexus setup` does NOT configure Codex MCP, manually add to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.gitnexus]
-command = "npx"
-args = ["-y", "gitnexus@latest", "mcp"]
+command = "gitnexus"
+args = ["mcp"]
+```
+
+**IMPORTANT:** Always use the global binary (`gitnexus mcp`), NOT `npx -y gitnexus@latest mcp`.
+npx caches break frequently and cause `MODULE_NOT_FOUND` errors. If Claude Code MCP
+shows "Failed to connect", check if the command uses npx and switch to the global binary:
+
+```bash
+claude mcp remove gitnexus -s user
+claude mcp add -s user gitnexus -- gitnexus mcp
 ```
 
 ---

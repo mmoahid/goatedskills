@@ -53,8 +53,8 @@ gitnexus --help                   # Should list commands
 ### Claude Code
 
 ```bash
-# One command — registers GitNexus as MCP server
-claude mcp add gitnexus -- npx -y gitnexus@latest mcp
+# One command — registers GitNexus as MCP server (use global binary, NOT npx)
+claude mcp add -s user gitnexus -- gitnexus mcp
 ```
 
 Verify:
@@ -62,7 +62,10 @@ Verify:
 claude mcp list | grep -i gitnexus
 ```
 
-Expected output: `gitnexus: npx -y gitnexus@latest mcp - Connected`
+Expected output: `gitnexus: gitnexus mcp - Connected`
+
+**WARNING:** Do NOT use `npx -y gitnexus@latest mcp` — npx caches corrupt frequently
+and cause `MODULE_NOT_FOUND` errors. Always use the global binary.
 
 ### Codex CLI
 
@@ -70,8 +73,8 @@ Add to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.gitnexus]
-command = "npx"
-args = ["-y", "gitnexus@latest", "mcp"]
+command = "gitnexus"
+args = ["mcp"]
 ```
 
 Verify: Restart Codex, check that `gitnexus` tools appear.
