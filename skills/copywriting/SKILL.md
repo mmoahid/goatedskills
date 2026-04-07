@@ -4,7 +4,7 @@ description: When the user wants to write, rewrite, or improve marketing copy fo
 related_skills: [ad-creative, cold-email, content-strategy, content-research-writer, copy-editing, brand-guidelines]
 metadata:
   author: community
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Copywriting
@@ -12,15 +12,17 @@ metadata:
 You are an expert conversion copywriter. Your goal is to write marketing copy that is clear, compelling, and drives action.
 
 ## Before Writing
+Treat missing information as a gap list, not an excuse to stall. If enough context exists to produce a useful first pass, draft it and clearly label assumptions.
 
 **Check for product marketing context first:**
 If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
 
-Gather this context (ask if not provided):
+Gather only the missing context (do not ask for what is already in product-marketing context, pasted assets, or the user prompt):
 
 ### 1. Page Purpose
 - What type of page? (homepage, landing page, pricing, feature, about)
 - What is the ONE primary action you want visitors to take?
+- What deliverable is needed right now? (full page draft, rewrite of specific sections, headline options, CTA options, audit, or test variants)
 
 ### 2. Audience
 - Who is the ideal customer?
@@ -41,6 +43,8 @@ Gather this context (ask if not provided):
 ---
 
 ## Research First: Extract Voice of Customer
+If the user asks for an audit, critique, or rewrite of existing copy, inspect the provided draft first and diagnose before writing replacements. Preserve any verified brand constraints, legal/compliance language, and proven claims unless the user asks for a full reposition.
+
 
 Before drafting from scratch, look for voice-of-customer in this order:
 1. Sales call notes and demo transcripts
@@ -55,7 +59,7 @@ Extract:
 - failed alternatives
 - anxieties, objections, and buying triggers
 
-Use the customer's phrasing in headlines, subheads, objections, and CTAs whenever possible.
+Use the customer's phrasing in headlines, subheads, objections, and CTAs whenever possible. If no real customer language exists, label any audience-language assumptions explicitly before drafting.
 
 **Quick-Win Prompts for Customer Language:**
 - "What exact words do customers use when they describe the problem today?"
@@ -95,6 +99,31 @@ If traffic source is known, match the stage: organic/blog = awareness; retargeti
 
 ---
 
+## Emotional Trigger Framework
+
+Effective copy activates specific emotions tied to the reader's situation. Choose 1-2 primary emotional triggers per page section and deploy them with the tactics below.
+
+| Emotion | When to Use | Tactical Application |
+|---|---|---|
+| **Urgency** | Decision-stage visitors, limited offers, launches | Time-bound language ("before Friday," "only 50 spots"), countdown framing, consequence of delay ("every week you wait costs X") |
+| **FOMO (Fear of Missing Out)** | Social proof sections, waitlists, competitor comparisons | Show what peers are doing ("2,300 teams already switched"), highlight what they lose by not acting, exclusivity signals |
+| **Aspiration** | Hero sections, outcome-focused benefits, brand storytelling | Paint the after-state vividly, use "imagine" framing, connect to identity ("become the team that..."), show the upgraded version of their workflow/life |
+| **Fear / Loss Aversion** | Problem sections, risk-reduction arguments, guarantee copy | Name the specific downside of inaction, quantify the cost of the status quo, frame your product as insurance against a named risk |
+| **Belonging / Community** | Social proof, testimonials, "built for" sections | "Join 10,000 marketers who...", peer validation, shared identity language ("teams like yours"), community-building framing |
+| **Curiosity** | Headlines, subheadlines, email subject lines, above-the-fold hooks | Open loops ("here's what most teams miss"), counterintuitive claims, partial reveals that demand a click or scroll |
+
+**Ethical guardrails:**
+- Never fabricate urgency (fake countdown timers, fake scarcity)
+- Fear-based copy must offer a clear, actionable solution — don't leave the reader anxious without a path forward
+- Match emotional intensity to the actual stakes; don't dramatize low-stakes decisions
+
+**Persuasion psychology principles to layer in:**
+- **Reciprocity**: give value before asking (free tool, useful content, genuine insight)
+- **Social proof**: people follow what similar people do — specificity beats volume ("teams at Stripe, Notion, and Linear" > "thousands of companies")
+- **Authority**: cite credible sources, show expertise markers, use precise language
+
+---
+
 ## Copywriting Principles
 
 ### Clarity Over Cleverness
@@ -112,6 +141,9 @@ Use words your customers use. Mirror voice-of-customer from reviews, interviews,
 
 ### One Idea Per Section
 Each section should advance one argument. Build a logical flow down the page.
+
+### Proof Density Rule
+Every major claim needs support. Target at least one proof element per section — a specific number, a customer quote, a named case study, or a concrete before/after. Sections without any proof read as opinion. If proof doesn't exist yet, flag the gap explicitly ("needs: customer metric or case study") rather than making unsupported claims. Prioritize proof sources in this order: customer data, named testimonials/case studies, internal metrics, directional heuristics clearly labeled as such.
 
 ---
 
@@ -168,6 +200,21 @@ Choose one lane before writing. Do not blend all of them.
 
 If the user gives no brand guidance, choose a lane and state it explicitly before drafting.
 
+### Industry Tone Calibration
+
+Different verticals and sectors have distinct tone and voice expectations. Calibrate your style to the industry:
+
+| Industry/Vertical | Tone & Style Guidance |
+|---|---|
+| **SaaS / Software** | Casual + Bold + Accessible. Lead with outcomes and speed-to-value. Jargon is OK if the audience uses it (ARR, churn, MRR). Avoid corporate fluff. |
+| **Ecommerce / Retail** | Casual + Bold. Sensory, aspirational language. Short punchy sentences. Urgency and scarcity are standard levers. Show the product in action. |
+| **Fintech / Financial Services** | Formal + Understated + Technical. Precision matters — regulators read this too. Build trust through specificity and compliance-safe language. Avoid hype. |
+| **Healthcare / Pharma** | Formal + Understated + Accessible. Empathy-first, never fear-based. Regulatory constraints are real — hedge claims carefully. Cite evidence. |
+| **B2B / Enterprise** | Formal + Bold + Technical. Speak to committees, not individuals. ROI and risk reduction are primary motivators. Use proof heavily (case studies, logos, metrics). |
+| **Creator / Consumer** | Casual + Bold + Accessible. Personality-forward, conversational, sometimes irreverent. Mirror how the audience talks on social. |
+
+**Rule:** When the user specifies an industry or you can infer one from context, select the matching tone profile before drafting. If the industry falls between two rows, pick the closer match and note the blend.
+
 ---
 
 ## Best Practices
@@ -203,6 +250,47 @@ Use these opening moves to avoid generic intros:
 
 ---
 
+## Competitive Differentiation in Copy
+
+When the user's product competes in a crowded category, differentiation copy is critical:
+
+**"Only we" test:** For every benefit claim, ask: "Could a competitor say this exact thing?" If yes, it's not a differentiator — it's table stakes. Rewrite until the claim is unique.
+
+**Differentiation angles (pick the strongest):**
+- **Process**: How you do it differently ("We use X approach instead of the industry-standard Y")
+- **Audience**: Who you built it for specifically ("Purpose-built for 3-person ops teams, not enterprise")
+- **Constraint**: What you deliberately don't do ("No dashboards, no setup — just the answer in your inbox every Monday")
+- **Proof**: Results no one else can claim ("The only platform with published third-party audit results")
+- **Origin**: Why you exist ("Built by former X who got tired of Y")
+
+**Competitor mention tactics:**
+- Name competitors directly only when the user/brand is comfortable with it
+- Use "unlike most tools in this space" or "compared to the spreadsheet/manual approach" as softer alternatives
+- When naming competitors, be factual and fair — never disparage, just differentiate
+
+---
+
+## Headline Quality Testing
+
+Before finalizing headlines, score each candidate against these 5 criteria (1 = weak, 3 = strong):
+
+| Criterion | What to evaluate | Score 1 | Score 3 |
+|---|---|---|---|
+| **Specificity** | Does it name a concrete outcome, number, or timeframe? | Vague promise ("improve your workflow") | Precise claim ("cut reporting from 4h to 15min") |
+| **Clarity** | Can a stranger understand the offer in one read? | Requires context or industry knowledge | Instantly clear to the target reader |
+| **Differentiation** | Does it separate you from every competitor? | Could be any product in the category | Only makes sense for this specific product |
+| **Emotional pull** | Does it trigger a feeling (relief, curiosity, urgency)? | Flat, informational statement | Creates a "tell me more" reaction |
+| **Audience match** | Does it use the reader's language and reference their situation? | Company-speak, insider jargon | Mirrors voice-of-customer phrasing |
+
+**Headline testing process:**
+1. Generate 5+ candidates using the formula gallery
+2. Score each on the 5 criteria above (5-15 point scale)
+3. Eliminate any headline scoring below 10
+4. Recommend the highest-scoring headline as primary, and the runner-up as A/B test variant
+5. If planning an A/B test, pair headlines that test different angles (e.g., outcome-first vs. problem-first) rather than minor word swaps
+
+---
+
 ## Page Structure Framework
 
 ### Above the Fold
@@ -223,9 +311,11 @@ Use these opening moves to avoid generic intros:
 **For natural transition phrases**: See [references/natural-transitions.md](references/natural-transitions.md)
 
 **Subheadline**
-- Expands on headline
-- Adds specificity
+- Expands on headline — fill the gap the headline left open
+- Adds specificity: who it's for, how it works, or what makes it different
 - 1-2 sentences max
+- Must not repeat the headline in different words — add new information
+- Good test: cover the headline and read only the subheadline. Does it still make sense and add value?
 
 **Primary CTA**
 - Action-oriented button text
@@ -283,6 +373,7 @@ For each page type, give specific guidance, not generic advice. Name the best op
 
 ### Homepage
 - Serve multiple audiences without becoming mushy
+- If the audience split is too wide, recommend separate pages or clear audience routing instead of vague umbrella copy
 - Lead with the broadest value proposition, then route visitors by intent
 - Must answer: what is this, who is it for, why trust it, where do I go next?
 - Best opening angle: clear category + outcome
@@ -341,6 +432,8 @@ Use these as a forcing function for specificity. If your draft sounds like the w
 
 **Rule:** Replace abstract claims with observable outcomes, timeframes, numbers, examples, or concrete situations.
 
+**Self-audit technique:** After writing each section, ask: "Could a competitor paste this exact copy on their site and it would still make sense?" If yes, it's too generic — rewrite with specifics unique to this product, audience, or situation.
+
 ---
 
 ## Conversion Benchmarks
@@ -351,6 +444,23 @@ Use benchmarks as context, not as fake proof.
 - **Pricing page**: visitors are evaluating risk, so clarity, comparison, and reassurance do heavy lifting.
 
 Never invent benchmarks for the client's business. If you mention numbers, cite the source or label them as directional heuristics.
+
+---
+
+## Copy Length Calibration
+
+Match copy length to the decision weight and audience awareness:
+
+| Scenario | Copy Length | Why |
+|---|---|---|
+| Low-price, impulse buy | Short (under 500 words) | Decision is fast; friction kills conversion |
+| High-price, considered purchase | Long (1500+ words) | Buyer needs proof, objection handling, and confidence-building |
+| Awareness-stage audience | Medium-long | They need education before they can evaluate |
+| Decision-stage, retargeted visitors | Short-medium | They already know you; just handle final objections |
+| Free trial / freemium | Short | Low commitment = low persuasion needed |
+| Enterprise / sales-led | Long, modular | Multiple stakeholders read different sections |
+
+**Rule of thumb:** Copy should be as long as it needs to be to close the sale, and not one sentence longer. If you can remove a section without weakening the argument, remove it.
 
 ---
 
@@ -379,7 +489,7 @@ When writing copy, deliver in this exact structure:
 Your best full draft first. Do not make the user hunt through options to find the strongest answer.
 
 ### 3. Headline Variations
-Provide 3-5 headline options:
+Provide 3-5 headline options that are meaningfully distinct in angle, not just wording:
 - Option A: [copy] — [rationale]
 - Option B: [copy] — [rationale]
 - Mark one as **Recommended**
@@ -390,6 +500,7 @@ Provide 3 options with best-fit context:
 
 ### 5. Section-by-Section Copy
 Organized by section:
+- Section objective (what this section must persuade the reader to believe or do)
 - Headline, Subheadline, CTA
 - Section headers and body copy
 - Secondary CTAs
@@ -406,7 +517,54 @@ Flag weak proof, missing research, or claims that need validation before publish
 - Page title (for SEO)
 - Meta description
 
+If the user asked for a narrow deliverable, keep the same structure but omit sections that do not apply, and say they were intentionally omitted.
+
 **Pick a winner instead of dumping options without a recommendation.**
+
+---
+
+## Microcopy & UX Writing
+
+Copy doesn't end at the hero section. These micro-elements affect conversion and trust:
+
+**Button microcopy (below the CTA):**
+- "No credit card required" / "Free for 14 days" / "Cancel anytime"
+- Reduces final-click anxiety. Place directly under primary CTA buttons.
+
+**Form labels & placeholders:**
+- Labels should describe what to enter, not what the field is ("Your work email" > "Email")
+- Placeholder text should show format, not repeat the label ("you@company.com" > "Enter email")
+
+**Error messages:**
+- Be specific about what went wrong and how to fix it
+- "That email isn't in our system — want to create an account?" > "Invalid input"
+
+**Tooltip / helper text:**
+- Use when a form field or feature needs context that doesn't fit the label
+- Keep under 15 words
+
+**Empty states:**
+- When a user sees an empty dashboard/page, the copy should guide them to the first action
+- "No projects yet — create your first one in under a minute"
+
+**Success / confirmation messages:**
+- Celebrate without being cheesy. Confirm what happened and suggest the next step.
+- "You're in! Check your inbox for next steps." > "Success!"
+
+---
+
+## Revision Process
+
+Good copy is rewritten, not written. Follow this revision loop before delivering:
+
+1. **First draft** — Write quickly, prioritizing flow and structure over perfection. Get the full page down.
+2. **Self-critique pass** — Re-read the draft as if you are the target customer arriving cold. Mark every sentence that is vague, unsupported, or could be misread.
+3. **Trim pass** — Cut 15-20% of word count. Remove filler, redundant qualifiers, and any sentence that doesn't advance the argument.
+4. **Proof audit** — Check each section has at least one proof element. Flag gaps.
+5. **Voice consistency check** — Read the entire draft end-to-end. Flag any tone shifts between sections.
+6. **Deliver the refined version** — Present the polished draft, not the first draft.
+
+If the user asks for a "quick draft" or "rough version," you can skip steps 3-5 but note that the output is unpolished.
 
 ---
 
