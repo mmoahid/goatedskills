@@ -404,6 +404,75 @@ cat "$HOME/.claude/settings.json" | head -3
 ============================================================
 ```
 
+### Phase 14: Code Intelligence (GitNexus + Graphify)
+
+Install the dual code graph stack. Both are optional but strongly recommended — they power deep-sweep and deep-build's structural awareness.
+
+**GitNexus (code graph — AST, impact analysis, MCP tools):**
+
+```bash
+# Install
+npm install -g gitnexus 2>&1 | tail -3
+gitnexus --version
+
+# Setup (auto-detects all editors, installs MCP + skills + hooks)
+gitnexus setup
+
+# Fix MCP command to use global binary (npx caching breaks)
+claude mcp remove gitnexus -s user 2>/dev/null
+claude mcp add -s user gitnexus -- gitnexus mcp
+
+# Index current repo (if in a git repo)
+if [ -d ".git" ]; then
+  gitnexus analyze --embeddings --skills 2>&1 | tail -5
+fi
+```
+
+**Graphify (knowledge graph — code + docs + images, multimodal):**
+
+```bash
+# Install (requires Python 3.10+)
+PYTHON=$(python3.13 -c "print('ok')" 2>/dev/null && echo "python3.13" || echo "python3")
+pipx install graphifyy --python "$PYTHON" 2>&1 | tail -3
+
+# Install skill + hooks + always-on
+graphify install                    # skill file
+graphify hook install               # git post-commit + post-checkout
+graphify claude install             # CLAUDE.md + PreToolUse hook
+
+# Platform-specific always-on (pick your platforms):
+# graphify codex install            # AGENTS.md for Codex
+# graphify claw install             # AGENTS.md for OpenClaw
+# graphify opencode install         # AGENTS.md for OpenCode
+# graphify droid install            # AGENTS.md for Factory Droid
+```
+
+AskUserQuestion: "Which platforms should I configure graphify for? Options: claude (already done), codex, claw, opencode, droid, all, none"
+
+**Build the initial knowledge graph (optional, uses LLM tokens):**
+
+```bash
+# Only if the user wants the full multimodal graph now:
+# /graphify .
+```
+
+**Verify both:**
+
+```bash
+echo "=== GitNexus ===" && gitnexus --version && (gitnexus status 2>/dev/null || echo "No index yet")
+echo "=== Graphify ===" && graphify --help 2>&1 | head -1 && ([ -f graphify-out/graph.json ] && echo "Graph: exists" || echo "Graph: not built yet")
+echo "=== MCP ===" && claude mcp list 2>/dev/null | grep -i gitnexus
+```
+
+**What you get:**
+
+| Tool | What it provides | Cost |
+|------|-----------------|------|
+| GitNexus | `impact`, `context`, `detect_changes`, `rename` — code-level precision via MCP | Free (AST) |
+| Graphify | God nodes, communities, cross-doc connections — multimodal knowledge graph | Free (AST) / LLM (semantic) |
+| Both in deep-sweep | Phase 0 preflight + Phase 1 agent context + Phase 5 cross-comparison | Wired into skill |
+| Both in deep-build | Gear 0 preflight + Gear 2 eng review + Gear 3b sync + Gear 4 review | Wired into skill |
+
 ## Updating
 
 To update either pack later:
@@ -417,6 +486,14 @@ cd "$SKILLS_DIR/everything-claude-code" && git pull origin main && npm install -
 ```
 
 Or use `/gstack-upgrade` for gstack self-update.
+
+```bash
+# GitNexus
+npm update -g gitnexus
+
+# Graphify
+pipx upgrade graphifyy
+```
 
 ## Troubleshooting
 

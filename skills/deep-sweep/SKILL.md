@@ -231,6 +231,37 @@ If a finding affects MULTIPLE lanes:
 
 ---
 
+### Phase 6.5 — Auto-Correct Plans (MANDATORY)
+
+**This step is not optional.** Confidence numbers are meaningless against uncorrected plans.
+The deep-sweep-findings.md file is a changelog, not a TODO list.
+
+For EACH finding rated CRITICAL or HIGH from Phases 4-6:
+
+1. **Read the affected subphase plan from disk** (re-read, don't use cached)
+2. **Apply the correction directly into the plan.md:**
+   - Add a "Deep Sweep Corrections Applied" section listing what changed
+   - Modify the Work steps to incorporate the fix (add missing steps, fix parameters, update file lists)
+   - Update any code snippets that were wrong
+   - Add new test cases for edge cases discovered
+3. **For MEDIUM findings:** add as notes in the plan but don't restructure
+4. **Write the updated plan back to disk**
+
+After all plans are corrected:
+- Re-assess confidence based on the **corrected** plan, not the original
+- The confidence number presented to the user must reflect what will actually be built
+- If a correction raises new questions, add them as Open Questions
+
+**Gate:** All subphase plan.md files updated on disk with corrections incorporated.
+The deep-sweep-findings.md becomes a record of what was found and fixed, not what remains to do.
+
+**Anti-pattern to avoid:** Reporting 72% confidence because "the plan has gaps" when
+the gaps have known fixes. That wastes the user's time asking "why so low?" when the
+answer is "because we didn't write the fix into the plan yet." Always correct first,
+then report.
+
+---
+
 ### Phase 7 — Final Consolidation
 
 1. Re-read all updated subphase plans from disk
