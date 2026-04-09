@@ -1,11 +1,11 @@
 ---
 name: setup-skill-packs
-description: "Bootstrap a fresh Claude Code environment with gstack (Garry Tan) + everything-claude-code (Affaan Mustafa) skill packs: installs skills, agents, commands, rules, contexts, and optionally hooks/MCP configs."
+description: "One-shot bootstrap for a full AI coding environment: gstack, ECC, goatedskills (233+ custom skills), GitNexus + Graphify code intelligence, MCP servers, Codex CLI, and Python toolchain."
 ---
 
 # Setup Skill Packs
 
-One-shot bootstrap that installs **gstack** and **everything-claude-code** into a Claude Code environment. Covers the full stack: skills, agents, commands, rules, contexts, YAML fixes, and optional hooks/MCP integration.
+One-shot bootstrap that installs the full skill stack into a Claude Code environment. Covers: gstack, everything-claude-code, goatedskills (233+ custom skills), code intelligence (GitNexus + Graphify), MCP servers, Codex CLI, and Python toolchain.
 
 ## When to Use
 
@@ -17,32 +17,30 @@ One-shot bootstrap that installs **gstack** and **everything-claude-code** into 
 ## Prerequisites
 
 - Git installed
-- Node.js >= 18 installed
+- Node.js >= 20 installed
 - Internet access (clones from GitHub)
 
 ## What Gets Installed
 
-| Layer | gstack (garrytan/gstack) | ECC (affaan-m/everything-claude-code) |
-|-------|--------------------------|---------------------------------------|
-| Skills | 30 sprint-workflow skills (review, ship, QA, CSO, design, etc.) | 135+ coding standards, patterns, frameworks |
-| Agents | 0 (roles encoded in skill prompts) | 30 specialized subagents with tool restrictions |
-| Commands | 0 (skills act as slash commands) | 60 slash commands (/tdd, /plan, /e2e, /code-review, etc.) |
-| Rules | 0 | 14 language-specific rule sets (common, TS, Python, Go, Rust, Java, etc.) |
-| Contexts | 0 | 3 mode contexts (dev, review, research) |
-| Hooks | 0 | 8 PreToolUse hooks (security, quality, tmux, compaction) |
-| MCP Configs | 0 | 22 server templates (GitHub, Supabase, Vercel, Playwright, etc.) |
-| Binaries | browse (Playwright headless browser), design (GPT Image API) | 0 |
+| Layer | Source | What |
+|-------|--------|------|
+| Skills | gstack (30), ECC (135+), goatedskills (233+) | Sprint workflows, coding standards, custom library |
+| Agents | ECC | 30 specialized subagents |
+| Commands | ECC | 60 slash commands |
+| Rules | ECC | 14 language-specific rule sets |
+| Code Intelligence | GitNexus + Graphify | Dual code/knowledge graph with MCP tools |
+| MCP Servers | context7, playwright, codex, agentation, gitnexus, graphify | Live docs, browser, cross-model, orchestration |
+| CLI Tools | Codex, pipx, uv, bun | Cross-model verification, Python toolchain |
 
 ---
 
 ## Procedure
 
+---
+
 ### Phase 1: Environment Detection
 
-Determine the skills directory. The canonical layout is:
-- Skills live at `~/.openclaw/skills/` symlinked as `~/.claude/skills`
-- If `~/.claude/skills` is a real directory (not a symlink), use it directly
-- If neither exists, create `~/.claude/skills/`
+Determine the skills directory and scan existing state.
 
 ```bash
 if [ -L "$HOME/.claude/skills" ]; then
@@ -56,16 +54,20 @@ fi
 echo "Skills directory: $SKILLS_DIR"
 ```
 
-Check what already exists to decide clone vs update:
+Check what already exists:
 
 ```bash
 [ -d "$SKILLS_DIR/gstack" ] && echo "gstack: EXISTS (will update)" || echo "gstack: NOT FOUND (will clone)"
 [ -d "$SKILLS_DIR/everything-claude-code" ] && echo "ECC: EXISTS (will update)" || echo "ECC: NOT FOUND (will clone)"
 ```
 
-### Phase 2: Install Dependencies
+---
 
-**Bun** (required by gstack for building the browse binary):
+### Phase 2: System Dependencies
+
+Install all CLI tools that later phases depend on. This must run before everything else.
+
+**Bun** (required by gstack):
 
 ```bash
 if ! command -v bun >/dev/null 2>&1; then
@@ -75,87 +77,77 @@ fi
 bun --version
 ```
 
-IMPORTANT: If bun was just installed, you MUST run `export PATH="$HOME/.bun/bin:$PATH"` before every subsequent bash block. The PATH does not persist between bash invocations.
+IMPORTANT: If bun was just installed, you MUST run `export PATH="$HOME/.bun/bin:$PATH"` before every subsequent bash block.
+
+**Python toolchain** (required by Graphify in Phase 13):
+
+```bash
+OS=$(uname -s)
+
+# pipx
+if ! command -v pipx >/dev/null 2>&1; then
+  if [ "$OS" = "Darwin" ]; then brew install pipx && pipx ensurepath
+  else pip install --user pipx && pipx ensurepath; fi
+fi
+echo "pipx: $(pipx --version 2>/dev/null || echo 'FAILED')"
+
+# uv
+if ! command -v uv >/dev/null 2>&1; then
+  if [ "$OS" = "Darwin" ]; then brew install uv
+  else curl -LsSf https://astral.sh/uv/install.sh | sh; fi
+fi
+echo "uv: $(uv --version 2>/dev/null || echo 'FAILED')"
+
+# Verify Python 3.10+
+PYTHON_OK=$(python3 -c "import sys; print('ok' if sys.version_info >= (3, 10) else 'too_old')" 2>/dev/null || echo "missing")
+if [ "$PYTHON_OK" != "ok" ]; then
+  echo "WARNING: Python 3.10+ not found. Install via: brew install python@3.13 (Mac) or sudo apt install python3.13 (Linux)"
+fi
+```
+
+**Codex CLI** (required by deep-sweep/deep-build cross-verification and MCP in Phase 12):
+
+```bash
+if command -v codex >/dev/null 2>&1; then
+  echo "Codex: $(codex --version 2>/dev/null || echo 'present')"
+else
+  npm install -g @openai/codex 2>&1 | tail -3
+  echo "Codex installed"
+fi
+
+# Verify API key
+if [ -n "$OPENAI_API_KEY" ]; then
+  echo "OPENAI_API_KEY: set"
+else
+  echo "WARNING: OPENAI_API_KEY not set — Codex won't work"
+fi
+```
+
+If the API key is missing, AskUserQuestion: "Codex needs an OpenAI API key. Do you have one, or should I skip?"
+
+---
 
 ### Phase 3: Install gstack
-
-**Clone or update:**
 
 ```bash
 if [ -d "$SKILLS_DIR/gstack/.git" ]; then
   cd "$SKILLS_DIR/gstack" && git pull origin main
 else
-  rm -rf "$SKILLS_DIR/gstack"  # clean up partial clones
+  rm -rf "$SKILLS_DIR/gstack"
   git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git "$SKILLS_DIR/gstack"
 fi
-```
 
-**Run setup with --prefix:**
-
-Use `--prefix` to namespace all gstack skills as `gstack-*`. This avoids collisions with existing skills (e.g., your existing `/review` skill won't be shadowed by gstack's `/review`).
-
-```bash
 export PATH="$HOME/.bun/bin:$PATH"
 cd "$SKILLS_DIR/gstack" && ./setup --prefix
 ```
 
-The setup script will:
-1. `bun install` -- install Playwright, Anthropic SDK, diff
-2. `bun run build` -- generate SKILL.md from .tmpl templates, compile browse binary, compile design binary
-3. Ensure Playwright Chromium is installed (downloads ~150MB on first run)
-4. Create `~/.gstack/` global state directory
-5. Symlink each skill subdirectory into the parent as `gstack-<name>` -> `gstack/<name>`
+Use `--prefix` to namespace all gstack skills as `gstack-*` (avoids collisions with existing skills).
 
-Expected output ends with: `gstack ready (claude).`
+**What you get (30 skills):** `/gstack-review`, `/gstack-qa`, `/gstack-ship`, `/gstack-cso`, `/gstack-office-hours`, `/gstack-design-shotgun`, `/gstack-browse`, `/gstack-investigate`, `/gstack-codex`, and 21 more.
 
-**What you get (30 skills):**
-
-Planning:
-- `/gstack-office-hours` -- YC-style startup diagnostic
-- `/gstack-plan-ceo-review` -- CEO/founder-mode plan challenge
-- `/gstack-plan-design-review` -- designer's eye plan audit
-- `/gstack-plan-eng-review` -- eng manager execution review
-- `/gstack-autoplan` -- sequential CEO -> design -> eng pipeline
-
-Building:
-- `/gstack-design-consultation` -- design system from scratch
-- `/gstack-design-review` -- visual QA + fix loop
-- `/gstack-design-shotgun` -- multiple AI design variants
-- `/gstack-connect-chrome` -- real Chrome with side panel
-
-Review & Analysis:
-- `/gstack-review` -- pre-landing PR review (SQL safety, LLM trust boundaries)
-- `/gstack-investigate` -- systematic root-cause debugging
-- `/gstack-codex` -- OpenAI Codex second opinion
-- `/gstack-cso` -- OWASP Top 10 + STRIDE security audit
-
-QA & Testing:
-- `/gstack-qa` -- full QA + fix loop
-- `/gstack-qa-only` -- report-only QA (no fixes)
-- `/gstack-browse` -- headless browser navigation and screenshots
-- `/gstack-benchmark` -- performance regression detection
-- `/gstack-canary` -- post-deploy monitoring
-
-Deployment:
-- `/gstack-ship` -- full ship workflow (test, review, version, changelog, PR)
-- `/gstack-land-and-deploy` -- merge -> deploy -> canary verify
-- `/gstack-setup-deploy` -- one-time deploy platform config
-- `/gstack-document-release` -- post-ship doc updates
-
-Safety:
-- `/gstack-careful` -- warns before destructive commands
-- `/gstack-freeze` / `/gstack-unfreeze` -- directory-scoped edit locks
-- `/gstack-guard` -- careful + freeze combined
-
-Utility:
-- `/gstack-retro` -- weekly engineering retrospective
-- `/gstack-learn` -- manage project learnings across sessions
-- `/gstack-setup-browser-cookies` -- import cookies from real Chrome
-- `/gstack-upgrade` -- self-update
+---
 
 ### Phase 4: Install everything-claude-code
-
-**Clone or update:**
 
 ```bash
 if [ -d "$SKILLS_DIR/everything-claude-code/.git" ]; then
@@ -164,75 +156,37 @@ else
   rm -rf "$SKILLS_DIR/everything-claude-code"
   git clone --depth 1 https://github.com/affaan-m/everything-claude-code.git "$SKILLS_DIR/everything-claude-code"
 fi
-```
 
-**Install npm dependencies:**
-
-```bash
 cd "$SKILLS_DIR/everything-claude-code" && npm install --no-audit --no-fund --loglevel=error
 ```
 
+---
+
 ### Phase 5: Fix Known YAML Frontmatter Issues
 
-ECC's translated docs (`docs/ja-JP/`, `docs/zh-CN/`, `docs/zh-TW/`, `docs/tr/`) have two recurring bugs that cause Claude Code to skip loading those skills:
-
-**Bug 1: Unquoted colons in `description:`**
-
-YAML interprets colons in unquoted strings as mapping separators. Example:
-```yaml
-# BROKEN:
-description: Verification loop for Spring Boot projects: build, tests, scans
-# FIXED:
-description: "Verification loop for Spring Boot projects: build, tests, scans"
-```
-
-Some zh-CN files also have `license: Apache-2.0` concatenated onto the end of the description line. Split it onto its own line.
-
-**Bug 2: Missing `---` frontmatter delimiters**
-
-Some translated skills lack frontmatter entirely. Add:
-```yaml
----
-name: <directory-name>
-description: "<brief English description>"
----
-```
-
-**Affected locales:** ja-JP (~4 files), zh-CN (~10 files), zh-TW (~2 files), tr (~1 file).
-
-Use the Agent tool to read and fix all broken files in parallel. To find them:
+ECC's translated docs have unquoted colons and missing frontmatter delimiters that cause Claude Code to skip loading skills. Find and fix:
 
 ```bash
 cd "$SKILLS_DIR/everything-claude-code"
 find docs -name "SKILL.md" -exec sh -c 'head -1 "$1" | grep -q "^---$" || echo "MISSING FRONTMATTER: $1"' _ {} \;
 ```
 
-### Phase 6: Wire Up ECC Agents
+Use the Agent tool to read and fix all broken files in parallel.
 
-ECC ships 30 specialized agents as markdown files with YAML frontmatter (name, description, tools, model). Symlink them into `~/.claude/agents/`:
+---
+
+### Phase 6: Wire Up ECC Agents
 
 ```bash
 mkdir -p "$HOME/.claude/agents"
 ln -sf "$SKILLS_DIR/everything-claude-code/agents/"*.md "$HOME/.claude/agents/"
 ```
 
-**What you get (30 agents):**
+**What you get:** 30 agents (architect, planner, code-reviewer, security-reviewer, 8 language reviewers, 7 build resolvers, tdd-guide, e2e-runner, and more).
 
-| Category | Agents | Model | Tools |
-|----------|--------|-------|-------|
-| Architecture | architect | sonnet | Read, Grep, Glob, Bash |
-| Planning | planner, chief-of-staff | sonnet | Read, Grep, Glob, Bash |
-| Code Review | code-reviewer, security-reviewer | sonnet | Read, Grep, Glob, Bash |
-| Language Reviewers | typescript-reviewer, python-reviewer, go-reviewer, rust-reviewer, java-reviewer, kotlin-reviewer, cpp-reviewer, flutter-reviewer | sonnet | Read, Grep, Glob, Bash |
-| Domain Reviewers | database-reviewer, healthcare-reviewer | sonnet | Read, Grep, Glob, Bash |
-| Build Resolvers | build-error-resolver, go-build-resolver, rust-build-resolver, java-build-resolver, kotlin-build-resolver, cpp-build-resolver, pytorch-build-resolver | sonnet | Read, Grep, Glob, Bash |
-| Workflow | tdd-guide, e2e-runner, doc-updater, docs-lookup, refactor-cleaner, performance-optimizer, harness-optimizer, loop-operator | sonnet | Read, Grep, Glob, Bash |
-
-Agents run on **Sonnet by default** for speed. To change a specific agent's model, edit the `model:` field in `~/.claude/agents/<name>.md`.
+---
 
 ### Phase 7: Wire Up ECC Commands (Optional)
-
-ECC's 60 slash commands live at `everything-claude-code/commands/`. They are auto-discovered as skills since ECC is under the skills directory. If you want them additionally available as `~/.claude/commands/`:
 
 ```bash
 mkdir -p "$HOME/.claude/commands"
@@ -242,106 +196,72 @@ for cmd in "$SKILLS_DIR/everything-claude-code/commands/"*.md; do
 done
 ```
 
-**Key commands:**
-
-| Command | Purpose |
-|---------|---------|
-| `/tdd` | Test-driven development workflow |
-| `/plan` | Implementation planning |
-| `/e2e` | Generate and run E2E tests |
-| `/code-review` | Security + quality review |
-| `/build-fix` | Fix build errors |
-| `/verify` | Run full verification loop |
-| `/quality-gate` | Pre-merge quality checks |
-| `/refactor-clean` | Refactor + cleanup pass |
-| `/learn` | Extract patterns from session |
-| `/skill-create` | Generate skills from git history |
-| `/orchestrate` | Multi-agent task orchestration |
-| `/devfleet` | Parallel agent dispatch |
-| `/save-session` / `/resume-session` | Session persistence |
-| `/context-budget` | Monitor context usage |
-| `/prompt-optimize` | Optimize prompt efficiency |
-| `/checkpoint` | Save progress checkpoint |
-
-Language-specific: `/go-review`, `/go-test`, `/go-build`, `/rust-review`, `/rust-test`, `/rust-build`, `/python-review`, `/cpp-review`, `/cpp-test`, `/cpp-build`, `/kotlin-review`, `/kotlin-test`, `/kotlin-build`, `/gradle-build`
-
-NOTE: Prefix with `ecc-` to avoid collisions with existing commands (e.g., your existing `build.md` and `phase-plan.md`). Skip this step if you don't want command-level access -- the skills are already discoverable.
+---
 
 ### Phase 8: Install ECC Rules (Optional)
 
-ECC ships language-specific coding rules. Install the ones relevant to your stack:
-
 ```bash
 mkdir -p "$HOME/.claude/rules"
-
-# Always install common rules (security, git workflow, testing, coding style)
 ln -sf "$SKILLS_DIR/everything-claude-code/rules/common/"*.md "$HOME/.claude/rules/"
-
-# Install language-specific rules (pick what you use):
-# ln -sf "$SKILLS_DIR/everything-claude-code/rules/typescript/"*.md "$HOME/.claude/rules/"
-# ln -sf "$SKILLS_DIR/everything-claude-code/rules/python/"*.md "$HOME/.claude/rules/"
-# ln -sf "$SKILLS_DIR/everything-claude-code/rules/golang/"*.md "$HOME/.claude/rules/"
-# ln -sf "$SKILLS_DIR/everything-claude-code/rules/rust/"*.md "$HOME/.claude/rules/"
-# ln -sf "$SKILLS_DIR/everything-claude-code/rules/java/"*.md "$HOME/.claude/rules/"
 ```
 
-**Common rules include:** `security.md` (OWASP checklist), `git-workflow.md` (conventional commits), `testing.md` (coverage requirements), `coding-style.md` (naming, formatting), `code-review.md` (review standards), `patterns.md` (design patterns), `performance.md` (optimization rules), `agents.md` (agent usage guidelines), `hooks.md` (hook development rules), `development-workflow.md` (workflow standards).
+AskUserQuestion: "Which language rules? Options: typescript, python, golang, rust, java, kotlin, cpp, csharp, swift, php, perl (or 'all' / 'none')"
 
-**Language rules available for:** TypeScript, Python, Go, Rust, Java, Kotlin, C++, C#, Swift, PHP, Perl.
-
-AskUserQuestion: "Which language rules should I install? Options: typescript, python, golang, rust, java, kotlin, cpp, csharp, swift, php, perl (or 'all' / 'none')"
+---
 
 ### Phase 9: Install ECC Contexts (Optional)
-
-ECC provides 3 mode contexts that shape Claude's behavior:
-
-- **dev.md** -- "Write code first, explain after. Prefer working solutions over perfect."
-- **review.md** -- Review mode behavior guidelines
-- **research.md** -- Research mode behavior guidelines
 
 ```bash
 mkdir -p "$HOME/.claude/contexts"
 ln -sf "$SKILLS_DIR/everything-claude-code/contexts/"*.md "$HOME/.claude/contexts/"
 ```
 
-### Phase 10: Review ECC Hooks (Optional -- DO NOT auto-enable)
+---
 
-ECC ships 8 PreToolUse hooks that enforce quality and security. **Do NOT blindly enable these** -- review each one first, as they can block tool execution.
+### Phase 10: Goatedskills Sync
 
-| Hook | What it does | Impact |
-|------|-------------|--------|
-| block-no-verify | Blocks `--no-verify` flag on git commits | **Blocking** -- prevents bypassing pre-commit hooks |
-| auto-tmux-dev | Auto-starts dev servers in tmux | Non-blocking |
-| tmux-reminder | Reminds to use tmux for long commands | Non-blocking |
-| git-push-reminder | Reminds to review before git push | Non-blocking |
-| commit-quality | Pre-commit lint, message format, secret detection | **Blocking** -- can reject commits |
-| doc-file-warning | Warns about non-standard doc files | Non-blocking (warn only) |
-| suggest-compact | Suggests manual compaction at intervals | Non-blocking |
-| continuous-learning | Observes tool usage patterns | Non-blocking |
+Install the full custom skill library (233+ skills). This is the bulk of what makes the environment yours.
 
-To enable hooks, merge the relevant entries from `everything-claude-code/hooks/hooks.json` into your `~/.claude/settings.json` under the `hooks` key. The hooks reference scripts via `${CLAUDE_PLUGIN_ROOT}` which resolves to the ECC install path.
+```bash
+GOATED_DIR="$HOME/Desktop/Codespace/goatedskills"
 
-AskUserQuestion: "Would you like to enable any ECC hooks? I recommend starting with `block-no-verify` and `commit-quality` for safety, or 'none' to skip."
+if [ -d "$GOATED_DIR/.git" ]; then
+  cd "$GOATED_DIR" && git pull --ff-only
+else
+  git clone --depth 1 https://github.com/itsAR-VR/goatedskills.git "$GOATED_DIR"
+fi
 
-### Phase 11: Patch Hook Output Format (MANDATORY if any hooks enabled)
+# Distribute to all consumers (non-destructive)
+for dest in "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.agents/skills"; do
+  mkdir -p "$dest"
+  rsync -a --ignore-existing "$GOATED_DIR/skills/" "$dest/"
+done
 
-Claude Code has a confirmed UI bug (anthropics/claude-code#17088) where hooks that exit 0 successfully still display "PostToolUse:Bash hook error" or "PreToolUse:Bash hook error". The root cause: Claude Code expects the **modern `hookSpecificOutput` JSON envelope** from hook stdout. Hooks that write raw stdin pass-through or nothing to stdout trigger the phantom error label.
-
-This phase patches the ECC hook runner (`run-with-flags.js`) so ALL hooks routed through it emit the correct format. It also patches the GitNexus hook if present.
-
-**The modern format:**
-
-```json
-// Silent pass-through (hook has nothing to report):
-{"continue": true, "suppressOutput": true}
-
-// Hook has context to add:
-{"continue": true, "suppressOutput": false, "hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": "..."}}
+GOATED_COUNT=$(ls "$GOATED_DIR/skills/" | wc -l | tr -d ' ')
+echo "Goatedskills: $GOATED_COUNT skills distributed"
 ```
 
-**Patch ECC `run-with-flags.js`:**
+**What you get:** deep-sweep, deep-build, terminus-maximus, hormozi pack (12), impeccable pack (14), CRO pack (6), mo-book pack (13), content/copywriting, browse-qa, playwright-testing, and 180+ more.
 
-Run this Node.js script to apply the patch. It is idempotent (safe to run multiple times):
+---
+
+### Phase 11: Hooks + Patches
+
+**Review ECC hooks** (DO NOT auto-enable — review each first):
+
+| Hook | Impact |
+|------|--------|
+| block-no-verify | **Blocking** — prevents bypassing pre-commit hooks |
+| commit-quality | **Blocking** — can reject commits |
+| auto-tmux-dev, tmux-reminder, git-push-reminder, doc-file-warning, suggest-compact, continuous-learning | Non-blocking |
+
+AskUserQuestion: "Enable any ECC hooks? Recommend `block-no-verify` + `commit-quality` for safety, or 'none'."
+
+**Patch hook output format** (MANDATORY if any hooks enabled):
+
+Fixes the phantom "hook error" label (anthropics/claude-code#17088). Patches ECC's `run-with-flags.js` and GitNexus's `gitnexus-hook.cjs` to emit the modern `{"continue":true,"suppressOutput":true}` JSON envelope. Both patches are idempotent.
+
+Run the ECC patch:
 
 ```bash
 node -e "
@@ -351,60 +271,39 @@ const root = process.env.CLAUDE_PLUGIN_ROOT || p.join(require('os').homedir(), '
 const file = p.join(root, 'scripts', 'hooks', 'run-with-flags.js');
 if (!fs.existsSync(file)) { console.log('run-with-flags.js not found at', file); process.exit(0); }
 let src = fs.readFileSync(file, 'utf8');
-
-// Skip if already patched
 if (src.includes('PASSTHROUGH_JSON')) { console.log('Already patched'); process.exit(0); }
-
-// 1. Add PASSTHROUGH_JSON constant after MAX_STDIN
 src = src.replace(
   /const MAX_STDIN = 1024 \* 1024;/,
-  'const MAX_STDIN = 1024 * 1024;\n\n/**\n * Modern hook pass-through output (CC 2.1.x+).\n * Avoids phantom \"hook error\" label — see anthropics/claude-code#17088.\n */\nconst PASSTHROUGH_JSON = JSON.stringify({ continue: true, suppressOutput: true });'
+  'const MAX_STDIN = 1024 * 1024;\nconst PASSTHROUGH_JSON = JSON.stringify({ continue: true, suppressOutput: true });'
 );
-
-// 2. Patch emitHookResult to accept isPostHook
 src = src.replace(
   /function emitHookResult\(raw, output\) \{/,
   'function emitHookResult(raw, output, isPostHook) {'
 );
-// Replace raw pass-through with modern format for PostToolUse
 src = src.replace(
   /if \(typeof output === 'string' \|\| Buffer\.isBuffer\(output\)\) \{\n\s+process\.stdout\.write\(String\(output\)\);\n\s+return 0;\n\s+\}/,
-  \"if (typeof output === 'string' || Buffer.isBuffer(output)) {\n    const str = String(output);\n    if (isPostHook && str === raw) {\n      process.stdout.write(PASSTHROUGH_JSON);\n    } else {\n      process.stdout.write(str);\n    }\n    return 0;\n  }\"
+  \"if (typeof output === 'string' || Buffer.isBuffer(output)) {\n    const str = String(output);\n    if (isPostHook && str === raw) { process.stdout.write(PASSTHROUGH_JSON); } else { process.stdout.write(str); }\n    return 0;\n  }\"
 );
-
-// 3. Patch writeLegacySpawnOutput to accept isPostHook
 src = src.replace(
   /function writeLegacySpawnOutput\(raw, result\) \{/,
   'function writeLegacySpawnOutput(raw, result, isPostHook) {'
 );
-
-// 4. In main(), detect post: hooks and pass isPostHook flag
-// Add isPostHook detection after readStdinRaw
 src = src.replace(
   /const \{ raw, truncated \} = await readStdinRaw\(\);/,
   \"const { raw, truncated } = await readStdinRaw();\n  const isPostHook = typeof hookId === 'string' && hookId.startsWith('post:');\"
 );
-
-// 5. Replace emitHookResult calls to pass isPostHook
 src = src.replace(/emitHookResult\(raw, output\)/g, 'emitHookResult(raw, output, isPostHook)');
-
-// 6. Replace writeLegacySpawnOutput calls to pass isPostHook
 src = src.replace(/writeLegacySpawnOutput\(raw, result\)/g, 'writeLegacySpawnOutput(raw, result, isPostHook)');
-
-// 7. Force PostToolUse hooks to exit 0 (they are observers, not blockers)
 src = src.replace(
   /process\.exit\(Number\.isInteger\(result\.status\) \? result\.status : 0\);/,
   'const childExit = Number.isInteger(result.status) ? result.status : 0;\n  process.exit(isPostHook ? 0 : childExit);'
 );
-
 fs.writeFileSync(file, src);
-console.log('Patched run-with-flags.js — modern hook output format applied');
+console.log('Patched run-with-flags.js');
 "
 ```
 
-**Patch GitNexus hook (if present):**
-
-The GitNexus hook (`~/.claude/hooks/gitnexus/gitnexus-hook.cjs`) has the same issue — it writes nothing to stdout in the common case. This patch makes it always emit the modern format:
+Run the GitNexus hook patch (if present):
 
 ```bash
 GNHOOK="$HOME/.claude/hooks/gitnexus/gitnexus-hook.cjs"
@@ -413,166 +312,59 @@ if [ -f "$GNHOOK" ]; then
     const fs = require('fs');
     const file = process.argv[1];
     let src = fs.readFileSync(file, 'utf8');
-    if (src.includes('sendPassThrough')) { console.log('GitNexus hook already patched'); process.exit(0); }
-
-    // Add sendPassThrough function after sendHookResponse
+    if (src.includes('sendPassThrough')) { console.log('Already patched'); process.exit(0); }
     src = src.replace(
       /function sendHookResponse\(hookEventName, message\) \{[^}]+\}/,
-      (match) => match + \"\n\n\" +
-        \"/**\n\" +
-        \" * Emit a silent pass-through response (no context to add).\n\" +
-        \" * Required to avoid the phantom 'hook error' label.\n\" +
-        \" */\n\" +
-        \"function sendPassThrough() {\n\" +
-        \"  process.stdout.write(\n\" +
-        \"    JSON.stringify({ continue: true, suppressOutput: true }),\n\" +
-        \"  );\n\" +
-        \"}\"
+      (match) => match + '\nfunction sendPassThrough() { process.stdout.write(JSON.stringify({ continue: true, suppressOutput: true })); }'
     );
-
-    // Update sendHookResponse to use process.stdout.write + modern format
     src = src.replace(
       /console\.log\(\n\s+JSON\.stringify\(\{\n\s+hookSpecificOutput: \{ hookEventName, additionalContext: message \},\n\s+\}\),\n\s+\);/,
-      'process.stdout.write(\n    JSON.stringify({\n      continue: true,\n      suppressOutput: false,\n      hookSpecificOutput: { hookEventName, additionalContext: message },\n    }),\n  );'
+      'process.stdout.write(JSON.stringify({ continue: true, suppressOutput: false, hookSpecificOutput: { hookEventName, additionalContext: message } }));'
     );
-
-    // Make handlers return boolean
-    src = src.replace(/^function handlePreToolUse\(input\) \{/m, 'function handlePreToolUse(input) {\n  // Returns true if output was emitted');
-    src = src.replace(/^function handlePostToolUse\(input\) \{/m, 'function handlePostToolUse(input) {\n  // Returns true if output was emitted');
-
-    // Make main() always emit valid output
-    if (src.includes('if (handler) handler(input);')) {
-      src = src.replace(
-        'if (handler) handler(input);',
-        'if (handler) { handler(parsed); }'
-      );
-    }
-
-    // Ensure process.exit(0) at end of main
-    if (!src.includes('process.exit(0)')) {
-      src = src.replace(
-        /^main\(\);$/m,
-        'main();\nprocess.exit(0);'
-      );
-    }
-
+    if (!src.includes('process.exit(0)')) { src = src.replace(/^main\(\);$/m, 'main();\nprocess.exit(0);'); }
     fs.writeFileSync(file, src);
-    console.log('Patched gitnexus-hook.cjs — modern hook output format applied');
+    console.log('Patched gitnexus-hook.cjs');
   " "$GNHOOK"
-else
-  echo "GitNexus hook not found (skip — will be patched during Phase 14 if installed)"
 fi
 ```
 
-**Verify the patches:**
+---
+
+### Phase 12: MCP Essentials
+
+Configure MCP servers that daily workflows depend on. Uses idempotent add-if-missing pattern.
 
 ```bash
-# Test ECC runner outputs modern format for PostToolUse
-echo '{"tool_name":"Edit","tool_input":{"file_path":"/tmp/test.ts"}}' | \
-  node "$SKILLS_DIR/everything-claude-code/scripts/hooks/run-with-flags.js" \
-    "post:edit:format" "scripts/hooks/post-edit-format.js" "strict" 2>/dev/null
+# Context7 (live documentation lookup)
+claude mcp list 2>/dev/null | grep -q context7 || \
+  claude mcp add -s user context7 -- npx -y @upstash/context7-mcp
 
-# Expected: {"continue":true,"suppressOutput":true}
+# Playwright (browser automation)
+claude mcp list 2>/dev/null | grep -q playwright || \
+  claude mcp add -s user playwright -- npx @playwright/mcp@latest
 
-# Test GitNexus hook outputs modern format
-if [ -f "$HOME/.claude/hooks/gitnexus/gitnexus-hook.cjs" ]; then
-  echo '{"hook_event_name":"PostToolUse","tool_name":"Bash","tool_input":{"command":"echo hi"}}' | \
-    node "$HOME/.claude/hooks/gitnexus/gitnexus-hook.cjs" 2>/dev/null
-  # Expected: {"continue":true,"suppressOutput":true}
-fi
+# Codex MCP (cross-model verification — Codex CLI installed in Phase 2)
+command -v codex >/dev/null 2>&1 && {
+  claude mcp list 2>/dev/null | grep -q "^codex:" || \
+    claude mcp add -s user codex -- codex -m gpt-5.2 -c model_reasoning_effort=xhigh mcp-server
+}
+
+# Agentation (agent orchestration)
+claude mcp list 2>/dev/null | grep -q agentation || \
+  claude mcp add -s user agentation -- npx -y agentation-mcp server
 ```
 
-Both outputs must be `{"continue":true,"suppressOutput":true}`. If either still outputs raw JSON pass-through or empty string, the patch didn't apply — check the file manually.
+Note: Cloud MCPs (Gmail, Slack, Calendar, Stripe, Fireflies) are configured via claude.ai settings, not CLI. They require OAuth and are user-specific.
 
-### Phase 12: Review ECC MCP Configs (Optional)
+---
 
-ECC provides 22 MCP server templates at `everything-claude-code/mcp-configs/mcp-servers.json`. These are **templates with placeholder values** -- do NOT copy blindly.
+### Phase 13: Code Intelligence (GitNexus + Graphify)
 
-Useful ones to consider:
-- `github` -- GitHub operations (needs PAT)
-- `playwright` -- Browser automation
-- `context7` -- Live documentation lookup
-- `vercel` -- Vercel deployments (HTTP, no auth needed)
-- `cloudflare-docs` -- Cloudflare docs search (HTTP, no auth needed)
-- `magic` -- Magic UI components
-
-Check what MCP servers the user already has configured:
-
-```bash
-cat "$HOME/.claude/settings.json" | grep -A1 '"mcpServers"'
-```
-
-Only add servers that don't conflict with existing config. For HTTP servers (no secrets needed), add directly. For servers requiring API keys, AskUserQuestion for each key.
-
-### Phase 13: Verify Installation
-
-```bash
-# gstack skills linked
-GSTACK_COUNT=$(ls "$SKILLS_DIR" | grep "^gstack-" | wc -l)
-echo "gstack skills: $GSTACK_COUNT (expected ~30)"
-
-# ECC skills
-ECC_SKILL_COUNT=$(ls "$SKILLS_DIR/everything-claude-code/skills/" 2>/dev/null | wc -l)
-echo "ECC skills: $ECC_SKILL_COUNT (expected 100+)"
-
-# ECC agents
-AGENT_COUNT=$(ls "$HOME/.claude/agents/" 2>/dev/null | wc -l)
-echo "Agents wired: $AGENT_COUNT (expected 30)"
-
-# ECC commands (if installed)
-CMD_COUNT=$(ls "$HOME/.claude/commands/" 2>/dev/null | wc -l)
-echo "Commands: $CMD_COUNT"
-
-# Rules (if installed)
-RULE_COUNT=$(ls "$HOME/.claude/rules/" 2>/dev/null | wc -l)
-echo "Rules: $RULE_COUNT"
-
-# Browse binary
-[ -x "$SKILLS_DIR/gstack/browse/dist/browse" ] && echo "Browse binary: OK" || echo "Browse binary: MISSING"
-
-# Settings intact
-echo "Settings check:"
-cat "$HOME/.claude/settings.json" | head -3
-```
-
-### Phase 14: Report
-
-```
-============================================================
-  SETUP COMPLETE
-============================================================
-
-  gstack (garrytan/gstack)
-    Skills:     <N> linked (gstack-* prefixed)
-    Browse:     <path to binary>
-    Bun:        <version>
-
-  everything-claude-code (affaan-m/everything-claude-code)
-    Skills:     <N> discoverable
-    Agents:     <N> wired to ~/.claude/agents/
-    Commands:   <N> (if installed)
-    Rules:      <N> (if installed)
-    Contexts:   <N> (if installed)
-    Hooks:      <status>
-    YAML fixes: <N> files patched
-
-  Quick test:
-    /gstack-review    -- PR review
-    /gstack-qa        -- QA test + fix
-    /gstack-ship      -- ship workflow
-    /gstack-cso       -- security audit
-
-============================================================
-```
-
-### Phase 15: Code Intelligence (GitNexus + Graphify)
-
-Install the dual code graph stack. Both are optional but strongly recommended — they power deep-sweep and deep-build's structural awareness.
+Install the dual code graph stack. Both power deep-sweep and deep-build structural awareness.
 
 **GitNexus (code graph — AST, impact analysis, MCP tools):**
 
 ```bash
-# Install
 npm install -g gitnexus 2>&1 | tail -3
 gitnexus --version
 
@@ -592,11 +384,11 @@ fi
 **Graphify (knowledge graph — code + docs + images, multimodal):**
 
 ```bash
-# Install (requires Python 3.10+)
+# Install (pipx available from Phase 2)
 PYTHON=$(python3.13 -c "print('ok')" 2>/dev/null && echo "python3.13" || echo "python3")
 pipx install graphifyy --python "$PYTHON" 2>&1 | tail -3
 
-# Install MCP dependency (required for graphify MCP server)
+# Install MCP dependency
 pipx inject graphifyy mcp 2>&1 | tail -3
 
 # Install skill + hooks + always-on
@@ -604,26 +396,13 @@ graphify install                    # skill file
 graphify hook install               # git post-commit + post-checkout
 graphify claude install             # CLAUDE.md + PreToolUse hook
 
-# Register MCP server (agents can query the graph every session)
+# Register MCP server
 GRAPHIFY_PYTHON="$(pipx environment --value PIPX_LOCAL_VENVS 2>/dev/null || echo "$HOME/.local/pipx/venvs")/graphifyy/bin/python"
 claude mcp remove graphify -s user 2>/dev/null
 claude mcp add -s user graphify -- "$GRAPHIFY_PYTHON" -m graphify.serve
-
-# Platform-specific always-on (pick your platforms):
-# graphify codex install            # AGENTS.md for Codex
-# graphify claw install             # AGENTS.md for OpenClaw
-# graphify opencode install         # AGENTS.md for OpenCode
-# graphify droid install            # AGENTS.md for Factory Droid
 ```
 
-AskUserQuestion: "Which platforms should I configure graphify for? Options: claude (already done), codex, claw, opencode, droid, all, none"
-
-**Build the initial knowledge graph (optional, uses LLM tokens):**
-
-```bash
-# Only if the user wants the full multimodal graph now:
-# /graphify .
-```
+AskUserQuestion: "Configure graphify for other platforms? Options: codex, claw, opencode, droid, all, none"
 
 **Verify both:**
 
@@ -633,171 +412,9 @@ echo "=== Graphify ===" && graphify --help 2>&1 | head -1 && ([ -f graphify-out/
 echo "=== MCP ===" && claude mcp list 2>/dev/null | grep -iE "gitnexus|graphify"
 ```
 
-**What you get:**
+---
 
-| Tool | What it provides | Cost |
-|------|-----------------|------|
-| GitNexus | `impact`, `context`, `detect_changes`, `rename` — code-level precision via MCP | Free (AST) |
-| Graphify | `query_graph`, `get_neighbors`, `shortest_path`, `god_nodes` — concept-level knowledge via MCP | Free (AST) / LLM (semantic) |
-| Both in deep-sweep | Phase 0 preflight + Phase 1 agent context + Phase 5 cross-comparison | Wired into skill |
-| Both in deep-build | Gear 0 preflight + Gear 2 eng review + Gear 3b sync + Gear 4 review | Wired into skill |
-
-### Phase 16: Goatedskills Sync
-
-Install your full custom skill library (233+ skills) from the goatedskills repo. This is the bulk of what makes your environment yours — deep-sweep, deep-build, hormozi pack, impeccable pack, CRO pack, terminus-maximus, and everything else.
-
-```bash
-GOATED_DIR="$HOME/Desktop/Codespace/goatedskills"
-
-# Clone or update
-if [ -d "$GOATED_DIR/.git" ]; then
-  cd "$GOATED_DIR" && git pull --ff-only
-else
-  git clone --depth 1 https://github.com/itsAR-VR/goatedskills.git "$GOATED_DIR"
-fi
-```
-
-Distribute to all skill consumers:
-
-```bash
-# rsync goatedskills → all consumer directories (non-destructive, preserves existing)
-for dest in "$HOME/.claude/skills" "$HOME/.codex/skills" "$HOME/.agents/skills"; do
-  mkdir -p "$dest"
-  rsync -a --ignore-existing "$GOATED_DIR/skills/" "$dest/"
-done
-
-# Count what we distributed
-GOATED_COUNT=$(ls "$GOATED_DIR/skills/" | wc -l | tr -d ' ')
-echo "Goatedskills: $GOATED_COUNT skills distributed to claude/codex/agents"
-```
-
-**What you get:** Your full custom library including:
-
-| Pack | Skills | Purpose |
-|------|--------|---------|
-| Deep workflow | deep-sweep, deep-build, build, execute, terminus-maximus, plan, phase-gaps, phase-review, commit-work | Multi-model analysis + execution pipeline |
-| Hormozi | 12 skills (offers, leads, pricing, retention, proof, etc.) | Sales/marketing frameworks |
-| Impeccable | 14 skills (critique, polish, animate, simplify, etc.) | Design QA and refinement |
-| CRO | form-cro, page-cro, signup-flow-cro, onboarding-cro, popup-cro, paywall-upgrade-cro | Conversion optimization |
-| Mo-book | 13 skills (email lifecycle, deliverability, segmentation, etc.) | E-commerce email marketing |
-| Content | copywriting, content-strategy, social-content, cold-email, email-sequence, etc. | Content creation |
-| Code tools | code-review, browse-qa, playwright-testing, live-env-playwright, etc. | Development workflow |
-
-### Phase 17: MCP Essentials
-
-Configure the MCP servers that deep-sweep, deep-build, and daily workflows depend on.
-
-**Context7 (live documentation lookup):**
-
-```bash
-claude mcp list 2>/dev/null | grep -q context7 || \
-  claude mcp add -s user context7 -- npx -y @upstash/context7-mcp
-```
-
-**Playwright (browser automation):**
-
-```bash
-claude mcp list 2>/dev/null | grep -q playwright || \
-  claude mcp add -s user playwright -- npx @playwright/mcp@latest
-```
-
-**Codex MCP (cross-model verification for deep-sweep/deep-build):**
-
-```bash
-if command -v codex >/dev/null 2>&1; then
-  claude mcp list 2>/dev/null | grep -q "^codex:" || \
-    claude mcp add -s user codex -- codex -m gpt-5.2 -c model_reasoning_effort=xhigh mcp-server
-  echo "Codex MCP: configured"
-else
-  echo "Codex CLI not found — will install in Phase 18"
-fi
-```
-
-**Agentation (agent orchestration):**
-
-```bash
-claude mcp list 2>/dev/null | grep -q agentation || \
-  claude mcp add -s user agentation -- npx -y agentation-mcp server
-```
-
-**Verify:**
-
-```bash
-echo "MCP servers configured:"
-claude mcp list 2>/dev/null | grep -E "context7|playwright|codex|agentation|gitnexus|graphify" | while read line; do
-  echo "  ✓ $line"
-done
-```
-
-Note: Cloud MCPs (Gmail, Slack, Calendar, Stripe, Fireflies) are configured via claude.ai settings, not CLI. They require OAuth and are user-specific — don't automate these.
-
-### Phase 18: Codex CLI
-
-OpenAI's Codex is required by deep-sweep (Phase 2: cross-verification) and deep-build (Gear 2-4: diff verification). Install it.
-
-```bash
-if command -v codex >/dev/null 2>&1; then
-  echo "Codex already installed: $(codex --version 2>/dev/null || echo 'present')"
-else
-  npm install -g @openai/codex 2>&1 | tail -3
-  echo "Codex installed: $(codex --version 2>/dev/null || echo 'done')"
-fi
-```
-
-**Verify Codex has an API key:**
-
-```bash
-if [ -n "$OPENAI_API_KEY" ]; then
-  echo "OPENAI_API_KEY: set"
-else
-  echo "WARNING: OPENAI_API_KEY not set. Codex CLI won't work."
-  echo "Add to ~/.zshrc or ~/.bashrc: export OPENAI_API_KEY='sk-...'"
-fi
-```
-
-If the API key is missing, AskUserQuestion: "Codex needs an OpenAI API key. Do you have one to set, or should I skip Codex setup?"
-
-### Phase 19: Python Toolchain
-
-Graphify and other Python-based tools need `pipx` (isolated installs) and `uv` (fast package management). Ensure both exist.
-
-```bash
-# Detect OS
-OS=$(uname -s)
-
-# pipx
-if command -v pipx >/dev/null 2>&1; then
-  echo "pipx: $(pipx --version)"
-else
-  if [ "$OS" = "Darwin" ]; then
-    brew install pipx && pipx ensurepath
-  else
-    pip install --user pipx && pipx ensurepath
-  fi
-  echo "pipx installed: $(pipx --version)"
-fi
-
-# uv (fast Python package management)
-if command -v uv >/dev/null 2>&1; then
-  echo "uv: $(uv --version)"
-else
-  if [ "$OS" = "Darwin" ]; then
-    brew install uv
-  else
-    curl -LsSf https://astral.sh/uv/install.sh | sh
-  fi
-  echo "uv installed: $(uv --version)"
-fi
-
-# Verify Python 3.10+ exists (required by graphify)
-PYTHON_OK=$(python3 -c "import sys; print('ok' if sys.version_info >= (3, 10) else 'too_old')" 2>/dev/null || echo "missing")
-if [ "$PYTHON_OK" != "ok" ]; then
-  echo "WARNING: Python 3.10+ not found. Graphify won't work."
-  echo "Install via: brew install python@3.13 (Mac) or sudo apt install python3.13 (Linux)"
-fi
-```
-
-### Phase 20: Final Verification + Report
+### Phase 14: Final Verification + Report
 
 ```bash
 echo "============================================================"
@@ -808,14 +425,12 @@ echo ""
 # Skill packs
 GSTACK_COUNT=$(ls "$SKILLS_DIR" 2>/dev/null | grep "^gstack-" | wc -l | tr -d ' ')
 ECC_COUNT=$(ls "$SKILLS_DIR/everything-claude-code/skills/" 2>/dev/null | wc -l | tr -d ' ')
-GOATED_COUNT=$(ls "$SKILLS_DIR" 2>/dev/null | wc -l | tr -d ' ')
+TOTAL_COUNT=$(ls "$SKILLS_DIR" 2>/dev/null | wc -l | tr -d ' ')
+AGENT_COUNT=$(ls "$HOME/.claude/agents/" 2>/dev/null | wc -l | tr -d ' ')
 echo "Skills:"
 echo "  gstack:           $GSTACK_COUNT (expected ~30)"
 echo "  ECC:              $ECC_COUNT (expected 100+)"
-echo "  Total in dir:     $GOATED_COUNT"
-
-# Agents
-AGENT_COUNT=$(ls "$HOME/.claude/agents/" 2>/dev/null | wc -l | tr -d ' ')
+echo "  Total in dir:     $TOTAL_COUNT"
 echo "  Agents:           $AGENT_COUNT"
 
 # Code intelligence
@@ -845,24 +460,41 @@ echo "  SETUP COMPLETE"
 echo "============================================================"
 ```
 
-## Updating
+---
 
-To update either pack later:
+## Phase Summary
+
+| # | Phase | Dependencies | Optional? |
+|---|-------|-------------|-----------|
+| 1 | Environment Detection | — | No |
+| 2 | System Dependencies (bun, pipx, uv, codex) | — | No |
+| 3 | Install gstack | bun (2) | No |
+| 4 | Install ECC | node (2) | No |
+| 5 | Fix YAML Frontmatter | ECC (4) | No |
+| 6 | Wire Up ECC Agents | ECC (4) | No |
+| 7 | Wire Up ECC Commands | ECC (4) | Yes |
+| 8 | Install ECC Rules | ECC (4) | Yes |
+| 9 | Install ECC Contexts | ECC (4) | Yes |
+| 10 | Goatedskills Sync | git | No |
+| 11 | Hooks + Patches | ECC (4) | Hooks optional, patches mandatory if hooks enabled |
+| 12 | MCP Essentials | codex CLI (2) | No |
+| 13 | Code Intelligence | pipx (2), MCP (12) | Recommended |
+| 14 | Final Verification | all above | No |
+
+---
+
+## Updating
 
 ```bash
 # gstack
 cd "$SKILLS_DIR/gstack" && git pull origin main && export PATH="$HOME/.bun/bin:$PATH" && ./setup --prefix
 
-# everything-claude-code
+# ECC
 cd "$SKILLS_DIR/everything-claude-code" && git pull origin main && npm install --no-audit --no-fund --loglevel=error
-```
 
-Or use `/gstack-upgrade` for gstack self-update.
-
-```bash
 # Goatedskills
 cd ~/Desktop/Codespace/goatedskills && git pull --ff-only
-# Then re-run Phase 16 rsync to distribute new skills
+# Then re-run Phase 10 rsync to distribute new skills
 
 # GitNexus
 npm update -g gitnexus
@@ -874,18 +506,26 @@ pipx upgrade graphifyy
 npm update -g @openai/codex
 ```
 
+Or use `/gstack-upgrade` for gstack self-update, `/pull-skills` for goatedskills sync.
+
+---
+
 ## Troubleshooting
 
-**"bun is required but not installed"** -- Bun was installed but not in PATH. Run `export PATH="$HOME/.bun/bin:$PATH"` before the setup command.
+**"bun is required but not installed"** — Run `export PATH="$HOME/.bun/bin:$PATH"` before the setup command.
 
-**"destination path already exists and is not an empty directory"** -- Partial clone from a previous attempt. Remove it: `rm -rf "$SKILLS_DIR/gstack"` and re-clone.
+**"destination path already exists"** — Partial clone. `rm -rf "$SKILLS_DIR/gstack"` and re-clone.
 
-**YAML warnings after fixing** -- Stale from previous session load. Restart Claude Code or start a new session.
+**YAML warnings after fixing** — Restart Claude Code or start a new session.
 
-**"Playwright Chromium could not be launched"** -- Run `cd "$SKILLS_DIR/gstack" && bunx playwright install chromium` manually.
+**"Playwright Chromium could not be launched"** — `cd "$SKILLS_DIR/gstack" && bunx playwright install chromium`
 
-**ECC hooks blocking tool execution** -- Disable the offending hook in `~/.claude/settings.json` by removing it from the `hooks.PreToolUse` array. All ECC hooks are designed to `exit 0` on non-critical errors, but `block-no-verify` and `commit-quality` are intentionally blocking.
+**ECC hooks blocking tool execution** — Remove the hook from `~/.claude/settings.json` `hooks.PreToolUse` array.
 
-**Phantom "hook error" label on every tool call** -- This is a confirmed Claude Code UI bug (anthropics/claude-code#17088). Hooks that exit 0 successfully still show "PostToolUse:Bash hook error" or similar labels. The fix is Phase 11 (Patch Hook Output Format) — all hooks must emit the modern `{"continue":true,"suppressOutput":true}` JSON envelope instead of raw stdin pass-through. Run the Phase 11 patch scripts to fix. If you see this after a fresh `git pull` of ECC, re-run the patch (it's idempotent).
+**Phantom "hook error" label** — Run Phase 11 patches (idempotent). See anthropics/claude-code#17088.
 
-**Agent not showing up** -- Check `ls -la ~/.claude/agents/<name>.md` to verify the symlink isn't broken. The source must exist at `$SKILLS_DIR/everything-claude-code/agents/<name>.md`.
+**Agent not showing up** — `ls -la ~/.claude/agents/<name>.md` — verify symlink isn't broken.
+
+**Python 3.10+ not found** — `brew install python@3.13` (Mac) or `sudo apt install python3.13` (Linux).
+
+**Codex CLI not working** — Set `OPENAI_API_KEY` in `~/.zshrc` or `~/.bashrc`.
