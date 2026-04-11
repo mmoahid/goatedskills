@@ -8,6 +8,25 @@ related_skills:
   - video-downloader
   - ai-video-scroll-animation
   - react-dev
+routing:
+  domain_keywords:
+    - remotion
+    - video
+    - react
+    - render
+    - composition
+    - sequence
+    - frame
+    - animation
+    - mp4
+    - clip
+    - intro
+    - outro
+  intent_patterns:
+    - "(?:create|render|make)\\s+(?:a\\s+)?(?:video|clip|animation|intro|outro)\\s+(?:with|using|in)\\s+(?:remotion|react)"
+    - "remotion|react\\s+video|programmatic\\s+video"
+  lane: codex-worker
+  task_type: coding-frontend
 ---
 
 ## When to use

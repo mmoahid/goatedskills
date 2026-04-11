@@ -2,12 +2,24 @@
 name: playwright-skill
 description: Complete browser automation with Playwright. Auto-detects dev servers, writes clean test scripts to /tmp. Test pages, fill forms, take screenshots, check responsive design, validate UX, test login flows, check links, automate any browser task. Use when user wants to test websites, automate browser interactions, validate web functionality, or perform any browser-based testing.
 license: MIT
-related_skills:
-  - gstack
-  - browser-automation
-  - webapp-testing
-  - playwright-testing
-  - gstack-browse
+routing:
+  domain_keywords:
+    - playwright
+    - browser
+    - automation
+    - e2e
+    - test
+    - headless
+    - chromium
+    - firefox
+    - webkit
+    - selector
+    - locator
+  intent_patterns:
+    - "(?:automate|test|script)\\s+(?:the\\s+)?(?:browser|page|flow|login|form)"
+    - "playwright|headless\\s+browser|browser\\s+automation"
+  lane: codex-worker
+  task_type: qa-verification
 ---
 
 **IMPORTANT - Path Resolution:**

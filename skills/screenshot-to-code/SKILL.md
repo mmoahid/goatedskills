@@ -18,6 +18,23 @@ related_skills:
   - react-dev
   - ui-skills
   - artifacts-builder
+routing:
+  domain_keywords:
+    - screenshot
+    - mockup
+    - figma
+    - image
+    - convert
+    - replicate
+    - clone
+    - pixel
+    - faithful
+    - recreation
+  intent_patterns:
+    - "(?:convert|turn|replicate|clone|recreate|match)\\s+(?:this\\s+)?(?:screenshot|mockup|design|image|figma)"
+    - "(?:build|code|implement)\\s+(?:from\\s+)?(?:this\\s+)?(?:screenshot|mockup|design|image)"
+  lane: codex-worker
+  task_type: coding-frontend
 ---
 
 # Screenshot to Code

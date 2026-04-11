@@ -134,7 +134,7 @@ If the API key is missing, AskUserQuestion: "Codex needs an OpenAI API key. Do y
 
 ```bash
 if [ -d "$SKILLS_DIR/gstack/.git" ]; then
-  cd "$SKILLS_DIR/gstack" && git pull origin main
+  cd "$SKILLS_DIR/gstack" && git stash && git pull origin main && git stash drop 2>/dev/null; true
 else
   rm -rf "$SKILLS_DIR/gstack"
   git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git "$SKILLS_DIR/gstack"
@@ -143,6 +143,8 @@ fi
 export PATH="$HOME/.bun/bin:$PATH"
 cd "$SKILLS_DIR/gstack" && ./setup --prefix
 ```
+
+IMPORTANT: The `stash/pull/drop` sequence is mandatory when updating. `./setup --prefix` generates build artifacts that dirty the working tree and block `git pull`. Always stash before pulling, then drop the stash (not pop — the stashed changes are generated files that conflict with upstream).
 
 Use `--prefix` to namespace all gstack skills as `gstack-*` (avoids collisions with existing skills).
 
@@ -154,7 +156,7 @@ Use `--prefix` to namespace all gstack skills as `gstack-*` (avoids collisions w
 
 ```bash
 if [ -d "$SKILLS_DIR/everything-claude-code/.git" ]; then
-  cd "$SKILLS_DIR/everything-claude-code" && git pull origin main
+  cd "$SKILLS_DIR/everything-claude-code" && git stash && git pull origin main && git stash drop 2>/dev/null; true
 else
   rm -rf "$SKILLS_DIR/everything-claude-code"
   git clone --depth 1 https://github.com/affaan-m/everything-claude-code.git "$SKILLS_DIR/everything-claude-code"
@@ -162,6 +164,8 @@ fi
 
 cd "$SKILLS_DIR/everything-claude-code" && npm install --no-audit --no-fund --loglevel=error
 ```
+
+IMPORTANT: Same as gstack — `npm install` modifies `yarn.lock` and other files that dirty the tree. Always `stash/pull/drop` before pulling upstream.
 
 ---
 
@@ -490,10 +494,12 @@ echo "============================================================"
 
 ```bash
 # gstack
-cd "$SKILLS_DIR/gstack" && git pull origin main && export PATH="$HOME/.bun/bin:$PATH" && ./setup --prefix
+cd "$SKILLS_DIR/gstack" && git stash && git pull origin main && git stash drop 2>/dev/null; true
+export PATH="$HOME/.bun/bin:$PATH" && cd "$SKILLS_DIR/gstack" && ./setup --prefix
 
 # ECC
-cd "$SKILLS_DIR/everything-claude-code" && git pull origin main && npm install --no-audit --no-fund --loglevel=error
+cd "$SKILLS_DIR/everything-claude-code" && git stash && git pull origin main && git stash drop 2>/dev/null; true
+cd "$SKILLS_DIR/everything-claude-code" && npm install --no-audit --no-fund --loglevel=error
 
 # Goatedskills
 cd ~/Desktop/Codespace/goatedskills && git pull --ff-only

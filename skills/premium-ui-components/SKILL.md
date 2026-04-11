@@ -14,6 +14,26 @@ related_skills:
   - react-dev
   - artifacts-builder
   - design-system-starter
+routing:
+  domain_keywords:
+    - animation
+    - transition
+    - motion
+    - glassmorphism
+    - gradient
+    - particle
+    - parallax
+    - scroll
+    - hover
+    - micro-interaction
+    - effect
+    - shimmer
+    - glow
+  intent_patterns:
+    - "(?:add|create|build)\\s+(?:a\\s+)?(?:premium|animated|fancy|polished|glassmorphic)\\s+(?:component|ui|effect|animation)"
+    - "(?:animation|transition|motion|particle|parallax|scroll)\\s+(?:effect|component)"
+  lane: codex-worker
+  task_type: coding-frontend
 ---
 
 # Premium UI Component Libraries

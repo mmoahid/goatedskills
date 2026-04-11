@@ -3,6 +3,27 @@ name: react-dev
 version: 1.0.0
 description: This skill should be used when building React components with TypeScript, typing hooks, handling events, or when React TypeScript, React 19, Server Components are mentioned. Covers type-safe patterns for React 18-19 including generic components, proper event typing, and routing integration (TanStack Router, React Router).
 related_skills: [react-useeffect, javascript-typescript, frontend-coding-agent, mui, frontend-design]
+routing:
+  domain_keywords:
+    - react
+    - component
+    - hook
+    - state
+    - props
+    - jsx
+    - tsx
+    - next
+    - nextjs
+    - redux
+    - zustand
+    - context
+    - useeffect
+    - usestate
+  intent_patterns:
+    - "(?:create|build|write)\\s+(?:a\\s+)?(?:react|next\\.?js)\\s+(?:component|hook|page|app)"
+    - "(?:fix|debug|refactor)\\s+(?:the\\s+)?(?:react|component|hook|state|props)"
+  lane: codex-worker
+  task_type: coding-frontend
 ---
 
 # React TypeScript

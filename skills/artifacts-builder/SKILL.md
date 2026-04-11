@@ -8,9 +8,24 @@ related_skills:
   - ui-skills
   - canvas-design
   - theme-factory
-  - frontend-coding-agent
-  - javascript-typescript
-
+routing:
+  domain_keywords:
+    - artifact
+    - claude
+    - html
+    - interactive
+    - widget
+    - tool
+    - calculator
+    - visualization
+    - dashboard
+    - chart
+    - app
+  intent_patterns:
+    - "(?:create|build|make)\\s+(?:a\\s+|an\\s+)?(?:artifact|interactive|widget|calculator|visualization|dashboard)"
+    - "(?:claude\\.?ai|artifact)\\s+(?:html|app|tool|widget)"
+  lane: codex-worker
+  task_type: coding-frontend
 ---
 
 # Artifacts Builder

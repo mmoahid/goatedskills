@@ -13,6 +13,41 @@ metadata:
   author: podhi
   version: 1.0.0
   tags: [frontend, ui, design, react, landing-page, animation, cro, design-system]
+routing:
+  domain_keywords:
+    - site
+    - page
+    - web
+    - html
+    - css
+    - react
+    - component
+    - animation
+    - three.js
+    - 3d
+    - canvas
+    - render
+    - interactive
+    - responsive
+    - mobile
+    - deploy
+    - vercel
+    - nextjs
+    - tailwind
+    - frontend
+    - ui
+    - browser
+    - hero
+    - landing
+    - layout
+    - design
+  intent_patterns:
+    - "(?:create|build|make|design|ship|develop)\\s+(?:a\\s+)?(?:site|page|app|web|frontend|landing)"
+    - "(?:render|animate|3d|three\\.?js|webgl|canvas|interactive)"
+    - "(?:fix|debug|update|improve)\\s+(?:the\\s+)?(?:css|layout|responsive|mobile|ui|frontend)"
+    - "(?:landing\\s+page|hero|homepage|frontend|web\\s*app)"
+  lane: codex-worker
+  task_type: coding-frontend
 ---
 
 # Frontend Agent

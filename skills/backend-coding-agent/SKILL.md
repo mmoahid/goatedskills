@@ -13,6 +13,32 @@ related_skills: [database-design, database-schema-designer, backend-development,
 metadata:
   author: podhi
   version: 1.0.0
+routing:
+  domain_keywords:
+    - api
+    - endpoint
+    - server
+    - database
+    - postgres
+    - supabase
+    - auth
+    - migration
+    - schema
+    - backend
+    - rest
+    - graphql
+    - webhook
+    - cron
+    - queue
+    - redis
+    - worker
+    - microservice
+  intent_patterns:
+    - "(?:create|build|set up|implement)\\s+(?:a\\s+)?(?:api|endpoint|server|backend|webhook|auth)"
+    - "(?:database|migration|schema|postgres|supabase|redis)"
+    - "(?:fix|debug)\\s+(?:the\\s+)?(?:api|endpoint|server|backend|auth)"
+  lane: codex-worker
+  task_type: coding-backend
 ---
 
 # Backend Agent

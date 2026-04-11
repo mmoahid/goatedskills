@@ -9,6 +9,25 @@ metadata:
   author: community
   version: 1.1.0
 related_skills: [playwright-testing, browse-qa, live-env-playwright, webapp-testing, course-certification-pipeline]
+routing:
+  domain_keywords:
+    - browser
+    - automate
+    - scrape
+    - crawl
+    - navigate
+    - click
+    - fill
+    - submit
+    - login
+    - form
+    - page
+    - element
+  intent_patterns:
+    - "(?:automate|scrape|crawl|navigate)\\s+(?:the\\s+)?(?:browser|page|site|web)"
+    - "(?:log\\s*in|fill|submit|click|interact)\\s+(?:on\\s+|with\\s+)?(?:the\\s+)?"
+  lane: codex-worker
+  task_type: browser-automation
 ---
 
 # 🌐 Browser Automation Skill

@@ -15,7 +15,7 @@ Use this skill when the task is: "look at my prompt and tell me which Codex skil
 
 ## What This Skill Does
 
-1. Scans the installed local skill library in `~/.codex/skills`
+1. Scans the installed local skill library on the current machine
 2. Extracts each skill's name and description from `SKILL.md`
 3. Scores the user's prompt against those skills
 4. Returns all matches above the relevance threshold, ordered strongest first
@@ -25,13 +25,13 @@ Use this skill when the task is: "look at my prompt and tell me which Codex skil
 Run the bundled matcher with the full user prompt:
 
 ```bash
-python3 /Users/mm-macbookpro/.codex/skills/prompt-oracle/scripts/match_skills.py --prompt "<user prompt>"
+python3 ~/.openclaw/skills/prompt-oracle/scripts/match_skills.py --prompt "<user prompt>"
 ```
 
 If the user gave a long prompt, pass it by file:
 
 ```bash
-python3 /Users/mm-macbookpro/.codex/skills/prompt-oracle/scripts/match_skills.py --prompt-file /tmp/request.txt
+python3 ~/.openclaw/skills/prompt-oracle/scripts/match_skills.py --prompt-file /tmp/request.txt
 ```
 
 ## Output Rules
@@ -63,4 +63,5 @@ Ready-to-paste skill hints:
 ## Notes
 
 - This skill recommends local skills only. It does not install anything.
+- The matcher resolves the live skills directory dynamically. Override with `PROMPT_ORACLE_SKILLS_DIR=/path/to/skills` if needed.
 - If the user wants missing capabilities, follow up with `skill-oracle` or `skill-creator`.

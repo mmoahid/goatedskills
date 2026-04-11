@@ -4,6 +4,24 @@ description: Create beautiful visual art in .png and .pdf documents using design
 source: anthropics/skills
 license: Apache-2.0
 related_skills: [frontend-design, frontend-coding-agent, design-system-starter, tool-design, impeccable-adapt, impeccable-animate, impeccable-audit, impeccable-bolder, impeccable-clarify, impeccable-colorize, impeccable-critique, impeccable-delight, impeccable-extract, impeccable-harden, impeccable-normalize, impeccable-onboard, impeccable-optimize, impeccable-polish, impeccable-quieter, impeccable-rams, impeccable-simplify, impeccable-teach-impeccable]
+routing:
+  domain_keywords:
+    - canvas
+    - pdf
+    - visual
+    - art
+    - design
+    - illustration
+    - poster
+    - infographic
+    - certificate
+    - badge
+    - card
+  intent_patterns:
+    - "(?:create|design|generate)\\s+(?:a\\s+)?(?:canvas|pdf|poster|infographic|certificate|badge|card|visual)"
+    - "(?:png|pdf|image)\\s+(?:output|export|render|generate)"
+  lane: codex-worker
+  task_type: visual-design
 ---
 
 # Canvas Design

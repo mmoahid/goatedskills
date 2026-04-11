@@ -8,6 +8,27 @@ related_skills:
   - frontend-design
   - artifacts-builder
   - excalidraw
+routing:
+  domain_keywords:
+    - algorithmic
+    - generative
+    - art
+    - p5
+    - p5js
+    - creative
+    - coding
+    - pattern
+    - fractal
+    - noise
+    - perlin
+    - random
+    - seed
+    - interactive
+  intent_patterns:
+    - "(?:create|generate|make)\\s+(?:algorithmic|generative|creative|procedural)\\s+(?:art|pattern|visual)"
+    - "p5\\.?js|generative\\s+art|creative\\s+coding"
+  lane: codex-worker
+  task_type: coding-frontend
 ---
 
 # Algorithmic Art

@@ -11,6 +11,29 @@ metadata:
   author: podhi
   version: 2.0.0
 related_skills: [terminus-maximus, execute, plan, codex, browse-qa, code-review]
+routing:
+  domain_keywords:
+    - build
+    - compile
+    - deploy
+    - ship
+    - launch
+    - release
+    - pipeline
+    - ci
+    - cd
+    - test
+    - lint
+    - bundle
+    - webpack
+    - vite
+    - esbuild
+    - turbopack
+  intent_patterns:
+    - "(?:build|compile|bundle|deploy|ship|launch|release)\\s+(?:the\\s+|this\\s+)?"
+    - "(?:fix|debug)\\s+(?:the\\s+)?(?:build|compilation|bundle|deploy)"
+  lane: codex-worker
+  task_type: coding-general
 ---
 
 # Build

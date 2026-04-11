@@ -4,6 +4,26 @@ description: JavaScript and TypeScript development with ES6+, Node.js, React, an
 source: wshobson/agents
 license: MIT
 related_skills: [react-dev, python-development, frontend-coding-agent, code-review, dependency-updater]
+routing:
+  domain_keywords:
+    - javascript
+    - typescript
+    - js
+    - ts
+    - node
+    - npm
+    - es6
+    - async
+    - promise
+    - module
+    - package
+    - type
+    - interface
+  intent_patterns:
+    - "(?:write|implement|fix)\\s+(?:the\\s+)?(?:javascript|typescript|js|ts|node)"
+    - "(?:type|interface|generic|async|promise)\\s+(?:error|issue|problem)"
+  lane: codex-worker
+  task_type: coding-general
 ---
 
 # JavaScript/TypeScript Development

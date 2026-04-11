@@ -3,13 +3,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-
-SKILLS_DIR = Path("/Users/mm-macbookpro/.codex/skills")
 STOP_WORDS = {
     "a", "all", "an", "and", "are", "as", "at", "be", "by", "for", "from",
     "get", "go", "how", "i", "in", "into", "is", "it", "look", "me", "my",
@@ -20,6 +19,9 @@ LOW_SIGNAL_TOKENS = {
     "available", "codex", "library", "might", "populate", "prompt", "relevant",
     "skill", "skills",
 }
+GENERIC_SINGLE_TOKEN_SKILL_NAMES = {
+    "build", "learn", "plan", "qa", "review", "ship",
+}
 THRESHOLD = 0.14
 
 
@@ -28,6 +30,22 @@ class Skill:
     name: str
     description: str
     path: Path
+
+
+def resolve_skills_dir() -> Path:
+    override = os.environ.get("PROMPT_ORACLE_SKILLS_DIR", "").strip()
+    candidates = []
+    if override:
+        candidates.append(Path(override).expanduser())
+    candidates.extend([
+        Path(__file__).resolve().parents[2],
+        Path.home() / ".openclaw" / "skills",
+        Path.home() / ".codex" / "skills",
+    ])
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return candidates[0]
 
 
 def parse_args() -> argparse.Namespace:
@@ -56,6 +74,14 @@ def read_prompt(args: argparse.Namespace) -> str:
 def tokenize(text: str) -> list[str]:
     words = re.findall(r"[a-z0-9][a-z0-9+.#/-]*", text.lower())
     return [normalize_token(word) for word in words if normalize_token(word)]
+
+
+def make_bigrams(tokens: list[str]) -> set[str]:
+    return {
+        f"{left} {right}"
+        for left, right in zip(tokens, tokens[1:])
+        if left and right
+    }
 
 
 def normalize_token(token: str) -> str:
@@ -106,7 +132,8 @@ def extract_frontmatter(text: str) -> tuple[str, str]:
 
 
 def iter_skills() -> Iterable[Skill]:
-    for path in sorted(SKILLS_DIR.glob("*/SKILL.md")):
+    skills_dir = resolve_skills_dir()
+    for path in sorted(skills_dir.glob("*/SKILL.md")):
         parent = path.parent.name
         if parent.startswith(".") or "quarantine" in parent:
             continue
@@ -120,9 +147,30 @@ def iter_skills() -> Iterable[Skill]:
         yield Skill(name=name, description=description, path=path)
 
 
+def has_explicit_skill_mention(prompt_text: str, skill_name: str) -> bool:
+    skill_name = skill_name.lower().strip()
+    if not skill_name:
+        return False
+    patterns = [
+        rf"(^|\s)/{re.escape(skill_name)}($|\s)",
+        rf"(^|\s)use\s+{re.escape(skill_name)}($|\s)",
+        rf"(^|\s){re.escape(skill_name)}\s+skill($|\s)",
+        rf"(^|\s)skill\s+{re.escape(skill_name)}($|\s)",
+        rf"`{re.escape(skill_name)}`",
+    ]
+    if any(re.search(pattern, prompt_text) for pattern in patterns):
+        return True
+    return any(ch in skill_name for ch in "-_/ ") and skill_name in prompt_text
+
+
 def score_skill(prompt: str, skill: Skill) -> tuple[float, list[str]]:
-    prompt_tokens = set(tokenize(prompt))
-    name_tokens = set(tokenize(skill.name.replace("-", " ")))
+    prompt_text = prompt.lower()
+    prompt_token_list = tokenize(prompt)
+    prompt_tokens = set(prompt_token_list)
+    prompt_bigrams = make_bigrams(prompt_token_list)
+    name_token_list = tokenize(skill.name.replace("-", " "))
+    name_tokens = set(name_token_list)
+    name_bigrams = make_bigrams(name_token_list)
     desc_tokens = set(tokenize(skill.description))
 
     overlap_name = {token for token in (prompt_tokens & name_tokens) if token not in LOW_SIGNAL_TOKENS}
@@ -131,7 +179,7 @@ def score_skill(prompt: str, skill: Skill) -> tuple[float, list[str]]:
     score = 0.0
     reasons: list[str] = []
 
-    if skill.name.lower() in prompt.lower():
+    if has_explicit_skill_mention(prompt_text, skill.name):
         score += 1.2
         reasons.append("explicitly named")
 
@@ -139,11 +187,17 @@ def score_skill(prompt: str, skill: Skill) -> tuple[float, list[str]]:
         score += 0.45 + (0.18 * len(overlap_name))
         reasons.append("name overlap: " + ", ".join(sorted(overlap_name)[:4]))
 
+    if len(name_tokens) >= 2 and name_tokens.issubset(prompt_tokens):
+        score += 0.72
+        reasons.append("full name intent")
+    elif prompt_bigrams & name_bigrams:
+        score += 0.34
+        reasons.append("name phrase intent")
+
     if overlap_desc:
         score += min(0.7, 0.12 * len(overlap_desc))
         reasons.append("description overlap: " + ", ".join(sorted(overlap_desc)[:5]))
 
-    prompt_text = prompt.lower()
     desc_text = skill.description.lower()
     if any(
         phrase in desc_text and phrase in prompt_text
@@ -174,6 +228,14 @@ def score_skill(prompt: str, skill: Skill) -> tuple[float, list[str]]:
     ):
         score += 0.14
         reasons.append("discovery intent")
+
+    if (
+        skill.name.lower() in GENERIC_SINGLE_TOKEN_SKILL_NAMES
+        and len(name_tokens) == 1
+        and not has_explicit_skill_mention(prompt_text, skill.name)
+    ):
+        score -= 0.18
+        reasons.append("generic single-token name")
 
     asks_for_skill = "skill" in prompt_text or "skills" in prompt_text
     asks_for_creation = any(term in prompt_text for term in ("build", "create", "make"))

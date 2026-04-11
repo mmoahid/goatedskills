@@ -10,6 +10,25 @@ metadata:
   author: podhi
   version: 1.0.0
 related_skills: [playwright-testing, live-env-playwright, webapp-testing, browser-automation, qa-regression]
+routing:
+  domain_keywords:
+    - qa
+    - test
+    - verify
+    - screenshot
+    - browser
+    - check
+    - responsive
+    - desktop
+    - mobile
+    - visual
+    - inspect
+    - validation
+  intent_patterns:
+    - "(?:check|verify|test|qa|inspect|screenshot)\\s+(?:the\\s+)?(?:site|page|app|ui|deploy)"
+    - "(?:does it|is it)\\s+(?:look|work|render)\\s+(?:right|correctly|good)"
+  lane: codex-worker
+  task_type: qa-verification
 ---
 
 # browse-qa

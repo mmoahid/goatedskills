@@ -72,6 +72,15 @@ Before auditing, understand:
 
 ## Audit Framework
 
+### Non-Negotiables
+
+- Do not claim a check was performed unless you actually ran the tool and have evidence.
+- Do not infer sitewide conditions from a single page without labeling it as a sample.
+- If access is missing, say so directly and switch to the highest-confidence partial audit instead of bluffing.
+- Separate **observed facts** from **likely causes**. Recommendations can infer, findings cannot.
+- When a tool result is ambiguous or JS-dependent, state the limitation and use the browser path.
+
+
 ### ⚠️ Important: Schema Markup Detection Limitation
 
 **`web_fetch` and `curl` cannot reliably detect structured data / schema markup.**
@@ -91,6 +100,22 @@ Many CMS plugins (AIOSEO, Yoast, RankMath) inject JSON-LD via client-side JavaSc
 3. **On-Page Optimization** (is content optimized?)
 4. **Content Quality** (does it deserve to rank?)
 5. **Authority & Links** (does it have credibility?)
+
+### Recommended Audit Sequence
+
+Use this order unless the user asks for a narrower scope:
+1. Homepage or target URL snapshot
+2. `robots.txt`
+3. `sitemap.xml`
+4. Canonical/redirect check
+5. Rendered schema check
+6. PageSpeed/Core Web Vitals check
+7. Heading/title/meta/content review
+8. Internal linking and intent check
+9. E-E-A-T and trust signals
+10. Competitor gap review
+
+This order prevents a common waste pattern: spending time on copy tweaks before discovering crawl/index blockers.
 
 ---
 

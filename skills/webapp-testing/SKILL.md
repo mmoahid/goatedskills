@@ -4,6 +4,24 @@ description: Toolkit for interacting with and testing local web applications usi
 source: anthropics/skills
 license: Apache-2.0
 related_skills: [playwright-testing, live-env-playwright, browse-qa, qa-regression, qa-test-planner]
+routing:
+  domain_keywords:
+    - test
+    - e2e
+    - integration
+    - unit
+    - playwright
+    - cypress
+    - jest
+    - vitest
+    - assertion
+    - coverage
+    - spec
+  intent_patterns:
+    - "(?:write|add|create|run)\\s+(?:e2e\\s+|integration\\s+|unit\\s+)?tests?"
+    - "(?:test|verify|validate)\\s+(?:the\\s+)?(?:app|feature|page|flow|form)"
+  lane: codex-worker
+  task_type: qa-verification
 ---
 
 # Web App Testing with Playwright

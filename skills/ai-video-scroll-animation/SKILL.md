@@ -8,11 +8,24 @@ related_skills:
   - frontend-design
   - premium-ui-components
   - artifacts-builder
-  - nano-banana-pro
-  - mo-nano-banana-pro
-  - frontend-coding-agent
-  - tiktok-app-marketing
-
+routing:
+  domain_keywords:
+    - video
+    - scroll
+    - animation
+    - hero
+    - ai
+    - generated
+    - clip
+    - background
+    - section
+    - cinematic
+    - parallax
+  intent_patterns:
+    - "(?:scroll|video|ai)\\s+(?:animation|clip|background|hero|section)"
+    - "(?:create|add|build)\\s+(?:a\\s+)?(?:scroll|video|ai)\\s+(?:triggered\\s+)?(?:animation|section)"
+  lane: codex-worker
+  task_type: coding-frontend
 ---
 
 # AI Video Scroll Animation
