@@ -84,11 +84,22 @@ rsync -av --exclude='.DS_Store' --exclude='.system' --exclude='.venv' \
 ```
 This brings in any skills that exist locally but not in the repo.
 
-### Step 4 — Commit and push if there are changes
+### Step 4 — Update the skill graph (incremental, no rebuild)
+
+Add any new skills to the knowledge graph:
+
+```bash
+cd "$REPO" && python3 scripts/add-skill-to-graph.py --all
+```
+
+This appends new skill nodes + edges to `graphify-out/graph.json`.
+Skills already in the graph are skipped. No rebuild needed.
+
+### Step 5 — Commit and push if there are changes
 ```bash
 cd "$REPO"
-if [ -n "$(git status --porcelain -- skills)" ]; then
-  git add skills/
+if [ -n "$(git status --porcelain -- skills graphify-out)" ]; then
+  git add skills/ graphify-out/
   git commit -m "chore(skills): sync [$(date +%Y-%m-%d)]"
   git push origin main
 else
@@ -96,7 +107,7 @@ else
 fi
 ```
 
-### Step 5 — Distribute to other consumers (additive, no --delete)
+### Step 6 — Distribute to other consumers (additive, no --delete)
 ```bash
 for CONSUMER in "${CONSUMERS[@]}"; do
   if [ -d "$CONSUMER" ]; then
@@ -106,7 +117,7 @@ for CONSUMER in "${CONSUMERS[@]}"; do
 done
 ```
 
-### Step 6 — Confirm
+### Step 7 — Confirm
 ```bash
 echo "claude: $(ls "$SKILLS" | wc -l) skills"
 for CONSUMER in "${CONSUMERS[@]}"; do
