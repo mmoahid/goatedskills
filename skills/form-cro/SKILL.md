@@ -9,6 +9,9 @@ related_skills:
   - onboarding-cro
   - ab-test-setup
   - landing-page-architecture
+  - popup-cro
+  - copywriting
+
 ---
 
 # Form CRO

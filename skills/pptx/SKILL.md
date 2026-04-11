@@ -8,6 +8,11 @@ related_skills:
   - docx
   - theme-factory
   - mermaid-diagrams
+  - xlsx
+  - slides
+  - plugin-forge
+  - pdf
+
 ---
 
 # PowerPoint Processing

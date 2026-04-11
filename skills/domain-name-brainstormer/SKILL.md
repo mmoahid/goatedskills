@@ -5,6 +5,8 @@ related_skills:
   - brand-guidelines
   - launch-strategy
   - hormozi-branding
+  - impeccable-teach-impeccable
+
 ---
 
 # Domain Name Brainstormer

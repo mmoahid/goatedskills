@@ -8,6 +8,9 @@ related_skills:
   - mo-book-email-deliverability-setup
   - mo-book-email-corrections-apology
   - mo-book-email-diagnostic-audit
+  - mo-email-subject-line-optimizer
+  - mo-email-diagnostic-audit
+  - mo-email-deliverability-setup
 
 ---
 

@@ -8,6 +8,10 @@ related_skills:
   - mo-book-email-behavioral-segmentation
   - churn-prevention
   - mo-book-email-deliverability-setup
+  - mo-email-behavioral-segmentation
+  - mo-book-email-qa-checklist
+  - mo-email-deliverability-setup
+  - mo-book-email-rendering-design
 
 ---
 

@@ -13,6 +13,8 @@ related_skills:
   - mo-book-crisis-scenario-stress-testing
   - mo-book-digital-acceleration-readiness
   - mo-book-systemic-risk-interconnection-mapper
+  - mo-book-surveillance-privacy-tradeoff
+  - mo-book-supply-chain-resilience-evaluator
 
 ---
 

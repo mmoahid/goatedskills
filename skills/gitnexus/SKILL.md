@@ -9,6 +9,9 @@ description: >
 metadata:
   author: AR180
   version: 2.0.0
+related_skills:
+  - gitnexus-guide
+  - gitnexus-cli
 ---
 
 # GitNexus — Codebase Knowledge Graph

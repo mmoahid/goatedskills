@@ -9,6 +9,9 @@ related_skills:
   - page-cro
   - ab-test-setup
   - paywall-upgrade-cro
+  - popup-cro
+  - email-sequence
+
 ---
 
 # Signup Flow CRO

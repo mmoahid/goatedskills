@@ -8,6 +8,8 @@ related_skills:
   - design-system-starter
   - marp-slide
   - pptx
+  - pdf
+
 ---
 
 

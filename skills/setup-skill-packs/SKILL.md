@@ -1,6 +1,9 @@
 ---
 name: setup-skill-packs
 description: "One-shot bootstrap for a full AI coding environment: gstack, ECC, goatedskills (233+ custom skills), GitNexus + Graphify code intelligence, MCP servers, Codex CLI, and Python toolchain."
+related_skills:
+  - agent-eval
+  - search-first
 ---
 
 # Setup Skill Packs

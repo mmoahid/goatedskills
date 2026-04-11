@@ -9,6 +9,10 @@ related_skills:
   - copywriting
   - hormozi-hooks
   - landing-page-architecture
+  - signup-flow-cro
+  - paywall-upgrade-cro
+  - email-sequence
+
 ---
 
 # Popup CRO

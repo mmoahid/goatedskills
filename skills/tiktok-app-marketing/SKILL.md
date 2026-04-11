@@ -7,6 +7,8 @@ related_skills:
   - hormozi-goated-ads
   - paid-ads
   - ad-creative
+  - ai-video-scroll-animation
+
 ---
 
 # TikTok App Marketing

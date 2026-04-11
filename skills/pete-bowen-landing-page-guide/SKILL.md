@@ -11,6 +11,8 @@ related_skills:
   - form-cro
   - copywriting
   - frontend-design
+  - ad-creative
+
 ---
 
 # Pete Bowen's Landing Page Guide

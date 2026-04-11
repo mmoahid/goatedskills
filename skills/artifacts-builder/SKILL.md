@@ -8,6 +8,9 @@ related_skills:
   - ui-skills
   - canvas-design
   - theme-factory
+  - frontend-coding-agent
+  - javascript-typescript
+
 ---
 
 # Artifacts Builder

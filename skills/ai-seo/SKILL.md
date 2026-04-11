@@ -9,6 +9,7 @@ related_skills:
   - schema-markup
   - content-strategy
   - analytics-tracking
+
 ---
 
 # AI SEO

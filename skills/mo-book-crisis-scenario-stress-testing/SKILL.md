@@ -13,6 +13,7 @@ related_skills:
   - mo-book-supply-chain-resilience-evaluator
   - mo-book-systemic-risk-interconnection-mapper
   - mo-book-stakeholder-decision-scorecard
+  - mo-book-digital-acceleration-readiness
 
 ---
 

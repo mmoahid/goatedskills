@@ -5,6 +5,8 @@ related_skills:
   - browser-automation
   - skill-creator
   - memory-systems
+  - course-certification-pipeline
+
 ---
 
 # Anthropic Academy Course Completion

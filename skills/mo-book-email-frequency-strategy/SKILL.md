@@ -8,6 +8,11 @@ related_skills:
   - mo-book-email-lifecycle-analytics
   - mo-book-ecom-lifecycle-flows
   - churn-prevention
+  - mo-book-email-preference-center
+  - mo-email-deliverability-setup
+  - mo-email-diagnostic-audit
+  - mo-email-behavioral-segmentation
+  - mo-email-lifecycle-analytics
 
 ---
 

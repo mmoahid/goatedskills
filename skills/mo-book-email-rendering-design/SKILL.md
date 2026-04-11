@@ -8,6 +8,10 @@ related_skills:
   - mo-book-email-deliverability-setup
   - frontend-design
   - email-sequence
+  - mo-book-email-corrections-apology
+  - programmatic-seo
+  - mo-email-deliverability-setup
+  - mo-book-email-preference-center
 
 ---
 

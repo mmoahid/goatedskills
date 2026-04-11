@@ -8,6 +8,9 @@ related_skills:
   - ai-seo
   - programmatic-seo
   - analytics-tracking
+  - database-design
+  - gstack-design-review
+
 ---
 
 # Schema Markup

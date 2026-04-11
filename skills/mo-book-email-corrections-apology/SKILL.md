@@ -8,6 +8,10 @@ related_skills:
   - mo-book-email-subject-line-optimizer
   - professional-communication
   - email-sequence
+  - mo-book-email-rendering-design
+  - mo-email-subject-line-optimizer
+  - mo-ecom-lifecycle-flows
+  - mo-email-deliverability-setup
 
 ---
 

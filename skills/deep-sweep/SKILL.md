@@ -10,6 +10,12 @@ description: >
 metadata:
   author: AR180
   version: 1.0.0
+related_skills:
+  - deep-build
+  - terminus-maximus
+  - voice-model-strategy
+  - comparative-analysis-orchestrator
+  - build
 ---
 
 # Deep Sweep

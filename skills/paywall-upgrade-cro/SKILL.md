@@ -9,6 +9,9 @@ related_skills:
   - onboarding-cro
   - page-cro
   - hormozi-offers
+  - copywriting
+  - popup-cro
+
 ---
 
 # Paywall and Upgrade Screen CRO

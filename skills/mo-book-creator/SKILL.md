@@ -8,6 +8,7 @@ related_skills:
   - mo-book-ecom-lifecycle-flows
   - hormozi-book-brain
   - skill-creator
+  - knowledge-base
 
 ---
 

@@ -7,6 +7,8 @@ related_skills:
   - c4-architecture
   - artifacts-builder
   - algorithmic-art
+  - multi-agent-patterns
+
 ---
 
 # Excalidraw Subagent Delegation

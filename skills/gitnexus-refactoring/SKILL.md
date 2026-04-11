@@ -1,6 +1,11 @@
 ---
 name: gitnexus-refactoring
 description: "Use when the user wants to rename, extract, split, move, or restructure code safely. Examples: \"Rename this function\", \"Extract this into a module\", \"Refactor this class\", \"Move this to a separate file\""
+related_skills:
+  - code-refactoring
+  - gitnexus-exploring
+  - gitnexus-impact-analysis
+  - naming-analyzer
 ---
 
 # Refactoring with GitNexus

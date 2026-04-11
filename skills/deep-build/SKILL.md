@@ -9,6 +9,12 @@ description: >
 metadata:
   author: AR180
   version: 1.0.0
+related_skills:
+  - deep-sweep
+  - build
+  - voice-model-strategy
+  - comparative-analysis-orchestrator
+  - gstack-autoplan
 ---
 
 # Deep Build

@@ -10,6 +10,8 @@ related_skills:
   - popup-cro
   - ab-test-setup
   - copywriting
+  - onboarding-cro
+
 ---
 
 # Page Conversion Rate Optimization (CRO)

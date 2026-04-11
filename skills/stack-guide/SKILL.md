@@ -1,6 +1,11 @@
 ---
 name: stack-guide
 description: "Interactive guide to the OpenClaw + gstack + everything-claude-code skill stack. Teaches users how to use each layer, run common workflows, and combine skills effectively."
+related_skills:
+  - configure-ecc
+  - verification-loop
+  - dmux-workflows
+  - codebase-onboarding
 ---
 
 # Stack Guide

@@ -1,6 +1,10 @@
 ---
 name: "spreadsheet"
 description: "Use when tasks involve creating, editing, analyzing, or formatting spreadsheets (`.xlsx`, `.csv`, `.tsv`) with formula-aware workflows, cached recalculation, and visual review."
+related_skills:
+  - xlsx
+  - impeccable-rams
+  - pptx
 ---
 
 # Spreadsheet Skill

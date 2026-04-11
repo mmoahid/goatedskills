@@ -8,6 +8,11 @@ related_skills:
   - frontend-design
   - premium-ui-components
   - artifacts-builder
+  - nano-banana-pro
+  - mo-nano-banana-pro
+  - frontend-coding-agent
+  - tiktok-app-marketing
+
 ---
 
 # AI Video Scroll Animation

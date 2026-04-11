@@ -1,6 +1,12 @@
 ---
 name: gitnexus-impact-analysis
 description: "Use when the user wants to know what will break if they change something, or needs safety analysis before editing code. Examples: \"Is it safe to change X?\", \"What depends on this?\", \"What will break?\""
+related_skills:
+  - gitnexus-debugging
+  - gitnexus-pr-review
+  - gitnexus-exploring
+  - gitnexus-refactoring
+  - gitnexus-cli
 ---
 
 # Impact Analysis with GitNexus

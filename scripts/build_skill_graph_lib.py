@@ -50,17 +50,40 @@ def parse_frontmatter(path: Path) -> dict:
                 break
         result["description"] = re.sub(r"\s+", " ", " ".join(lines)).strip()
 
-    # Related skills
-    rs_match = re.search(r"^related_skills:\s*\[([^\]]*)\]", fm, re.MULTILINE)
-    if rs_match:
-        raw = rs_match.group(1)
+    # Related skills — handle both inline [a, b] and block list (- a\n- b) YAML
+    rs_inline = re.search(r"^related_skills:\s*\[([^\]]*)\]", fm, re.MULTILINE)
+    if rs_inline:
+        raw = rs_inline.group(1)
         result["related_skills"] = [
             s.strip().strip("'\"")
             for s in raw.split(",")
             if s.strip() and s.strip() not in ("''", '""')
         ]
     else:
-        result["related_skills"] = []
+        # Try block list format:
+        #   related_skills:
+        #     - skill-a
+        #     - skill-b
+        rs_block = re.search(r"^related_skills:\s*$", fm, re.MULTILINE)
+        if rs_block:
+            fm_lines = fm.splitlines()
+            items: list[str] = []
+            for i, line in enumerate(fm_lines):
+                if line.strip() == "related_skills:":
+                    for follow in fm_lines[i + 1:]:
+                        stripped = follow.strip()
+                        if stripped.startswith("- "):
+                            val = stripped[2:].strip().strip("'\"")
+                            if val:
+                                items.append(val)
+                        elif not stripped:
+                            continue
+                        else:
+                            break
+                    break
+            result["related_skills"] = items
+        else:
+            result["related_skills"] = []
 
     return result
 

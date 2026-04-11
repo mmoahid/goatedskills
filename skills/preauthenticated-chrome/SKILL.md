@@ -1,6 +1,9 @@
 ---
 name: preauthenticated-chrome
 description: Use the user's real, already signed-in Google Chrome window instead of sandboxed browser contexts when browser auth, passkeys, existing cookies, or anti-bot checks matter. Trigger when the user says to use their Chrome instance, mentions they are already logged in, needs native passkey prompts, or when Playwright/browser automation is blocked by login friction, Turnstile, MFA, or missing session state.
+related_skills:
+  - browser-automation
+  - gstack-setup-browser-cookies
 ---
 
 # Preauthenticated Chrome

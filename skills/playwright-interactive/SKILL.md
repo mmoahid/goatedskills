@@ -1,6 +1,10 @@
 ---
 name: "playwright-interactive"
 description: "Persistent browser and Electron interaction through `js_repl` for fast iterative UI debugging."
+related_skills:
+  - webapp-testing
+  - playwright
+  - gstack-setup-browser-cookies
 ---
 
 # Playwright Interactive Skill
