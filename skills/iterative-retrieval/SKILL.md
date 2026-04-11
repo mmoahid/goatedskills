@@ -2,6 +2,12 @@
 name: iterative-retrieval
 description: Pattern for progressively refining context retrieval to solve the subagent context problem
 origin: ECC
+related_skills:
+  - deep-research
+  - autoresearch
+  - context-optimization
+  - context-compression
+  - multi-agent-patterns
 ---
 
 # Iterative Retrieval Pattern

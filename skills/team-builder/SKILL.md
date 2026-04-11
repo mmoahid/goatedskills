@@ -2,6 +2,12 @@
 name: team-builder
 description: Interactive agent picker for composing and dispatching parallel teams
 origin: community
+related_skills:
+  - multi-agent-patterns
+  - claude-devfleet
+  - autonomous-loops
+  - agentic-engineering
+  - enterprise-agent-ops
 ---
 
 # Team Builder

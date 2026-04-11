@@ -1,6 +1,12 @@
 ---
 name: prompt-oracle
 description: Analyze an inbound user prompt against the installed Codex skill library and return every plausibly relevant local skill with paths, scores, and concise reasons. Use when the user wants to know which skills apply to a request or wants a prompt populated with matching skills.
+related_skills:
+  - skill-oracle
+  - find-skills
+  - find-local-skills
+  - llm-application-dev
+  - prompt-optimizer
 ---
 
 # Prompt Oracle

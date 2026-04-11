@@ -2,6 +2,12 @@
 name: product-lens
 description: Use this skill to validate the "why" before building, run product diagnostics, and convert vague ideas into specs.
 origin: ECC
+related_skills:
+  - game-changing-features
+  - competitor-alternatives
+  - pricing-strategy
+  - product-marketing-context
+  - canary-watch
 ---
 
 # Product Lens — Think Before You Build

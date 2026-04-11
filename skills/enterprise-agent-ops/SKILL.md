@@ -2,6 +2,12 @@
 name: enterprise-agent-ops
 description: Operate long-lived agent workloads with observability, security boundaries, and lifecycle management.
 origin: ECC
+related_skills:
+  - multi-agent-patterns
+  - autonomous-loops
+  - claude-devfleet
+  - agentic-engineering
+  - safety-guard
 ---
 
 # Enterprise Agent Ops

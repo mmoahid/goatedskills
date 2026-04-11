@@ -2,6 +2,11 @@
 name: bun-runtime
 description: Bun as runtime, package manager, bundler, and test runner. When to choose Bun vs Node, migration notes, and Vercel support.
 origin: ECC
+related_skills:
+  - javascript-typescript
+  - frontend-coding-agent
+  - backend-development
+  - deployment-patterns
 ---
 
 # Bun Runtime

@@ -14,6 +14,12 @@ description: >-
   session (maintain it), the request is clearly a one-word answer, or
   "token" refers to auth/session/payment tokens rather than response size.
 origin: community
+related_skills:
+  - context-budget
+  - context-optimization
+  - context-compression
+  - context-fundamentals
+  - context-degradation
 ---
 
 # Token Budget Advisor (TBA)

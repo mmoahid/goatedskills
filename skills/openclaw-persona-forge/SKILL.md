@@ -10,6 +10,12 @@ description: |-
   龙虾剧本杀角色、龙虾游戏角色、龙虾 NPC、龙虾性格、龙虾背景故事、
   lobster soul、lobster character、抽卡、随机龙虾、龙虾 SOUL、gacha。
 origin: community
+related_skills:
+  - skill-creator
+  - humanizer
+  - openclaw-guide-synthesis
+  - naming-analyzer
+  - imagegen
 ---
 
 # 龙虾灵魂锻造炉

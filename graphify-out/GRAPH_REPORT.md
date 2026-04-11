@@ -1,7 +1,7 @@
 # Skill Graph Report (2026-04-11)
 
 ## Summary
-- 421 skill nodes, 1375 relationship edges, 29 communities detected
+- 421 skill nodes, 1453 relationship edges, 13 communities detected
 - All edges are EXTRACTED from SKILL.md frontmatter related_skills fields
 
 ## God Nodes (most connected — your hub skills)
@@ -23,101 +23,49 @@
 
 ## Communities
 
-### Community 0 — "Marketing & Content" (70 skills)
+### Community 0 — "Backend & Infrastructure" (69 skills)
+Members: android-clean-architecture, api-design, backend-coding-agent, backend-development, backend-patterns, backend-to-frontend-handoff-docs, bun-runtime, changelog-generator, claude-api, clickhouse-io, code-documentation, code-sandbox, coding-standards, commit-work, compose-multiplatform-patterns, cost-aware-llm-pipeline, cpp-coding-standards, crafting-effective-readmes, database-design, database-migrations
+  (+49 more)
+
+### Community 1 — "Marketing & Content" (72 skills)
 Members: ab-test-setup, ad-creative, ai-seo, analytics-tracking, article-writing, brand-guidelines, churn-prevention, cold-email, competitive-ads-extractor, competitor-alternatives, content-engine, content-research-writer, content-strategy, copy-editing, copywriting, crosspost, domain-name-brainstormer, ecom-lifecycle-flows, email-sequence, form-cro
-  (+50 more)
+  (+52 more)
 
-### Community 1 — "Code Quality" (1 skills)
-Members: bun-runtime
-
-### Community 2 — "Code Quality" (1 skills)
-Members: click-path-audit
-
-### Community 3 — "Marketing & Content" (6 skills)
-Members: mo-book-crisis-scenario-stress-testing, mo-book-digital-acceleration-readiness, mo-book-stakeholder-decision-scorecard, mo-book-supply-chain-resilience-evaluator, mo-book-surveillance-privacy-tradeoff, mo-book-systemic-risk-interconnection-mapper
-
-### Community 4 — "Backend & Infrastructure" (36 skills)
-Members: audit-inline-complexity, audit-lexical-ontology, audit-module-stutter, audit-semantic-noise, audit-structural-duplication, backend-coding-agent, backend-development, backend-to-frontend-handoff-docs, changelog-generator, code-documentation, code-refactoring, code-review, code-sandbox, commit-work, crafting-effective-readmes, database-design, database-schema-designer, datadog-cli, dependency-updater, doc-coauthoring
-  (+16 more)
-
-### Community 5 — "Development Workflow" (8 skills)
+### Community 2 — "Marketing & Content" (8 skills)
 Members: carrier-relationship-management, customs-trade-compliance, energy-procurement, inventory-demand-planning, logistics-exception-management, production-scheduling, quality-nonconformance, returns-reverse-logistics
 
-### Community 6 — "AI & LLM" (1 skills)
-Members: data-scraper-agent
+### Community 3 — "Marketing & Content" (22 skills)
+Members: c4-architecture, docx, draw-io, excalidraw, frontend-slides, gstack-careful, gstack-cso, gstack-freeze, gstack-guard, gstack-unfreeze, invoice-organizer, marp-slide, mermaid-diagrams, nutrient-document-processing, pdf, pptx, safety-guard, security-review, slides, spreadsheet
+  (+2 more)
 
-### Community 7 — "Marketing & Content" (21 skills)
-Members: c4-architecture, docx, draw-io, excalidraw, frontend-slides, gstack-careful, gstack-freeze, gstack-guard, gstack-unfreeze, invoice-organizer, marp-slide, mermaid-diagrams, nutrient-document-processing, pdf, pptx, safety-guard, security-review, slides, spreadsheet, theme-factory
-  (+1 more)
+### Community 4 — "AI & LLM" (56 skills)
+Members: advanced-evaluation, autoresearch, build, canonical-meeting-archive, code-review, codex, command-creator, comparative-analysis-orchestrator, conditional-activation, context7-docs, data-scraper-agent, deep-build, deep-research, deep-sweep, developer-growth-analysis, evaluation, find-local-skills, find-skills, gemini, gepetto
+  (+36 more)
 
-### Community 8 — "Marketing & Content" (1 skills)
-Members: enterprise-agent-ops
+### Community 5 — "Code Quality" (48 skills)
+Members: anthropic-academy-course-completion, benchmark, browse-qa, browser-automation, browser-qa, canary-watch, click-path-audit, course-certification-pipeline, datadog-cli, develop-web-game, foundation-models-on-device, gstack, gstack-autoplan, gstack-benchmark, gstack-browse, gstack-canary, gstack-design-consultation, gstack-design-html, gstack-design-review, gstack-design-shotgun
+  (+28 more)
 
-### Community 9 — "Code Quality" (57 skills)
-Members: ai-regression-testing, android-clean-architecture, api-design, backend-patterns, claude-api, clickhouse-io, coding-standards, compose-multiplatform-patterns, cost-aware-llm-pipeline, cpp-coding-standards, cpp-testing, database-migrations, deployment-patterns, django-patterns, django-security, django-tdd, django-verification, docker-patterns, e2e-testing, flutter-dart-code-review
-  (+37 more)
-
-### Community 10 — "AI & LLM" (54 skills)
-Members: advanced-evaluation, agentic-engineering, ai-first-engineering, autoresearch, build, canonical-meeting-archive, codex, command-creator, comparative-analysis-orchestrator, conditional-activation, context7-docs, deep-build, deep-research, deep-sweep, documentation-lookup, evaluation, exa-search, find-local-skills, find-skills, gemini
-  (+34 more)
-
-### Community 11 — "Code Quality" (10 skills)
-Members: codebase-onboarding, gitnexus, gitnexus-cli, gitnexus-debugging, gitnexus-exploring, gitnexus-guide, gitnexus-impact-analysis, gitnexus-pr-review, gitnexus-refactoring, gstack-investigate
-
-### Community 12 — "Code Quality" (45 skills)
-Members: anthropic-academy-course-completion, benchmark, browse-qa, browser-automation, browser-qa, canary-watch, course-certification-pipeline, develop-web-game, developer-growth-analysis, foundation-models-on-device, gstack, gstack-autoplan, gstack-benchmark, gstack-browse, gstack-canary, gstack-design-consultation, gstack-design-html, gstack-design-review, gstack-design-shotgun, gstack-document-release
-  (+25 more)
-
-### Community 13 — "AI & LLM" (1 skills)
-Members: gstack-cso
-
-### Community 14 — "AI & LLM" (1 skills)
-Members: iterative-retrieval
-
-### Community 15 — "Marketing & Content" (13 skills)
-Members: daily-meeting-update, difficult-workplace-conversations, feedback-mastery, humanizer, internal-comms, jira, job-application, meeting-insights-analyzer, mo-writing-voice-system, professional-communication, style-forensics-extractor, writers-studio, writing-clearly-and-concisely
-
-### Community 16 — "Skill Management" (1 skills)
-Members: laravel-plugin-discovery
-
-### Community 17 — "DevOps & Deployment" (1 skills)
-Members: market-research
-
-### Community 18 — "Frontend & UI" (31 skills)
+### Community 6 — "Frontend & UI" (31 skills)
 Members: agent-harness-construction, algorithmic-art, artifacts-builder, canvas-design, design-system, design-system-starter, frontend-design, impeccable-adapt, impeccable-animate, impeccable-audit, impeccable-bolder, impeccable-clarify, impeccable-colorize, impeccable-critique, impeccable-delight, impeccable-extract, impeccable-harden, impeccable-normalize, impeccable-onboard, impeccable-optimize
   (+11 more)
 
-### Community 19 — "Documentation & Knowledge" (1 skills)
-Members: notion-knowledge-capture
+### Community 7 — "Marketing & Content" (13 skills)
+Members: daily-meeting-update, difficult-workplace-conversations, feedback-mastery, humanizer, internal-comms, jira, job-application, meeting-insights-analyzer, mo-writing-voice-system, professional-communication, style-forensics-extractor, writers-studio, writing-clearly-and-concisely
 
-### Community 20 — "AI & LLM" (1 skills)
-Members: openclaw-persona-forge
+### Community 8 — "Marketing & Content" (6 skills)
+Members: mo-book-crisis-scenario-stress-testing, mo-book-digital-acceleration-readiness, mo-book-stakeholder-decision-scorecard, mo-book-supply-chain-resilience-evaluator, mo-book-surveillance-privacy-tradeoff, mo-book-systemic-risk-interconnection-mapper
 
-### Community 21 — "Frontend & UI" (1 skills)
-Members: product-lens
+### Community 9 — "Code Quality" (14 skills)
+Members: ai-regression-testing, cpp-testing, django-tdd, e2e-testing, golang-testing, kotlin-coroutines-flows, kotlin-ktor-patterns, kotlin-testing, laravel-tdd, perl-testing, python-testing, rust-testing, springboot-tdd, tdd-workflow
 
-### Community 22 — "AI & LLM" (1 skills)
-Members: prompt-oracle
+### Community 10 — "AI & LLM" (49 skills)
+Members: agent-eval, agent-md-refactor, agent-payment-x402, agentic-engineering, ai-first-engineering, architecture-decision-records, autonomous-loops, blueprint, ck, claude-devfleet, configure-ecc, content-hash-cache-pattern, context-budget, context-compression, context-degradation, context-fundamentals, context-optimization, continuous-agent-loop, continuous-learning, continuous-learning-v2
+  (+29 more)
 
-### Community 23 — "AI & LLM" (42 skills)
-Members: agent-eval, agent-md-refactor, agent-payment-x402, architecture-decision-records, autonomous-loops, blueprint, ck, claude-devfleet, configure-ecc, content-hash-cache-pattern, context-budget, context-compression, context-degradation, context-fundamentals, context-optimization, continuous-agent-loop, continuous-learning, continuous-learning-v2, dmux-workflows, eval-harness
-  (+22 more)
+### Community 11 — "Media & Design" (13 skills)
+Members: ai-video-scroll-animation, fal-ai-media, image-enhancer, imagegen, mo-nano-banana-pro, nano-banana-pro, remotion-best-practices, screenshot, screenshot-to-code, slack-gif-creator, sora, video-downloader, video-editing
 
-### Community 24 — "Media & Design" (12 skills)
-Members: ai-video-scroll-animation, fal-ai-media, image-enhancer, imagegen, mo-nano-banana-pro, nano-banana-pro, remotion-best-practices, screenshot-to-code, slack-gif-creator, sora, video-downloader, video-editing
-
-### Community 25 — "DevOps & Deployment" (1 skills)
-Members: screenshot
-
-### Community 26 — "AI & LLM" (1 skills)
-Members: skill-stocktake
-
-### Community 27 — "AI & LLM" (1 skills)
-Members: team-builder
-
-### Community 28 — "Marketing & Content" (1 skills)
-Members: token-budget-advisor
-
-## Orphan Skills (no related_skills edges)
-16 skills have no connections: bun-runtime, click-path-audit, data-scraper-agent, enterprise-agent-ops, gstack-cso, iterative-retrieval, laravel-plugin-discovery, market-research, notion-knowledge-capture, openclaw-persona-forge, product-lens, prompt-oracle, screenshot, skill-stocktake, team-builder, token-budget-advisor
+### Community 12 — "Development Workflow" (20 skills)
+Members: audit-inline-complexity, audit-lexical-ontology, audit-module-stutter, audit-semantic-noise, audit-structural-duplication, code-refactoring, codebase-onboarding, gitnexus, gitnexus-cli, gitnexus-debugging, gitnexus-exploring, gitnexus-guide, gitnexus-impact-analysis, gitnexus-pr-review, gitnexus-refactoring, graphify, gstack-investigate, naming-analyzer, openclaw-persona-forge, reducing-entropy
 
