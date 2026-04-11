@@ -1,0 +1,155 @@
+---
+name: sync-skills
+description: >
+  Bidirectional sync of skills between local skill directories and the
+  goatedskills GitHub repo. Pulls remote changes first, then pushes local
+  changes — ensuring nothing is lost from either side. Use when the user says
+  "sync skills", "push skills", "pull skills", "update skills", "publish skills",
+  "get latest skills", or "sync goatedskills". Replaces the old push-skills and
+  pull-skills as a single unified workflow.
+metadata:
+  author: podhi
+  version: 2.0.0
+related_skills: [find-local-skills, skill-creator, find-skills]
+---
+
+# sync-skills
+
+Bidirectional sync between local skill directories and the `goatedskills` GitHub repo.
+
+## Source-of-Truth Model
+
+```
+GitHub: itsAR-VR/goatedskills    ← shared canonical repo
+        ↕  bidirectional sync
+~/.claude/skills/                ← primary local skill directory
+        ↓  distribute
+~/.codex/skills/                 ← Codex consumer
+~/.agents/skills/                ← Agents consumer
+```
+
+**Key rule: NEVER use `--delete` in rsync.** Both directions are additive-only.
+Skills that exist only in the repo survive. Skills that exist only locally survive.
+After sync, both sides have the union of all skills.
+
+## When to Use
+
+- User says "sync skills", "push skills", "pull skills", "update skills"
+- After creating a new skill with `skill-creator`
+- After editing or updating an existing skill
+- Before sharing skills across machines
+- When another machine has pushed new skills to the repo
+
+## Platform Detection
+
+The skill works on both macOS and Linux. Detect paths at the start:
+
+```bash
+# Detect goatedskills repo location
+if [ -d "$HOME/Desktop/Codespace/goatedskills" ]; then
+  REPO="$HOME/Desktop/Codespace/goatedskills"          # macOS
+elif [ -d "$HOME/.openclaw/workspace/goatedskills" ]; then
+  REPO="$HOME/.openclaw/workspace/goatedskills"         # Linux
+else
+  echo "ERROR: goatedskills repo not found"; exit 1
+fi
+
+# Primary local skills directory
+SKILLS="$HOME/.claude/skills"
+
+# Consumer directories (distribute to these after sync)
+CONSUMERS=("$HOME/.codex/skills" "$HOME/.agents/skills")
+```
+
+## Workflow
+
+### Step 1 — Pull remote into local repo
+```bash
+cd "$REPO" && git pull --ff-only origin main
+```
+If `--ff-only` fails, try `git pull --rebase origin main`.
+
+### Step 2 — Pull: repo → local (additive, no --delete)
+```bash
+rsync -av --exclude='.DS_Store' --exclude='.system' --exclude='.git' \
+  "$REPO/skills/" "$SKILLS/"
+```
+This brings in any skills that exist in the repo but not locally.
+
+### Step 3 — Push: local → repo (additive, no --delete)
+```bash
+rsync -av --exclude='.DS_Store' --exclude='.system' --exclude='.venv' \
+  --exclude='__pycache__' --exclude='*.pyc' --exclude='node_modules' \
+  "$SKILLS/" "$REPO/skills/"
+```
+This brings in any skills that exist locally but not in the repo.
+
+### Step 4 — Commit and push if there are changes
+```bash
+cd "$REPO"
+if [ -n "$(git status --porcelain -- skills)" ]; then
+  git add skills/
+  git commit -m "chore(skills): sync [$(date +%Y-%m-%d)]"
+  git push origin main
+else
+  echo "No changes to push — repo already in sync"
+fi
+```
+
+### Step 5 — Distribute to other consumers (additive, no --delete)
+```bash
+for CONSUMER in "${CONSUMERS[@]}"; do
+  if [ -d "$CONSUMER" ]; then
+    rsync -av --exclude='.DS_Store' --exclude='.system' \
+      "$SKILLS/" "$CONSUMER/"
+  fi
+done
+```
+
+### Step 6 — Confirm
+```bash
+echo "claude: $(ls "$SKILLS" | wc -l) skills"
+for CONSUMER in "${CONSUMERS[@]}"; do
+  if [ -d "$CONSUMER" ]; then
+    echo "$(basename $(dirname $CONSUMER)): $(ls "$CONSUMER" | wc -l) skills"
+  fi
+done
+echo "repo:   $(ls "$REPO/skills" | wc -l) skills"
+```
+All counts should match.
+
+## Quick Summary
+
+```
+pull remote → merge repo into local → merge local into repo → commit+push → distribute
+```
+
+## Important: No --delete
+
+The previous push-skills used `rsync --delete` which caused skills existing
+only in the repo (e.g., created on another machine) to be deleted. This skill
+uses **additive-only** rsync in both directions. To intentionally remove a
+skill, delete it from both local AND repo manually.
+
+## Troubleshooting
+
+### git pull --ff-only failed
+- **Cause:** Local repo has diverged
+- **Fix:** `cd "$REPO" && git pull --rebase origin main`
+
+### Permission denied on git push
+- **Cause:** SSH key not loaded or HTTPS auth expired
+- **Fix:** Run `gh auth login` or `ssh-add`
+
+### Skill counts don't match after sync
+- **Cause:** A consumer dir has extra files (e.g., .DS_Store counted)
+- **Fix:** Compare with `diff <(ls "$SKILLS" | sort) <(ls "$CONSUMER" | sort)`
+
+### Want to delete a skill permanently
+- Delete from `~/.claude/skills/<name>/` AND `goatedskills/skills/<name>/`
+- Commit the deletion: `cd "$REPO" && git add -A skills/ && git commit && git push`
+
+## Related Skills
+- **skill-creator**: Create a new skill from scratch
+- **find-local-skills**: Search installed skills
+- **find-skills**: Search the clawhub registry
