@@ -8,6 +8,18 @@
   },
   "nodes": [
     {
+      "id": "1password",
+      "label": "1password",
+      "description": "Set up and use 1Password CLI (op). Use when installing the CLI, enabling desktop app integration, signing in (single or multi-account), or reading/injecting/running secrets via op.",
+      "file_type": "skill",
+      "source_file": "skills/1password/SKILL.md",
+      "source_location": "L1",
+      "community": 13,
+      "triggers": [
+        "installing the cli"
+      ]
+    },
+    {
       "id": "ab-test-setup",
       "label": "ab-test-setup",
       "description": "When the user wants to plan, design, or implement an A/B test or experiment. Also use when the user mentions \"A/B test,\" \"split test,\" \"experiment,\" \"test this change,\" \"variant copy,\" \"multivariate test,\" or \"hypothesis.\" For tracking implementation, see analytics-tracking.",
@@ -229,6 +241,28 @@
       "triggers": []
     },
     {
+      "id": "apple-notes",
+      "label": "apple-notes",
+      "description": "Manage Apple Notes via the `memo` CLI on macOS (create, view, edit, delete, search, move, and export notes). Use when a user asks OpenClaw to add a note, list notes, search notes, or manage note folders.",
+      "file_type": "skill",
+      "source_file": "skills/apple-notes/SKILL.md",
+      "source_location": "L1",
+      "community": 14,
+      "triggers": [
+        "a user asks openclaw to add a note"
+      ]
+    },
+    {
+      "id": "apple-reminders",
+      "label": "apple-reminders",
+      "description": "Manage Apple Reminders via remindctl CLI (list, add, edit, complete, delete). Supports lists, date filters, and JSON/plain output.",
+      "file_type": "skill",
+      "source_file": "skills/apple-reminders/SKILL.md",
+      "source_location": "L1",
+      "community": 15,
+      "triggers": []
+    },
+    {
       "id": "architecture-decision-records",
       "label": "architecture-decision-records",
       "description": "Capture architectural decisions made during Claude Code sessions as structured ADRs. Auto-detects decision moments, records context, alternatives considered, and rationale. Maintains an ADR log so future developers understand why the codebase is shaped the way it is.",
@@ -395,6 +429,16 @@
       ]
     },
     {
+      "id": "bear-notes",
+      "label": "bear-notes",
+      "description": "Create, search, and manage Bear notes via grizzly CLI.",
+      "file_type": "skill",
+      "source_file": "skills/bear-notes/SKILL.md",
+      "source_location": "L1",
+      "community": 16,
+      "triggers": []
+    },
+    {
       "id": "benchmark",
       "label": "benchmark",
       "description": "Use this skill to measure performance baselines, detect regressions before/after PRs, and compare stack alternatives.",
@@ -403,6 +447,38 @@
       "source_location": "L1",
       "community": 5,
       "triggers": []
+    },
+    {
+      "id": "blogwatcher",
+      "label": "blogwatcher",
+      "description": "Monitor blogs and RSS/Atom feeds for updates using the blogwatcher CLI.",
+      "file_type": "skill",
+      "source_file": "skills/blogwatcher/SKILL.md",
+      "source_location": "L1",
+      "community": 17,
+      "triggers": []
+    },
+    {
+      "id": "blucli",
+      "label": "blucli",
+      "description": "BluOS CLI (blu) for discovery, playback, grouping, and volume.",
+      "file_type": "skill",
+      "source_file": "skills/blucli/SKILL.md",
+      "source_location": "L1",
+      "community": 18,
+      "triggers": []
+    },
+    {
+      "id": "bluebubbles",
+      "label": "bluebubbles",
+      "description": "Use when you need to send or manage iMessages via BlueBubbles (recommended iMessage integration). Calls go through the generic message tool with channel=\"bluebubbles\".",
+      "file_type": "skill",
+      "source_file": "skills/bluebubbles/SKILL.md",
+      "source_location": "L1",
+      "community": 19,
+      "triggers": [
+        "bluebubbles"
+      ]
     },
     {
       "id": "blueprint",
@@ -427,6 +503,16 @@
       "triggers": [
         "brand colors"
       ]
+    },
+    {
+      "id": "brave-search",
+      "label": "brave-search",
+      "description": "Web search and content extraction via Brave Search API. Use for searching documentation, facts, or any web content. Lightweight, no browser required.",
+      "file_type": "skill",
+      "source_file": "skills/brave-search/SKILL.md",
+      "source_location": "L1",
+      "community": 20,
+      "triggers": []
     },
     {
       "id": "browse-qa",
@@ -506,6 +592,16 @@
         "visualize architecture",
         "asked to create architecture diagrams"
       ]
+    },
+    {
+      "id": "camsnap",
+      "label": "camsnap",
+      "description": "Capture frames or clips from RTSP/ONVIF cameras.",
+      "file_type": "skill",
+      "source_file": "skills/camsnap/SKILL.md",
+      "source_location": "L1",
+      "community": 21,
+      "triggers": []
     },
     {
       "id": "canary-watch",
@@ -617,6 +713,18 @@
       "triggers": []
     },
     {
+      "id": "clawhub",
+      "label": "clawhub",
+      "description": "Use the ClawHub CLI to search, install, update, and publish agent skills from clawhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawhub CLI.",
+      "file_type": "skill",
+      "source_file": "skills/clawhub/SKILL.md",
+      "source_location": "L1",
+      "community": 22,
+      "triggers": [
+        "you need to fetch new skills on the fly"
+      ]
+    },
+    {
       "id": "click-path-audit",
       "label": "click-path-audit",
       "description": "Trace every user-facing button/touchpoint through its full state change sequence to find bugs where functions individually work but cancel each other out, produce wrong final state, or leave the UI in an inconsistent state. Use when: systematic debugging found no bugs but users report broken buttons, or after any major refactor touching shared state stores.",
@@ -710,6 +818,18 @@
       "community": 4,
       "triggers": [
         "the user asks to run codex cli (codex exec"
+      ]
+    },
+    {
+      "id": "coding-agent",
+      "label": "coding-agent",
+      "description": "Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4) iterative coding that needs file exploration. NOT for: simple one-liner fixes (just edit), reading code (use read tool), thread-bound ACP harness requests in chat (for example spawn/run Codex or Claude Code in a Discord thread; use sessions_spawn with runtime:\"acp\"), or any work in ~/clawd workspace (never spawn agents here). Claude Code: use --print --permission-mode bypassPermissions (no PTY). Codex/Pi/OpenCode: pty:true required.",
+      "file_type": "skill",
+      "source_file": "skills/coding-agent/SKILL.md",
+      "source_location": "L1",
+      "community": 23,
+      "triggers": [
+        "acp"
       ]
     },
     {
@@ -1089,6 +1209,16 @@
       ]
     },
     {
+      "id": "create-cli",
+      "label": "create-cli",
+      "description": "Design command-line interface parameters and UX: arguments, flags, subcommands, help text, output formats, error messages, exit codes, prompts, config/env precedence, and safe/dry-run behavior. Use when you\u2019re designing a CLI spec (before implementation) or refactoring an existing CLI\u2019s surface area for consistency, composability, and discoverability.",
+      "file_type": "skill",
+      "source_file": "skills/create-cli/SKILL.md",
+      "source_location": "L1",
+      "community": 24,
+      "triggers": []
+    },
+    {
       "id": "crosspost",
       "label": "crosspost",
       "description": "Multi-platform content distribution across X, LinkedIn, Threads, and Bluesky. Adapts content per platform using content-engine patterns. Never posts identical content cross-platform. Use when the user wants to distribute content across social platforms.",
@@ -1307,6 +1437,26 @@
       ]
     },
     {
+      "id": "discord",
+      "label": "discord",
+      "description": "Discord ops via the message tool (channel=discord).",
+      "file_type": "skill",
+      "source_file": "skills/discord/SKILL.md",
+      "source_location": "L1",
+      "community": 25,
+      "triggers": []
+    },
+    {
+      "id": "discord-clawd",
+      "label": "discord-clawd",
+      "description": "Query Peter's local Discord archive in ~/.discrawl/discrawl.db when asked about Discord history, channel activity, top posters, message counts, summaries, or anything in synced Discord data. Use this skill for local search, SQL stats, channel/member lookups, and freshness checks before answering recent or latest Discord questions.",
+      "file_type": "skill",
+      "source_file": "skills/discord-clawd/SKILL.md",
+      "source_location": "L1",
+      "community": 26,
+      "triggers": []
+    },
+    {
       "id": "django-patterns",
       "label": "django-patterns",
       "description": "Django architecture patterns, REST API design with DRF, ORM best practices, caching, signals, middleware, and production-grade Django apps.",
@@ -1411,6 +1561,16 @@
       "triggers": []
     },
     {
+      "id": "domain-dns-ops",
+      "label": "domain-dns-ops",
+      "description": "Domain/DNS ops across Cloudflare, DNSimple, Namecheap for Peter. Use for onboarding zones to Cloudflare, flipping nameservers, setting redirects (Page Rules/Rulesets/Workers), updating redirect-worker mappings, and verifying DNS/HTTP. Source of truth: ~/Projects/manager.",
+      "file_type": "skill",
+      "source_file": "skills/domain-dns-ops/SKILL.md",
+      "source_location": "L1",
+      "community": 27,
+      "triggers": []
+    },
+    {
       "id": "domain-name-brainstormer",
       "label": "domain-name-brainstormer",
       "description": "Generates creative domain name ideas for your project and checks availability across multiple TLDs (.com, .io, .dev, .ai, etc.). Saves hours of brainstorming and manual checking.",
@@ -1451,6 +1611,16 @@
       "triggers": [
         "building email automation systems"
       ]
+    },
+    {
+      "id": "eightctl",
+      "label": "eightctl",
+      "description": "Control Eight Sleep pods (status, temperature, alarms, schedules).",
+      "file_type": "skill",
+      "source_file": "skills/eightctl/SKILL.md",
+      "source_location": "L1",
+      "community": 28,
+      "triggers": []
     },
     {
       "id": "email-sequence",
@@ -1770,6 +1940,36 @@
       ]
     },
     {
+      "id": "gh-issues",
+      "label": "gh-issues",
+      "description": "Fetch GitHub issues, spawn sub-agents to implement fixes and open PRs, then monitor and address PR review comments. Usage: /gh-issues [owner/repo] [--label bug] [--limit 5] [--milestone v1.0] [--assignee @me] [--fork user/repo] [--watch] [--interval 5] [--reviews-only] [--cron] [--dry-run] [--model glm-5] [--notify-channel -1002381931352]",
+      "file_type": "skill",
+      "source_file": "skills/gh-issues/SKILL.md",
+      "source_location": "L1",
+      "community": 29,
+      "triggers": []
+    },
+    {
+      "id": "gifgrep",
+      "label": "gifgrep",
+      "description": "Search GIF providers with CLI/TUI, download results, and extract stills/sheets.",
+      "file_type": "skill",
+      "source_file": "skills/gifgrep/SKILL.md",
+      "source_location": "L1",
+      "community": 30,
+      "triggers": []
+    },
+    {
+      "id": "git-context",
+      "label": "git-context",
+      "description": "Git-aware code review with live repository context",
+      "file_type": "skill",
+      "source_file": "skills/git-context/SKILL.md",
+      "source_location": "L1",
+      "community": 31,
+      "triggers": []
+    },
+    {
       "id": "git-workflow",
       "label": "git-workflow",
       "description": "Git workflow patterns including branching strategies, commit conventions, merge vs rebase, conflict resolution, and collaborative development best practices for teams of all sizes.",
@@ -1777,6 +1977,16 @@
       "source_file": "skills/git-workflow/SKILL.md",
       "source_location": "L1",
       "community": 0,
+      "triggers": []
+    },
+    {
+      "id": "github",
+      "label": "github",
+      "description": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.",
+      "file_type": "skill",
+      "source_file": "skills/github/SKILL.md",
+      "source_location": "L1",
+      "community": 32,
       "triggers": []
     },
     {
@@ -1896,6 +2106,16 @@
       ]
     },
     {
+      "id": "gog",
+      "label": "gog",
+      "description": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+      "file_type": "skill",
+      "source_file": "skills/gog/SKILL.md",
+      "source_location": "L1",
+      "community": 33,
+      "triggers": []
+    },
+    {
       "id": "golang-patterns",
       "label": "golang-patterns",
       "description": "Idiomatic Go patterns, best practices, and conventions for building robust, efficient, and maintainable Go applications.",
@@ -1913,6 +2133,16 @@
       "source_file": "skills/golang-testing/SKILL.md",
       "source_location": "L1",
       "community": 9,
+      "triggers": []
+    },
+    {
+      "id": "goplaces",
+      "label": "goplaces",
+      "description": "Query Google Places API (New) via the goplaces CLI for text search, place details, resolve, and reviews. Use for human-friendly place lookup or JSON output for scripts.",
+      "file_type": "skill",
+      "source_file": "skills/goplaces/SKILL.md",
+      "source_location": "L1",
+      "community": 34,
       "triggers": []
     },
     {
@@ -2513,6 +2743,28 @@
       "triggers": []
     },
     {
+      "id": "healthcheck",
+      "label": "healthcheck",
+      "description": "Host security hardening and risk-tolerance configuration for OpenClaw deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, OpenClaw cron scheduling for periodic checks, or version status checks on a machine running OpenClaw (laptop, workstation, Pi, VPS).",
+      "file_type": "skill",
+      "source_file": "skills/healthcheck/SKILL.md",
+      "source_location": "L1",
+      "community": 35,
+      "triggers": [
+        "a user asks for security audits"
+      ]
+    },
+    {
+      "id": "himalaya",
+      "label": "himalaya",
+      "description": "CLI to manage emails via IMAP/SMTP. Use `himalaya` to list, read, write, reply, forward, search, and organize emails from the terminal. Supports multiple accounts and message composition with MML (MIME Meta Language).",
+      "file_type": "skill",
+      "source_file": "skills/himalaya/SKILL.md",
+      "source_location": "L1",
+      "community": 36,
+      "triggers": []
+    },
+    {
       "id": "home-assistant",
       "label": "home-assistant",
       "description": "Control and query Home Assistant \u2014 lights, switches, thermostats, sensors, automations, scenes, and scripts. Use when the user asks to control smart home devices, check sensor readings, run automations, list entities, or interact with any HA entity. Also use when the user says \"turn on/off the lights\", \"set the thermostat\", \"check if garage is open\", \"run the morning automation\", \"what's the temperature\", or \"is anyone home\". Supports the native HA MCP server (primary) and REST API helper scripts (fallback). Config: ~/.openclaw/workspace/integrations/home-assistant/config.json. For mcporter setup snippet see integrations/home-assistant/mcporter-snippet.json.",
@@ -2912,6 +3164,28 @@
       "triggers": []
     },
     {
+      "id": "imsg",
+      "label": "imsg",
+      "description": "iMessage/SMS CLI for listing chats, history, and sending messages via Messages.app.",
+      "file_type": "skill",
+      "source_file": "skills/imsg/SKILL.md",
+      "source_location": "L1",
+      "community": 37,
+      "triggers": []
+    },
+    {
+      "id": "instruments-profiling",
+      "label": "instruments-profiling",
+      "description": "Use when profiling native macOS or iOS apps with Instruments/xctrace. Covers correct binary selection, CLI arguments, exports, and common gotchas.",
+      "file_type": "skill",
+      "source_file": "skills/instruments-profiling/SKILL.md",
+      "source_location": "L1",
+      "community": 38,
+      "triggers": [
+        "profiling native macos or ios apps with instruments/xctrace"
+      ]
+    },
+    {
       "id": "internal-comms",
       "label": "internal-comms",
       "description": "Write internal communications using company formats. Use when writing status reports, leadership updates, company newsletters, FAQs, incident reports, project updates, or any internal communications.",
@@ -3302,6 +3576,18 @@
       ]
     },
     {
+      "id": "markdown-converter",
+      "label": "markdown-converter",
+      "description": "Convert documents and files to Markdown using markitdown. Use when converting PDF, Word (.docx), PowerPoint (.pptx), Excel (.xlsx, .xls), HTML, CSV, JSON, XML, images (with EXIF/OCR), audio (with transcription), ZIP archives, YouTube URLs, or EPubs to Markdown format for LLM processing or text analysis.",
+      "file_type": "skill",
+      "source_file": "skills/markdown-converter/SKILL.md",
+      "source_location": "L1",
+      "community": 39,
+      "triggers": [
+        "converting pdf"
+      ]
+    },
+    {
       "id": "market-research",
       "label": "market-research",
       "description": "Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries. Use when the user wants market sizing, competitor comparisons, fund research, technology scans, or research that informs business decisions.",
@@ -3386,6 +3672,16 @@
       "source_file": "skills/mcp-server-patterns/SKILL.md",
       "source_location": "L1",
       "community": 0,
+      "triggers": []
+    },
+    {
+      "id": "mcporter",
+      "label": "mcporter",
+      "description": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+      "file_type": "skill",
+      "source_file": "skills/mcporter/SKILL.md",
+      "source_location": "L1",
+      "community": 40,
       "triggers": []
     },
     {
@@ -3694,6 +3990,16 @@
       "triggers": []
     },
     {
+      "id": "model-usage",
+      "label": "model-usage",
+      "description": "Use CodexBar CLI local cost usage to summarize per-model usage for Codex or Claude, including the current (most recent) model or a full model breakdown. Trigger when asked for model-level usage/cost data from codexbar, or when you need a scriptable per-model summary from codexbar cost JSON.",
+      "file_type": "skill",
+      "source_file": "skills/model-usage/SKILL.md",
+      "source_location": "L1",
+      "community": 41,
+      "triggers": []
+    },
+    {
       "id": "mui",
       "label": "mui",
       "description": "Material-UI v7 component library patterns including sx prop styling, theme integration, responsive design, and MUI-specific hooks. Use when working with MUI components, styling with sx prop, theme customization, or MUI utilities.",
@@ -3740,6 +4046,16 @@
       ]
     },
     {
+      "id": "nano-pdf",
+      "label": "nano-pdf",
+      "description": "Edit PDFs with natural-language instructions using the nano-pdf CLI.",
+      "file_type": "skill",
+      "source_file": "skills/nano-pdf/SKILL.md",
+      "source_location": "L1",
+      "community": 42,
+      "triggers": []
+    },
+    {
       "id": "nanoclaw-repl",
       "label": "nanoclaw-repl",
       "description": "Operate and extend NanoClaw v2, ECC's zero-dependency session-aware REPL built on claude -p.",
@@ -3750,6 +4066,18 @@
       "triggers": []
     },
     {
+      "id": "native-app-performance",
+      "label": "native-app-performance",
+      "description": "Native macOS/iOS app performance profiling via xctrace/Time Profiler and CLI-only analysis of Instruments traces. Use when asked to profile, attach, record, or analyze Instruments .trace files, find hotspots, or optimize native app performance without opening Instruments UI.",
+      "file_type": "skill",
+      "source_file": "skills/native-app-performance/SKILL.md",
+      "source_location": "L1",
+      "community": 43,
+      "triggers": [
+        "asked to profile"
+      ]
+    },
+    {
       "id": "nextjs-turbopack",
       "label": "nextjs-turbopack",
       "description": "Next.js 16+ and Turbopack \u2014 incremental bundling, FS caching, dev speed, and when to use Turbopack vs webpack.",
@@ -3757,6 +4085,28 @@
       "source_file": "skills/nextjs-turbopack/SKILL.md",
       "source_location": "L1",
       "community": 0,
+      "triggers": []
+    },
+    {
+      "id": "node-connect",
+      "label": "node-connect",
+      "description": "Diagnose OpenClaw node connection and pairing failures for Android, iOS, and macOS companion apps. Use when QR/setup code/manual connect fails, local Wi-Fi works but VPS/tailnet does not, or errors mention pairing required, unauthorized, bootstrap token invalid or expired, gateway.bind, gateway.remote.url, Tailscale, or plugins.entries.device-pair.config.publicUrl.",
+      "file_type": "skill",
+      "source_file": "skills/node-connect/SKILL.md",
+      "source_location": "L1",
+      "community": 44,
+      "triggers": [
+        "qr/setup code/manual connect fails"
+      ]
+    },
+    {
+      "id": "notion",
+      "label": "notion",
+      "description": "Notion API for creating and managing pages, databases, and blocks.",
+      "file_type": "skill",
+      "source_file": "skills/notion/SKILL.md",
+      "source_location": "L1",
+      "community": 45,
       "triggers": []
     },
     {
@@ -3816,6 +4166,16 @@
       "triggers": []
     },
     {
+      "id": "obsidian",
+      "label": "obsidian",
+      "description": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.",
+      "file_type": "skill",
+      "source_file": "skills/obsidian/SKILL.md",
+      "source_location": "L1",
+      "community": 46,
+      "triggers": []
+    },
+    {
       "id": "onboarding-cro",
       "label": "onboarding-cro",
       "description": "When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value. Also use when the user mentions \"onboarding flow,\" \"activation rate,\" \"user activation,\" \"first-run experience,\" \"empty states,\" \"onboarding checklist,\" \"aha moment,\" or \"new user experience.\" For signup/registration optimization, see signup-flow-cro. For ongoing email sequences, see email-sequence.",
@@ -3835,6 +4195,36 @@
         "optimize post-signup onboarding",
         "the user mentions \"onboarding flow"
       ]
+    },
+    {
+      "id": "openai-image-gen",
+      "label": "openai-image-gen",
+      "description": "Batch-generate images via OpenAI Images API. Random prompt sampler + `index.html` gallery.",
+      "file_type": "skill",
+      "source_file": "skills/openai-image-gen/SKILL.md",
+      "source_location": "L1",
+      "community": 47,
+      "triggers": []
+    },
+    {
+      "id": "openai-whisper",
+      "label": "openai-whisper",
+      "description": "Local speech-to-text with the Whisper CLI (no API key).",
+      "file_type": "skill",
+      "source_file": "skills/openai-whisper/SKILL.md",
+      "source_location": "L1",
+      "community": 48,
+      "triggers": []
+    },
+    {
+      "id": "openai-whisper-api",
+      "label": "openai-whisper-api",
+      "description": "Transcribe audio via OpenAI Audio Transcriptions API (Whisper).",
+      "file_type": "skill",
+      "source_file": "skills/openai-whisper-api/SKILL.md",
+      "source_location": "L1",
+      "community": 49,
+      "triggers": []
     },
     {
       "id": "openapi-to-typescript",
@@ -3866,6 +4256,46 @@
       "source_file": "skills/openclaw-persona-forge/SKILL.md",
       "source_location": "L1",
       "community": 12,
+      "triggers": []
+    },
+    {
+      "id": "openclaw-relay",
+      "label": "openclaw-relay",
+      "description": "Relay prompts or posts through OpenClaw sessions. One skill; two transports: direct local acpx or remote acpx over SSH.",
+      "file_type": "skill",
+      "source_file": "skills/openclaw-relay/SKILL.md",
+      "source_location": "L1",
+      "community": 50,
+      "triggers": []
+    },
+    {
+      "id": "openhue",
+      "label": "openhue",
+      "description": "Control Philips Hue lights and scenes via the OpenHue CLI.",
+      "file_type": "skill",
+      "source_file": "skills/openhue/SKILL.md",
+      "source_location": "L1",
+      "community": 51,
+      "triggers": []
+    },
+    {
+      "id": "oracle",
+      "label": "oracle",
+      "description": "Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).",
+      "file_type": "skill",
+      "source_file": "skills/oracle/SKILL.md",
+      "source_location": "L1",
+      "community": 52,
+      "triggers": []
+    },
+    {
+      "id": "ordercli",
+      "label": "ordercli",
+      "description": "Foodora-only CLI for checking past orders and active order status (Deliveroo WIP).",
+      "file_type": "skill",
+      "source_file": "skills/ordercli/SKILL.md",
+      "source_location": "L1",
+      "community": 53,
       "triggers": []
     },
     {
@@ -3934,6 +4364,16 @@
       "source_file": "skills/pdf/SKILL.md",
       "source_location": "L1",
       "community": 3,
+      "triggers": []
+    },
+    {
+      "id": "peekaboo",
+      "label": "peekaboo",
+      "description": "Capture and automate macOS UI with the Peekaboo CLI.",
+      "file_type": "skill",
+      "source_file": "skills/peekaboo/SKILL.md",
+      "source_location": "L1",
+      "community": 54,
       "triggers": []
     },
     {
@@ -4318,6 +4758,43 @@
       "triggers": []
     },
     {
+      "id": "pull-skills",
+      "label": "pull-skills",
+      "description": "Pull and sync skills from the goatedskills GitHub repo into all local skill consumers: ~/.openclaw/skills, ~/.claude/skills, ~/.codex/skills, and ~/.agents/skills. Use when the user says \"pull skills\", \"sync skills\", \"update skills from repo\", \"pull from goatedskills\", \"sync goatedskills\", or \"get latest skills\". Covers full cross-tool distribution in one workflow. For pushing new or updated skills back to the repo, see push-skills. For creating new skills, see skill-creator.",
+      "file_type": "skill",
+      "source_file": "skills/pull-skills/SKILL.md",
+      "source_location": "L1",
+      "community": 4,
+      "triggers": [
+        "pull skills",
+        "sync skills",
+        "update skills from repo",
+        "pull from goatedskills",
+        "sync goatedskills",
+        "get latest skills",
+        "the user says \"pull skills\""
+      ]
+    },
+    {
+      "id": "push-skills",
+      "label": "push-skills",
+      "description": "Push new or updated skills from ~/.openclaw/skills back to the goatedskills GitHub repo, commit the changes, and push to remote. Use when the user says \"push skills\", \"publish skills\", \"commit skills to repo\", \"push to goatedskills\", \"share my new skill\", \"export skills\", or \"update the skills repo\". Covers export, git commit, push, and cross-consumer distribution. For pulling updates from the repo, see pull-skills. For creating new skills, see skill-creator.",
+      "file_type": "skill",
+      "source_file": "skills/push-skills/SKILL.md",
+      "source_location": "L1",
+      "community": 4,
+      "triggers": [
+        "push skills",
+        "publish skills",
+        "commit skills to repo",
+        "push to goatedskills",
+        "share my new skill",
+        "export skills",
+        "update the skills repo",
+        "the user says \"push skills\""
+      ]
+    },
+    {
       "id": "python-development",
       "label": "python-development",
       "description": "Modern Python development with Python 3.12+, Django, FastAPI, async patterns, and production best practices. Use for Python projects, APIs, data processing, or automation scripts.",
@@ -4570,6 +5047,16 @@
       "triggers": []
     },
     {
+      "id": "sag",
+      "label": "sag",
+      "description": "ElevenLabs text-to-speech with mac-style say UX.",
+      "file_type": "skill",
+      "source_file": "skills/sag/SKILL.md",
+      "source_location": "L1",
+      "community": 55,
+      "triggers": []
+    },
+    {
       "id": "santa-method",
       "label": "santa-method",
       "description": "Multi-agent adversarial verification with convergence loop. Two independent review agents must both pass before output ships.",
@@ -4712,6 +5199,16 @@
       ]
     },
     {
+      "id": "session-logs",
+      "label": "session-logs",
+      "description": "Search and analyze your own session logs (older/parent conversations) using jq.",
+      "file_type": "skill",
+      "source_file": "skills/session-logs/SKILL.md",
+      "source_location": "L1",
+      "community": 56,
+      "triggers": []
+    },
+    {
       "id": "setup-skill-packs",
       "label": "setup-skill-packs",
       "description": "One-shot bootstrap for a full AI coding environment: gstack, ECC, goatedskills (233+ custom skills), GitNexus + Graphify code intelligence, MCP servers, Codex CLI, and Python toolchain.",
@@ -4719,6 +5216,16 @@
       "source_file": "skills/setup-skill-packs/SKILL.md",
       "source_location": "L1",
       "community": 10,
+      "triggers": []
+    },
+    {
+      "id": "sherpa-onnx-tts",
+      "label": "sherpa-onnx-tts",
+      "description": "Local text-to-speech via sherpa-onnx (offline, no cloud)",
+      "file_type": "skill",
+      "source_file": "skills/sherpa-onnx-tts/SKILL.md",
+      "source_location": "L1",
+      "community": 57,
       "triggers": []
     },
     {
@@ -4814,6 +5321,18 @@
       ]
     },
     {
+      "id": "slack",
+      "label": "slack",
+      "description": "Use when you need to control Slack from OpenClaw via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.",
+      "file_type": "skill",
+      "source_file": "skills/slack/SKILL.md",
+      "source_location": "L1",
+      "community": 58,
+      "triggers": [
+        "you need to control slack from openclaw via the slack tool"
+      ]
+    },
+    {
       "id": "slack-gif-creator",
       "label": "slack-gif-creator",
       "description": "Toolkit for creating animated GIFs optimized for Slack, with validators for size constraints and composable animation primitives. This skill applies when users request animated GIFs or emoji animations for Slack from descriptions like \"make me a GIF for Slack of X doing Y\".",
@@ -4857,6 +5376,26 @@
       ]
     },
     {
+      "id": "songsee",
+      "label": "songsee",
+      "description": "Generate spectrograms and feature-panel visualizations from audio with the songsee CLI.",
+      "file_type": "skill",
+      "source_file": "skills/songsee/SKILL.md",
+      "source_location": "L1",
+      "community": 59,
+      "triggers": []
+    },
+    {
+      "id": "sonoscli",
+      "label": "sonoscli",
+      "description": "Control Sonos speakers (discover/status/play/volume/group).",
+      "file_type": "skill",
+      "source_file": "skills/sonoscli/SKILL.md",
+      "source_location": "L1",
+      "community": 60,
+      "triggers": []
+    },
+    {
       "id": "sora",
       "label": "sora",
       "description": "Use when the user asks to generate, remix, poll, list, download, or delete Sora videos via OpenAI\\u2019s video API using the bundled CLI (`scripts/sora.py`), including requests like \\u201cgenerate AI video,\\u201d \\u201cSora,\\u201d \\u201cvideo remix,\\u201d \\u201cdownload video/thumbnail/spritesheet,\\u201d and batch video generation; requires `OPENAI_API_KEY` and Sora API access.",
@@ -4867,6 +5406,16 @@
       "triggers": [
         "the user asks to generate"
       ]
+    },
+    {
+      "id": "spotify-player",
+      "label": "spotify-player",
+      "description": "Terminal Spotify playback/search via spogo (preferred) or spotify_player.",
+      "file_type": "skill",
+      "source_file": "skills/spotify-player/SKILL.md",
+      "source_location": "L1",
+      "community": 61,
+      "triggers": []
     },
     {
       "id": "spreadsheet",
@@ -4955,6 +5504,16 @@
       ]
     },
     {
+      "id": "summarize",
+      "label": "summarize",
+      "description": "Summarize or extract text/transcripts from URLs, podcasts, and local files (great fallback for \u201ctranscribe this YouTube/video\u201d).",
+      "file_type": "skill",
+      "source_file": "skills/summarize/SKILL.md",
+      "source_location": "L1",
+      "community": 62,
+      "triggers": []
+    },
+    {
       "id": "swift-actor-persistence",
       "label": "swift-actor-persistence",
       "description": "Thread-safe data persistence in Swift using actors \u2014 in-memory cache with file-backed storage, eliminating data races by design.",
@@ -4975,6 +5534,18 @@
       "triggers": []
     },
     {
+      "id": "swift-concurrency-expert",
+      "label": "swift-concurrency-expert",
+      "description": "Swift Concurrency review and remediation for Swift 6.2+. Use when asked to review Swift Concurrency usage, improve concurrency compliance, or fix Swift concurrency compiler errors in a feature or file.",
+      "file_type": "skill",
+      "source_file": "skills/swift-concurrency-expert/SKILL.md",
+      "source_location": "L1",
+      "community": 63,
+      "triggers": [
+        "asked to review swift concurrency usage"
+      ]
+    },
+    {
       "id": "swift-protocol-di-testing",
       "label": "swift-protocol-di-testing",
       "description": "Protocol-based dependency injection for testable Swift code \u2014 mock file system, network, and external APIs using focused protocols and Swift Testing.",
@@ -4985,6 +5556,18 @@
       "triggers": []
     },
     {
+      "id": "swiftui-liquid-glass",
+      "label": "swiftui-liquid-glass",
+      "description": "Implement, review, or improve SwiftUI features using the iOS 26+ Liquid Glass API. Use when asked to adopt Liquid Glass in new SwiftUI UI, refactor an existing feature to Liquid Glass, or review Liquid Glass usage for correctness, performance, and design alignment.",
+      "file_type": "skill",
+      "source_file": "skills/swiftui-liquid-glass/SKILL.md",
+      "source_location": "L1",
+      "community": 64,
+      "triggers": [
+        "asked to adopt liquid glass in new swiftui ui"
+      ]
+    },
+    {
       "id": "swiftui-patterns",
       "label": "swiftui-patterns",
       "description": "SwiftUI architecture patterns, state management with @Observable, view composition, navigation, performance optimization, and modern iOS/macOS UI best practices.",
@@ -4993,6 +5576,28 @@
       "source_location": "L1",
       "community": 0,
       "triggers": []
+    },
+    {
+      "id": "swiftui-performance-audit",
+      "label": "swiftui-performance-audit",
+      "description": "Audit and improve SwiftUI runtime performance from code review and architecture. Use for requests to diagnose slow rendering, janky scrolling, high CPU/memory usage, excessive view updates, or layout thrash in SwiftUI apps, and to provide guidance for user-run Instruments profiling when code review alone is insufficient.",
+      "file_type": "skill",
+      "source_file": "skills/swiftui-performance-audit/SKILL.md",
+      "source_location": "L1",
+      "community": 65,
+      "triggers": []
+    },
+    {
+      "id": "swiftui-view-refactor",
+      "label": "swiftui-view-refactor",
+      "description": "Refactor and review SwiftUI view files for consistent structure, dependency injection, and Observation usage. Use when asked to clean up a SwiftUI view\u2019s layout/ordering, handle view models safely (non-optional when possible), or standardize how dependencies and @Observable state are initialized and passed.",
+      "file_type": "skill",
+      "source_file": "skills/swiftui-view-refactor/SKILL.md",
+      "source_location": "L1",
+      "community": 66,
+      "triggers": [
+        "asked to clean up a swiftui view\u2019s layout/ordering"
+      ]
     },
     {
       "id": "sync-skills",
@@ -5061,6 +5666,18 @@
       "triggers": []
     },
     {
+      "id": "things-mac",
+      "label": "things-mac",
+      "description": "Manage Things 3 via the `things` CLI on macOS (add/update projects+todos via URL scheme; read/search/list from the local Things database). Use when a user asks OpenClaw to add a task to Things, list inbox/today/upcoming, search tasks, or inspect projects/areas/tags.",
+      "file_type": "skill",
+      "source_file": "skills/things-mac/SKILL.md",
+      "source_location": "L1",
+      "community": 67,
+      "triggers": [
+        "a user asks openclaw to add a task to things"
+      ]
+    },
+    {
       "id": "tiktok-app-marketing",
       "label": "tiktok-app-marketing",
       "description": "Automate TikTok slideshow marketing for any app or product. Researches competitors, generates AI images, adds text overlays, posts via Postiz, tracks analytics, and iterates on what works. Use when setting up TikTok marketing automation, creating slideshow posts, analyzing post performance, optimizing app marketing funnels, or when a user mentions TikTok growth, slideshow ads, or social media marketing for their app. Covers competitor research (browser-based), image generation, text overlays, TikTok posting (Postiz API), cross-posting to Instagram/YouTube/Threads, analytics tracking, hook testing, CTA optimization, conversion tracking with RevenueCat, and a full feedback loop that adjusts hooks and CTAs based on views vs conversions.",
@@ -5071,6 +5688,16 @@
       "triggers": [
         "setting up tiktok marketing automation"
       ]
+    },
+    {
+      "id": "tmux",
+      "label": "tmux",
+      "description": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+      "file_type": "skill",
+      "source_file": "skills/tmux/SKILL.md",
+      "source_location": "L1",
+      "community": 68,
+      "triggers": []
     },
     {
       "id": "token-budget-advisor",
@@ -5106,6 +5733,16 @@
       ]
     },
     {
+      "id": "trello",
+      "label": "trello",
+      "description": "Manage Trello boards, lists, and cards via the Trello REST API.",
+      "file_type": "skill",
+      "source_file": "skills/trello/SKILL.md",
+      "source_location": "L1",
+      "community": 69,
+      "triggers": []
+    },
+    {
       "id": "ui-skills",
       "label": "ui-skills",
       "description": "Opinionated constraints for building better interfaces with agents.",
@@ -5114,6 +5751,21 @@
       "source_location": "L1",
       "community": 6,
       "triggers": []
+    },
+    {
+      "id": "update-readiness",
+      "label": "update-readiness",
+      "description": "Full OpenClaw update lifecycle \u2014 audit available versions, assess breaking changes against our setup, prep the system, and execute with rollback safety. Use when AR says \"check if we're good to update\", \"update openclaw\", \"are we good to update\", or on the weekly Monday cron.",
+      "file_type": "skill",
+      "source_file": "skills/update-readiness/SKILL.md",
+      "source_location": "L1",
+      "community": 0,
+      "triggers": [
+        "check if we're good to update",
+        "update openclaw",
+        "are we good to update",
+        "ar says \"check if we're good to update\""
+      ]
     },
     {
       "id": "vercel-deploy",
@@ -5164,6 +5816,28 @@
       ]
     },
     {
+      "id": "video-frames",
+      "label": "video-frames",
+      "description": "Extract frames or short clips from videos using ffmpeg.",
+      "file_type": "skill",
+      "source_file": "skills/video-frames/SKILL.md",
+      "source_location": "L1",
+      "community": 70,
+      "triggers": []
+    },
+    {
+      "id": "video-transcript-downloader",
+      "label": "video-transcript-downloader",
+      "description": "Download videos, audio, subtitles, and clean paragraph-style transcripts from YouTube and any other yt-dlp supported site. Use when asked to \u201cdownload this video\u201d, \u201csave this clip\u201d, \u201crip audio\u201d, \u201cget subtitles\u201d, \u201cget transcript\u201d, or to troubleshoot yt-dlp/ffmpeg and formats/playlists.",
+      "file_type": "skill",
+      "source_file": "skills/video-transcript-downloader/SKILL.md",
+      "source_location": "L1",
+      "community": 71,
+      "triggers": [
+        "asked to \u201cdownload this video\u201d"
+      ]
+    },
+    {
       "id": "videodb",
       "label": "videodb",
       "description": "See, Understand, Act on video and audio. See- ingest from local files, URLs, RTSP/live feeds, or live record desktop; return realtime context and playable stream links. Understand- extract frames, build visual/semantic/temporal indexes, and search moments with timestamps and auto-clips. Act- transcode and normalize (codec, fps, resolution, aspect ratio), perform timeline edits (subtitles, text/image overlays, branding, audio overlays, dubbing, translation), generate media assets (image, audio, video), and create real time alerts for events from live streams or desktop capture.",
@@ -5184,6 +5858,16 @@
       "triggers": []
     },
     {
+      "id": "voice-call",
+      "label": "voice-call",
+      "description": "Start voice calls via the OpenClaw voice-call plugin.",
+      "file_type": "skill",
+      "source_file": "skills/voice-call/SKILL.md",
+      "source_location": "L1",
+      "community": 72,
+      "triggers": []
+    },
+    {
       "id": "voice-model-strategy",
       "label": "voice-model-strategy",
       "description": "Legacy alias. Use comparative-analysis-orchestrator for generalized multi-item comparative analysis with parallel research lanes and synthesis.",
@@ -5191,6 +5875,26 @@
       "source_file": "skills/voice-model-strategy/SKILL.md",
       "source_location": "L1",
       "community": 4,
+      "triggers": []
+    },
+    {
+      "id": "wacli",
+      "label": "wacli",
+      "description": "Send WhatsApp messages to other people or search/sync WhatsApp history via the wacli CLI (not for normal user chats).",
+      "file_type": "skill",
+      "source_file": "skills/wacli/SKILL.md",
+      "source_location": "L1",
+      "community": 73,
+      "triggers": []
+    },
+    {
+      "id": "weather",
+      "label": "weather",
+      "description": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed meteorological analysis. No API key needed.",
+      "file_type": "skill",
+      "source_file": "skills/weather/SKILL.md",
+      "source_location": "L1",
+      "community": 74,
       "triggers": []
     },
     {
@@ -5270,6 +5974,16 @@
       "source_file": "skills/xlsx/SKILL.md",
       "source_location": "L1",
       "community": 3,
+      "triggers": []
+    },
+    {
+      "id": "xurl",
+      "label": "xurl",
+      "description": "A CLI tool for making authenticated requests to the X (Twitter) API. Use this skill when you need to post tweets, reply, quote, search, read posts, manage followers, send DMs, upload media, or interact with any X API v2 endpoint.",
+      "file_type": "skill",
+      "source_file": "skills/xurl/SKILL.md",
+      "source_location": "L1",
+      "community": 75,
       "triggers": []
     }
   ],
@@ -22015,6 +22729,90 @@
       "confidence_score": 1.0
     },
     {
+      "source": "pull-skills",
+      "target": "find-local-skills",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/pull-skills/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "pull-skills",
+      "_tgt": "find-local-skills",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "pull-skills",
+      "target": "find-skills",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/pull-skills/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "pull-skills",
+      "_tgt": "find-skills",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "pull-skills",
+      "target": "skill-creator",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/pull-skills/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "pull-skills",
+      "_tgt": "skill-creator",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "push-skills",
+      "target": "find-local-skills",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/push-skills/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "push-skills",
+      "_tgt": "find-local-skills",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "push-skills",
+      "target": "find-skills",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/push-skills/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "push-skills",
+      "_tgt": "find-skills",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "push-skills",
+      "target": "pull-skills",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/push-skills/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "push-skills",
+      "_tgt": "pull-skills",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "push-skills",
+      "target": "skill-creator",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/push-skills/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "push-skills",
+      "_tgt": "skill-creator",
+      "confidence_score": 1.0
+    },
+    {
       "source": "python-development",
       "target": "raffle-winner-picker",
       "relation": "related_to",
@@ -22660,6 +23458,42 @@
       "weight": 1.0,
       "_src": "tiktok-app-marketing",
       "_tgt": "video-editing",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "update-readiness",
+      "target": "commit-work",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/update-readiness/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "update-readiness",
+      "_tgt": "commit-work",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "update-readiness",
+      "target": "dependency-updater",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/update-readiness/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "update-readiness",
+      "_tgt": "dependency-updater",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "update-readiness",
+      "target": "healthcheck",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/update-readiness/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "update-readiness",
+      "_tgt": "healthcheck",
       "confidence_score": 1.0
     },
     {
