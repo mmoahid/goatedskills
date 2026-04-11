@@ -175,7 +175,7 @@ For each changed feature, test:
 
 **Process:**
 ```bash
-codex exec --model gpt-5.4 --reasoning-effort high --sandbox read-only \
+codex exec --model gpt-5.4 -c model_reasoning_effort=high --sandbox read-only \
   "Analyze the implementation and tests for this change:
 
    1. TEST SUITE ANALYSIS

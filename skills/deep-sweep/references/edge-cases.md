@@ -9,11 +9,12 @@ Known failure modes for Deep Sweep and how to handle them.
 **Symptom:** `codex` CLI not found or MCP tool fails.
 
 **Recovery:**
-1. Check: `which codex` or try `mcp__codex__codex` MCP tool
-2. If neither works: inform user, offer **degraded mode**
+1. Check: `which codex` — CLI is the ONLY supported method (no MCP fallback)
+2. If CLI not found: inform user, offer **degraded mode**
 3. Degraded mode: replace Codex passes with a second Opus agent using a
    "devil's advocate" system prompt — still cross-verification, just not cross-model
 4. Note in plan: "Cross-verification was Opus-only (Codex unavailable)"
+5. **Never pipe large content via stdin** — let Codex read from disk in `--sandbox read-only`
 
 ---
 

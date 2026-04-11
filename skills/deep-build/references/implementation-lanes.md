@@ -77,20 +77,15 @@ Agent(
 After each implementation agent completes and commits:
 
 ```bash
-# Get the diff for this subphase's work
-DIFF=$(git diff HEAD~{N_commits}..HEAD)
+# Get the diff for this subphase's work — write to file, don't pipe via stdin
+git diff HEAD~{N_commits}..HEAD > /tmp/deep-build-diff-{sub}.patch
 
-# Run Codex verification
-echo "$DIFF" | codex exec \
-  --model gpt-5.4 \
-  --reasoning-effort high \
+# Run Codex verification — reads diff from disk in read-only sandbox
+codex exec --model gpt-5.4 \
+  -c model_reasoning_effort=high \
   --sandbox read-only \
   --skip-git-repo-check \
-  "You are reviewing a code diff produced by another AI model.
-   This implements subphase '{sub}' of the plan.
-
-   DIFF:
-   $DIFF
+  "Read /tmp/deep-build-diff-{sub}.patch. You are reviewing a code diff produced by another AI model implementing subphase '{sub}'.
 
    Find:
    1. Bugs — logic errors, off-by-ones, null/undefined risks

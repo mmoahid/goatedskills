@@ -106,10 +106,13 @@ Agent(
 Launch Codex to independently verify all Opus findings:
 
 ```bash
-echo "<consolidated Opus findings>" | codex exec \
-  --model gpt-5.4 \
-  --reasoning-effort high \
+# IMPORTANT: Never pipe large content via stdin — Codex will exit code 2.
+# Let Codex read files from disk in read-only sandbox instead.
+codex exec --model gpt-5.4 \
+  -c model_reasoning_effort=high \
   --sandbox read-only \
+  --skip-git-repo-check \
+  "Read the Opus findings in docs/planning/phase-{N}/deep-sweep-findings.md and all subphase plans in docs/planning/phase-{N}/*/plan.md. Cross-verify for gaps, contradictions, and over/under-engineering. Rate each finding: CRITICAL/HIGH/MEDIUM/LOW." \
   2>/dev/null
 ```
 
@@ -165,7 +168,7 @@ Agent(
 )
 
 # 3. Codex Verify subphase against codebase
-codex exec --model gpt-5.4 --reasoning-effort high \
+codex exec --model gpt-5.4 -c model_reasoning_effort=high \
   --sandbox read-only \
   "Verify subphase {sub} plan against actual codebase..." 2>/dev/null
 ```
@@ -191,7 +194,7 @@ Agent(
 )
 
 # Codex: independent cross-subphase verification
-codex exec --model gpt-5.4 --reasoning-effort xhigh \
+codex exec --model gpt-5.4 -c model_reasoning_effort=xhigh \
   --sandbox read-only \
   "<all subphase plans + Phase 4 findings>" 2>/dev/null
 ```

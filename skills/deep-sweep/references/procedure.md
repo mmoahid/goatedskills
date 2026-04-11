@@ -16,7 +16,8 @@ Before running Deep Sweep, verify:
 
 If Codex is not available:
 - Inform user: "Codex CLI not found. Deep Sweep requires Codex for cross-model verification."
-- Offer alternatives: run with mcp__codex__codex MCP tool, or skip Codex passes (degraded mode)
+- Skip to degraded mode (second Opus agent with devil's advocate prompt)
+- Do NOT use MCP (`mcp__codex__codex`) — always CLI exec or degraded mode
 
 ---
 
@@ -80,31 +81,21 @@ IF single problem:
 
 ## Phase 2: Codex — Invocation Patterns
 
-### Via CLI (preferred)
+### Via CLI (the ONLY supported method)
 
 ```bash
-# Build the consolidated findings
-FINDINGS=$(cat <<'FINDINGS_EOF'
-<paste consolidated Opus findings here>
-FINDINGS_EOF
-)
-
-# Run Codex
-echo "$FINDINGS" | codex exec \
-  --model gpt-5.4 \
-  --reasoning-effort high \
+# IMPORTANT: Never pipe large content via stdin — causes exit code 2.
+# Let Codex read files from disk in read-only sandbox instead.
+codex exec --model gpt-5.4 \
+  -c model_reasoning_effort=high \
   --sandbox read-only \
   --skip-git-repo-check \
+  "Read docs/planning/phase-{N}/deep-sweep-findings.md and all subphase plans. Cross-verify for gaps, contradictions, over/under-engineering." \
   2>/dev/null
 ```
 
-### Via MCP Tool (fallback)
-
-```
-mcp__codex__codex(
-  prompt: "<cross-verification prompt with consolidated findings>"
-)
-```
+> **Do NOT use MCP** (`mcp__codex__codex`). Always use `codex exec` CLI.
+> If `which codex` fails, skip to degraded mode (Opus devil's advocate).
 
 ### Reasoning Effort Selection
 

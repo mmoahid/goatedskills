@@ -1,0 +1,2423 @@
+{
+  "generatedAt": "2026-03-10T08:47:39.809489-04:00",
+  "cwd": "/Users/AR180/Desktop/Codespace/seeding-tool",
+  "eligibleCount": 218,
+  "missingCount": 0,
+  "duplicateNameCount": 61,
+  "roots": [
+    {
+      "source": "codex",
+      "path": "/Users/AR180/.codex/skills",
+      "resolvedPath": "/Users/AR180/.codex/skills"
+    },
+    {
+      "source": "cursor",
+      "path": "/Users/AR180/.cursor/skills",
+      "resolvedPath": "/Users/AR180/.cursor/skills"
+    },
+    {
+      "source": "cursor",
+      "path": "/Users/AR180/.cursor/skills-cursor",
+      "resolvedPath": "/Users/AR180/.cursor/skills-cursor"
+    },
+    {
+      "source": "factory",
+      "path": "/Users/AR180/.factory/skills",
+      "resolvedPath": "/Users/AR180/.factory/skills"
+    },
+    {
+      "source": "gemini",
+      "path": "/Users/AR180/.gemini/antigravity/skills",
+      "resolvedPath": "/Users/AR180/.gemini/antigravity/skills"
+    }
+  ],
+  "excludedRules": {
+    "segments": [
+      ".git",
+      "__pycache__",
+      "goatedskills",
+      "node_modules",
+      "vendor_imports"
+    ],
+    "patterns": [
+      "^skills-archive",
+      "^skills-backup",
+      ".*quarantine.*"
+    ]
+  },
+  "eligible": [
+    {
+      "name": "ab-test-setup",
+      "description": "When the user wants to plan, design, or implement an A/B test or experiment. Also use when the user mentions \"A/B test,\" \"split test,\" \"experiment,\" \"test this change,\" \"variant copy,\" \"multivariate test,\" or \"hypothesis.\" For tracking implementation, see analytics-tracking.",
+      "location": "/Users/AR180/.codex/skills/ab-test-setup/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "ad-creative",
+      "description": "When the user wants to generate, iterate, or scale ad creative \u2014 headlines, descriptions, primary text, or full ad variations \u2014 for any paid advertising platform. Also use when the user mentions 'ad copy variations,' 'ad creative,' 'generate headlines,' 'RSA headlines,' 'bulk ad copy,' 'ad iterations,' 'creative testing,' or 'ad performance optimization.' This skill covers generating ad creative at scale, iterating based on performance data, and enforcing platform character limits. For campaign strategy and targeting, see paid-ads. For landing page copy, see copywriting.",
+      "location": "/Users/AR180/.codex/skills/ad-creative/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "advanced-evaluation",
+      "description": "Master LLM-as-a-Judge evaluation techniques including direct scoring, pairwise comparison, rubric generation, and bias mitigation. Use when building evaluation systems, comparing model outputs, or establishing quality standards for AI-generated content.",
+      "location": "/Users/AR180/.codex/skills/advanced-evaluation/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "agent-md-refactor",
+      "description": "Refactor bloated AGENTS.md, CLAUDE.md, or similar agent instruction files to follow progressive disclosure principles. Splits monolithic files into organized, linked documentation.",
+      "location": "/Users/AR180/.codex/skills/agent-md-refactor/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "ai-seo",
+      "description": "When the user wants to optimize content for AI search engines, get cited by LLMs, or appear in AI-generated answers. Also use when the user mentions 'AI SEO,' 'AEO,' 'GEO,' 'LLMO,' 'answer engine optimization,' 'generative engine optimization,' 'LLM optimization,' 'AI Overviews,' 'optimize for ChatGPT,' 'optimize for Perplexity,' 'AI citations,' 'AI visibility,' or 'zero-click search.' This skill covers content optimization for AI answer engines, monitoring AI visibility, and getting cited as a source. For traditional technical and on-page SEO audits, see seo-audit. For structured data implementation, see schema-markup.",
+      "location": "/Users/AR180/.codex/skills/ai-seo/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "ai-video-scroll-animation",
+      "description": "Create scroll-stopping website hero and section animations using AI-generated video clips (Higgsfield, Kling, Sora, WAN). Covers the full pipeline: browser-driven generation on Higgsfield, prompt and model selection, variation strategy, quality/export/download, ffmpeg web conversion, and wiring the resulting clips into GSAP ScrollTrigger scroll-synced animations (Apple-style video scrubbing and image-sequence playback). Use when the user wants to: (1) generate cinematic AI video for website hero sections, (2) build Apple-style scroll-synced video animations, (3) set up a Higgsfield generation workflow via browser, (4) convert AI video for web use, (5) wire video into GSAP/ScrollTrigger. Related: browser-automation (login), video-frames (frame extraction), canvas-design (visual design).",
+      "location": "/Users/AR180/.codex/skills/ai-video-scroll-animation/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "algorithmic-art",
+      "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems.",
+      "location": "/Users/AR180/.codex/skills/algorithmic-art/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "analytics-tracking",
+      "description": "When the user wants to set up, improve, or audit analytics tracking and measurement. Also use when the user mentions \"set up tracking,\" \"GA4,\" \"Google Analytics,\" \"conversion tracking,\" \"event tracking,\" \"UTM parameters,\" \"tag manager,\" \"GTM,\" \"analytics implementation,\" or \"tracking plan.\" For A/B test measurement, see ab-test-setup.",
+      "location": "/Users/AR180/.codex/skills/analytics-tracking/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "artifacts-builder",
+      "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",
+      "location": "/Users/AR180/.codex/skills/artifacts-builder/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "backend-development",
+      "description": "Backend API design, database architecture, authentication, caching, and microservices patterns with test-driven development. Use when the user asks to design an API, build a REST endpoint, create a backend service, set up authentication, implement caching, or architect a microservices system. Also use when the user says \"API design,\" \"backend architecture,\" \"rate limiting,\" or \"build a server.\" For database-specific work, see database-design.",
+      "location": "/Users/AR180/.codex/skills/backend-development/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "backend-to-frontend-handoff-docs",
+      "description": "Create API handoff documentation for frontend developers. Use when backend work is complete and needs to be documented for frontend integration, or user says 'create handoff', 'document API', 'frontend handoff', or 'API documentation'.",
+      "location": "/Users/AR180/.codex/skills/backend-to-frontend-handoff-docs/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "brand-guidelines",
+      "description": "Apply brand colors and typography to artifacts. Use when brand colors, style guidelines, visual formatting, or company design standards apply. Ensures consistency across branded content.",
+      "location": "/Users/AR180/.codex/skills/brand-guidelines/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "browser-automation",
+      "description": "Use when the task involves browser automation with Playwright or Chromium, including login flows, scraping, session profiles, anti-bot handling, and repeatable browser recipes. Also use when the user says \"open a browser,\" \"scrape this site,\" \"automate this page,\" or \"log into this service.\"",
+      "location": "/Users/AR180/.codex/skills/browser-automation/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "c4-architecture",
+      "description": "Generate architecture documentation using C4 model Mermaid diagrams. Use when asked to create architecture diagrams, document system architecture, visualize software structure, create C4 diagrams, or generate context/container/component/deployment diagrams. Triggers include \"architecture diagram\", \"C4 diagram\", \"system context\", \"container diagram\", \"component diagram\", \"deployment diagram\", \"document architecture\", \"visualize architecture\".",
+      "location": "/Users/AR180/.codex/skills/c4-architecture/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "canvas-design",
+      "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. Use when the user asks to create a poster, piece of art, design, or other static visual piece. Creates original visual designs.",
+      "location": "/Users/AR180/.codex/skills/canvas-design/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "changelog-generator",
+      "description": "Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear, customer-friendly release notes. Turns hours of manual changelog writing into minutes of automated generation.",
+      "location": "/Users/AR180/.codex/skills/changelog-generator/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "churn-prevention",
+      "description": "When the user wants to reduce churn, build cancellation flows, set up save offers, recover failed payments, or implement retention strategies. Also use when the user mentions 'churn,' 'cancel flow,' 'offboarding,' 'save offer,' 'dunning,' 'failed payment recovery,' 'win-back,' 'retention,' 'exit survey,' 'pause subscription,' or 'involuntary churn.' This skill covers voluntary churn (cancel flows, save offers, exit surveys) and involuntary churn (dunning, payment recovery). For post-cancel win-back email sequences, see email-sequence. For in-app upgrade paywalls, see paywall-upgrade-cro.",
+      "location": "/Users/AR180/.codex/skills/churn-prevention/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "code-documentation",
+      "description": "Writing effective code documentation - API docs, README files, inline comments, and technical guides. Use for documenting codebases, APIs, or writing developer guides.",
+      "location": "/Users/AR180/.codex/skills/code-documentation/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "code-refactoring",
+      "description": "Code refactoring patterns and techniques for improving code quality without changing behavior. Use when the user asks to refactor code, clean up legacy code, reduce complexity, improve maintainability, or says \"this code is messy,\" \"simplify this,\" or \"extract this into a function.\" For reviewing code changes, see code-review.",
+      "location": "/Users/AR180/.codex/skills/code-refactoring/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "code-review",
+      "description": "Automated code review for pull requests using specialized review patterns. Analyzes code for quality, security, performance, and best practices. Use when the user asks to review code, review a PR, audit code quality, check for security issues, or says \"review this,\" \"code audit,\" or \"check this PR.\" For refactoring existing code, see code-refactoring. For running coding agents, see coding-agent.",
+      "location": "/Users/AR180/.codex/skills/code-review/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "codex",
+      "description": "Use when the user asks to run Codex CLI (codex exec, codex resume) or references OpenAI Codex for code analysis, refactoring, or automated editing. Uses GPT-5.2 by default for state-of-the-art software engineering.",
+      "location": "/Users/AR180/.codex/skills/codex/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "cold-email",
+      "description": "Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Covers subject lines, opening lines, body copy, CTAs, personalization, and multi-touch follow-up sequences.",
+      "location": "/Users/AR180/.codex/skills/cold-email/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "command-creator",
+      "description": "This skill should be used when creating a Claude Code slash command. Use when users ask to \"create a command\", \"make a slash command\", \"add a command\", or want to document a workflow as a reusable command. Essential for creating optimized, agent-executable slash commands with proper structure and best practices.",
+      "location": "/Users/AR180/.codex/skills/command-creator/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "commit-work",
+      "description": "Create high-quality git commits: review/stage intended changes, split into logical commits, and write clear commit messages (including Conventional Commits). Use when the user asks to commit, craft a commit message, stage changes, or split work into multiple commits.",
+      "location": "/Users/AR180/.codex/skills/commit-work/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "comparative-analysis-orchestrator",
+      "description": "Orchestrate multi-item comparative analysis using parallel research lanes, then synthesize into one decision-ready recommendation with evidence, tradeoffs, and rollout plan.",
+      "location": "/Users/AR180/.codex/skills/comparative-analysis-orchestrator/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "competitive-ads-extractor",
+      "description": "Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn, etc.) to understand what messaging, problems, and creative approaches are working. Helps inspire and improve your own ad campaigns.",
+      "location": "/Users/AR180/.codex/skills/competitive-ads-extractor/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "competitor-alternatives",
+      "description": "When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,' or 'competitive landing pages.' Covers four formats: singular alternative, plural alternatives, you vs competitor, and competitor vs competitor. Emphasizes deep research, modular content architecture, and varied section types beyond feature tables.",
+      "location": "/Users/AR180/.codex/skills/competitor-alternatives/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "content-research-writer",
+      "description": "Collaborative writing partner for research-backed content: blog posts, articles, newsletters, and thought leadership. Use when the user asks to write an article, draft a blog post, research a topic for writing, improve a hook or introduction, get feedback on a draft section, or add citations. Also use when the user says \"help me write,\" \"review my draft,\" \"find sources for,\" or \"co-write this piece.\" For marketing copy (landing pages, CTAs), see copywriting.",
+      "location": "/Users/AR180/.codex/skills/content-research-writer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "content-strategy",
+      "description": "When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also use when the user mentions \"content strategy,\" \"what should I write about,\" \"content ideas,\" \"blog strategy,\" \"topic clusters,\" or \"content planning.\" For writing individual pieces, see copywriting. For SEO-specific audits, see seo-audit.",
+      "location": "/Users/AR180/.codex/skills/content-strategy/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "context-compression",
+      "description": "Design and evaluate context compression strategies for long-running agent sessions. Use when agents exhaust memory, need to summarize conversation history, or when optimizing tokens-per-task rather than tokens-per-request.",
+      "location": "/Users/AR180/.codex/skills/context-compression/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "context-degradation",
+      "description": "Recognize, diagnose, and mitigate patterns of context degradation in agent systems. Use when context grows large, agent performance degrades unexpectedly, or debugging agent failures.",
+      "location": "/Users/AR180/.codex/skills/context-degradation/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "context-fundamentals",
+      "description": "Understand the components, mechanics, and constraints of context in agent systems. Use when designing agent architectures, debugging context-related failures, or optimizing context usage.",
+      "location": "/Users/AR180/.codex/skills/context-fundamentals/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "context-optimization",
+      "description": "Apply optimization techniques to extend effective context capacity. Use when context limits constrain agent performance, when optimizing for cost or latency, or when implementing long-running agent systems.",
+      "location": "/Users/AR180/.codex/skills/context-optimization/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "context7-docs",
+      "description": "Use Context7 MCP to fetch up-to-date documentation (and code examples) whenever questions involve platform/library usage or documentation (e.g., Supabase, Vercel, Next.js).",
+      "location": "/Users/AR180/.codex/skills/context7-docs/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "copy-editing",
+      "description": "When the user wants to edit, review, or improve existing marketing copy. Also use when the user mentions 'edit this copy,' 'review my copy,' 'copy feedback,' 'proofread,' 'polish this,' 'make this better,' or 'copy sweep.' This skill provides a systematic approach to editing marketing copy through multiple focused passes.",
+      "location": "/Users/AR180/.codex/skills/copy-editing/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "copywriting",
+      "description": "When the user wants to write, rewrite, or improve marketing copy for any page \u2014 including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says \"write copy for,\" \"improve this copy,\" \"rewrite this page,\" \"marketing copy,\" \"headline help,\" or \"CTA copy.\" For email copy, see email-sequence. For popup copy, see popup-cro.",
+      "location": "/Users/AR180/.codex/skills/copywriting/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "crafting-effective-readmes",
+      "description": "Use when writing or improving README files. Not all READMEs are the same \u2014 provides templates and guidance matched to your audience and project type.",
+      "location": "/Users/AR180/.codex/skills/crafting-effective-readmes/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "create-rule",
+      "description": "Create Cursor rules for persistent AI guidance. Use when you want to create a rule, add coding standards, set up project conventions, configure file-specific patterns, create RULE.md files, or asks about .cursor/rules/ or AGENTS.md.",
+      "location": "/Users/AR180/.cursor/skills-cursor/create-rule/SKILL.md",
+      "source": "cursor",
+      "root": "/Users/AR180/.cursor/skills-cursor",
+      "resolvedRoot": "/Users/AR180/.cursor/skills-cursor"
+    },
+    {
+      "name": "create-skill",
+      "description": "Guides users through creating effective Agent Skills for Cursor. Use when you want to create, write, or author a new skill, or asks about skill structure, best practices, or SKILL.md format.",
+      "location": "/Users/AR180/.cursor/skills-cursor/create-skill/SKILL.md",
+      "source": "cursor",
+      "root": "/Users/AR180/.cursor/skills-cursor",
+      "resolvedRoot": "/Users/AR180/.cursor/skills-cursor"
+    },
+    {
+      "name": "create-subagent",
+      "description": "Create custom subagents for specialized AI tasks. Use when you want to create a new type of subagent, set up task-specific agents, configure code reviewers, debuggers, or domain-specific assistants with custom prompts.",
+      "location": "/Users/AR180/.cursor/skills-cursor/create-subagent/SKILL.md",
+      "source": "cursor",
+      "root": "/Users/AR180/.cursor/skills-cursor",
+      "resolvedRoot": "/Users/AR180/.cursor/skills-cursor"
+    },
+    {
+      "name": "daily-meeting-update",
+      "description": "Interactive daily standup/meeting update generator. Use when user says 'daily', 'standup', 'scrum update', 'status update', 'what did I do yesterday', 'prepare for meeting', 'morning update', or 'team sync'. Pulls activity from GitHub, Jira, and Claude Code session history. Conducts 4-question interview (yesterday, today, blockers, discussion topics) and generates formatted Markdown update.",
+      "location": "/Users/AR180/.codex/skills/daily-meeting-update/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "database-design",
+      "description": "Database schema design, optimization, and migration patterns for PostgreSQL, MySQL, and NoSQL databases. Use when the user asks to design a database, create a schema, write a migration, optimize queries, or plan indexes. Also use when the user says \"database architecture,\" \"SQL optimization,\" \"add an index,\" or \"zero-downtime migration.\" For broader backend architecture, see backend-development.",
+      "location": "/Users/AR180/.codex/skills/database-design/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "database-schema-designer",
+      "description": "Design robust, scalable database schemas for SQL and NoSQL databases. Provides normalization guidelines, indexing strategies, migration patterns, constraint design, and performance optimization. Ensures data integrity, query performance, and maintainable data models.",
+      "location": "/Users/AR180/.codex/skills/database-schema-designer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "datadog-cli",
+      "description": "Datadog CLI for searching logs, querying metrics, tracing requests, and managing dashboards. Use this when debugging production issues or working with Datadog observability.",
+      "location": "/Users/AR180/.codex/skills/datadog-cli/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "dependency-updater",
+      "description": "Smart dependency management for any language. Auto-detects project type, applies safe updates automatically, prompts for major versions, diagnoses and fixes dependency issues.",
+      "location": "/Users/AR180/.codex/skills/dependency-updater/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "design-system-starter",
+      "description": "Create and evolve design systems with design tokens, component architecture, accessibility guidelines, and documentation templates. Ensures consistent, scalable, and accessible UI across products.",
+      "location": "/Users/AR180/.codex/skills/design-system-starter/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "develop-web-game",
+      "description": "Use when Codex is building or iterating on a web game (HTML/JS) and needs a reliable development + testing loop: implement small changes, run a Playwright-based test script with short input bursts and intentional pauses, inspect screenshots/text, and review console errors with render_game_to_text.",
+      "location": "/Users/AR180/.codex/skills/develop-web-game/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "developer-growth-analysis",
+      "description": "Analyzes your recent Codex chat history to identify coding patterns, development gaps, and areas for improvement, curates relevant learning resources from HackerNews, and automatically sends a personalized growth report to your Slack DMs.",
+      "location": "/Users/AR180/.codex/skills/developer-growth-analysis/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "difficult-workplace-conversations",
+      "description": "Structured approach to workplace conflicts, performance discussions, and challenging feedback using preparation-delivery-followup framework. Use when preparing for tough conversations, addressing conflicts, giving critical feedback, or navigating sensitive workplace discussions.",
+      "location": "/Users/AR180/.codex/skills/difficult-workplace-conversations/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "doc-coauthoring",
+      "description": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.",
+      "location": "/Users/AR180/.codex/skills/doc-coauthoring/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "docx",
+      "description": "Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. When Claude needs to work with professional documents (.docx files) for creating new documents, modifying content, working with tracked changes, or adding comments.",
+      "location": "/Users/AR180/.codex/skills/docx/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "domain-name-brainstormer",
+      "description": "Generates creative domain name ideas for your project and checks availability across multiple TLDs (.com, .io, .dev, .ai, etc.). Saves hours of brainstorming and manual checking.",
+      "location": "/Users/AR180/.codex/skills/domain-name-brainstormer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "draw-io",
+      "description": "draw.io diagram creation, editing, and review. Use for .drawio XML editing, PNG conversion, layout adjustment, and AWS icon usage.",
+      "location": "/Users/AR180/.codex/skills/draw-io/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "ecom-lifecycle-flows",
+      "description": "Build and optimize the 7 core e-commerce email lifecycle flows: Welcome Series, Browse Abandonment, Abandoned Cart, Post-Purchase, Replenishment, Winback, and Sunset. Use when building email automation systems, auditing existing flows, or writing copy for any lifecycle stage. Produces complete sequences with triggers, timing, email-by-email copy angles, CTAs, and KPI targets. ESP-agnostic (Klaviyo, Mailchimp, HubSpot compatible).",
+      "location": "/Users/AR180/.codex/skills/ecom-lifecycle-flows/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "email-sequence",
+      "description": "When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program. Also use when the user mentions \"email sequence,\" \"drip campaign,\" \"nurture sequence,\" \"onboarding emails,\" \"welcome sequence,\" \"re-engagement emails,\" \"email automation,\" or \"lifecycle emails.\" For in-app onboarding, see onboarding-cro.",
+      "location": "/Users/AR180/.codex/skills/email-sequence/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "evaluation",
+      "description": "Build evaluation frameworks for agent systems. Use when testing agent performance, validating context engineering choices, or measuring improvements over time.",
+      "location": "/Users/AR180/.codex/skills/evaluation/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "excalidraw",
+      "description": "Use when working with *.excalidraw or *.excalidraw.json files, user mentions diagrams/flowcharts, or requests architecture visualization - delegates all Excalidraw operations to subagents to prevent context exhaustion from verbose JSON (single files: 4k-22k tokens, can exceed read limits)",
+      "location": "/Users/AR180/.codex/skills/excalidraw/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "execute",
+      "description": "Execute an existing docs/planning/phase-N plan sequentially; completes subphases in order, appending outputs and handoffs.",
+      "location": "/Users/AR180/.codex/skills/execute/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "feedback-mastery",
+      "description": "Navigate difficult conversations and deliver constructive feedback using structured frameworks. Covers the Preparation-Delivery-Follow-up model and Situation-Behavior-Impact (SBI) feedback technique. Use when preparing for difficult conversations, giving feedback, or managing conflicts.",
+      "location": "/Users/AR180/.codex/skills/feedback-mastery/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "file-organizer",
+      "description": "Intelligently organizes your files and folders across your computer by understanding context, finding duplicates, suggesting better structures, and automating cleanup tasks. Reduces cognitive load and keeps your digital workspace tidy without manual effort.",
+      "location": "/Users/AR180/.codex/skills/file-organizer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "find-local-skills",
+      "description": "Mandatory preflight skill router. Matches inbound tasks to already-installed local skills by searching the enriched skill index. Returns 0-3 best-match skill names and SKILL.md paths for on-demand loading. Keeps agent context lean by loading only relevant skills instead of all 180+. Trivial messages return no_skill_required.",
+      "location": "/Users/AR180/.codex/skills/find-local-skills/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "form-cro",
+      "description": "When the user wants to optimize any form that is NOT signup/registration \u2014 including lead capture forms, contact forms, demo request forms, application forms, survey forms, or checkout forms. Also use when the user mentions \"form optimization,\" \"lead form conversions,\" \"form friction,\" \"form fields,\" \"form completion rate,\" or \"contact form.\" For signup/registration forms, see signup-flow-cro. For popups containing forms, see popup-cro.",
+      "location": "/Users/AR180/.codex/skills/form-cro/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "free-tool-strategy",
+      "description": "When the user wants to plan, evaluate, or build a free tool for marketing purposes \u2014 lead generation, SEO value, or brand awareness. Also use when the user mentions \"engineering as marketing,\" \"free tool,\" \"marketing tool,\" \"calculator,\" \"generator,\" \"interactive tool,\" \"lead gen tool,\" \"build a tool for leads,\" or \"free resource.\" This skill bridges engineering and marketing \u2014 useful for founders and technical marketers.",
+      "location": "/Users/AR180/.codex/skills/free-tool-strategy/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "frontend-design",
+      "description": "Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications. Generates creative, polished code that avoids generic AI aesthetics.",
+      "location": "/Users/AR180/.codex/skills/frontend-design/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "frontend-to-backend-requirements",
+      "description": "Document frontend data needs for backend developers. Use when frontend needs to communicate API requirements to backend, or user says 'backend requirements', 'what data do I need', 'API requirements', or is describing data needs for a UI.",
+      "location": "/Users/AR180/.codex/skills/frontend-to-backend-requirements/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "game-changing-features",
+      "description": "Find 10x product opportunities and high-leverage improvements. Use when user wants strategic product thinking, mentions '10x', wants to find high-impact features, or says 'what would make this 10x better', 'product strategy', or 'what should we build next'.",
+      "location": "/Users/AR180/.codex/skills/game-changing-features/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "gemini",
+      "description": "Use when the user asks to run Gemini CLI for code review, plan review, or big context (>200k) processing. Ideal for comprehensive analysis requiring large context windows. Uses Gemini 3 Pro by default for state-of-the-art reasoning and coding.",
+      "location": "/Users/AR180/.codex/skills/gemini/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "gepetto",
+      "description": "Creates detailed, sectionized implementation plans through research, stakeholder interviews, and multi-LLM review. Use when planning features that need thorough pre-implementation analysis.",
+      "location": "/Users/AR180/.codex/skills/gepetto/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi",
+      "description": "Action-oriented operating references distilled from Hormozi summaries/text extracts.",
+      "location": "/Users/AR180/.codex/skills/hormozi/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-book-brain",
+      "description": "Query a Google Drive book folder (PDF/EPUB) and answer questions with exact, verifiable quotes and citations. Use when the user asks questions across the Hormozi books and wants strict quote-backed answers.",
+      "location": "/Users/AR180/.codex/skills/hormozi-book-brain/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-branding",
+      "description": "Hormozi's framework for building a brand deliberately \u2014 the pairing model, measuring brand (reach, influence, direction), the 4-step brand building process, the Bouquet Metaphor, and how brand translates into pricing power and compounding returns. Trigger phrases: \"build a brand\", \"brand strategy\", \"become well known\", \"brand vs direct response\", \"positioning\", \"reputation\", \"become famous\", \"how to be known for something\".",
+      "location": "/Users/AR180/.codex/skills/hormozi-branding/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-closing",
+      "description": "Hormozi's complete system for closing sales \u2014 the CLOSER framework, conviction-based selling, the 3 core objections, looping, and ACQ team methodology. Trigger phrases: \"how to close\", \"handle objections\", \"increase close rate\", \"sales script\", \"people not buying\", \"objections\".",
+      "location": "/Users/AR180/.codex/skills/hormozi-closing/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-goated-ads",
+      "description": "Build and scale winning ad creative using Hormozi's GOATed Ads framework \u2014 volume-based creative testing, the \"creative is the new targeting\" philosophy, and systematic scaling of winners. Use when someone needs to improve paid ads, test ad creative, scale ad campaigns, or understand ad strategy.",
+      "location": "/Users/AR180/.codex/skills/hormozi-goated-ads/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-hooks",
+      "description": "Write scroll-stopping hooks for ads, content, emails, and outreach using Hormozi's hook frameworks and his 121 best-performing hooks. Use when someone needs a headline, opener, subject line, ad hook, video title, or first sentence that grabs attention.",
+      "location": "/Users/AR180/.codex/skills/hormozi-hooks/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-leads",
+      "description": "Hormozi's system for generating and nurturing leads \u2014 Core 4 framework, lead magnets, warm vs cold outreach, the Four Pillars of lead nurture, and throughput optimization. Trigger phrases: \"get more leads\", \"lead generation\", \"how do I find clients\", \"increase show rates\", \"appointment booking\".",
+      "location": "/Users/AR180/.codex/skills/hormozi-leads/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-offers",
+      "description": "Build Grand Slam Offers using Hormozi's step-by-step system from $100M Offers \u2014 identify dream outcomes, list problems, create solutions, trim and stack, then enhance with bonuses, scarcity, urgency, guarantees, and naming. Use when someone wants to create or improve their offer, product package, or service bundle.",
+      "location": "/Users/AR180/.codex/skills/hormozi-offers/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-pricing",
+      "description": "Set, raise, and optimize prices using Hormozi's frameworks from the Pricing and Price Raise playbooks. Use when someone asks how to price a product, raise prices without losing customers, increase profit, or understand the relationship between price and value.",
+      "location": "/Users/AR180/.codex/skills/hormozi-pricing/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-proof",
+      "description": "Build and present proof using Hormozi's 13-point proof checklist \u2014 types of proof, how to make proof more compelling, how to stack proof for instant credibility, and how to build proof when you're starting out. Use when someone needs to establish credibility, collect testimonials, build trust, or convince strangers to believe their claims.",
+      "location": "/Users/AR180/.codex/skills/hormozi-proof/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-retention",
+      "description": "Hormozi's system for keeping customers \u2014 The 5 Horsemen of Retention, the 9-step Churn Checklist, LTV maximization, activation points, community linking, and ascension models. Trigger phrases: \"reduce churn\", \"keep customers longer\", \"lifetime value\", \"customer retention\", \"people canceling\", \"LTV\", \"subscription churn\".",
+      "location": "/Users/AR180/.codex/skills/hormozi-retention/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "hormozi-value-equation",
+      "description": "Apply Alex Hormozi's Value Equation to increase perceived value, justify premium pricing, and make offers irresistible. Use when someone asks how to increase conversions, raise prices, improve offer value, reduce objections, or make products more attractive.",
+      "location": "/Users/AR180/.codex/skills/hormozi-value-equation/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "humanizer",
+      "description": "Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on Wikipedia's comprehensive \"Signs of AI writing\" guide. Detects and fixes patterns including: inflated symbolism, promotional language, superficial -ing analyses, vague attributions, em dash overuse, rule of three, AI vocabulary words, negative parallelisms, and excessive conjunctive phrases.",
+      "location": "/Users/AR180/.codex/skills/humanizer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "image-enhancer",
+      "description": "Improves the quality of images, especially screenshots, by enhancing resolution, sharpness, and clarity. Perfect for preparing images for presentations, documentation, or social media posts.",
+      "location": "/Users/AR180/.codex/skills/image-enhancer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "imagegen",
+      "description": "Use when the user asks to generate or edit images via the OpenAI Image API (for example: generate image, edit/inpaint/mask, background removal or replacement, transparent background, product shots, concept art, covers, or batch variants); run the bundled CLI (`scripts/image_gen.py`) and require `OPENAI_API_KEY` for live calls.",
+      "location": "/Users/AR180/.codex/skills/imagegen/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-adapt",
+      "description": "Adapt designs to work across different screen sizes, devices, contexts, or platforms. Ensures consistent experience across varied environments.",
+      "location": "/Users/AR180/.codex/skills/impeccable-adapt/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-animate",
+      "description": "Review a feature and enhance it with purposeful animations, micro-interactions, and motion effects that improve usability and delight.",
+      "location": "/Users/AR180/.codex/skills/impeccable-animate/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-audit",
+      "description": "Perform comprehensive audit of interface quality across accessibility, performance, theming, and responsive design. Generates detailed report of issues with severity ratings and recommendations.",
+      "location": "/Users/AR180/.codex/skills/impeccable-audit/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-bolder",
+      "description": "Amplify safe or boring designs to make them more visually interesting and stimulating. Increases impact while maintaining usability.",
+      "location": "/Users/AR180/.codex/skills/impeccable-bolder/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-clarify",
+      "description": "Improve unclear UX copy, error messages, microcopy, labels, and instructions. Makes interfaces easier to understand and use.",
+      "location": "/Users/AR180/.codex/skills/impeccable-clarify/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-colorize",
+      "description": "Add strategic color to features that are too monochromatic or lack visual interest. Makes interfaces more engaging and expressive.",
+      "location": "/Users/AR180/.codex/skills/impeccable-colorize/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-critique",
+      "description": "Evaluate design effectiveness from a UX perspective. Assesses visual hierarchy, information architecture, emotional resonance, and overall design quality with actionable feedback.",
+      "location": "/Users/AR180/.codex/skills/impeccable-critique/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-delight",
+      "description": "Add moments of joy, personality, and unexpected touches that make interfaces memorable and enjoyable to use. Elevates functional to delightful.",
+      "location": "/Users/AR180/.codex/skills/impeccable-delight/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-extract",
+      "description": "Extract and consolidate reusable components, design tokens, and patterns into your design system. Identifies opportunities for systematic reuse and enriches your component library.",
+      "location": "/Users/AR180/.codex/skills/impeccable-extract/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-harden",
+      "description": "Improve interface resilience through better error handling, i18n support, text overflow handling, and edge case management. Makes interfaces robust and production-ready.",
+      "location": "/Users/AR180/.codex/skills/impeccable-harden/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-normalize",
+      "description": "Normalize design to match your design system and ensure consistency",
+      "location": "/Users/AR180/.codex/skills/impeccable-normalize/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-onboard",
+      "description": "Design or improve onboarding flows, empty states, and first-time user experiences. Helps users get started successfully and understand value quickly.",
+      "location": "/Users/AR180/.codex/skills/impeccable-onboard/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-optimize",
+      "description": "Improve interface performance across loading speed, rendering, animations, images, and bundle size. Makes experiences faster and smoother.",
+      "location": "/Users/AR180/.codex/skills/impeccable-optimize/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-polish",
+      "description": "Final quality pass before shipping. Fixes alignment, spacing, consistency, and detail issues that separate good from great.",
+      "location": "/Users/AR180/.codex/skills/impeccable-polish/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-quieter",
+      "description": "Tone down overly bold or visually aggressive designs. Reduces intensity while maintaining design quality and impact.",
+      "location": "/Users/AR180/.codex/skills/impeccable-quieter/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-rams",
+      "description": "Run accessibility and visual design review",
+      "location": "/Users/AR180/.codex/skills/impeccable-rams/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-simplify",
+      "description": "Strip designs to their essence by removing unnecessary complexity. Great design is simple, powerful, and clean.",
+      "location": "/Users/AR180/.codex/skills/impeccable-simplify/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "impeccable-teach-impeccable",
+      "description": "One-time setup that gathers design context for your project and saves it to your AI config file. Run once to establish persistent design guidelines.",
+      "location": "/Users/AR180/.codex/skills/impeccable-teach-impeccable/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "inline-complexity",
+      "description": "Audit inline complexity and recommend variable extraction; produces a report with flattening suggestions for nested expressions.",
+      "location": "/Users/AR180/.codex/skills/inline-complexity/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "internal-comms",
+      "description": "Write internal communications using company formats. Use when writing status reports, leadership updates, company newsletters, FAQs, incident reports, project updates, or any internal communications.",
+      "location": "/Users/AR180/.codex/skills/internal-comms/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "invoice-organizer",
+      "description": "Automatically organizes invoices and receipts for tax preparation by reading messy files, extracting key information, renaming them consistently, and sorting them into logical folders. Turns hours of manual bookkeeping into minutes of automated organization.",
+      "location": "/Users/AR180/.codex/skills/invoice-organizer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "jam-mcp-debugger",
+      "description": "Automatically pull Jam (jam.dev) report context via Jam MCP tools and use it to reproduce, diagnose, and fix issues in the repo whenever \u201cJam/jam\u201d is mentioned or a jam.dev link is present.",
+      "location": "/Users/AR180/.codex/skills/jam-mcp-debugger/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "javascript-typescript",
+      "description": "JavaScript and TypeScript development with ES6+, Node.js, React, and modern web frameworks. Use for frontend, backend, or full-stack JavaScript/TypeScript projects.",
+      "location": "/Users/AR180/.codex/skills/javascript-typescript/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "jira",
+      "description": "Use when the user mentions Jira issues (e.g., \"PROJ-123\"), asks about tickets, wants to create/view/update issues, check sprint status, or manage their Jira workflow. Triggers on keywords like \"jira\", \"issue\", \"ticket\", \"sprint\", \"backlog\", or issue key patterns.",
+      "location": "/Users/AR180/.codex/skills/jira/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "jira-issues",
+      "description": "Create, update, and manage Jira issues from natural language. Use when the user wants to log bugs, create tickets, update issue status, or manage their Jira backlog.",
+      "location": "/Users/AR180/.codex/skills/jira-issues/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "job-application",
+      "description": "Write tailored cover letters and job applications using your CV and preferred style",
+      "location": "/Users/AR180/.codex/skills/job-application/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "karpathy-guidelines",
+      "description": "Karpathy-inspired behavioral guardrails to reduce common LLM coding mistakes (wrong assumptions, overengineering, drive-by edits, missing verification loops).",
+      "location": "/Users/AR180/.codex/skills/karpathy-guidelines/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "knowledge-base",
+      "description": "Local knowledge base with semantic search. Ingest URLs, files, and text. Query via natural language. Use when user wants to save, search, or manage reference material.",
+      "location": "/Users/AR180/.codex/skills/knowledge-base/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "landing-page-architecture",
+      "description": "Build or optimize conversion-focused landing pages using an 8-section architecture (hero, success, problem-agitate, value stack, social proof, transformation, secondary CTA, footer). Use when creating new landing pages, restructuring weak pages, or rewriting section-level copy with clear conversion intent.",
+      "location": "/Users/AR180/.codex/skills/landing-page-architecture/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "lastXdays",
+      "description": "Research a topic from the last X days on Reddit + X + Web. Specify number of days as first argument.",
+      "location": "/Users/AR180/.codex/skills/lastXdays/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "launch-strategy",
+      "description": "When the user wants to plan a product launch, feature announcement, or release strategy. Also use when the user mentions 'launch,' 'Product Hunt,' 'feature release,' 'announcement,' 'go-to-market,' 'beta launch,' 'early access,' 'waitlist,' or 'product update.' This skill covers phased launches, channel strategy, and ongoing launch momentum.",
+      "location": "/Users/AR180/.codex/skills/launch-strategy/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "lead-research-assistant",
+      "description": "Identifies high-quality leads for your product or service by analyzing your business, searching for target companies, and providing actionable contact strategies. Perfect for sales, business development, and marketing professionals.",
+      "location": "/Users/AR180/.codex/skills/lead-research-assistant/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "lexical-ontology",
+      "description": "Audit identifiers and namespaces for lexical-semantic and ontological correctness; output a Markdown report with actionable fixes.",
+      "location": "/Users/AR180/.codex/skills/lexical-ontology/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "live-env-playwright",
+      "description": "Use when asked to check the live app, run QA, verify deploy, or log in and test. Hard constraint: live-only (never localhost); always test against NEXT_PUBLIC_APP_URL using Playwright MCP.",
+      "location": "/Users/AR180/.codex/skills/live-env-playwright/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "llm-application-dev",
+      "description": "Building applications with Large Language Models - prompt engineering, RAG patterns, and LLM integration. Use for AI-powered features, chatbots, or LLM-based automation.",
+      "location": "/Users/AR180/.codex/skills/llm-application-dev/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "marketing-ideas",
+      "description": "When the user needs marketing ideas, inspiration, or strategies for their SaaS or software product. Also use when the user asks for 'marketing ideas,' 'growth ideas,' 'how to market,' 'marketing strategies,' 'marketing tactics,' 'ways to promote,' or 'ideas to grow.' This skill provides 139 proven marketing approaches organized by category.",
+      "location": "/Users/AR180/.codex/skills/marketing-ideas/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "marketing-psychology",
+      "description": "When the user wants to apply psychological principles, mental models, or behavioral science to marketing. Also use when the user mentions 'psychology,' 'mental models,' 'cognitive bias,' 'persuasion,' 'behavioral science,' 'why people buy,' 'decision-making,' or 'consumer behavior.' This skill provides 70+ mental models organized for marketing application.",
+      "location": "/Users/AR180/.codex/skills/marketing-psychology/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "marp-slide",
+      "description": "Create professional Marp presentation slides with 7 beautiful themes (default, minimal, colorful, dark, gradient, tech, business). Use when users request slide creation, presentations, or Marp documents. Supports custom themes, image layouts, and \"make it look good\" requests with automatic quality improvements.",
+      "location": "/Users/AR180/.codex/skills/marp-slide/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mcp-builder",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+      "location": "/Users/AR180/.codex/skills/mcp-builder/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "meeting-insights-analyzer",
+      "description": "Analyzes meeting transcripts and recordings to uncover behavioral patterns, communication insights, and actionable feedback. Identifies when you avoid conflict, use filler words, dominate conversations, or miss opportunities to listen. Perfect for professionals seeking to improve their communication and leadership skills.",
+      "location": "/Users/AR180/.codex/skills/meeting-insights-analyzer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "meme-factory",
+      "description": "Generate memes using the memegen.link API. Use when users request memes, want to add humor to content, or need visual aids for social media. Supports 100+ popular templates with custom text and styling.",
+      "location": "/Users/AR180/.codex/skills/meme-factory/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "memory-systems",
+      "description": "Design and implement memory architectures for agent systems. Use when building agents that need to persist state across sessions, maintain entity consistency, or reason over structured knowledge.",
+      "location": "/Users/AR180/.codex/skills/memory-systems/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mermaid-diagrams",
+      "description": "Comprehensive guide for creating software diagrams using Mermaid syntax. Use when users need to create, visualize, or document software through diagrams including class diagrams (domain modeling, object-oriented design), sequence diagrams (application flows, API interactions, code execution), flowcharts (processes, algorithms, user journeys), entity relationship diagrams (database schemas), C4 architecture diagrams (system context, containers, components), state diagrams, git graphs, pie charts, gantt charts, or any other diagram type. Triggers include requests to \"diagram\", \"visualize\", \"model\", \"map out\", \"show the flow\", or when explaining system architecture, database design, code structure, or user/application flows.",
+      "location": "/Users/AR180/.codex/skills/mermaid-diagrams/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "migrate-to-skills",
+      "description": "Convert 'Applied intelligently' Cursor rules (.cursor/rules/*.mdc) and slash commands (.cursor/commands/*.md) to Agent Skills format (.cursor/skills/). Use when you want to migrate rules or commands to skills, convert .mdc rules to SKILL.md format, or consolidate commands into the skills directory.",
+      "location": "/Users/AR180/.cursor/skills-cursor/migrate-to-skills/SKILL.md",
+      "source": "cursor",
+      "root": "/Users/AR180/.cursor/skills-cursor",
+      "resolvedRoot": "/Users/AR180/.cursor/skills-cursor"
+    },
+    {
+      "name": "mo-book-ecom-lifecycle-flows",
+      "description": "Build and optimize the 7 core e-commerce email lifecycle flows: Welcome Series, Browse Abandonment, Abandoned Cart, Post-Purchase, Replenishment, Winback, and Sunset. Use when building email automation systems, auditing existing flows, or writing copy for any lifecycle stage. Produces complete sequences with triggers, timing, email-by-email copy angles, CTAs, and KPI targets. ESP-agnostic (Klaviyo, Mailchimp, HubSpot compatible).",
+      "location": "/Users/AR180/.codex/skills/mo-book-ecom-lifecycle-flows/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-book-email-behavioral-segmentation",
+      "description": "Behavioral segmentation framework for e-commerce email marketing. Maps customer behavior to list segments, defines RFM tiers, and routes each segment to the correct lifecycle flow. Use when building or auditing email segments in any ESP (Klaviyo, Mailchimp, HubSpot).",
+      "location": "/Users/AR180/.codex/skills/mo-book-email-behavioral-segmentation/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-book-email-corrections-apology",
+      "description": "Framework for writing and sending email corrections and apology emails. Covers timing, structure, copy formulas, audience segmentation, compensation guidelines, and post-send monitoring. Use when an email mistake has been made and a correction or apology needs to go out quickly.",
+      "location": "/Users/AR180/.codex/skills/mo-book-email-corrections-apology/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-book-email-deliverability-setup",
+      "description": "Email deliverability setup and maintenance guide for e-commerce brands. Covers DNS configuration (SPF/DKIM/DMARC), domain warm-up, list hygiene, compliance, and sender reputation monitoring. Use when setting up a new sending domain, diagnosing inbox placement issues, or running quarterly deliverability audits.",
+      "location": "/Users/AR180/.codex/skills/mo-book-email-deliverability-setup/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-book-email-diagnostic-audit",
+      "description": "Structured email system diagnostic for e-commerce brands. Runs a pre-build or performance audit \u2014 finds exactly where revenue leaks before applying fixes. Use before any major email system build, when performance is underperforming, or as a quarterly health check.",
+      "location": "/Users/AR180/.codex/skills/mo-book-email-diagnostic-audit/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-book-email-frequency-strategy",
+      "description": "Email frequency and cadence strategy for e-commerce brands. Builds engagement-based frequency tiers, frequency caps, preference center options, and suppression rules to reduce fatigue without losing revenue. Use when setting send cadence, diagnosing high unsubscribe rates, or building frequency governance for a growing email program.",
+      "location": "/Users/AR180/.codex/skills/mo-book-email-frequency-strategy/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-book-email-lifecycle-analytics",
+      "description": "Email analytics framework for e-commerce lifecycle marketing. Tracks the 4 KPIs that reflect true system health instead of vanity metrics. Use when reviewing email performance, diagnosing underperforming flows, or building a monthly reporting dashboard.",
+      "location": "/Users/AR180/.codex/skills/mo-book-email-lifecycle-analytics/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-book-email-preference-center",
+      "description": "Design and implement an email preference center and unsubscribe flow for e-commerce brands. Converts full unsubscribes into managed subscriptions, ensures compliance, and captures consent data. Use when designing an unsubscribe experience, building a preference center, or reducing unsubscribe rates.",
+      "location": "/Users/AR180/.codex/skills/mo-book-email-preference-center/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-book-email-qa-checklist",
+      "description": "Pre-send quality assurance workflow for e-commerce email campaigns and lifecycle flows. Runs a structured check across subject line, personalization, links, rendering, accessibility, and deliverability before any email goes out. Use before sending any campaign or activating any new flow.",
+      "location": "/Users/AR180/.codex/skills/mo-book-email-qa-checklist/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-book-email-rendering-design",
+      "description": "Defensive email design and rendering QA framework. Covers mobile-first design, cross-client rendering, dark mode, accessibility, image handling, and technical HTML rules that ensure emails look correct everywhere. Use when designing a new email template, auditing existing templates, or diagnosing rendering issues.",
+      "location": "/Users/AR180/.codex/skills/mo-book-email-rendering-design/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-book-email-subject-line-optimizer",
+      "description": "Subject line generation and A/B testing skill for e-commerce email flows. Generates subject lines using 8 proven formulas, paired preview text, and a testing protocol. Use when writing or optimizing subject lines for any lifecycle email \u2014 welcome, cart, post-purchase, winback, or campaign.",
+      "location": "/Users/AR180/.codex/skills/mo-book-email-subject-line-optimizer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mo-nano-banana-pro",
+      "description": "Mo's personal master skill for generating, editing, and iterating on high-quality images using Google's Nano Banana (Gemini 2.5 Flash) and Nano Banana Pro (Gemini 3 Pro Preview). Amalgamates the official Gemini API docs, the full Nano Banana Colab cookbook, and Mo's private prompt-engineering analysis document. Activated when Mo asks to generate, create, draw, design, or edit any image, or mentions Nano Banana / Imagen / image generation.",
+      "location": "/Users/AR180/.codex/skills/mo-nano-banana-pro/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "module-stutter",
+      "description": "Detect module/package name stutter in Python public APIs; produces a Markdown report and optional CI gate.",
+      "location": "/Users/AR180/.codex/skills/module-stutter/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "mui",
+      "description": "Material-UI v7 component library patterns including sx prop styling, theme integration, responsive design, and MUI-specific hooks. Use when working with MUI components, styling with sx prop, theme customization, or MUI utilities.",
+      "location": "/Users/AR180/.codex/skills/mui/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "multi-agent-patterns",
+      "description": "Design multi-agent architectures for complex tasks. Use when single-agent context limits are exceeded, when tasks decompose naturally into subtasks, or when specializing agents improves quality.",
+      "location": "/Users/AR180/.codex/skills/multi-agent-patterns/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "naming-analyzer",
+      "description": "Suggest better variable, function, and class names based on context and conventions.",
+      "location": "/Users/AR180/.codex/skills/naming-analyzer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "nano-banana-pro",
+      "description": "Generate, edit, and iterate on high-quality images using Google's Imagen 3 via the Gemini API (gemini-2.0-flash-exp-image-generation model). Covers general photography, illustrations, logos, app icons, brand assets, and multi-turn refinement workflows. Activated when the user asks to generate, create, draw, design, or edit an image, or mentions Imagen / Nano Banana / image generation.",
+      "location": "/Users/AR180/.codex/skills/nano-banana-pro/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "notion-knowledge-capture",
+      "description": "Capture conversations and decisions into structured Notion pages; use when turning chats/notes into wiki entries, how-tos, decisions, or FAQs with proper linking.",
+      "location": "/Users/AR180/.codex/skills/notion-knowledge-capture/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "notion-research-documentation",
+      "description": "Research across Notion and synthesize into structured documentation; use when gathering info from multiple Notion sources to produce briefs, comparisons, or reports with citations.",
+      "location": "/Users/AR180/.codex/skills/notion-research-documentation/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "notion-spec-to-implementation",
+      "description": "Turn Notion specs into implementation plans, tasks, and progress tracking; use when implementing PRDs/feature specs and creating Notion plans + tasks from them.",
+      "location": "/Users/AR180/.codex/skills/notion-spec-to-implementation/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "onboarding-cro",
+      "description": "When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value. Also use when the user mentions \"onboarding flow,\" \"activation rate,\" \"user activation,\" \"first-run experience,\" \"empty states,\" \"onboarding checklist,\" \"aha moment,\" or \"new user experience.\" For signup/registration optimization, see signup-flow-cro. For ongoing email sequences, see email-sequence.",
+      "location": "/Users/AR180/.codex/skills/onboarding-cro/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "openapi-to-typescript",
+      "description": "Converts OpenAPI 3.0 JSON/YAML to TypeScript interfaces and type guards. This skill should be used when the user asks to generate types from OpenAPI, convert schema to TS, create API interfaces, or generate TypeScript types from an API specification.",
+      "location": "/Users/AR180/.codex/skills/openapi-to-typescript/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "openclaw-guide-synthesis",
+      "description": "Synthesize OpenClaw setup and operating guides from source material (tweets, playbooks, prior guides, notes), then produce production-ready onboarding, hardening, and operations guides with consistent structure, evidence mapping, and verification steps.",
+      "location": "/Users/AR180/.codex/skills/openclaw-guide-synthesis/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "page-cro",
+      "description": "When the user wants to optimize, improve, or increase conversions on any marketing page \u2014 including homepage, landing pages, pricing pages, feature pages, or blog posts. Also use when the user says \"CRO,\" \"conversion rate optimization,\" \"this page isn't converting,\" \"improve conversions,\" or \"why isn't this page working.\" For signup/registration flows, see signup-flow-cro. For post-signup activation, see onboarding-cro. For forms outside of signup, see form-cro. For popups/modals, see popup-cro.",
+      "location": "/Users/AR180/.codex/skills/page-cro/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "paid-ads",
+      "description": "When the user wants help with paid advertising campaigns on Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X, or other ad platforms. Also use when the user mentions 'PPC,' 'paid media,' 'ROAS,' 'CPA,' 'ad campaign,' 'retargeting,' or 'audience targeting.' This skill covers campaign strategy, audience targeting, and optimization. For bulk ad creative generation and iteration, see ad-creative.",
+      "location": "/Users/AR180/.codex/skills/paid-ads/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "paywall-upgrade-cro",
+      "description": "When the user wants to create or optimize in-app paywalls, upgrade screens, upsell modals, or feature gates. Also use when the user mentions \"paywall,\" \"upgrade screen,\" \"upgrade modal,\" \"upsell,\" \"feature gate,\" \"convert free to paid,\" \"freemium conversion,\" \"trial expiration screen,\" \"limit reached screen,\" \"plan upgrade prompt,\" or \"in-app pricing.\" Distinct from public pricing pages (see page-cro) \u2014 this skill focuses on in-product upgrade moments where the user has already experienced value.",
+      "location": "/Users/AR180/.codex/skills/paywall-upgrade-cro/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "pdf",
+      "description": "Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. When Claude needs to fill in a PDF form or programmatically process, generate, or analyze PDF documents at scale.",
+      "location": "/Users/AR180/.codex/skills/pdf/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "perplexity",
+      "description": "Web search and research using Perplexity AI. Use when user says \"search\", \"find\", \"look up\", \"ask\", \"research\", or \"what's the latest\" for generic queries. NOT for library/framework docs (use Context7) or workspace questions.",
+      "location": "/Users/AR180/.codex/skills/perplexity/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "pete-bowen-landing-page-guide",
+      "description": "Apply Pete Bowen's battle-tested landing page conversion principles when building or auditing lead-generation pages. Use when: building landing pages for Google Ads traffic, auditing why a landing page isn't converting, optimizing pages for lead generation, or the user mentions 'landing page,' 'conversion rate,' 'not getting leads,' 'bounce rate,' or 'enquiry form.' Based on data from 2,500+ websites and 2,000,000+ form submissions. For broader CRO, see page-cro. For ad copy, see ad-creative.",
+      "location": "/Users/AR180/.codex/skills/pete-bowen-landing-page-guide/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "phase-gaps",
+      "description": "RED TEAM the newest docs/planning/phase-N plan to find gaps/weak spots, refine the plan docs on disk, and surface below-84.7% confidence items as user questions.",
+      "location": "/Users/AR180/.codex/skills/phase-gaps/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "phase-review",
+      "description": "Review the newest docs/planning/phase-N after implementation; verify outcomes (lint/build), map evidence to success criteria, and write a post-implementation review.",
+      "location": "/Users/AR180/.codex/skills/phase-review/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "plan",
+      "description": "Convert the current conversation into a new numbered planning phase; creates docs/planning/phase-N/ with root and subphase plan.md scaffolds.",
+      "location": "/Users/AR180/.codex/skills/plan/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "playwright",
+      "description": "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrapper script.",
+      "location": "/Users/AR180/.codex/skills/playwright/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "playwright-interactive",
+      "description": "Persistent browser and Electron interaction through `js_repl` for fast iterative UI debugging.",
+      "location": "/Users/AR180/.codex/skills/playwright-interactive/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "playwright-testing",
+      "description": "Test any web tool, dashboard, or page we build using Playwright MCP via mcporter. Use when verifying UI, API endpoints, screenshots, form flows, or end-to-end behavior after building or modifying a web app.",
+      "location": "/Users/AR180/.codex/skills/playwright-testing/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "plugin-forge",
+      "description": "Create and manage Claude Code plugins with proper structure, manifests, and marketplace integration. Use when creating plugins for a marketplace, adding plugin components (commands, agents, hooks), bumping plugin versions, or working with plugin.json/marketplace.json manifests.",
+      "location": "/Users/AR180/.codex/skills/plugin-forge/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "popup-cro",
+      "description": "When the user wants to create or optimize popups, modals, overlays, slide-ins, or banners for conversion purposes. Also use when the user mentions \"exit intent,\" \"popup conversions,\" \"modal optimization,\" \"lead capture popup,\" \"email popup,\" \"announcement banner,\" or \"overlay.\" For forms outside of popups, see form-cro. For general page conversion optimization, see page-cro.",
+      "location": "/Users/AR180/.codex/skills/popup-cro/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "pptx",
+      "description": "Presentation creation, editing, and analysis. When Claude needs to work with presentations (.pptx files) for creating new presentations, modifying content, working with layouts, adding speaker notes, or any presentation tasks.",
+      "location": "/Users/AR180/.codex/skills/pptx/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "premium-ui-components",
+      "description": "Use when the user wants to enhance UI with premium animated or polished components. Triggers: \"component library\", \"magic ui\", \"aceternity\", \"21st.dev\", \"animated components\", \"premium UI\", \"fancy components\", \"upgrade the UI\", \"make it look better\", \"add animations\", \"landing page components\", \"fancy buttons\", \"background effects\", \"text animation\", \"hero section components\". All three libraries are MIT-licensed, shadcn/ui-compatible, React + Tailwind + Framer Motion.",
+      "location": "/Users/AR180/.codex/skills/premium-ui-components/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "pricing-strategy",
+      "description": "When the user wants help with pricing decisions, packaging, or monetization strategy. Also use when the user mentions 'pricing,' 'pricing tiers,' 'freemium,' 'free trial,' 'packaging,' 'price increase,' 'value metric,' 'Van Westendorp,' 'willingness to pay,' or 'monetization.' This skill covers pricing research, tier structure, and packaging strategy.",
+      "location": "/Users/AR180/.codex/skills/pricing-strategy/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "product-marketing-context",
+      "description": "When the user wants to create or update their product marketing context document. Also use when the user mentions 'product context,' 'marketing context,' 'set up context,' 'positioning,' or wants to avoid repeating foundational information across marketing tasks. Creates `.claude/product-marketing-context.md` that other marketing skills reference.",
+      "location": "/Users/AR180/.codex/skills/product-marketing-context/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "professional-communication",
+      "description": "Guide technical communication for software developers. Covers email structure, team messaging etiquette, meeting agendas, and adapting messages for technical vs non-technical audiences. Use when drafting professional messages, preparing meeting communications, or improving written communication.",
+      "location": "/Users/AR180/.codex/skills/professional-communication/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "programmatic-seo",
+      "description": "When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions \"programmatic SEO,\" \"template pages,\" \"pages at scale,\" \"directory pages,\" \"location pages,\" \"[keyword] + [city] pages,\" \"comparison pages,\" \"integration pages,\" or \"building many pages for SEO.\" For auditing existing SEO issues, see seo-audit.",
+      "location": "/Users/AR180/.codex/skills/programmatic-seo/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "python-development",
+      "description": "Modern Python development with Python 3.12+, Django, FastAPI, async patterns, and production best practices. Use for Python projects, APIs, data processing, or automation scripts.",
+      "location": "/Users/AR180/.codex/skills/python-development/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "qa-regression",
+      "description": "Automate QA regression testing with reusable test skills. Create login flows, dashboard checks, user creation, and other common test scenarios that run consistently.",
+      "location": "/Users/AR180/.codex/skills/qa-regression/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "qa-test-planner",
+      "description": "Generate comprehensive test plans, manual test cases, regression test suites, and bug reports for QA engineers. Includes Figma MCP integration for design validation.",
+      "location": "/Users/AR180/.codex/skills/qa-test-planner/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "raffle-winner-picker",
+      "description": "Picks random winners from lists, spreadsheets, or Google Sheets for giveaways, raffles, and contests. Ensures fair, unbiased selection with transparency.",
+      "location": "/Users/AR180/.codex/skills/raffle-winner-picker/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "react-dev",
+      "description": "This skill should be used when building React components with TypeScript, typing hooks, handling events, or when React TypeScript, React 19, Server Components are mentioned. Covers type-safe patterns for React 18-19 including generic components, proper event typing, and routing integration (TanStack Router, React Router).",
+      "location": "/Users/AR180/.codex/skills/react-dev/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "react-useeffect",
+      "description": "React useEffect best practices from official docs. Use when writing/reviewing useEffect, useState for derived values, data fetching, or state synchronization. Teaches when NOT to use Effect and better alternatives.",
+      "location": "/Users/AR180/.codex/skills/react-useeffect/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "recursive-reasoning-operator",
+      "description": "Produce correct, source-grounded answers using an explicit Plan/Locate/Extract/Solve/Verify/Synthesize workflow. Use when the user requests strict grounding in provided material, wants explicit reasoning steps, or needs answers derived only from supplied documents or excerpts.",
+      "location": "/Users/AR180/.codex/skills/recursive-reasoning-operator/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "reducing-entropy",
+      "description": "Manual-only skill for minimizing total codebase size. Only activate when explicitly requested by user. Measures success by final code amount, not effort. Bias toward deletion.",
+      "location": "/Users/AR180/.codex/skills/reducing-entropy/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "referral-program",
+      "description": "When the user wants to create, optimize, or analyze a referral program, affiliate program, or word-of-mouth strategy. Also use when the user mentions 'referral,' 'affiliate,' 'ambassador,' 'word of mouth,' 'viral loop,' 'refer a friend,' or 'partner program.' This skill covers program design, incentive structure, and growth optimization.",
+      "location": "/Users/AR180/.codex/skills/referral-program/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "remotion",
+      "description": "Best practices for Remotion - Video creation in React. Use when building or improving Remotion compositions, animations, scene transitions, or video generators.",
+      "location": "/Users/AR180/.codex/skills/remotion/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "requirements-clarity",
+      "description": "Clarify ambiguous requirements through focused dialogue before implementation. Use when requirements are unclear, features are complex (>2 days), or involve cross-team coordination. Ask two core questions - Why? (YAGNI check) and Simpler? (KISS check) - to ensure clarity before coding.",
+      "location": "/Users/AR180/.codex/skills/requirements-clarity/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "schema-markup",
+      "description": "When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user mentions \"schema markup,\" \"structured data,\" \"JSON-LD,\" \"rich snippets,\" \"schema.org,\" \"FAQ schema,\" \"product schema,\" \"review schema,\" or \"breadcrumb schema.\" For broader SEO issues, see seo-audit.",
+      "location": "/Users/AR180/.codex/skills/schema-markup/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "screenshot",
+      "description": "Use when the user explicitly asks for a desktop or system screenshot (full screen, specific app or window, or a pixel region), or when tool-specific capture capabilities are unavailable and an OS-level capture is needed.",
+      "location": "/Users/AR180/.codex/skills/screenshot/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "screenshot-to-code",
+      "description": "Convert screenshots, mockups, Figma designs, or UI images into clean functional code (HTML/Tailwind, React, Vue, Bootstrap) using AI. Use when the user says \"convert this screenshot to code\", \"turn this mockup into HTML\", \"screenshot to code\", \"image to code\", \"generate code from this design\", \"UI from screenshot\", or \"code this UI\". Covers all output stacks and auto-manages the local backend service. For subagents: use the s2c.py CLI wrapper at the integration path. For browser UI, start the service and open localhost:5173.",
+      "location": "/Users/AR180/.codex/skills/screenshot-to-code/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "semantic-noise",
+      "description": "Audit semantic noise and namespace integrity; produces a severity-grouped report with namespace/rename suggestions.",
+      "location": "/Users/AR180/.codex/skills/semantic-noise/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "sentry-debugger",
+      "description": "Triage and fix production errors using Sentry. Use when you need to pull live Sentry issues/events/stack traces, correlate them to code in the repo, and ship + verify fixes. Triggers include: Sentry issue, Sentry logs, event id, stack trace, @sentry/nextjs, captureException, startSpan, instrumentation-client, sentry.server.config, or sentry.edge.config.",
+      "location": "/Users/AR180/.codex/skills/sentry-debugger/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "seo-audit",
+      "description": "When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions \"SEO audit,\" \"technical SEO,\" \"why am I not ranking,\" \"SEO issues,\" \"on-page SEO,\" \"meta tags review,\" or \"SEO health check.\" For building pages at scale to target keywords, see programmatic-seo. For adding structured data, see schema-markup.",
+      "location": "/Users/AR180/.codex/skills/seo-audit/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "session-handoff",
+      "description": "Creates comprehensive handoff documents for seamless AI agent session transfers. Triggered when: (1) user requests handoff/memory/context save, (2) context window approaches capacity, (3) major task milestone completed, (4) work session ending, (5) user says 'save state', 'create handoff', 'I need to pause', 'context is getting full', (6) resuming work with 'load handoff', 'resume from', 'continue where we left off'. Proactively suggests handoffs after substantial work (multiple file edits, complex debugging, architecture decisions). Solves long-running agent context exhaustion by enabling fresh agents to continue with zero ambiguity.",
+      "location": "/Users/AR180/.codex/skills/session-handoff/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "ship-learn-next",
+      "description": "Transform learning content (like YouTube transcripts, articles, tutorials) into actionable implementation plans using the Ship-Learn-Next framework. Use when user wants to turn advice, lessons, or educational content into concrete action steps, reps, or a learning quest.",
+      "location": "/Users/AR180/.codex/skills/ship-learn-next/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "signup-flow-cro",
+      "description": "When the user wants to optimize signup, registration, account creation, or trial activation flows. Also use when the user mentions \"signup conversions,\" \"registration friction,\" \"signup form optimization,\" \"free trial signup,\" \"reduce signup dropoff,\" or \"account creation flow.\" For post-signup onboarding, see onboarding-cro. For lead capture forms (not account creation), see form-cro.",
+      "location": "/Users/AR180/.codex/skills/signup-flow-cro/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "skill-creator",
+      "description": "Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Codex's capabilities with specialized knowledge, workflows, or tool integrations.",
+      "location": "/Users/AR180/.codex/skills/.system/skill-creator/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "skill-installer",
+      "description": "Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private repos).",
+      "location": "/Users/AR180/.codex/skills/.system/skill-installer/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "skill-judge",
+      "description": "Evaluate Agent Skill design quality against official specifications and best practices. Use when reviewing, auditing, or improving SKILL.md files and skill packages. Provides multi-dimensional scoring and actionable improvement suggestions.",
+      "location": "/Users/AR180/.codex/skills/skill-judge/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "skill-oracle",
+      "description": "Discovers and recommends relevant skills from our local catalog (~172 skills) and ClawHub. Use when: asked \"do we have a skill for X?\", \"how do I do X?\", \"is there a skill that can...\", or when a capability gap is detected mid-task. Searches local memory catalog first, then queries ClawHub semantic search if needed.",
+      "location": "/Users/AR180/.codex/skills/skill-oracle/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "slack-gif-creator",
+      "description": "Toolkit for creating animated GIFs optimized for Slack, with validators for size constraints and composable animation primitives. This skill applies when users request animated GIFs or emoji animations for Slack from descriptions like \"make me a GIF for Slack of X doing Y\".",
+      "location": "/Users/AR180/.codex/skills/slack-gif-creator/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "slides",
+      "description": "Build, edit, render, import, and export presentation decks with the preloaded @oai/artifact-tool JavaScript surface through the artifacts tool.",
+      "location": "/Users/AR180/.codex/skills/.system/slides/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "social-content",
+      "description": "When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, Facebook, or other platforms. Also use when the user mentions 'LinkedIn post,' 'Twitter thread,' 'social media,' 'content calendar,' 'social scheduling,' 'engagement,' or 'viral content.' This skill covers content creation, repurposing, and platform-specific strategies.",
+      "location": "/Users/AR180/.codex/skills/social-content/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "sora",
+      "description": "Use when the user asks to generate, remix, poll, list, download, or delete Sora videos via OpenAI\\u2019s video API using the bundled CLI (`scripts/sora.py`), including requests like \\u201cgenerate AI video,\\u201d \\u201cSora,\\u201d \\u201cvideo remix,\\u201d \\u201cdownload video/thumbnail/spritesheet,\\u201d and batch video generation; requires `OPENAI_API_KEY` and Sora API access.",
+      "location": "/Users/AR180/.codex/skills/sora/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "spreadsheets",
+      "description": "Build, edit, recalculate, import, and export spreadsheet workbooks with the preloaded @oai/artifact-tool JavaScript surface through the artifacts tool.",
+      "location": "/Users/AR180/.codex/skills/.system/spreadsheets/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "structural-duplication",
+      "description": "Identify structurally duplicate logic (pipeline-spine duplication) across semantically distinct modules; produces a duplication map and safe extraction/refactor plan.",
+      "location": "/Users/AR180/.codex/skills/structural-duplication/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "style-forensics-extractor",
+      "description": "Extracts an author's writing style at deep linguistic and psychological levels and outputs a replication-ready JSON blueprint. Use when the user asks to analyze writing style, deconstruct voice/tone, build a style guide from samples, or recreate an author's communication fingerprint.",
+      "location": "/Users/AR180/.codex/skills/style-forensics-extractor/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "terminus-maximus",
+      "description": "Relentless end-to-end execution loop for coding tasks. Always resume the latest docs/planning/phase-N (highest N unless user specifies) and keep working until the phase is complete or truly blocked. On every turn, update phase docs with progress and run a RED TEAM pass (phase-gaps) to surface next steps, assumptions, and targeted user questions. Use when the user says \"Terminus Maximus\", \"Ralph Loop\", \"never stop\", \"keep going\", \"continue\", or wants full completion with explicit blocker handling and phase-plan/gaps/implement/review discipline.",
+      "location": "/Users/AR180/.codex/skills/terminus-maximus/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "theme-factory",
+      "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+      "location": "/Users/AR180/.codex/skills/theme-factory/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "tiktok-app-marketing",
+      "description": "Automate TikTok slideshow marketing for any app or product. Researches competitors, generates AI images, adds text overlays, posts via Postiz, tracks analytics, and iterates on what works. Use when setting up TikTok marketing automation, creating slideshow posts, analyzing post performance, optimizing app marketing funnels, or when a user mentions TikTok growth, slideshow ads, or social media marketing for their app. Covers competitor research (browser-based), image generation, text overlays, TikTok posting (Postiz API), cross-posting to Instagram/YouTube/Threads, analytics tracking, hook testing, CTA optimization, conversion tracking with RevenueCat, and a full feedback loop that adjusts hooks and CTAs based on views vs conversions.",
+      "location": "/Users/AR180/.codex/skills/tiktok-app-marketing/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "tool-design",
+      "description": "Design tools that agents can use effectively, including when to reduce tool complexity. Use when creating, optimizing, or reducing agent tool sets.",
+      "location": "/Users/AR180/.codex/skills/tool-design/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "ui-skills",
+      "description": "Opinionated constraints for building better interfaces with agents.",
+      "location": "/Users/AR180/.codex/skills/ui-skills/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "update-cursor-settings",
+      "description": "Modify Cursor/VSCode user settings in settings.json. Use when you want to change editor settings, preferences, configuration, themes, font size, tab size, format on save, auto save, keybindings, or any settings.json values.",
+      "location": "/Users/AR180/.cursor/skills-cursor/update-cursor-settings/SKILL.md",
+      "source": "cursor",
+      "root": "/Users/AR180/.cursor/skills-cursor",
+      "resolvedRoot": "/Users/AR180/.cursor/skills-cursor"
+    },
+    {
+      "name": "vercel-deploy",
+      "description": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\".",
+      "location": "/Users/AR180/.codex/skills/vercel-deploy/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "video-downloader",
+      "description": "Downloads videos from YouTube and other platforms for offline viewing, editing, or archival. Handles various formats and quality options.",
+      "location": "/Users/AR180/.codex/skills/video-downloader/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "video-editing",
+      "description": "AI-driven video editing pipeline for short-form content (Reels/TikTok/Shorts). Handles multi-source footage ingestion, transcription, sentence-boundary clipping, scene assembly, caption generation, and Remotion rendering. Use when editing video, creating reels, clipping footage, or building video content from raw files.",
+      "location": "/Users/AR180/.codex/skills/video-editing/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "voice-model-strategy",
+      "description": "Legacy alias. Use comparative-analysis-orchestrator for generalized multi-item comparative analysis with parallel research lanes and synthesis.",
+      "location": "/Users/AR180/.codex/skills/voice-model-strategy/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "web-interface-guidelines",
+      "description": "Review UI code for Vercel Web Interface Guidelines compliance",
+      "location": "/Users/AR180/.gemini/antigravity/skills/web-interface-guidelines/SKILL.md",
+      "source": "gemini",
+      "root": "/Users/AR180/.gemini/antigravity/skills",
+      "resolvedRoot": "/Users/AR180/.gemini/antigravity/skills"
+    },
+    {
+      "name": "web-to-markdown",
+      "description": "Use ONLY when the user explicitly says: 'use the skill web-to-markdown ...' (or 'use a skill web-to-markdown ...'). Converts webpage URLs to clean Markdown by calling the local web2md CLI (Puppeteer + Readability), suitable for JS-rendered pages.",
+      "location": "/Users/AR180/.codex/skills/web-to-markdown/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "webapp-testing",
+      "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+      "location": "/Users/AR180/.codex/skills/webapp-testing/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "writers-studio",
+      "description": "Rewrite any input into AR's authentic social media voice for X/Twitter or LinkedIn. Uses a deep voice analysis document to match AR's real writing patterns \u2014 reflective caption essayist, personal-story-to-universal-insight, high-sincerity low-irony. Invoke when reformatting content for social posting or when the writer-studio agent is used.",
+      "location": "/Users/AR180/.codex/skills/writers-studio/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "writing-clearly-and-concisely",
+      "description": "Use when writing prose humans will read\u2014documentation, commit messages, error messages, explanations, reports, or UI text. Applies Strunk's timeless rules for clearer, stronger, more professional writing.",
+      "location": "/Users/AR180/.codex/skills/writing-clearly-and-concisely/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "x-thread-fetcher",
+      "description": "Detect Twitter (X) links in user queries and automatically fetch the full thread and associated comments using a Grok sub-agent for accurate, real-time context. Use when the user provides an X-link (twitter.com or x.com) or requests to fetch a Twitter thread. This skill enables a permanent behavior shift for handling X-links.",
+      "location": "/Users/AR180/.codex/skills/x-thread-fetcher/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    },
+    {
+      "name": "xlsx",
+      "description": "Comprehensive spreadsheet creation, editing, and analysis with support for formulas, formatting, data analysis, and visualization. When Claude needs to work with spreadsheets (.xlsx, .xlsm, .csv, .tsv, etc) for creating new spreadsheets, reading/analyzing data, modifying existing spreadsheets, or recalculating formulas.",
+      "location": "/Users/AR180/.codex/skills/xlsx/SKILL.md",
+      "source": "codex",
+      "root": "/Users/AR180/.codex/skills",
+      "resolvedRoot": "/Users/AR180/.codex/skills"
+    }
+  ],
+  "missing": [],
+  "duplicates": {
+    "skill-creator": [
+      {
+        "name": "skill-creator",
+        "description": "Create, update, and validate skills that extend Claude's capabilities with specialized knowledge, workflows, and tool integrations. Use when users want to create a new skill, make a skill, build a skill, update an existing skill, or ask \"how do I write a skill.\" Covers YAML frontmatter, progressive disclosure, instruction design, and validation.",
+        "location": "/Users/AR180/.codex/skills/skill-creator/SKILL.md",
+        "source": "codex",
+        "root": "/Users/AR180/.codex/skills",
+        "resolvedRoot": "/Users/AR180/.codex/skills"
+      },
+      {
+        "name": "skill-creator",
+        "description": "Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Codex's capabilities with specialized knowledge, workflows, or tool integrations.",
+        "location": "/Users/AR180/.factory/skills/.system/skill-creator/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      },
+      {
+        "name": "skill-creator",
+        "description": "Guide for creating effective skills. Use when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workflows, or tool integrations.",
+        "location": "/Users/AR180/.factory/skills/skill-creator/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "slides": [
+      {
+        "name": "slides",
+        "description": "Create and edit presentation slide decks (`.pptx`) with PptxGenJS, bundled layout helpers, and render/validation utilities. Use when tasks involve building a new PowerPoint deck, recreating slides from screenshots/PDFs/reference decks, modifying slide content while preserving editable output, adding charts/diagrams/visuals, or diagnosing layout issues such as overflow, overlaps, and font substitution.",
+        "location": "/Users/AR180/.codex/skills/slides/SKILL.md",
+        "source": "codex",
+        "root": "/Users/AR180/.codex/skills",
+        "resolvedRoot": "/Users/AR180/.codex/skills"
+      }
+    ],
+    "ui-skills": [
+      {
+        "name": "ui-skills",
+        "description": "Opinionated constraints for building better interfaces with agents.",
+        "location": "/Users/AR180/.cursor/skills/ui-skills/SKILL.md",
+        "source": "cursor",
+        "root": "/Users/AR180/.cursor/skills",
+        "resolvedRoot": "/Users/AR180/.cursor/skills"
+      }
+    ],
+    "skill-installer": [
+      {
+        "name": "skill-installer",
+        "description": "Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private repos).",
+        "location": "/Users/AR180/.factory/skills/.system/skill-installer/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "advanced-evaluation": [
+      {
+        "name": "advanced-evaluation",
+        "description": "Master LLM-as-a-Judge evaluation techniques including direct scoring, pairwise comparison, rubric generation, and bias mitigation. Use when building evaluation systems, comparing model outputs, or establishing quality standards for AI-generated content.",
+        "location": "/Users/AR180/.factory/skills/advanced-evaluation/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "algorithmic-art": [
+      {
+        "name": "algorithmic-art",
+        "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems.",
+        "location": "/Users/AR180/.factory/skills/algorithmic-art/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "artifacts-builder": [
+      {
+        "name": "artifacts-builder",
+        "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",
+        "location": "/Users/AR180/.factory/skills/artifacts-builder/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "backend-development": [
+      {
+        "name": "backend-development",
+        "description": "Backend API design, database architecture, microservices patterns, and test-driven development. Use for designing APIs, database schemas, or backend system architecture.",
+        "location": "/Users/AR180/.factory/skills/backend-development/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "brand-guidelines": [
+      {
+        "name": "brand-guidelines",
+        "description": "Apply brand colors and typography to artifacts. Use when brand colors, style guidelines, visual formatting, or company design standards apply. Ensures consistency across branded content.",
+        "location": "/Users/AR180/.factory/skills/brand-guidelines/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "canvas-design": [
+      {
+        "name": "canvas-design",
+        "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. Use when the user asks to create a poster, piece of art, design, or other static visual piece. Creates original visual designs.",
+        "location": "/Users/AR180/.factory/skills/canvas-design/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "changelog-generator": [
+      {
+        "name": "changelog-generator",
+        "description": "Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear, customer-friendly release notes. Turns hours of manual changelog writing into minutes of automated generation.",
+        "location": "/Users/AR180/.factory/skills/changelog-generator/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "code-documentation": [
+      {
+        "name": "code-documentation",
+        "description": "Writing effective code documentation - API docs, README files, inline comments, and technical guides. Use for documenting codebases, APIs, or writing developer guides.",
+        "location": "/Users/AR180/.factory/skills/code-documentation/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "code-refactoring": [
+      {
+        "name": "code-refactoring",
+        "description": "Code refactoring patterns and techniques for improving code quality without changing behavior. Use for cleaning up legacy code, reducing complexity, or improving maintainability.",
+        "location": "/Users/AR180/.factory/skills/code-refactoring/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "code-review": [
+      {
+        "name": "code-review",
+        "description": "Automated code review for pull requests using specialized review patterns. Analyzes code for quality, security, performance, and best practices. Use when reviewing code changes, PRs, or doing code audits.",
+        "location": "/Users/AR180/.factory/skills/code-review/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "competitive-ads-extractor": [
+      {
+        "name": "competitive-ads-extractor",
+        "description": "Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn, etc.) to understand what messaging, problems, and creative approaches are working. Helps inspire and improve your own ad campaigns.",
+        "location": "/Users/AR180/.factory/skills/competitive-ads-extractor/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "content-research-writer": [
+      {
+        "name": "content-research-writer",
+        "description": "Assists in writing high-quality content by conducting research, adding citations, improving hooks, iterating on outlines, and providing real-time feedback on each section. Transforms your writing process from solo effort to collaborative partnership.",
+        "location": "/Users/AR180/.factory/skills/content-research-writer/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "context-compression": [
+      {
+        "name": "context-compression",
+        "description": "Design and evaluate context compression strategies for long-running agent sessions. Use when agents exhaust memory, need to summarize conversation history, or when optimizing tokens-per-task rather than tokens-per-request.",
+        "location": "/Users/AR180/.factory/skills/context-compression/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "context-degradation": [
+      {
+        "name": "context-degradation",
+        "description": "Recognize, diagnose, and mitigate patterns of context degradation in agent systems. Use when context grows large, agent performance degrades unexpectedly, or debugging agent failures.",
+        "location": "/Users/AR180/.factory/skills/context-degradation/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "context-fundamentals": [
+      {
+        "name": "context-fundamentals",
+        "description": "Understand the components, mechanics, and constraints of context in agent systems. Use when designing agent architectures, debugging context-related failures, or optimizing context usage.",
+        "location": "/Users/AR180/.factory/skills/context-fundamentals/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "context-optimization": [
+      {
+        "name": "context-optimization",
+        "description": "Apply optimization techniques to extend effective context capacity. Use when context limits constrain agent performance, when optimizing for cost or latency, or when implementing long-running agent systems.",
+        "location": "/Users/AR180/.factory/skills/context-optimization/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "context7-docs": [
+      {
+        "name": "context7-docs",
+        "description": "Use Context7 MCP to fetch up-to-date documentation (and code examples) whenever questions involve platform/library usage or documentation (e.g., Supabase, Vercel, Next.js).",
+        "location": "/Users/AR180/.factory/skills/context7-docs/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "database-design": [
+      {
+        "name": "database-design",
+        "description": "Database schema design, optimization, and migration patterns for PostgreSQL, MySQL, and NoSQL databases. Use for designing schemas, writing migrations, or optimizing queries.",
+        "location": "/Users/AR180/.factory/skills/database-design/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "developer-growth-analysis": [
+      {
+        "name": "developer-growth-analysis",
+        "description": "Analyzes your recent Claude Code chat history to identify coding patterns, development gaps, and areas for improvement, curates relevant learning resources from HackerNews, and automatically sends a personalized growth report to your Slack DMs.",
+        "location": "/Users/AR180/.factory/skills/developer-growth-analysis/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "doc-coauthoring": [
+      {
+        "name": "doc-coauthoring",
+        "description": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.",
+        "location": "/Users/AR180/.factory/skills/doc-coauthoring/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "docx": [
+      {
+        "name": "docx",
+        "description": "Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. When Claude needs to work with professional documents (.docx files) for creating new documents, modifying content, working with tracked changes, or adding comments.",
+        "location": "/Users/AR180/.factory/skills/docx/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "domain-name-brainstormer": [
+      {
+        "name": "domain-name-brainstormer",
+        "description": "Generates creative domain name ideas for your project and checks availability across multiple TLDs (.com, .io, .dev, .ai, etc.). Saves hours of brainstorming and manual checking.",
+        "location": "/Users/AR180/.factory/skills/domain-name-brainstormer/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "evaluation": [
+      {
+        "name": "evaluation",
+        "description": "Build evaluation frameworks for agent systems. Use when testing agent performance, validating context engineering choices, or measuring improvements over time.",
+        "location": "/Users/AR180/.factory/skills/evaluation/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "execute": [
+      {
+        "name": "execute",
+        "description": "Execute an existing docs/planning/phase-N plan sequentially; completes subphases in order, appending outputs and handoffs.",
+        "location": "/Users/AR180/.factory/skills/execute/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "file-organizer": [
+      {
+        "name": "file-organizer",
+        "description": "Intelligently organizes your files and folders across your computer by understanding context, finding duplicates, suggesting better structures, and automating cleanup tasks. Reduces cognitive load and keeps your digital workspace tidy without manual effort.",
+        "location": "/Users/AR180/.factory/skills/file-organizer/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "frontend-design": [
+      {
+        "name": "frontend-design",
+        "description": "Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HTML/CSS layouts, or when styling/beautifying any web UI). Generates creative, polished code and UI design that avoids generic AI aesthetics.",
+        "location": "/Users/AR180/.factory/skills/frontend-design/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "image-enhancer": [
+      {
+        "name": "image-enhancer",
+        "description": "Improves the quality of images, especially screenshots, by enhancing resolution, sharpness, and clarity. Perfect for preparing images for presentations, documentation, or social media posts.",
+        "location": "/Users/AR180/.factory/skills/image-enhancer/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "inline-complexity": [
+      {
+        "name": "inline-complexity",
+        "description": "Audit inline complexity and recommend variable extraction; produces a report with flattening suggestions for nested expressions.",
+        "location": "/Users/AR180/.factory/skills/inline-complexity/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "internal-comms": [
+      {
+        "name": "internal-comms",
+        "description": "Write internal communications using company formats. Use when writing status reports, leadership updates, company newsletters, FAQs, incident reports, project updates, or any internal communications.",
+        "location": "/Users/AR180/.factory/skills/internal-comms/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "invoice-organizer": [
+      {
+        "name": "invoice-organizer",
+        "description": "Automatically organizes invoices and receipts for tax preparation by reading messy files, extracting key information, renaming them consistently, and sorting them into logical folders. Turns hours of manual bookkeeping into minutes of automated organization.",
+        "location": "/Users/AR180/.factory/skills/invoice-organizer/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "jam-mcp-debugger": [
+      {
+        "name": "jam-mcp-debugger",
+        "description": "Automatically pull Jam (jam.dev) report context via Jam MCP tools and use it to reproduce, diagnose, and fix issues in the repo whenever \u201cJam/jam\u201d is mentioned or a jam.dev link is present.",
+        "location": "/Users/AR180/.factory/skills/jam-mcp-debugger/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "javascript-typescript": [
+      {
+        "name": "javascript-typescript",
+        "description": "JavaScript and TypeScript development with ES6+, Node.js, React, and modern web frameworks. Use for frontend, backend, or full-stack JavaScript/TypeScript projects.",
+        "location": "/Users/AR180/.factory/skills/javascript-typescript/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "jira-issues": [
+      {
+        "name": "jira-issues",
+        "description": "Create, update, and manage Jira issues from natural language. Use when the user wants to log bugs, create tickets, update issue status, or manage their Jira backlog.",
+        "location": "/Users/AR180/.factory/skills/jira-issues/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "job-application": [
+      {
+        "name": "job-application",
+        "description": "Write tailored cover letters and job applications using your CV and preferred style",
+        "location": "/Users/AR180/.factory/skills/job-application/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "lead-research-assistant": [
+      {
+        "name": "lead-research-assistant",
+        "description": "Identifies high-quality leads for your product or service by analyzing your business, searching for target companies, and providing actionable contact strategies. Perfect for sales, business development, and marketing professionals.",
+        "location": "/Users/AR180/.factory/skills/lead-research-assistant/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "lexical-ontology": [
+      {
+        "name": "lexical-ontology",
+        "description": "Audit identifiers and namespaces for lexical-semantic and ontological correctness; output a Markdown report with actionable fixes.",
+        "location": "/Users/AR180/.factory/skills/lexical-ontology/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "live-env-playwright": [
+      {
+        "name": "live-env-playwright",
+        "description": "Use when asked to check the live app, run QA, verify deploy, or log in and test. Hard constraint: live-only (never localhost); always test against NEXT_PUBLIC_APP_URL using Playwright MCP.",
+        "location": "/Users/AR180/.factory/skills/live-env-playwright/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "llm-application-dev": [
+      {
+        "name": "llm-application-dev",
+        "description": "Building applications with Large Language Models - prompt engineering, RAG patterns, and LLM integration. Use for AI-powered features, chatbots, or LLM-based automation.",
+        "location": "/Users/AR180/.factory/skills/llm-application-dev/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "mcp-builder": [
+      {
+        "name": "mcp-builder",
+        "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+        "location": "/Users/AR180/.factory/skills/mcp-builder/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "meeting-insights-analyzer": [
+      {
+        "name": "meeting-insights-analyzer",
+        "description": "Analyzes meeting transcripts and recordings to uncover behavioral patterns, communication insights, and actionable feedback. Identifies when you avoid conflict, use filler words, dominate conversations, or miss opportunities to listen. Perfect for professionals seeking to improve their communication and leadership skills.",
+        "location": "/Users/AR180/.factory/skills/meeting-insights-analyzer/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "memory-systems": [
+      {
+        "name": "memory-systems",
+        "description": "Design and implement memory architectures for agent systems. Use when building agents that need to persist state across sessions, maintain entity consistency, or reason over structured knowledge.",
+        "location": "/Users/AR180/.factory/skills/memory-systems/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "module-stutter": [
+      {
+        "name": "module-stutter",
+        "description": "Detect module/package name stutter in Python public APIs; produces a Markdown report and optional CI gate.",
+        "location": "/Users/AR180/.factory/skills/module-stutter/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "multi-agent-patterns": [
+      {
+        "name": "multi-agent-patterns",
+        "description": "Design multi-agent architectures for complex tasks. Use when single-agent context limits are exceeded, when tasks decompose naturally into subtasks, or when specializing agents improves quality.",
+        "location": "/Users/AR180/.factory/skills/multi-agent-patterns/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "pdf": [
+      {
+        "name": "pdf",
+        "description": "Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. When Claude needs to fill in a PDF form or programmatically process, generate, or analyze PDF documents at scale.",
+        "location": "/Users/AR180/.factory/skills/pdf/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "plan": [
+      {
+        "name": "plan",
+        "description": "Convert the current conversation into a new numbered planning phase; creates docs/planning/phase-N/ with root and subphase plan.md scaffolds.",
+        "location": "/Users/AR180/.factory/skills/plan/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "pptx": [
+      {
+        "name": "pptx",
+        "description": "Presentation creation, editing, and analysis. When Claude needs to work with presentations (.pptx files) for creating new presentations, modifying content, working with layouts, adding speaker notes, or any presentation tasks.",
+        "location": "/Users/AR180/.factory/skills/pptx/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "python-development": [
+      {
+        "name": "python-development",
+        "description": "Modern Python development with Python 3.12+, Django, FastAPI, async patterns, and production best practices. Use for Python projects, APIs, data processing, or automation scripts.",
+        "location": "/Users/AR180/.factory/skills/python-development/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "qa-regression": [
+      {
+        "name": "qa-regression",
+        "description": "Automate QA regression testing with reusable test skills. Create login flows, dashboard checks, user creation, and other common test scenarios that run consistently.",
+        "location": "/Users/AR180/.factory/skills/qa-regression/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "raffle-winner-picker": [
+      {
+        "name": "raffle-winner-picker",
+        "description": "Picks random winners from lists, spreadsheets, or Google Sheets for giveaways, raffles, and contests. Ensures fair, unbiased selection with transparency.",
+        "location": "/Users/AR180/.factory/skills/raffle-winner-picker/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "semantic-noise": [
+      {
+        "name": "semantic-noise",
+        "description": "Audit semantic noise and namespace integrity; produces a severity-grouped report with namespace/rename suggestions.",
+        "location": "/Users/AR180/.factory/skills/semantic-noise/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "slack-gif-creator": [
+      {
+        "name": "slack-gif-creator",
+        "description": "Toolkit for creating animated GIFs optimized for Slack, with validators for size constraints and composable animation primitives. This skill applies when users request animated GIFs or emoji animations for Slack from descriptions like \"make me a GIF for Slack of X doing Y\".",
+        "location": "/Users/AR180/.factory/skills/slack-gif-creator/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "structural-duplication": [
+      {
+        "name": "structural-duplication",
+        "description": "Identify structurally duplicate logic (pipeline-spine duplication) across semantically distinct modules; produces a duplication map and safe extraction/refactor plan.",
+        "location": "/Users/AR180/.factory/skills/structural-duplication/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "theme-factory": [
+      {
+        "name": "theme-factory",
+        "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+        "location": "/Users/AR180/.factory/skills/theme-factory/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "tool-design": [
+      {
+        "name": "tool-design",
+        "description": "Design tools that agents can use effectively, including when to reduce tool complexity. Use when creating, optimizing, or reducing agent tool sets.",
+        "location": "/Users/AR180/.factory/skills/tool-design/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "video-downloader": [
+      {
+        "name": "video-downloader",
+        "description": "Downloads videos from YouTube and other platforms for offline viewing, editing, or archival. Handles various formats and quality options.",
+        "location": "/Users/AR180/.factory/skills/video-downloader/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "webapp-testing": [
+      {
+        "name": "webapp-testing",
+        "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+        "location": "/Users/AR180/.factory/skills/webapp-testing/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ],
+    "xlsx": [
+      {
+        "name": "xlsx",
+        "description": "Comprehensive spreadsheet creation, editing, and analysis with support for formulas, formatting, data analysis, and visualization. When Claude needs to work with spreadsheets (.xlsx, .xlsm, .csv, .tsv, etc) for creating new spreadsheets, reading/analyzing data, modifying existing spreadsheets, or recalculating formulas.",
+        "location": "/Users/AR180/.factory/skills/xlsx/SKILL.md",
+        "source": "factory",
+        "root": "/Users/AR180/.factory/skills",
+        "resolvedRoot": "/Users/AR180/.factory/skills"
+      }
+    ]
+  }
+}

@@ -111,7 +111,7 @@ Agent(
 )
 
 # Agent 2: Codex Codebase Verification
-codex exec --model gpt-5.4 --reasoning-effort high --sandbox read-only \
+codex exec --model gpt-5.4 -c model_reasoning_effort=high --sandbox read-only \
   "Verify this plan is implementable against the actual codebase..." 2>/dev/null
 ```
 
@@ -146,9 +146,13 @@ Agent(
 
 ```bash
 # Cross-model diff verification
-git diff HEAD~1 | codex exec --model gpt-5.4 \
-  --reasoning-effort high --sandbox read-only \
-  "Review this diff for bugs, edge cases, security issues..." 2>/dev/null
+# IMPORTANT: Never pipe large diffs via stdin — let Codex read from disk.
+# For small diffs (<4KB), piping is fine. For larger diffs, write to a temp file.
+git diff HEAD~1 > /tmp/deep-build-diff.patch
+codex exec --model gpt-5.4 \
+  -c model_reasoning_effort=high --sandbox read-only \
+  --skip-git-repo-check \
+  "Read /tmp/deep-build-diff.patch and review for bugs, edge cases, security issues. For each finding: severity, file:line, description, fix." 2>/dev/null
 ```
 
 **Cross-Subphase Monitor** (runs after every 2nd subphase):
@@ -202,7 +206,7 @@ Agent(
 )
 
 # 2. Codex Independent Review
-codex exec --model gpt-5.4 --reasoning-effort high --sandbox read-only \
+codex exec --model gpt-5.4 -c model_reasoning_effort=high --sandbox read-only \
   "Review this complete diff: $(git diff [base]...HEAD)" 2>/dev/null
 
 # 3. Security Review (on sensitive code)
@@ -281,7 +285,7 @@ Tools available for functional QA:
 
 **Layer 4 — Codex Functional Verification**
 ```bash
-codex exec --model gpt-5.4 --reasoning-effort high --sandbox read-only \
+codex exec --model gpt-5.4 -c model_reasoning_effort=high --sandbox read-only \
   "Analyze the implementation and test suite:
    - Untested edge cases and missing integration tests
    - API endpoints: verify request/response contracts

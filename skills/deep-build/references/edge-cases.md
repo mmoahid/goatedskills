@@ -20,12 +20,13 @@ Known failure modes for Deep Build and how to handle them.
 **Symptom:** `codex` CLI not found or MCP tool fails.
 
 **Recovery:**
-1. Check: `which codex` or try `mcp__codex__codex` MCP tool
-2. If neither works: inform user, offer **degraded mode**
+1. Check: `which codex` — CLI is the ONLY supported method (no MCP fallback)
+2. If CLI not found: inform user, offer **degraded mode**
 3. Degraded mode: replace Codex passes with a second Opus agent using a
    "devil's advocate" system prompt
 4. Note in phase plan: "Cross-verification was Opus-only (Codex unavailable)"
 5. Recommend user installs Codex before next deep-build
+6. **Never pipe large content via stdin** — write diffs/plans to /tmp/ and let Codex read from disk
 
 ---
 

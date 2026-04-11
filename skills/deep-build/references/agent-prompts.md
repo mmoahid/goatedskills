@@ -46,13 +46,14 @@ Report: files modified, tests written, lint/build status, concerns/questions.
 ## Section 2: Codex Diff Verification (Gear 3)
 
 ```bash
-echo "<DIFF>" | codex exec \
-  --model gpt-5.4 \
-  --reasoning-effort high \
+# Write diff to file — never pipe large content via stdin (causes exit code 2)
+git diff HEAD~1 > /tmp/deep-build-diff-{sub}.patch
+
+codex exec --model gpt-5.4 \
+  -c model_reasoning_effort=high \
   --sandbox read-only \
   --skip-git-repo-check \
-  "You are reviewing a code diff produced by another AI model.
-   This implements subphase '{sub}' of the plan.
+  "Read /tmp/deep-build-diff-{sub}.patch. You are reviewing a code diff produced by another AI model implementing subphase '{sub}'.
 
    Find:
    1. BUGS — logic errors, off-by-ones, null/undefined risks, race conditions
@@ -132,7 +133,7 @@ If 3+ CRITICALs, omit LOWs entirely.
 ## Section 5: Codex Independent Reviewer (Gear 4)
 
 ```bash
-codex exec --model gpt-5.4 --reasoning-effort high --sandbox read-only \
+codex exec --model gpt-5.4 -c model_reasoning_effort=high --sandbox read-only \
   "You are independently reviewing this diff. The implementing model has
    already reviewed its own work — your job is to catch what it missed.
 
@@ -228,7 +229,7 @@ List any issues found with reproduction steps.
 ## Section 8: Codex Functional Verification (Gear 5 — Layer 4)
 
 ```bash
-codex exec --model gpt-5.4 --reasoning-effort high --sandbox read-only \
+codex exec --model gpt-5.4 -c model_reasoning_effort=high --sandbox read-only \
   "Analyze the implementation and test suite for completeness:
 
    1. TEST SUITE ANALYSIS

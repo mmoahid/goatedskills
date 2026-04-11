@@ -2,27 +2,28 @@
 name: codex
 description: >
   Use when the user asks to run Codex CLI (codex exec, codex resume) or references
-  OpenAI Codex for code analysis, refactoring, or automated editing. Uses GPT-5.2
+  OpenAI Codex for code analysis, refactoring, or automated editing. Uses GPT-5.4
   by default for state-of-the-art software engineering.
 metadata:
   author: community
-  version: 1.1.0
+  version: 1.2.0
 related_skills: [gemini, build, terminus-maximus, code-review, javascript-typescript]
 ---
 
 # Codex Skill Guide
 
 ## Running a Task
-1. Default to `gpt-5.2` model. Ask the user (via `AskUserQuestion`) which reasoning effort to use (`xhigh`,`high`, `medium`, or `low`). User can override model if needed (see Model Options below).
+1. Default to `gpt-5.4` model. Ask the user (via `AskUserQuestion`) which reasoning effort to use (`xhigh`,`high`, `medium`, or `low`). User can override model if needed (see Model Options below).
 2. Select the sandbox mode required for the task; default to `--sandbox read-only` unless edits or network access are necessary.
 3. Assemble the command with the appropriate options:
-   - `-m, --model <MODEL>`
-   - `--config model_reasoning_effort="<high|medium|low>"`
+   - `-m, --model <MODEL>` (or `--model`)
+   - `-c model_reasoning_effort=<xhigh|high|medium|low>` (**NOT** `--reasoning-effort` — that flag does not exist and causes exit code 2)
    - `--sandbox <read-only|workspace-write|danger-full-access>`
    - `--full-auto`
    - `-C, --cd <DIR>`
    - `--skip-git-repo-check`
 3. Always use --skip-git-repo-check.
+4. **CRITICAL: Never pipe large content via stdin.** For content >4KB, write to a /tmp/ file and let Codex read from disk in `--sandbox read-only`. Small prompts via stdin are fine.
 4. When continuing a previous session, use `codex exec --skip-git-repo-check resume --last` via stdin. When resuming don't use any configuration flags unless explicitly requested by the user e.g. if he species the model or the reasoning effort when requesting to resume a session. Resume syntax: `echo "your prompt here" | codex exec --skip-git-repo-check resume --last 2>/dev/null`. All flags have to be inserted between exec and resume.
 5. **IMPORTANT**: By default, append `2>/dev/null` to all `codex exec` commands to suppress thinking tokens (stderr). Only show stderr if the user explicitly requests to see thinking tokens or if debugging is needed.
 6. Run the command, capture stdout/stderr (filtered as appropriate), and summarize the outcome for the user.
@@ -41,12 +42,12 @@ related_skills: [gemini, build, terminus-maximus, code-review, javascript-typesc
 
 | Model | Best for | Context window | Key features |
 | --- | --- | --- | --- |
-| `gpt-5.2-max` | **Max model**: Ultra-complex reasoning, deep problem analysis | 400K input / 128K output | 76.3% SWE-bench, adaptive reasoning, $1.25/$10.00 |
-| `gpt-5.2` ⭐ | **Flagship model**: Software engineering, agentic coding workflows | 400K input / 128K output | 76.3% SWE-bench, adaptive reasoning, $1.25/$10.00 |
-| `gpt-5.2-mini` | Cost-efficient coding (4x more usage allowance) | 400K input / 128K output | Near SOTA performance, $0.25/$2.00 |
-| `gpt-5.1-thinking` | Ultra-complex reasoning, deep problem analysis | 400K input / 128K output | Adaptive thinking depth, runs 2x slower on hardest tasks |
+| `gpt-5.4` ⭐ | **Default**: Software engineering, agentic coding, cross-model verification | 400K input / 128K output | Best coding model, used by deep-sweep/deep-build |
+| `gpt-5.2-max` | Ultra-complex reasoning, deep problem analysis | 400K input / 128K output | Adaptive reasoning |
+| `gpt-5.2` | Standard coding workflows | 400K input / 128K output | 76.3% SWE-bench |
+| `gpt-5.2-mini` | Cost-efficient coding (4x more usage allowance) | 400K input / 128K output | Near SOTA performance |
 
-**GPT-5.2 Advantages**: 76.3% SWE-bench (vs 72.8% GPT-5), 30% faster on average tasks, better tool handling, reduced hallucinations, improved code quality. Knowledge cutoff: September 30, 2024.
+**GPT-5.4** is the default for all deep-sweep and deep-build cross-verification passes.
 
 **Reasoning Effort Levels**:
 - `xhigh` - Ultra-complex tasks (deep problem analysis, complex reasoning, deep understanding of the problem)
@@ -68,6 +69,15 @@ related_skills: [gemini, build, terminus-maximus, code-review, javascript-typesc
 
 ## CLI Version
 
-Requires Codex CLI v0.57.0 or later for GPT-5.2 model support. The CLI defaults to `gpt-5.2` on macOS/Linux and `gpt-5.2` on Windows. Check version: `codex --version`
+Requires Codex CLI v0.100.0+ for GPT-5.4 model support. Check version: `codex --version`
 
-Use `/model` slash command within a Codex session to switch models, or configure default in `~/.codex/config.toml`.
+Configure defaults in `~/.codex/config.toml`. Use `/model` slash command within a Codex session to switch models.
+
+## Common Gotchas
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| Exit code 2, empty output | `--reasoning-effort` flag used | Use `-c model_reasoning_effort=high` instead |
+| Exit code 2, large input | Piped too much content via stdin | Write to /tmp/ file, let Codex read from disk |
+| MCP connection errors on startup | MCP servers not running | Ignore — Codex works fine without MCP |
+| "unexpected argument" error | Wrong flag syntax | Check `codex exec --help` for valid flags |

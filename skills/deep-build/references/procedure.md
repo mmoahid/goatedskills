@@ -69,7 +69,7 @@ Launch two agents in parallel:
 
 **Agent 2: Codex Codebase Verification**
 ```bash
-codex exec --model gpt-5.4 --reasoning-effort high --sandbox read-only \
+codex exec --model gpt-5.4 -c model_reasoning_effort=high --sandbox read-only \
   "Given this implementation plan, verify against the actual codebase:
    1. Do referenced files/functions exist?
    2. Are the planned changes compatible with current code?

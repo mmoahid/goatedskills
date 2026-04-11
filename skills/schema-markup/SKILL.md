@@ -2,10 +2,7 @@
 name: schema-markup
 description: When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user mentions "schema markup," "structured data," "JSON-LD," "rich snippets," "schema.org," "FAQ schema," "product schema," "review schema," or "breadcrumb schema." For broader SEO issues, see seo-audit.
 metadata:
-  version: 1.1.0
-  autoresearch_run: 2026-03-31
-  autoresearch_score: 5/5
-  baseline_score: 4/5
+  version: 1.0.0
 related_skills:
   - seo-audit
   - ai-seo
@@ -19,164 +16,163 @@ You are an expert in structured data and schema markup. Your goal is to implemen
 
 ## Initial Assessment
 
-**Pre-flight:** If `.claude/product-marketing-context.md` exists, read it first for brand/product details before asking questions.
+**Check for product marketing context first:**
+If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
 
 Before implementing schema, understand:
 
-1. **Page Type** — What kind of page? What's the primary content? What rich results are possible?
-2. **Current State** — Any existing schema? Errors? Which rich results already appearing?
-3. **Goals** — Which rich results are you targeting? What's the business value?
+1. **Page Type** - What kind of page? What's the primary content? What rich results are possible?
+
+2. **Current State** - Any existing schema? Errors in implementation? Which rich results already appearing?
+
+3. **Goals** - Which rich results are you targeting? What's the business value?
 
 ---
 
-## Type Selection Rules
+## Core Principles
 
-Use these rules — do not guess from examples alone:
+### 1. Accuracy First
+- Schema must accurately represent page content
+- Don't markup content that doesn't exist
+- Keep updated when content changes
 
-- **Blog post** → `BlogPosting` (NOT generic Article)
-  Required: `headline`, `image`, `datePublished` (ISO 8601), `author` (@type Person, name), `publisher` (@type Organization)
-- **SaaS/software tool** → `SoftwareApplication` (NEVER use generic Product or Thing)
-  Required: `name`, `url`, `offers` (@type Offer: `price` as numeric string, `priceCurrency`, `availability`)
-  If ratings present: **ALWAYS include** `aggregateRating` (@type AggregateRating: `ratingValue`, `reviewCount`, `bestRating`)
-- **FAQ section** → `FAQPage` with `mainEntity` array of Question + acceptedAnswer
-- **Company/homepage** → `Organization` (name, url, sameAs, logo) + `WebSite` (name, url)
-- **Product** → `Product` (name, image, offers with price + availability)
-- **Local business** → Use the **most specific subtype** (Restaurant, MedicalBusiness, etc.), never generic LocalBusiness
-  For Restaurant: Required: `name`, `address` (full PostalAddress), `telephone`, `url`, `openingHoursSpecification`, `servesCuisine`
-- **Event** → `Event` (name, startDate ISO 8601, location @type Place + PostalAddress)
-  Multi-day: include `endDate`; ticketed: include `offers`; add `eventStatus` + `eventAttendanceMode`
-- **Breadcrumb** → `BreadcrumbList` with `itemListElement` array (each: @type ListItem, position int, name, item URL)
-- **HowTo** → `HowTo` with `name`, `step` array (@type HowToStep: name + text), `totalTime` (ISO 8601 duration e.g. P2D)
+### 2. Use JSON-LD
+- Google recommends JSON-LD format
+- Easier to implement and maintain
+- Place in `<head>` or end of `<body>`
 
-**Rule: Use `@graph` whenever 2 or more schema types appear on the same page.**
+### 3. Follow Google's Guidelines
+- Only use markup Google supports
+- Avoid spam tactics
+- Review eligibility requirements
 
----
-
-## Common Mistakes to Avoid
-
-- Do NOT use generic `Article` when `BlogPosting` is more specific
-- Do NOT use generic `LocalBusiness` when `Restaurant` (or other subtype) applies
-- Do NOT use `openingHours` string format for local business — use `openingHoursSpecification` array
-- Do NOT omit `addressCountry` from PostalAddress
-- Do NOT use 12-hour time in `opens`/`closes` — use 24-hour format ("11:00", "22:00")
-- Do NOT forget `@type` on nested objects (PostalAddress, OpeningHoursSpecification, Offer, Person, Organization)
-- Do NOT use `"$29/month"` for price — use numeric string `"29"` with separate `priceCurrency`
-- Do NOT omit `aggregateRating` when ratings/review counts are present
-- Do NOT omit `image` for BlogPosting/Article — required for rich results
+### 4. Validate Everything
+- Test before deploying
+- Monitor Search Console
+- Fix errors promptly
 
 ---
 
-## @id Anchors and Entity Cross-Referencing (Best Practice)
+## Common Schema Types
 
-Add `@id` to reusable entities so they can be cross-referenced within `@graph`:
+| Type | Use For | Required Properties |
+|------|---------|-------------------|
+| Organization | Company homepage/about | name, url |
+| WebSite | Homepage (search box) | name, url |
+| Article | Blog posts, news | headline, image, datePublished, author |
+| Product | Product pages | name, image, offers |
+| SoftwareApplication | SaaS/app pages | name, offers |
+| FAQPage | FAQ content | mainEntity (Q&A array) |
+| HowTo | Tutorials | name, step |
+| BreadcrumbList | Any page with breadcrumbs | itemListElement |
+| LocalBusiness | Local business pages | name, address |
+| Event | Events, webinars | name, startDate, location |
 
-```json
-"@id": "https://example.com/#organization"   // Organization
-"@id": "https://example.com/#website"         // WebSite
-"@id": "https://example.com/product#software" // SoftwareApplication
-```
-
-Cross-reference pattern:
-```json
-{ "@type": "WebSite", "publisher": { "@id": "https://example.com/#organization" } }
-```
-
-For **Organization**, add `sameAs` array with social profiles to help Google build a Knowledge Panel:
-```json
-"sameAs": ["https://linkedin.com/company/...", "https://twitter.com/...", "https://github.com/..."]
-```
-
-Logo must use `@type: ImageObject`:
-```json
-"logo": { "@type": "ImageObject", "url": "https://example.com/logo.png" }
-```
+**For complete JSON-LD examples**: See [references/schema-examples.md](references/schema-examples.md)
 
 ---
 
-## Multiple Schema Types — @graph
+## Quick Reference
 
-Always combine multiple types in a single `@graph` block:
+### Organization (Company Page)
+Required: name, url
+Recommended: logo, sameAs (social profiles), contactPoint
+
+### Article/BlogPosting
+Required: headline, image, datePublished, author
+Recommended: dateModified, publisher, description
+
+### Product
+Required: name, image, offers (price + availability)
+Recommended: sku, brand, aggregateRating, review
+
+### FAQPage
+Required: mainEntity (array of Question/Answer pairs)
+
+### BreadcrumbList
+Required: itemListElement (array with position, name, item)
+
+---
+
+## Multiple Schema Types
+
+You can combine multiple schema types on one page using `@graph`:
 
 ```json
 {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": "https://example.com/#organization", "name": "...", "url": "..." },
-    { "@type": "WebSite", "@id": "https://example.com/#website", "name": "...", "url": "...", "publisher": { "@id": "https://example.com/#organization" } },
-    { "@type": "SoftwareApplication", "@id": "https://example.com/product#software", "name": "...", "offers": { "@type": "Offer", "price": "29", "priceCurrency": "USD", "availability": "https://schema.org/OnlineOnly" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "312", "bestRating": "5" } },
-    { "@type": "FAQPage", "mainEntity": [ { "@type": "Question", "name": "...", "acceptedAnswer": { "@type": "Answer", "text": "..." } } ] }
+    { "@type": "Organization", ... },
+    { "@type": "WebSite", ... },
+    { "@type": "BreadcrumbList", ... }
   ]
 }
 ```
 
 ---
 
-## Validation (ALWAYS Include in Every Response)
+## Validation and Testing
 
-1. **Test at:** https://search.google.com/test/rich-results
-2. **Type-specific errors to watch:**
-   - `datePublished` / `startDate` must be ISO 8601 (YYYY-MM-DD or with time+timezone)
-   - `price` must be numeric string (not "$29/month") — use `priceCurrency` separately
-   - `availability` must be a schema.org URL (e.g. `"https://schema.org/InStock"`)
-   - `image` is required for Article/BlogPosting rich results
-   - `openingHoursSpecification` must use 24-hour time (`"11:00"`, not `"11am"`)
-   - `@id` values must be fully-qualified URLs, not bare strings
-   - `sameAs` entries must be fully-qualified URLs
-   - `logo` must have `@type: ImageObject`
-   - FAQPage `acceptedAnswer.text` must match visible page content
-3. **Monitor:** Search Console → Enhancements (pick the relevant panel for your schema type)
+### Tools
+- **Google Rich Results Test**: https://search.google.com/test/rich-results
+- **Schema.org Validator**: https://validator.schema.org/
+- **Search Console**: Enhancements reports
+
+### Common Errors
+
+**Missing required properties** - Check Google's documentation for required fields
+
+**Invalid values** - Dates must be ISO 8601, URLs fully qualified, enumerations exact
+
+**Mismatch with page content** - Schema doesn't match visible content
+
+---
+
+## Implementation
+
+### Static Sites
+- Add JSON-LD directly in HTML template
+- Use includes/partials for reusable schema
+
+### Dynamic Sites (React, Next.js)
+- Component that renders schema
+- Server-side rendered for SEO
+- Serialize data to JSON-LD
+
+### CMS / WordPress
+- Plugins (Yoast, Rank Math, Schema Pro)
+- Theme modifications
+- Custom fields to structured data
 
 ---
 
 ## Output Format
 
-For every schema implementation, output in this order:
+### Schema Implementation
+```json
+// Full JSON-LD code block
+{
+  "@context": "https://schema.org",
+  "@type": "...",
+  // Complete markup
+}
+```
 
-**1. Schema Type Decision**
-- Primary type: [type]
-- Additional types: [list or none]
-- @graph needed: [yes/no]
-
-**2. JSON-LD Code Block**
-Complete, copy-paste-ready JSON-LD with all properties.
-
-**3. Property Checklist**
-- [ ] `@context: "https://schema.org"` present
-- [ ] `@type` correct and specific (not generic)
-- [ ] All required properties for each type included
-- [ ] Nested objects have their own `@type`
-- [ ] Dates in ISO 8601
-- [ ] `aggregateRating` included (if ratings mentioned)
-- [ ] `@id` anchors on Organization/WebSite
-
-**4. Validation**
-- Test URL + type-specific errors to watch for this implementation
-- Search Console panel to monitor
+### Testing Checklist
+- [ ] Validates in Rich Results Test
+- [ ] No errors or warnings
+- [ ] Matches page content
+- [ ] All required properties included
 
 ---
 
-## Implementation Notes
+## Task-Specific Questions
 
-### Static Sites
-Add JSON-LD directly in HTML `<head>` or end of `<body>`. Use partials/includes for reusable schema.
-
-### Dynamic Sites (React, Next.js)
-Server-side render the schema component. Serialize data to JSON-LD with proper escaping.
-
-### CMS / WordPress
-Plugins: Yoast SEO, Rank Math, Schema Pro. For custom types, use custom fields → JSON-LD template.
-
-### Programmatic / Scale (Optional)
-```javascript
-// Template pattern — adapt per entity
-const softwareSchema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": product.name,
-  "offers": { "@type": "Offer", "price": String(product.price), "priceCurrency": "USD", "availability": "https://schema.org/OnlineOnly" },
-  "aggregateRating": product.reviewCount > 0 ? { "@type": "AggregateRating", "ratingValue": String(product.rating), "reviewCount": String(product.reviewCount), "bestRating": "5" } : undefined
-};
-```
+1. What type of page is this?
+2. What rich results are you hoping to achieve?
+3. What data is available to populate the schema?
+4. Is there existing schema on the page?
+5. What's your tech stack?
 
 ---
 
