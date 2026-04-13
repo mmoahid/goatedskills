@@ -365,6 +365,27 @@
       "triggers": []
     },
     {
+      "id": "backend-agent",
+      "label": "backend-agent",
+      "description": "Specialized backend engineering agent for API design, database architecture, authentication, infrastructure, testing, and observability. Use when the task involves building or modifying server-side code, designing APIs, writing database schemas or migrations, setting up auth, debugging production systems, or architecting backend services. NOT for frontend/UI work (use frontend-agent). Triggers: \"build an API\", \"design a schema\", \"backend service\", \"server-side\", \"database\", \"auth\", \"rate limiting\", \"observability\", \"production bug\", \"write tests\", \"Docker\", \"deploy\", \"migration\".",
+      "file_type": "skill",
+      "source_file": "skills/backend-agent/SKILL.md",
+      "source_location": "L1",
+      "community": 0,
+      "triggers": [
+        "build an api",
+        "design a schema",
+        "backend service",
+        "server-side",
+        "database",
+        "auth",
+        "rate limiting",
+        "observability",
+        "production bug",
+        "write tests"
+      ]
+    },
+    {
       "id": "backend-coding-agent",
       "label": "backend-coding-agent",
       "description": "Specialized backend engineering agent for API design, database architecture, authentication, infrastructure, testing, and observability. Use when the task involves building or modifying server-side code, designing APIs, writing database schemas or migrations, setting up auth, debugging production systems, or architecting backend services. NOT for frontend/UI work (use frontend-agent). Triggers: \"build an API\", \"design a schema\", \"backend service\", \"server-side\", \"database\", \"auth\", \"rate limiting\", \"observability\", \"production bug\", \"write tests\", \"Docker\", \"deploy\", \"migration\".",
@@ -1827,6 +1848,27 @@
         "build a tool for leads,",
         "free resource.",
         "plan, evaluate"
+      ]
+    },
+    {
+      "id": "frontend-agent",
+      "label": "frontend-agent",
+      "description": "Specialized frontend agent for all UI, design, and visual work. Use when building web pages, React components, landing pages, design systems, animations, or any browser-rendered interface. Delegates to Codex or Claude Code with --full-auto and runs the full build \u2192 verify \u2192 polish loop. Triggers: \"build this page\", \"create a landing page\", \"design the UI\", \"make it look better\", \"add animations\", \"screenshot to code\", \"CRO this page\", \"design system\", \"frontend\", \"React component\", \"landing page\", \"hero section\", \"make this responsive\".",
+      "file_type": "skill",
+      "source_file": "skills/frontend-agent/SKILL.md",
+      "source_location": "L1",
+      "community": 76,
+      "triggers": [
+        "build this page",
+        "create a landing page",
+        "design the ui",
+        "make it look better",
+        "add animations",
+        "screenshot to code",
+        "cro this page",
+        "design system",
+        "frontend",
+        "react component"
       ]
     },
     {
@@ -7774,6 +7816,54 @@
       "weight": 1.0,
       "_src": "autoresearch",
       "_tgt": "verification-loop",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "backend-agent",
+      "target": "backend-coding-agent",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/backend-agent/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "backend-agent",
+      "_tgt": "backend-coding-agent",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "backend-agent",
+      "target": "backend-development",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/backend-agent/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "backend-agent",
+      "_tgt": "backend-development",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "backend-agent",
+      "target": "database-design",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/backend-agent/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "backend-agent",
+      "_tgt": "database-design",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "backend-agent",
+      "target": "database-schema-designer",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/backend-agent/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "backend-agent",
+      "_tgt": "database-schema-designer",
       "confidence_score": 1.0
     },
     {
