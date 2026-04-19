@@ -28,9 +28,12 @@ One-shot bootstrap that installs the full skill stack into a Claude Code environ
 | Layer | Source | What |
 |-------|--------|------|
 | Skills | gstack (30), ECC (135+), goatedskills (233+) | Sprint workflows, coding standards, custom library |
-| Agents | ECC | 30 specialized subagents |
-| Commands | ECC | 60 slash commands |
+| Agents | ECC (30) + GSD (33) | 63 specialized subagents (code review, planning, research, verification) |
+| Commands | ECC (60) + 4 top-level GSD (ship, quick, new-project, map-codebase) | Slash commands for recurring operations |
 | Rules | ECC | 14 language-specific rule sets |
+| GSD Absorption | phase-plan, deep-sweep, deep-build, verify (via goatedskills) | Z2A workflow with GSD planning/research/execution/audit layers absorbed |
+| GSD Payload | `~/.claude/get-shit-done/` | Reference docs + workflows + templates GSD agents cite |
+| GSD Hooks | 11 installed, 4 registered | Prompt-injection defense, commit validation, context monitoring |
 | Code Intelligence | GitNexus + Graphify | Dual code/knowledge graph with MCP tools |
 | MCP Servers | context7, playwright, codex, agentation, gitnexus, graphify | Live docs, browser, cross-model, orchestration |
 | CLI Tools | Codex, pipx, uv, bun | Cross-model verification, Python toolchain |
@@ -421,14 +424,60 @@ echo "=== MCP ===" && claude mcp list 2>/dev/null | grep -iE "gitnexus|graphify"
 
 ---
 
-### Phase 15: Get Shit Done (GSD)
+### Phase 15: GSD — Harness-Aware Absorbed Integration
 
-Install the GSD multi-agent meta-prompting framework. GSD solves context rot via fresh 200K-token context windows per wave and 21 specialized agents. Deeply integrated with your MiniMax-M2.7 setup.
+GSD is **absorbed into the base Z2A skills** (`phase-plan`, `deep-sweep`, `deep-build`, `verify`) delivered via Phase 10 (goatedskills rsync). This phase installs the cross-harness primitives those skills need and registers per-harness hooks ONLY where they have a semantic fit.
 
-**Clone GSD:**
+**Architecture principles** (from LLM council red-team, April 2026):
+
+1. **Subtract first, add second.** The GSD hook layer was designed for GSD's command lifecycle. The absorbed skills bypass that lifecycle. Patching paths ≠ bridging the semantic gap. On Claude Code, only ONE of GSD's hooks (`gsd-read-injection-scanner`) is genuinely harness/lifecycle-agnostic. On OpenClaw, NONE of GSD's hooks map to OpenClaw's event taxonomy (`command`/`session`/`agent`/`gateway`/`message`). Other harnesses: TBD per runtime verification.
+2. **LLM-driven gate selection replaces blanket registration.** At skill invocation, the runtime checks which harness protections already exist and skips duplicative gates. See `$SKILLS_DIR/lib/adaptive-gate-selection.md`.
+3. **Observability via skill-gate-logger, not hook counting.** A cross-harness logger (`$SKILLS_DIR/lib/skill-gate-logger.sh`) records every gate decision to a harness-routed JSONL. This is the measurement layer — not a new hook stack.
+
+---
+
+**Step 1 — Detect harness** (sets HARNESS, CONFIG_DIR, AGENTS_DIR, COMMANDS_DIR, HOOKS_DIR):
+
+```bash
+detect_harness() {
+  [ -n "$CLAW_HARNESS" ] && { echo "$CLAW_HARNESS"; return; }
+  [ -f "${OPENCLAW_STATE_DIR:-$HOME/.openclaw}/openclaw.json" ] && { echo "openclaw"; return; }
+  command -v openclaw >/dev/null 2>&1 && openclaw --version >/dev/null 2>&1 && { echo "openclaw"; return; }
+  [ -n "$CLAUDECODE" ] || [ -f "$HOME/.claude/settings.json" ] && { echo "claude-code"; return; }
+  [ -d "$HOME/.codex" ] && command -v codex >/dev/null 2>&1 && { echo "codex"; return; }
+  [ -d "$HOME/.opencode" ] && { echo "opencode"; return; }
+  [ -d "$HOME/.kilocode" ] || [ -d "$HOME/.kilo" ] && { echo "kilo"; return; }
+  command -v gemini >/dev/null 2>&1 && { echo "gemini"; return; }
+  echo "unknown"
+}
+
+HARNESS="$(detect_harness)"
+echo "Detected harness: $HARNESS"
+
+case "$HARNESS" in
+  claude-code) CONFIG_DIR="$HOME/.claude";              HOOK_MODEL="settings-json-matchers" ;;
+  openclaw)    CONFIG_DIR="${OPENCLAW_STATE_DIR:-$HOME/.openclaw}";  HOOK_MODEL="openclaw-hooks-subcommand" ;;
+  codex)       CONFIG_DIR="$HOME/.codex";               HOOK_MODEL="profiles-no-hooks" ;;
+  opencode)    CONFIG_DIR="$HOME/.opencode";            HOOK_MODEL="tbd-verify-first" ;;
+  kilo)        CONFIG_DIR="$HOME/.kilocode";            HOOK_MODEL="tbd-verify-first" ;;
+  gemini)      CONFIG_DIR="$HOME/.gemini";              HOOK_MODEL="after-tool-not-post" ;;
+  *)           CONFIG_DIR="$HOME/.claude";              HOOK_MODEL="fallback-claude-code" ;;
+esac
+
+AGENTS_DIR="$CONFIG_DIR/agents"
+COMMANDS_DIR="$CONFIG_DIR/commands"
+HOOKS_DIR="$CONFIG_DIR/hooks/gsd"
+GSD_PAYLOAD_DIR="$CONFIG_DIR/get-shit-done"
+```
+
+**OpenClaw note:** vanilla OpenClaw ships 4 bundled hooks (`boot-md`, `bootstrap-extra-files`, `command-logger`, `session-memory`). Custom projects may add project-level hooks in `./hooks/<name>/HOOK.md`. Do NOT assume either shape — check with `openclaw hooks list` if you need the current inventory.
+
+---
+
+**Step 2 — Clone GSD source:**
+
 ```bash
 GSD_DIR="$HOME/get-shit-done"
-
 if [ -d "$GSD_DIR/.git" ]; then
   cd "$GSD_DIR" && git pull origin main
 else
@@ -437,157 +486,224 @@ else
 fi
 ```
 
-**Install commands (slash commands for every GSD operation):**
+---
+
+**Step 3 — Install GSD payload** (required — agents read from this tree):
+
 ```bash
-mkdir -p "$HOME/.claude/commands"
-for cmd in "$GSD_DIR"/commands/*.md; do
-  [ -f "$cmd" ] || continue
-  name="gsd-$(basename "$cmd" .md)"
-  ln -sf "$cmd" "$HOME/.claude/commands/$name"
+rsync -a "$GSD_DIR/get-shit-done/" "$GSD_PAYLOAD_DIR/"
+echo "GSD payload: $(find "$GSD_PAYLOAD_DIR" -type f 2>/dev/null | wc -l | tr -d ' ') files at $GSD_PAYLOAD_DIR"
+```
+
+---
+
+**Step 4 — Install 33 GSD agents** (work on any harness that supports sub-agents):
+
+```bash
+mkdir -p "$AGENTS_DIR"
+rsync -a "$GSD_DIR/agents/" "$AGENTS_DIR/"
+echo "GSD agents: $(ls "$AGENTS_DIR/"gsd-*.md 2>/dev/null | wc -l | tr -d ' ') at $AGENTS_DIR"
+```
+
+---
+
+**Step 5 — Install 4 top-level commands** (only these stayed distinct from absorbed skills):
+
+```bash
+mkdir -p "$COMMANDS_DIR"
+for cmd in ship quick new-project map-codebase; do
+  src="$GSD_DIR/commands/gsd/${cmd}.md"
+  [ -f "$src" ] && cp "$src" "$COMMANDS_DIR/gsd-${cmd}.md"
 done
-echo "GSD commands: $(ls "$HOME/.claude/commands/"gsd-* 2>/dev/null | wc -l | tr -d ' ') installed"
+echo "GSD top-level commands: $(ls "$COMMANDS_DIR/gsd-"{ship,quick,new-project,map-codebase}.md 2>/dev/null | wc -l | tr -d ' ') / 4"
 ```
 
-**Install agents (21 specialized subagents):**
-```bash
-mkdir -p "$HOME/.claude/agents"
-for agent in "$GSD_DIR"/agents/*.md; do
-  [ -f "$agent" ] || continue
-  name="gsd-$(basename "$agent" .md)"
-  ln -sf "$agent" "$HOME/.claude/agents/$name.md"
-done
-echo "GSD agents: $(ls "$HOME/.claude/agents/"gsd-* 2>/dev/null | wc -l | tr -d ' ') installed"
-```
+---
 
-**Install workflows (78 phase-oriented workflows):**
-```bash
-mkdir -p "$HOME/.claude/workflows"
-for wf in "$GSD_DIR"/workflows/*.md; do
-  [ -f "$wf" ] || continue
-  name="gsd-$(basename "$wf" .md)"
-  ln -sf "$wf" "$HOME/.claude/workflows/$name.md"
-done
-echo "GSD workflows: $(ls "$HOME/.claude/workflows/"gsd-* 2>/dev/null | wc -l | tr -d ' ') installed"
-```
-
-**Install references (agent system documentation):**
-```bash
-mkdir -p "$HOME/.claude/references"
-for ref in "$GSD_DIR"/references/*.md; do
-  [ -f "$ref" ] || continue
-  name="gsd-$(basename "$ref" .md)"
-  ln -sf "$ref" "$HOME/.claude/references/$name.md"
-done
-```
-
-**Install hooks (10 GSD hooks):**
-```bash
-mkdir -p "$HOME/.claude/hooks/gsd"
-for hook in "$GSD_DIR"/hooks/*.js; do
-  [ -f "$hook" ] || continue
-  cp "$hook" "$HOME/.claude/hooks/gsd/"
-done
-echo "GSD hooks: $(ls "$HOME/.claude/hooks/gsd/" 2>/dev/null | wc -l | tr -d ' ') installed"
-```
-
-**Register GSD hooks in settings.json** (append to existing hooks array):
+**Step 6 — Install 11 GSD hooks (files only, registration is per-harness):**
 
 ```bash
-node -e "
-const fs = require('fs');
-const settings = process.env.HOME + '/.claude/settings.json';
-const data = JSON.parse(fs.readFileSync(settings, 'utf8'));
-
-// GSD hooks to add
-const gsdHooks = [
-  {
-    matcher: 'Bash',
-    hooks: [{
-      type: 'command',
-      command: 'node ~/.claude/hooks/gsd/gsd-context-monitor.js',
-      timeout: 10,
-      statusMessage: 'Checking GSD context budget...'
-    }]
-  },
-  {
-    matcher: 'Bash',
-    hooks: [{
-      type: 'command',
-      command: 'node ~/.claude/hooks/gsd/gsd-prompt-guard.js',
-      timeout: 5,
-      statusMessage: 'Validating GSD prompt structure...'
-    }]
-  }
-];
-
-// Merge into existing hooks
-if (!data.hooks) data.hooks = {};
-if (!data.hooks.PreToolUse) data.hooks.PreToolUse = [];
-if (!data.hooks.PostToolUse) data.hooks.PostToolUse = [];
-
-data.hooks.PreToolUse.push(...gsdHooks);
-data.hooks.PostToolUse.push({
-  matcher: 'Bash',
-  hooks: [{
-    type: 'command',
-    command: 'node ~/.claude/hooks/gsd/gsd-statusline.js',
-    timeout: 5,
-    async: true
-  }]
-});
-
-fs.writeFileSync(settings, JSON.stringify(data, null, 2));
-console.log('GSD hooks registered in settings.json');
-"
+mkdir -p "$HOOKS_DIR"
+rsync -a "$GSD_DIR/hooks/" "$HOOKS_DIR/"
+echo "GSD hook scripts: $(ls "$HOOKS_DIR" 2>/dev/null | wc -l | tr -d ' ') installed (registration varies by harness below)"
 ```
 
-**Create GSD quickstart guide:**
+---
+
+**Step 7 — Per-harness hook registration** (the key step — most harnesses get NOTHING registered here):
+
+```bash
+case "$HARNESS" in
+  claude-code)
+    # Register ONLY gsd-read-injection-scanner (harness/lifecycle-agnostic).
+    # Add gsd-statusline under `statusLine` top-level key (NOT as PreToolUse/PostToolUse).
+    # Idempotent Python merge into settings.json.
+    python3 <<'PYEOF'
+import json
+from pathlib import Path
+
+settings_path = Path.home() / ".claude" / "settings.json"
+if not settings_path.exists():
+    settings_path.parent.mkdir(parents=True, exist_ok=True)
+    data = {"hooks": {"PreToolUse": [], "PostToolUse": []}}
+else:
+    data = json.load(open(settings_path))
+
+data.setdefault("hooks", {}).setdefault("PostToolUse", [])
+
+def already(entries, needle):
+    return any(needle in h.get("command", "")
+               for e in entries for h in e.get("hooks", []))
+
+if not already(data["hooks"]["PostToolUse"], "gsd-read-injection-scanner.js"):
+    data["hooks"]["PostToolUse"].append({
+        "matcher": "Read",
+        "hooks": [{"type": "command",
+                   "command": "node $HOME/.claude/hooks/gsd/gsd-read-injection-scanner.js",
+                   "timeout": 5}]
+    })
+    print("Registered: PostToolUse Read → gsd-read-injection-scanner.js")
+
+# statusLine is top-level, NOT a hook entry
+if "statusLine" not in data:
+    data["statusLine"] = {
+        "type": "command",
+        "command": "node $HOME/.claude/hooks/gsd/gsd-statusline.js"
+    }
+    print("Added statusLine: gsd-statusline.js")
+else:
+    print("Existing statusLine preserved (not clobbered)")
+
+with open(settings_path, "w") as f:
+    json.dump(data, f, indent=2)
+PYEOF
+    ;;
+
+  openclaw)
+    # SKIP GSD hook registration — no event-model fit.
+    # OpenClaw's native hooks (`command`/`session`/`agent`/`gateway`/`message` events) cover
+    # a different protection surface. If you want GSD-flavored protections in OpenClaw, design
+    # native OpenClaw hooks against its event taxonomy — don't shim Claude Code ones.
+    echo "OpenClaw detected — skipping GSD hook registration (no event-model compatibility)"
+    echo "Native OpenClaw hooks visible via: openclaw hooks list"
+    ;;
+
+  codex|opencode|kilo|gemini)
+    # TBD — these harnesses need hook-model verification before registration.
+    # Codex uses profiles, not tool hooks.
+    # OpenCode/Kilo: hook format not yet standardized in this setup.
+    # Gemini uses AfterTool (not PostToolUse) — different event schema.
+    echo "Harness '$HARNESS' hook model not yet verified — skipping registration"
+    echo "Agents + payload + commands installed; register hooks manually after spec confirmation"
+    ;;
+
+  *)
+    echo "Unknown harness — skipping hook registration"
+    ;;
+esac
+```
+
+---
+
+**Step 8 — Universal: skill-gate-logger** (cross-harness observability):
+
+The logger at `$SKILLS_DIR/lib/skill-gate-logger.sh` auto-routes logs to the right harness directory. It's delivered via Phase 10 (goatedskills rsync). Verify it landed:
+
+```bash
+if [ -x "$HOME/.claude/skills/lib/skill-gate-logger.sh" ]; then
+  echo "skill-gate-logger: OK"
+else
+  echo "skill-gate-logger: MISSING — re-run Phase 10 (goatedskills sync)"
+fi
+```
+
+The absorbed skills invoke this logger at every gate decision. The LLM reading the logs decides (at invocation time, not in a measurement window) which gates are redundant given the current harness's pre-existing protections — see `$SKILLS_DIR/lib/adaptive-gate-selection.md`.
+
+---
+
+**Step 9 — Create GSD quickstart guide:**
+
 ```bash
 mkdir -p "$HOME/Desktop/Codespace/goatedskills/docs"
 cat > "$HOME/Desktop/Codespace/goatedskills/docs/GSD-QUICKSTART.md" << 'GSDEOF'
-# GSD — Get Shit Done
+# GSD — Harness-Aware Absorbed Integration
 
-> Multi-agent framework solving context rot via fresh 200K-token context windows + 21 specialized agents.
+> GSD's 33 agents + patterns are absorbed into the base skills `phase-plan`, `deep-sweep`, `deep-build`, and `verify`. Run those, not GSD's individual commands. The skill runtime decides which internal gates to run based on the active harness.
 
-## 21 Agents
-- Research: project-researcher, phase-researcher, ui-researcher, assumptions-analyzer, advisor-researcher, research-synthesizer
-- Planning: gsd-planner, gsd-roadmapper, plan-checker, integration-checker, ui-checker
-- Execution: gsd-executor, gsd-verifier, nyquist-auditor, ui-auditor, security-auditor, codebase-mapper
-- Meta: gsd-debugger, user-profiler, doc-writer, doc-verifier
+## Absorbed Z2A Workflow
+```
+phase-plan   → plan.md (GSD discuss-mode + plan-checker + integration-checker absorbed)
+deep-sweep   → research-brief.md (5-researcher parallel wave + synthesizer + Opus/Codex cross-verify)
+deep-build   → execution with GSD gear layer (codebase-mapper, nyquist-auditor, executor, debugger, verifier)
+verify       → goal-backward + 8-track cleanup + doc verification
+```
 
-## Core Commands
+## 4 Top-Level GSD Commands
 | Command | Use When |
 |---------|----------|
-| /gsd-new-project | Starting from scratch |
-| /gsd-map-codebase | Understanding existing project |
-| /gsd-discuss-phase | Exploring a phase |
-| /gsd-plan-phase | Creating phase plan |
-| /gsd-execute-phase | Running a phase |
-| /gsd-verify-work | Checking output |
-| /gsd-quick | One-shot task |
-| /gsd-ship | Final review + merge |
+| /gsd-new-project | Initialize a new project from scratch |
+| /gsd-map-codebase | Structural brief of existing codebase before changes |
+| /gsd-quick | One-shot research + execute for small tasks |
+| /gsd-ship | Create PR, run review, prep for merge |
 
-## Wave Model
-Wave 0 (Research) → Wave 1 (Planning) → Wave 2 (Execution) → Wave 3 (Ship)
-Each wave = fresh context window. No context rot.
+## Hook Registration by Harness
+| Harness | Hooks registered by setup-skill-packs | Reason |
+|---------|---------------------------------------|--------|
+| claude-code | 1 PostToolUse (read-injection-scanner) + 1 statusLine | Only the harness/lifecycle-agnostic hook; statusline via correct settings key |
+| openclaw | 0 (agents+commands only) | No event-model fit — OpenClaw's command/session/agent/gateway/message taxonomy differs |
+| codex/opencode/kilo/gemini | 0 (agents+commands only) | Hook model verification required per harness before registration |
 
-## Your MiniMax Setup
-All GSD agent teams use model: "MiniMax-M2.7" via the Agent tool's model parameter.
-GSD_MODEL_PROFILE=balanced (default: balanced/quality/budget/inherit)
+## Adaptive Gate Selection (how the skills decide what to run)
+At invocation, each skill:
+1. Detects the active harness.
+2. Enumerates pre-existing protections (ECC hooks on Claude Code, bundled hooks on OpenClaw, etc.).
+3. Decides per-gate whether to run (no overlap) or skip (duplicative).
+4. Logs the decision via `~/.claude/skills/lib/skill-gate-logger.sh` → per-harness JSONL at `{config_dir}/logs/skill-gates.jsonl`.
+
+See `~/.claude/skills/lib/adaptive-gate-selection.md` for the gate↔harness overlap map.
+
+## Absorption References
+- `~/.claude/skills/plan/references/07_GSD_PLANNING_LAYER.md`
+- `~/.claude/skills/deep-sweep/references/gsd-research-layer.md`
+- `~/.claude/skills/deep-build/references/gsd-execution-layer.md`
+- `~/.claude/skills/verify/references/01_PROCEDURE.md`
 GSDEOF
-echo "GSD quickstart guide created"
+echo "GSD quickstart guide updated"
 ```
 
-**Verify GSD installation:**
+---
+
+**Step 10 — Verify:**
+
 ```bash
-echo "=== GSD Installation ==="
-echo "GSD repo:    $([ -d "$GSD_DIR/.git" ] && echo 'OK' || echo 'MISSING')"
-echo "Commands:    $(ls "$HOME/.claude/commands/"gsd-* 2>/dev/null | wc -l | tr -d ' ') (expected ~20)"
-echo "Agents:      $(ls "$HOME/.claude/agents/"gsd-* 2>/dev/null | wc -l | tr -d ' ') (expected ~21)"
-echo "Workflows:   $(ls "$HOME/.claude/workflows/"gsd-* 2>/dev/null | wc -l | tr -d ' ') (expected ~78)"
-echo "Hooks:       $(ls "$HOME/.claude/hooks/gsd/ 2>/dev/null | wc -l | tr -d ' ') (expected ~10)"
-echo "Quickstart:  $([ -f "$HOME/Desktop/Codespace/goatedskills/docs/GSD-QUICKSTART.md" ] && echo 'OK' || echo 'MISSING')"
+echo "=== GSD Installation ($HARNESS) ==="
+echo "Harness:            $HARNESS"
+echo "Config dir:         $CONFIG_DIR"
+echo "GSD source repo:    $([ -d "$GSD_DIR/.git" ] && echo 'OK' || echo 'MISSING')"
+echo "Payload:            $(find "$GSD_PAYLOAD_DIR" -type f 2>/dev/null | wc -l | tr -d ' ') files (expected ~200)"
+echo "Agents (gsd-*):     $(ls "$AGENTS_DIR/"gsd-*.md 2>/dev/null | wc -l | tr -d ' ') (expected ~33)"
+echo "Hook scripts:       $(ls "$HOOKS_DIR" 2>/dev/null | wc -l | tr -d ' ') (expected 11)"
+echo "Top-level commands: $(ls "$COMMANDS_DIR/"gsd-{ship,quick,new-project,map-codebase}.md 2>/dev/null | wc -l | tr -d ' ') / 4"
+echo "skill-gate-logger:  $([ -x "$HOME/.claude/skills/lib/skill-gate-logger.sh" ] && echo 'OK' || echo 'MISSING')"
+
+# Harness-specific checks
+case "$HARNESS" in
+  claude-code)
+    REGISTERED_HOOKS=$(python3 -c "import json; d=json.load(open('$HOME/.claude/settings.json')); n=sum(1 for ev in ['PreToolUse','PostToolUse'] for e in d.get('hooks',{}).get(ev,[]) for h in e.get('hooks',[]) if '/hooks/gsd/' in h.get('command','')); print(n)" 2>/dev/null)
+    echo "Registered GSD hooks (should be 1): $REGISTERED_HOOKS"
+    STATUSLINE=$(python3 -c "import json; d=json.load(open('$HOME/.claude/settings.json')); print('yes' if 'statusLine' in d else 'no')" 2>/dev/null)
+    echo "statusLine key:     $STATUSLINE"
+    ;;
+  openclaw)
+    echo "OpenClaw native hooks:"
+    openclaw hooks list 2>/dev/null | head -10
+    ;;
+esac
+
+echo "Absorbed skills:    $([ -f "$HOME/.claude/skills/plan/references/07_GSD_PLANNING_LAYER.md" ] && echo 'OK (via Phase 10)' || echo 'MISSING — run Phase 10 first')"
+echo "Quickstart:         $([ -f "$HOME/Desktop/Codespace/goatedskills/docs/GSD-QUICKSTART.md" ] && echo 'OK' || echo 'MISSING')"
 ```
+
 
 ---
 
@@ -657,7 +773,7 @@ echo "============================================================"
 | 12 | MCP Essentials | codex CLI (2) | No |
 | 13 | Code Intelligence | pipx (2), MCP (12) | Recommended |
 | 14 | Final Verification | all above | No |
-| 15 | Get Shit Done (GSD) | git | No |
+| 15 | Get Shit Done (GSD) — Absorbed | git + Goatedskills (10) | No (enhanced skills come from Phase 10) |
 
 ---
 

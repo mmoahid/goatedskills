@@ -1,21 +1,28 @@
 ---
 name: deep-sweep
 description: >
-  Multi-model deep analysis orchestrator. Sends Opus 4.6 extended thinking agents
-  on problems, cross-verifies with Codex (GPT-5.4), consolidates into a phase plan,
-  then runs parallel RED TEAM + cross-comparison on every subphase with lane-owner
-  communication. Use when: "deep sweep", "war council", "cross verify everything",
-  "analyze deeply", "multi-model analysis". For single-pass planning see plan.
-  For execution see execute or terminus-maximus.
+  Multi-model deep analysis orchestrator with GSD-absorbed parallel research wave.
+  Runs a 5-researcher parallel wave (framework + phase + pattern + assumptions +
+  advisor researchers) synthesized into a research brief, then sends Opus 4.6
+  extended thinking agents on problems, cross-verifies with Codex (GPT-5.4),
+  consolidates into a phase plan, then runs parallel RED TEAM + cross-comparison
+  on every subphase with lane-owner communication. Use when: "deep sweep",
+  "war council", "cross verify everything", "analyze deeply", "multi-model
+  analysis", "red team this plan", "stress test this architecture". For
+  single-pass planning see phase-plan. For execution see deep-build or
+  terminus-maximus.
 metadata:
   author: AR180
-  version: 1.0.0
+  version: 1.1.0
 related_skills:
+  - phase-plan
   - deep-build
+  - verify
   - terminus-maximus
   - voice-model-strategy
   - comparative-analysis-orchestrator
   - build
+  - llm-council
 ---
 
 # Deep Sweep
@@ -40,17 +47,42 @@ verification. Opus reasoning + Codex verification catches what neither catches a
 
 ## Composition
 
-This skill composes existing skills as subroutines:
+This skill composes existing skills + GSD research agents as subroutines:
 
 | Subroutine | Purpose | Phase |
 |------------|---------|-------|
 | `$skill-oracle` | Discover available skills for the problem domain | 0 |
 | `$graphify` | Knowledge graph — cross-document context for analysis agents | 0, 1, 5 |
 | `$gitnexus` | Code graph — impact analysis, symbol context, change detection | 0, 1, 4, 5 |
-| `$plan` | Create phase plan structure on disk | 3 |
+| `gsd-framework-selector` | Stack/framework researcher (GSD wave) | 0.5 |
+| `gsd-phase-researcher` | Features/domain researcher (GSD wave) | 0.5 |
+| `gsd-pattern-mapper` | Architecture/pattern researcher (GSD wave) | 0.5 |
+| `gsd-assumptions-analyzer` | Pitfalls/assumptions researcher (GSD wave) | 0.5 |
+| `gsd-advisor-researcher` | Prior-art researcher (GSD wave) | 0.5 |
+| `gsd-research-synthesizer` | Merges research wave outputs into a brief | 0.5 |
+| `$plan` / `$phase-plan` | Create phase plan structure on disk | 3 |
 | `$phase-gaps` | RED TEAM each subphase | 4 |
 | `$codex` | Independent cross-verification via GPT-5.4 | 2, 4 |
-| `$phase-review` | Final sanity check on completed plan | 7 |
+| `$phase-review` / `$verify` | Final sanity check on completed plan | 7 |
+
+## Adaptive Gate Selection (harness-aware)
+
+This skill runs across multiple harnesses. Before invoking each internal gate (phase-gaps RED TEAM, Codex cross-verify, GSD research wave, cross-comparison pair), the runtime checks what the active harness already protects against and skips duplicative gates with a documented reason.
+
+- **Procedure + gate↔harness overlap map**: `~/.claude/skills/lib/adaptive-gate-selection.md`
+- **Skip policy**: skips are active decisions, not defaults. If no pre-existing mechanism covers the gate's intent, run the gate.
+
+**Every gate decision MUST be logged:**
+
+```bash
+bash $HOME/.claude/skills/lib/skill-gate-logger.sh \
+  --skill deep-sweep \
+  --gate <gate-name> \
+  {--verdict PASS|FAIL|ESCALATE|PARTIAL  OR  --skipped "<why>"} \
+  --reason "<one-line reason>"
+```
+
+Logs route per-harness automatically.
 
 ## Procedure
 
@@ -81,6 +113,84 @@ This skill composes existing skills as subroutines:
 7. Number each problem: P1, P2, P3, ...
 
 **Gate:** Proceed only with a clear, numbered problem set AND both graph contexts loaded.
+
+---
+
+### Phase 0.5 — GSD Research Wave (parallel)
+
+Absorbed from GSD. Runs AFTER problem set is defined, BEFORE Opus analysis, so Opus agents enter Phase 1 with a synthesized research brief already in context. All researchers run **simultaneously** — independence prevents framing bias.
+
+**Launch five researchers in parallel** (all spawned in a single message):
+
+```
+# 1. Stack/framework lens
+Agent(
+  name: "research-framework",
+  subagent_type: "gsd-framework-selector",
+  prompt: <framework research prompt for the problem set — see references/gsd-research-layer.md>
+)
+
+# 2. Features/phase lens
+Agent(
+  name: "research-phase",
+  subagent_type: "gsd-phase-researcher",
+  prompt: <phase-specific domain deep-dive prompt>
+)
+
+# 3. Architecture/pattern lens
+Agent(
+  name: "research-patterns",
+  subagent_type: "gsd-pattern-mapper",
+  prompt: <architectural patterns + anti-patterns prompt>
+)
+
+# 4. Pitfalls/assumptions lens
+Agent(
+  name: "research-assumptions",
+  subagent_type: "gsd-assumptions-analyzer",
+  prompt: <surface hidden assumptions in the problem framing>
+)
+
+# 5. Prior-art lens
+Agent(
+  name: "research-advisor",
+  subagent_type: "gsd-advisor-researcher",
+  prompt: <find 2-3 battle-tested prior implementations to borrow from>
+)
+```
+
+**All five must complete before synthesis.** Each returns a structured brief with: findings, evidence, confidence, recommendations.
+
+**Then synthesize:**
+
+```
+Agent(
+  name: "research-synthesizer",
+  subagent_type: "gsd-research-synthesizer",
+  prompt: `
+Merge the following five research briefs into a single consolidated research document.
+
+<framework_brief>...</framework_brief>
+<phase_brief>...</phase_brief>
+<patterns_brief>...</patterns_brief>
+<assumptions_brief>...</assumptions_brief>
+<advisor_brief>...</advisor_brief>
+
+Produce: unified narrative, agreement/disagreement between lenses, open questions, recommended approach with tradeoffs. Flag anything that would change the problem framing itself (upstream issues).
+`
+)
+```
+
+Write synthesized brief to `docs/planning/phase-{N}/research-brief.md` (create dir if missing).
+
+**Gate:** Research brief exists on disk. Feed to every Phase 1 Opus agent in addition to graphify/gitnexus context.
+
+**Skip criteria:** You MAY skip the research wave when:
+- Problem set is self-contained (no external framework or prior-art questions)
+- Domain is well-understood and recently worked in (last 2 weeks)
+- Total research budget is < 10 min and speed matters more than thoroughness
+
+Record the skip reason in the root plan's Context section. Do NOT skip for: new domain, first-phase projects, or auth/payments/data migration problems.
 
 ---
 

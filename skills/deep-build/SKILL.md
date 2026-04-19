@@ -1,20 +1,28 @@
 ---
 name: deep-build
 description: >
-  Multi-model execution orchestrator. Runs the full build pipeline (plan, eng-review,
-  implement, review, QA, ship) with Opus 4.6 + Codex/GPT-5.4 cross-verification at
-  every gear. Opus implements, Codex verifies each diff, parallel subphase lanes with
-  cross-comparison. Use when: "deep build", "build with cross-verify", "multi-model build",
-  "build thoroughly". For analysis-only see deep-sweep. For single-model build see build.
+  Multi-model execution orchestrator with GSD-absorbed execution layer. Runs the
+  full build pipeline (plan, eng-review, implement, review, QA, ship) with
+  Opus 4.6 + Codex/GPT-5.4 cross-verification at every gear, enhanced by GSD's
+  codebase-mapper (structural context), nyquist-auditor (goal-backward test
+  coverage), gsd-executor patterns (atomic commits + checkpoint protocols),
+  gsd-debugger (structured fix loop), and gsd-verifier (post-execution
+  goal-backward check). Use when: "deep build", "build with cross-verify",
+  "multi-model build", "build thoroughly", "execute this plan", "gsd execute".
+  For analysis-only see deep-sweep. For single-model build see build. For
+  post-build audit see verify.
 metadata:
   author: AR180
-  version: 1.0.0
+  version: 1.1.0
 related_skills:
+  - phase-plan
   - deep-sweep
+  - verify
   - build
   - voice-model-strategy
   - comparative-analysis-orchestrator
   - gstack-autoplan
+  - terminus-maximus
 ---
 
 # Deep Build
@@ -40,18 +48,38 @@ subphase lanes with cross-comparison ensure nothing slips through.
 
 ## Composition
 
-Composes the full skill chain, enhanced with multi-model verification:
+Composes the full skill chain, enhanced with multi-model verification + GSD execution layer:
 
-| Gear | Primary Skill | Multi-Model Enhancement |
-|------|--------------|------------------------|
-| 0. Preflight | `$skill-oracle` + `$graphify` + `$gitnexus` | Auto-resume + dual graph freshness check |
-| 1. Validate | `$phase-gaps` | Quick plan validation (plan must already exist) |
-| 2. Eng Review | `$phase-gaps` + `mcp__gitnexus__impact` | RED TEAM + Codex + blast radius per subphase |
-| 3. Implement | `$terminus-maximus` | Opus implements, Codex verifies each diff |
-| 3b. Graph Sync | `$graphify --update` + `gitnexus analyze` | Refresh both graphs after implementation |
-| 4. Review | `$phase-review` + `$code-review` + `mcp__gitnexus__detect_changes` | Multi-model review + symbol-level change mapping |
-| 5. QA | 4-layer: tests + visual + functional + Codex | Full-stack QA with browser control |
-| 6. Ship | `$commit-work` | Standard commit discipline |
+| Gear | Primary Skill | Multi-Model Enhancement | GSD Agent Layer |
+|------|--------------|------------------------|-----------------|
+| 0. Preflight | `$skill-oracle` + `$graphify` + `$gitnexus` | Auto-resume + dual graph freshness check | `gsd-codebase-mapper` — structural brief of existing code before any edits |
+| 1. Validate | `$phase-gaps` | Quick plan validation (plan must already exist) | `gsd-nyquist-auditor` — goal-backward test coverage map |
+| 2. Eng Review | `$phase-gaps` + `mcp__gitnexus__impact` | RED TEAM + Codex + blast radius per subphase | `gsd-nyquist-auditor` (continues) + `gsd-pattern-mapper` for structural fit |
+| 3. Implement | `$terminus-maximus` | Opus implements, Codex verifies each diff | `gsd-executor` patterns: atomic commits per task, checkpoint protocols, deviation handling |
+| 3-fail. Debug | on-fault escalation | Codex independent debug | `gsd-debugger` — structured fix loop (reproduce → isolate → fix → verify) |
+| 3b. Graph Sync | `$graphify --update` + `gitnexus analyze` | Refresh both graphs after implementation | — |
+| 4. Review | `$phase-review` + `$code-review` + `mcp__gitnexus__detect_changes` | Multi-model review + symbol-level change mapping | `gsd-verifier` — goal-backward verification against plan.md |
+| 5. QA | 4-layer: tests + visual + functional + Codex | Full-stack QA with browser control | `gsd-debugger` on any failing test (structured loop) |
+| 6. Ship | `$commit-work` | Standard commit discipline | Atomic commit history from Gear 3 enables clean PR |
+
+## Adaptive Gate Selection (harness-aware)
+
+Before firing each gear's gates (codebase-mapper, nyquist-auditor, gsd-executor, gsd-debugger, gsd-verifier), check the active harness for pre-existing protections that cover the same intent.
+
+- **On Claude Code with ECC installed**: `pre:bash:commit-quality` + `post:bash:*` hooks cover some execution-safety territory. Don't duplicate.
+- **On OpenClaw**: bundled `session-memory` handles context preservation on `/new`/`/reset`. Skip `gsd-context-monitor` equivalents.
+- **On minimal Codex/OpenCode**: no overlapping hook layer — run all gates, they're the protection.
+- **Procedure + overlap map**: `~/.claude/skills/lib/adaptive-gate-selection.md`
+
+**Every gear gate decision MUST be logged:**
+
+```bash
+bash $HOME/.claude/skills/lib/skill-gate-logger.sh \
+  --skill deep-build \
+  --gate <gate-name> \
+  {--verdict PASS|FAIL|ESCALATE|PARTIAL  OR  --skipped "<why>"} \
+  --reason "<one-line reason>"
+```
 
 ## Gear System
 
