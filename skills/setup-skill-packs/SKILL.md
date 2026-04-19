@@ -421,6 +421,176 @@ echo "=== MCP ===" && claude mcp list 2>/dev/null | grep -iE "gitnexus|graphify"
 
 ---
 
+### Phase 15: Get Shit Done (GSD)
+
+Install the GSD multi-agent meta-prompting framework. GSD solves context rot via fresh 200K-token context windows per wave and 21 specialized agents. Deeply integrated with your MiniMax-M2.7 setup.
+
+**Clone GSD:**
+```bash
+GSD_DIR="$HOME/get-shit-done"
+
+if [ -d "$GSD_DIR/.git" ]; then
+  cd "$GSD_DIR" && git pull origin main
+else
+  rm -rf "$GSD_DIR"
+  git clone --depth 1 https://github.com/gsd-build/get-shit-done.git "$GSD_DIR"
+fi
+```
+
+**Install commands (slash commands for every GSD operation):**
+```bash
+mkdir -p "$HOME/.claude/commands"
+for cmd in "$GSD_DIR"/commands/*.md; do
+  [ -f "$cmd" ] || continue
+  name="gsd-$(basename "$cmd" .md)"
+  ln -sf "$cmd" "$HOME/.claude/commands/$name"
+done
+echo "GSD commands: $(ls "$HOME/.claude/commands/"gsd-* 2>/dev/null | wc -l | tr -d ' ') installed"
+```
+
+**Install agents (21 specialized subagents):**
+```bash
+mkdir -p "$HOME/.claude/agents"
+for agent in "$GSD_DIR"/agents/*.md; do
+  [ -f "$agent" ] || continue
+  name="gsd-$(basename "$agent" .md)"
+  ln -sf "$agent" "$HOME/.claude/agents/$name.md"
+done
+echo "GSD agents: $(ls "$HOME/.claude/agents/"gsd-* 2>/dev/null | wc -l | tr -d ' ') installed"
+```
+
+**Install workflows (78 phase-oriented workflows):**
+```bash
+mkdir -p "$HOME/.claude/workflows"
+for wf in "$GSD_DIR"/workflows/*.md; do
+  [ -f "$wf" ] || continue
+  name="gsd-$(basename "$wf" .md)"
+  ln -sf "$wf" "$HOME/.claude/workflows/$name.md"
+done
+echo "GSD workflows: $(ls "$HOME/.claude/workflows/"gsd-* 2>/dev/null | wc -l | tr -d ' ') installed"
+```
+
+**Install references (agent system documentation):**
+```bash
+mkdir -p "$HOME/.claude/references"
+for ref in "$GSD_DIR"/references/*.md; do
+  [ -f "$ref" ] || continue
+  name="gsd-$(basename "$ref" .md)"
+  ln -sf "$ref" "$HOME/.claude/references/$name.md"
+done
+```
+
+**Install hooks (10 GSD hooks):**
+```bash
+mkdir -p "$HOME/.claude/hooks/gsd"
+for hook in "$GSD_DIR"/hooks/*.js; do
+  [ -f "$hook" ] || continue
+  cp "$hook" "$HOME/.claude/hooks/gsd/"
+done
+echo "GSD hooks: $(ls "$HOME/.claude/hooks/gsd/" 2>/dev/null | wc -l | tr -d ' ') installed"
+```
+
+**Register GSD hooks in settings.json** (append to existing hooks array):
+
+```bash
+node -e "
+const fs = require('fs');
+const settings = process.env.HOME + '/.claude/settings.json';
+const data = JSON.parse(fs.readFileSync(settings, 'utf8'));
+
+// GSD hooks to add
+const gsdHooks = [
+  {
+    matcher: 'Bash',
+    hooks: [{
+      type: 'command',
+      command: 'node ~/.claude/hooks/gsd/gsd-context-monitor.js',
+      timeout: 10,
+      statusMessage: 'Checking GSD context budget...'
+    }]
+  },
+  {
+    matcher: 'Bash',
+    hooks: [{
+      type: 'command',
+      command: 'node ~/.claude/hooks/gsd/gsd-prompt-guard.js',
+      timeout: 5,
+      statusMessage: 'Validating GSD prompt structure...'
+    }]
+  }
+];
+
+// Merge into existing hooks
+if (!data.hooks) data.hooks = {};
+if (!data.hooks.PreToolUse) data.hooks.PreToolUse = [];
+if (!data.hooks.PostToolUse) data.hooks.PostToolUse = [];
+
+data.hooks.PreToolUse.push(...gsdHooks);
+data.hooks.PostToolUse.push({
+  matcher: 'Bash',
+  hooks: [{
+    type: 'command',
+    command: 'node ~/.claude/hooks/gsd/gsd-statusline.js',
+    timeout: 5,
+    async: true
+  }]
+});
+
+fs.writeFileSync(settings, JSON.stringify(data, null, 2));
+console.log('GSD hooks registered in settings.json');
+"
+```
+
+**Create GSD quickstart guide:**
+```bash
+mkdir -p "$HOME/Desktop/Codespace/goatedskills/docs"
+cat > "$HOME/Desktop/Codespace/goatedskills/docs/GSD-QUICKSTART.md" << 'GSDEOF'
+# GSD — Get Shit Done
+
+> Multi-agent framework solving context rot via fresh 200K-token context windows + 21 specialized agents.
+
+## 21 Agents
+- Research: project-researcher, phase-researcher, ui-researcher, assumptions-analyzer, advisor-researcher, research-synthesizer
+- Planning: gsd-planner, gsd-roadmapper, plan-checker, integration-checker, ui-checker
+- Execution: gsd-executor, gsd-verifier, nyquist-auditor, ui-auditor, security-auditor, codebase-mapper
+- Meta: gsd-debugger, user-profiler, doc-writer, doc-verifier
+
+## Core Commands
+| Command | Use When |
+|---------|----------|
+| /gsd-new-project | Starting from scratch |
+| /gsd-map-codebase | Understanding existing project |
+| /gsd-discuss-phase | Exploring a phase |
+| /gsd-plan-phase | Creating phase plan |
+| /gsd-execute-phase | Running a phase |
+| /gsd-verify-work | Checking output |
+| /gsd-quick | One-shot task |
+| /gsd-ship | Final review + merge |
+
+## Wave Model
+Wave 0 (Research) → Wave 1 (Planning) → Wave 2 (Execution) → Wave 3 (Ship)
+Each wave = fresh context window. No context rot.
+
+## Your MiniMax Setup
+All GSD agent teams use model: "MiniMax-M2.7" via the Agent tool's model parameter.
+GSD_MODEL_PROFILE=balanced (default: balanced/quality/budget/inherit)
+GSDEOF
+echo "GSD quickstart guide created"
+```
+
+**Verify GSD installation:**
+```bash
+echo "=== GSD Installation ==="
+echo "GSD repo:    $([ -d "$GSD_DIR/.git" ] && echo 'OK' || echo 'MISSING')"
+echo "Commands:    $(ls "$HOME/.claude/commands/"gsd-* 2>/dev/null | wc -l | tr -d ' ') (expected ~20)"
+echo "Agents:      $(ls "$HOME/.claude/agents/"gsd-* 2>/dev/null | wc -l | tr -d ' ') (expected ~21)"
+echo "Workflows:   $(ls "$HOME/.claude/workflows/"gsd-* 2>/dev/null | wc -l | tr -d ' ') (expected ~78)"
+echo "Hooks:       $(ls "$HOME/.claude/hooks/gsd/ 2>/dev/null | wc -l | tr -d ' ') (expected ~10)"
+echo "Quickstart:  $([ -f "$HOME/Desktop/Codespace/goatedskills/docs/GSD-QUICKSTART.md" ] && echo 'OK' || echo 'MISSING')"
+```
+
+---
+
 ### Phase 14: Final Verification + Report
 
 ```bash
@@ -487,6 +657,7 @@ echo "============================================================"
 | 12 | MCP Essentials | codex CLI (2) | No |
 | 13 | Code Intelligence | pipx (2), MCP (12) | Recommended |
 | 14 | Final Verification | all above | No |
+| 15 | Get Shit Done (GSD) | git | No |
 
 ---
 
