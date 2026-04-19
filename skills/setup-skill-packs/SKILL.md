@@ -564,13 +564,15 @@ if not already(data["hooks"]["PostToolUse"], "gsd-read-injection-scanner.js"):
     })
     print("Registered: PostToolUse Read → gsd-read-injection-scanner.js")
 
-# statusLine is top-level, NOT a hook entry
+# statusLine is top-level, NOT a hook entry.
+# Use absolute path (not $HOME) so the spawn survives transient cwd invalidation
+# — avoids ENOENT posix_spawn '/bin/sh' errors when parent cwd is briefly dead.
 if "statusLine" not in data:
     data["statusLine"] = {
         "type": "command",
-        "command": "node $HOME/.claude/hooks/gsd/gsd-statusline.js"
+        "command": f"node {Path.home()}/.claude/hooks/gsd/gsd-statusline.js"
     }
-    print("Added statusLine: gsd-statusline.js")
+    print("Added statusLine: gsd-statusline.js (absolute path)")
 else:
     print("Existing statusLine preserved (not clobbered)")
 
