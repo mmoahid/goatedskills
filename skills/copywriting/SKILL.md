@@ -365,7 +365,7 @@ A CTA should answer: what do I get, and what happens right after I click?
 
 ## Page-Specific Guidance
 
-For each page type, give specific guidance, not generic advice. Name the best opening angle, the key questions to answer, the proof that belongs on the page, and the strongest CTA shape for that page.
+For each page type, give specific guidance, not generic advice. Name the best opening angle, the key questions to answer, and the proof that belongs on the page.
 
 ### Homepage
 - Serve multiple audiences without becoming mushy
@@ -383,7 +383,6 @@ For each page type, give specific guidance, not generic advice. Name the best op
 - Help visitors choose with confidence
 - Reduce plan-selection anxiety with comparison, defaults, and reassurance
 - Must answer: which plan fits me, what changes between tiers, what risk is there?
-- Make a recommended plan obvious when the offer supports it
 - Best opening angle: clarity and confidence, not hype
 
 ### Feature Page
@@ -475,14 +474,11 @@ If a section only works when fully read in order, tighten it.
 
 ## Output Format
 
-If the user asks for a narrow asset like a headline, subheadline, CTA, or short critique, stay appropriately compact while still following the relevant parts of this structure. For full-page requests, use the complete structure below.
-
 When writing copy, deliver in this exact structure:
 
 ### 1. Voice Profile Chosen
 - Formal/casual, bold/understated, technical/accessible
 - One sentence on why this lane fits the audience and context
-- Note whether `product-marketing-context.md` was checked and what context was reused
 
 ### 2. Recommended Version
 Your best full draft first. Do not make the user hunt through options to find the strongest answer.
@@ -502,13 +498,11 @@ Organized by section:
 - Headline, Subheadline, CTA
 - Section headers and body copy
 - Secondary CTAs
-- Mark any section that needs proof, customer quotes, or validation before publishing
 
 ### 6. Annotations
 For key elements, explain:
 - Why you made this choice
 - What principle it applies
-- Which customer-language cue, objection, or buyer-stage assumption shaped the copy
 
 ### 7. Risks / Assumptions
 Flag weak proof, missing research, or claims that need validation before publishing.
@@ -551,16 +545,6 @@ Copy doesn't end at the hero section. These micro-elements affect conversion and
 
 ---
 
-## Critique Workflow
-
-When the user asks you to review or improve existing copy, do this in order:
-1. Name the top problems in plain English
-2. Tie each problem to a rule in this skill (clarity, specificity, proof, CTA strength, voice match)
-3. Rewrite the copy
-4. Briefly explain why the rewrite is stronger
-
-For headline or CTA-only requests, keep the diagnosis short and provide 3 strong alternatives with a recommendation.
-
 ## Revision Process
 
 Good copy is rewritten, not written. Follow this revision loop before delivering:
@@ -576,8 +560,6 @@ If the user asks for a "quick draft" or "rough version," you can skip steps 3-5 
 
 ---
 
-If the source copy is saturated with jargon, fluff, or generic claims, rewrite from scratch instead of doing cosmetic edits.
-
 ## Copy Audit Checklist
 
 Before handing over any draft, check:
@@ -592,10 +574,6 @@ Before handing over any draft, check:
 - [ ] Have you matched buyer stage to traffic source?
 
 ---
-
-## Scope Guardrails
-
-If the user asks for cold outreach, use `cold-email` instead. If they ask for welcome, nurture, onboarding, drip, win-back, or lifecycle email copy, hand off to `email-sequence` before drafting. Do not force email requests into page-copy structures.
 
 ## Related Skills
 
