@@ -368,59 +368,135 @@ Note: Cloud MCPs (Gmail, Slack, Calendar, Stripe, Fireflies) are configured via 
 
 ---
 
-### Phase 13: Code Intelligence (GitNexus + Graphify)
+### Phase 13: Code Intelligence (GitNexus + Graphify) — Harness-Aware
 
-Install the dual code graph stack. Both power deep-sweep and deep-build structural awareness.
+Install the dual code graph stack. Both power deep-sweep and deep-build structural awareness. Installed or upgraded in place; MCP + per-harness integrations wired based on which harnesses are present.
 
-**GitNexus (code graph — AST, impact analysis, MCP tools):**
+**Step 1 — GitNexus (code graph: AST, impact analysis, symbol search):**
 
 ```bash
-npm install -g gitnexus 2>&1 | tail -3
+# Install or upgrade (npm global)
+if command -v gitnexus >/dev/null 2>&1; then
+  npm update -g gitnexus 2>&1 | tail -3
+else
+  npm install -g gitnexus 2>&1 | tail -3
+fi
 gitnexus --version
 
-# Setup (auto-detects all editors, installs MCP + skills + hooks)
-gitnexus setup
+# One-shot setup (detects editors, installs MCP + skills + hooks where it can)
+gitnexus setup 2>&1 | tail -10
+```
 
-# Fix MCP command to use global binary (npx caching breaks)
+**Step 2 — Fix GitNexus MCP to use the global binary** (npx -y caches break; the setup command sometimes writes the npx form):
+
+```bash
+# User-level (Claude Code)
 claude mcp remove gitnexus -s user 2>/dev/null
 claude mcp add -s user gitnexus -- gitnexus mcp
 
-# Index current repo (if in a git repo)
-if [ -d ".git" ]; then
-  gitnexus analyze --embeddings --skills 2>&1 | tail -5
-fi
+# Remove any stale PROJECT-level gitnexus entries that override user-level.
+# The project entry lives at ~/.claude.json under projects.<cwd>.mcpServers.gitnexus
+# (written by older gitnexus setup runs using the npx form).
+python3 <<'PYEOF'
+import json
+from pathlib import Path
+p = Path.home() / ".claude.json"
+if not p.exists():
+    print("~/.claude.json not found; skipping project-level cleanup")
+else:
+    d = json.load(open(p))
+    removed = 0
+    for proj_dir, proj_cfg in d.get("projects", {}).items():
+        gn = proj_cfg.get("mcpServers", {}).get("gitnexus")
+        if gn and gn.get("command") == "npx":
+            del proj_cfg["mcpServers"]["gitnexus"]
+            removed += 1
+    if removed:
+        with open(p, "w") as f:
+            json.dump(d, f, indent=2)
+        print(f"Removed stale project-level gitnexus entries: {removed}")
+    else:
+        print("No stale project-level gitnexus entries found")
+PYEOF
 ```
 
-**Graphify (knowledge graph — code + docs + images, multimodal):**
+**Step 3 — Graphify (knowledge graph: code + docs + images, multimodal):**
 
 ```bash
-# Install (pipx available from Phase 2)
+# Install or upgrade via pipx
 PYTHON=$(python3.13 -c "print('ok')" 2>/dev/null && echo "python3.13" || echo "python3")
-pipx install graphifyy --python "$PYTHON" 2>&1 | tail -3
+if pipx list 2>/dev/null | grep -q "graphifyy"; then
+  pipx upgrade graphifyy 2>&1 | tail -3
+else
+  pipx install graphifyy --python "$PYTHON" 2>&1 | tail -3
+fi
 
-# Install MCP dependency
-pipx inject graphifyy mcp 2>&1 | tail -3
+# Ensure MCP dependency is present (no-op if already injected)
+pipx inject graphifyy mcp --force 2>&1 | tail -3
 
-# Install skill + hooks + always-on
-graphify install                    # skill file
-graphify hook install               # git post-commit + post-checkout
-graphify claude install             # CLAUDE.md + PreToolUse hook
+# Skill file + git hooks (universal — run these on every install)
+graphify install         # writes skill file to ~/.claude/skills/graphify/
+graphify hook install    # git post-commit + post-checkout hooks
+```
 
-# Register MCP server
+**Step 4 — Register Graphify MCP (user-level):**
+
+```bash
 GRAPHIFY_PYTHON="$(pipx environment --value PIPX_LOCAL_VENVS 2>/dev/null || echo "$HOME/.local/pipx/venvs")/graphifyy/bin/python"
 claude mcp remove graphify -s user 2>/dev/null
 claude mcp add -s user graphify -- "$GRAPHIFY_PYTHON" -m graphify.serve
 ```
 
-AskUserQuestion: "Configure graphify for other platforms? Options: codex, claw, opencode, droid, all, none"
+**Step 5 — Per-harness graphify integration** (runs the right `graphify <harness> install` commands based on what's present):
 
-**Verify both:**
+`graphify <harness> install` writes the graphify section to each harness's instruction file (CLAUDE.md for Claude Code, AGENTS.md for Codex/OpenCode/OpenClaw/Droid) and — for Claude Code only — registers a PreToolUse hook that rebuilds the graph before code answers. Running it on harnesses that aren't installed is a no-op.
+
+```bash
+# Claude Code — always run if Claude Code settings.json exists
+[ -f "$HOME/.claude/settings.json" ] && graphify claude install 2>&1 | tail -3
+
+# Codex — run if ~/.codex exists
+[ -d "$HOME/.codex" ] && graphify codex install 2>&1 | tail -3
+
+# OpenCode — run if ~/.opencode exists
+[ -d "$HOME/.opencode" ] && graphify opencode install 2>&1 | tail -3
+
+# OpenClaw — run if ~/.openclaw (or $OPENCLAW_STATE_DIR) exists
+[ -d "${OPENCLAW_STATE_DIR:-$HOME/.openclaw}" ] && graphify claw install 2>&1 | tail -3
+
+# Factory Droid — run if ~/.factory exists (adjust if Droid uses a different path)
+[ -d "$HOME/.factory" ] && graphify droid install 2>&1 | tail -3
+```
+
+**Step 6 — Index the current repo if inside a git repo:**
+
+```bash
+if [ -d ".git" ]; then
+  # Preserve embeddings if they exist (gitnexus analyze drops them without the flag)
+  EMBED_COUNT=$(python3 -c "import json; print(json.load(open('.gitnexus/meta.json'))['stats'].get('embeddings', 0))" 2>/dev/null || echo 0)
+  if [ "$EMBED_COUNT" -gt 0 ]; then
+    gitnexus analyze --embeddings --skills 2>&1 | tail -5
+  else
+    gitnexus analyze --skills 2>&1 | tail -5
+  fi
+  # Graphify in-repo build
+  graphify . 2>&1 | tail -3
+fi
+```
+
+**Step 7 — Verify both:**
 
 ```bash
 echo "=== GitNexus ===" && gitnexus --version && (gitnexus status 2>/dev/null || echo "No index yet")
 echo "=== Graphify ===" && graphify --help 2>&1 | head -1 && ([ -f graphify-out/graph.json ] && echo "Graph: exists" || echo "Graph: not built yet")
-echo "=== MCP ===" && claude mcp list 2>/dev/null | grep -iE "gitnexus|graphify"
+echo "=== MCP (both should show ✓ Connected) ==="
+claude mcp list 2>/dev/null | grep -iE "gitnexus|graphify"
 ```
+
+**Troubleshooting:**
+- `gitnexus: npx -y gitnexus@latest mcp - ✗ Failed to connect` → project-level config overrode user-level. Re-run Step 2's project-level cleanup.
+- `graphify: ... ✗ Failed to connect` → pipx python path changed. Re-run Step 4 to re-resolve `$GRAPHIFY_PYTHON`.
+- `graphify install` creates `.graphify/` in project root but no `graph.json` → run `graphify .` explicitly (Step 6).
 
 ---
 
