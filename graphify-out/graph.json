@@ -355,6 +355,19 @@
       "triggers": []
     },
     {
+      "id": "autoreason",
+      "label": "autoreason",
+      "description": "Run a tournament-style self-refinement loop for subjective tasks that have no clean metric. Use when the user asks to refine positioning, landing-page copy, ad briefs, brand voice, email subject lines, pitch decks, or any proposal where \"better\" is a judgment call. Four fresh isolated agents per pass (critic, author B, synthesizer, 3+ blind judges) compete the incumbent A against a revision B and a synthesis AB via Borda count; converge when A wins twice. Differs from autoresearch (numeric metric) \u2014 use this when the only judge is taste. For autonomous ML experiments with a measurable metric, see autoresearch. For deterministic critique of code/prose, see impeccable-critique.",
+      "file_type": "skill",
+      "source_file": "skills/autoreason/SKILL.md",
+      "source_location": "L1",
+      "community": 1,
+      "triggers": [
+        "better",
+        "the user asks to refine positioning"
+      ]
+    },
+    {
       "id": "autoresearch",
       "label": "autoresearch",
       "description": "Autonomous ML experimentation loop \u2014 modify code, train, measure, keep/discard, repeat indefinitely",
@@ -1355,6 +1368,27 @@
         "build with cross-verify",
         "multi-model build",
         "build thoroughly"
+      ]
+    },
+    {
+      "id": "deep-clean",
+      "label": "deep-clean",
+      "description": "Run a careful, coordinated code-quality cleanup pass across 8 tracks \u2014 deduplication, shared types, unused code, circular dependencies, typing, error handling, legacy paths, and AI artifacts \u2014 with per-track validation and a hard pause-and-review gate before implementing any non-trivial change. Use when the user says \"deep clean\", \"deep cleanup\", \"clean up the codebase\", \"do a cleanup pass\", \"improve code quality\", \"dedupe code\", \"consolidate duplication\", \"remove unused code\", \"run knip\", \"find circular deps\", \"run madge\", \"strengthen typing\", \"remove any usage\", \"remove legacy paths\", \"remove AI stubs\", \"low-risk refactor\", or \"careful refactor\". Not for new features (see code-refactoring) or single PR reviews (see simplify).",
+      "file_type": "skill",
+      "source_file": "skills/deep-clean/SKILL.md",
+      "source_location": "L1",
+      "community": 77,
+      "triggers": [
+        "deep clean",
+        "deep cleanup",
+        "clean up the codebase",
+        "do a cleanup pass",
+        "improve code quality",
+        "dedupe code",
+        "consolidate duplication",
+        "remove unused code",
+        "run knip",
+        "find circular deps"
       ]
     },
     {
@@ -3604,6 +3638,23 @@
       "source_location": "L1",
       "community": 4,
       "triggers": []
+    },
+    {
+      "id": "llm-council",
+      "label": "llm-council",
+      "description": "Stress-test a high-stakes decision by fanning the same question across three different model families \u2014 Claude (local), GPT-5.4 xhigh via Codex, and MiniMax-M2.7 via its Anthropic-compatible endpoint \u2014 each wrapped in a Verbalized Sampling prompt that surfaces tail-distribution insights, then synthesizing a structured decision brief. Use when the user says \"council this\", \"stress test this\", \"pressure test\", \"test this decision\", \"have the council weigh in\", or presents a choice between options with real stakes. Supports analytical lenses (default, founder, investor, creator, builder) via --lens flag. Combines between-model diversity, within-model diversity (Verbalized Sampling), and analytical diversity (lenses) \u2014 all three layers from Alex Prompter's stack. For single-model brainstorming, see moa. For adversarial verification loops, see santa-method.",
+      "file_type": "skill",
+      "source_file": "skills/llm-council/SKILL.md",
+      "source_location": "L1",
+      "community": 4,
+      "triggers": [
+        "council this",
+        "stress test this",
+        "pressure test",
+        "test this decision",
+        "have the council weigh in",
+        "the user says \"council this\""
+      ]
     },
     {
       "id": "logistics-exception-management",
@@ -7684,6 +7735,78 @@
       "weight": 1.0,
       "_src": "autonomous-loops",
       "_tgt": "team-builder",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "autoreason",
+      "target": "autoresearch",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/autoreason/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "autoreason",
+      "_tgt": "autoresearch",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "autoreason",
+      "target": "content-research-writer",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/autoreason/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "autoreason",
+      "_tgt": "content-research-writer",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "autoreason",
+      "target": "copywriting",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/autoreason/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "autoreason",
+      "_tgt": "copywriting",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "autoreason",
+      "target": "hormozi-offers",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/autoreason/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "autoreason",
+      "_tgt": "hormozi-offers",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "autoreason",
+      "target": "impeccable-critique",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/autoreason/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "autoreason",
+      "_tgt": "impeccable-critique",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "autoreason",
+      "target": "writers-studio",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/autoreason/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "autoreason",
+      "_tgt": "writers-studio",
       "confidence_score": 1.0
     },
     {
@@ -20932,6 +21055,66 @@
       "weight": 1.0,
       "_src": "llm-application-dev",
       "_tgt": "prompt-oracle",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "llm-council",
+      "target": "codex",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/llm-council/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "llm-council",
+      "_tgt": "codex",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "llm-council",
+      "target": "deep-sweep",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/llm-council/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "llm-council",
+      "_tgt": "deep-sweep",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "llm-council",
+      "target": "moa",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/llm-council/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "llm-council",
+      "_tgt": "moa",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "llm-council",
+      "target": "multi-agent-patterns",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/llm-council/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "llm-council",
+      "_tgt": "multi-agent-patterns",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "llm-council",
+      "target": "santa-method",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/llm-council/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "llm-council",
+      "_tgt": "santa-method",
       "confidence_score": 1.0
     },
     {
