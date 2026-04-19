@@ -248,7 +248,7 @@ Members: peekaboo
 ### Community 72 — "Frontend & UI" (1 skills)
 Members: pricing-page-psychology-audit
 
-### Community 73 — "Development Workflow" (8 skills)
+### Community 73 — "Marketing & Content" (8 skills)
 Members: carrier-relationship-management, customs-trade-compliance, energy-procurement, inventory-demand-planning, logistics-exception-management, production-scheduling, quality-nonconformance, returns-reverse-logistics
 
 ### Community 74 — "AI & LLM" (1 skills)

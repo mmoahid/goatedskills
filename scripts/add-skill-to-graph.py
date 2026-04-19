@@ -131,7 +131,7 @@ def main() -> int:
     parser.add_argument(
         "--graph",
         type=Path,
-        default=Path(__file__).resolve().parent.parent / "graphify-out" / "graph.json",
+        default=Path(__file__).resolve().parent.parent / "graphify-out" / "skill-graph.json",
     )
     parser.add_argument(
         "--skills-dir",

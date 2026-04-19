@@ -92,7 +92,8 @@ Add any new skills to the knowledge graph:
 cd "$REPO" && python3 scripts/add-skill-to-graph.py --all
 ```
 
-This appends new skill nodes + edges to `graphify-out/graph.json`.
+This appends new skill nodes + edges to `graphify-out/skill-graph.json` (the skill
+registry — distinct from graphify's full AST graph at `graphify-out/graph.json`).
 Skills already in the graph are skipped. No rebuild needed.
 
 ### Step 5 — Commit and push if there are changes

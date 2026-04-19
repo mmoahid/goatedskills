@@ -488,15 +488,31 @@ fi
 
 ```bash
 echo "=== GitNexus ===" && gitnexus --version && (gitnexus status 2>/dev/null || echo "No index yet")
-echo "=== Graphify ===" && graphify --help 2>&1 | head -1 && ([ -f graphify-out/graph.json ] && echo "Graph: exists" || echo "Graph: not built yet")
+echo "=== Graphify (full AST graph) ===" && graphify --help 2>&1 | head -1 && \
+  ([ -f graphify-out/graph.json ] && echo "Full graph: exists ($(python3 -c "import json; print(len(json.load(open('graphify-out/graph.json'))['nodes']))" 2>/dev/null) nodes)" || echo "Full graph: not built yet")
+echo "=== Skill registry (goatedskills clone only) ===" && \
+  ([ -f graphify-out/skill-graph.json ] && echo "Skill graph: exists ($(python3 -c "import json; print(len(json.load(open('graphify-out/skill-graph.json'))['nodes']))" 2>/dev/null) nodes)" || echo "Skill graph: not present (not a skills repo or not yet built)")
 echo "=== MCP (both should show ✓ Connected) ==="
 claude mcp list 2>/dev/null | grep -iE "gitnexus|graphify"
 ```
+
+**Two graphs, one directory** (important):
+
+The `graphify-out/` dir holds two distinct graphs that coexist:
+
+| File | Built by | Purpose |
+|------|----------|---------|
+| `graphify-out/graph.json` | `graphify .` / graphify post-commit hook | Full AST + doc graph of the entire repo (code + docs + rationale) |
+| `graphify-out/skill-graph.json` | `scripts/build-skill-graph.py` (goatedskills only) | Skill-registry graph for skill-oracle / sync-skills routing |
+
+Skill tooling defaults to `skill-graph.json`. Graphify tooling defaults to `graph.json`. They do not stomp on each other. Before 2026-04-19 they shared `graph.json` and graphify's post-commit hook kept overwriting the skill registry — the split fixes that.
 
 **Troubleshooting:**
 - `gitnexus: npx -y gitnexus@latest mcp - ✗ Failed to connect` → project-level config overrode user-level. Re-run Step 2's project-level cleanup.
 - `graphify: ... ✗ Failed to connect` → pipx python path changed. Re-run Step 4 to re-resolve `$GRAPHIFY_PYTHON`.
 - `graphify install` creates `.graphify/` in project root but no `graph.json` → run `graphify .` explicitly (Step 6).
+- Skill tools fail with "graph not found" → graph built before the split. Run `python3 scripts/build-skill-graph.py` to generate `skill-graph.json`. Query script has a legacy fallback to `graph.json` for unmigrated clones.
+- 530 "invalid file_type 'skill'" warnings during `graphify analyze` → old skill graph has legacy-typed nodes. Rebuild with `python3 scripts/build-skill-graph.py` (emits `document` with `category="skill"`).
 
 ---
 

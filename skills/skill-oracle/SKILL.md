@@ -24,7 +24,7 @@ knowledge graph. One invocation — sync, query, install, return.
 ```
 goatedskills repo (GitHub: itsAR-VR/goatedskills)
 ├── skills/                    ← 290+ skill directories
-├── graphify-out/graph.json    ← knowledge graph (nodes + edges + communities)
+├── graphify-out/skill-graph.json    ← skill registry (nodes + edges + communities)
 └── scripts/                   ← query + incremental update tools
 
 Local clone syncs bidirectionally. The graph.json is the routing index.
@@ -182,7 +182,8 @@ No rebuild needed — the graph only grows.
 ## Notes
 
 - **Additive only**: skill-oracle never deletes skills — it only installs missing ones
-- **Graph is source of truth**: The graphify-out/graph.json in the goatedskills repo
-  contains all skill relationships and community groupings
+- **Graph is source of truth**: The graphify-out/skill-graph.json in the goatedskills
+  repo contains all skill relationships and community groupings (distinct from
+  graphify's full AST graph at graphify-out/graph.json)
 - **No rebuild needed**: New skills are appended via add-skill-to-graph.py
 - **Cross-platform**: Works on macOS and Linux — auto-detects repo location

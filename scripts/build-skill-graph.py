@@ -279,11 +279,13 @@ def main() -> int:
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
-    graph_path = args.out_dir / "graph.json"
+    # Skill-registry graph lives at skill-graph.json (not graph.json) so it
+    # doesn't collide with graphify's full AST graph at graphify-out/graph.json.
+    graph_path = args.out_dir / "skill-graph.json"
     graph_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     report = generate_report(payload, community_info)
-    report_path = args.out_dir / "GRAPH_REPORT.md"
+    report_path = args.out_dir / "SKILL_GRAPH_REPORT.md"
     report_path.write_text(report + "\n", encoding="utf-8")
 
     print(

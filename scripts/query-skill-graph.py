@@ -253,16 +253,24 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="Output as JSON")
     parser.add_argument("--explain", action="store_true", help="Show scoring breakdown for each match")
     parser.add_argument("--no-synonyms", action="store_true", help="Disable synonym expansion")
+    # Default reads the skill-registry graph. Legacy path (graphify-out/graph.json)
+    # is tried as a fallback for graphs built before the skill-graph.json split.
     parser.add_argument(
         "--graph",
         type=Path,
-        default=Path(__file__).resolve().parent.parent / "graphify-out" / "graph.json",
+        default=Path(__file__).resolve().parent.parent / "graphify-out" / "skill-graph.json",
     )
     args = parser.parse_args()
 
     if not args.graph.exists():
-        print(f"ERROR: graph not found: {args.graph}", file=sys.stderr)
-        return 1
+        # Legacy fallback: pre-split graphs lived at graphify-out/graph.json
+        legacy = args.graph.parent / "graph.json"
+        if legacy.exists():
+            print(f"WARN: {args.graph} not found, falling back to legacy {legacy}", file=sys.stderr)
+            args.graph = legacy
+        else:
+            print(f"ERROR: graph not found: {args.graph}", file=sys.stderr)
+            return 1
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     graph = load_graph(args.graph)

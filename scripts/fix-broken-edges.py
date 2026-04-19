@@ -2,7 +2,8 @@
 """
 fix-broken-edges.py
 
-Finds and fixes broken edge references in graphify-out/graph.json.
+Finds and fixes broken edge references in the skill-registry graph at
+graphify-out/skill-graph.json (legacy fallback: graphify-out/graph.json).
 
 A "broken edge" is a link where `source` or `target` doesn't match any
 node's `id` in the nodes array.
@@ -63,7 +64,13 @@ def find_best_match(broken_id: str, valid_ids: set[str], max_distance: int = 5) 
 
 
 def main():
-    graph_path = Path(__file__).resolve().parent.parent / "graphify-out" / "graph.json"
+    # Default: skill-registry graph; fall back to legacy graph.json if present.
+    base = Path(__file__).resolve().parent.parent / "graphify-out"
+    graph_path = base / "skill-graph.json"
+    if not graph_path.exists():
+        legacy = base / "graph.json"
+        if legacy.exists():
+            graph_path = legacy
 
     if not graph_path.exists():
         print(f"ERROR: {graph_path} not found")

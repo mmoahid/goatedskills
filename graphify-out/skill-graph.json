@@ -3,7 +3,7 @@
   "multigraph": false,
   "graph": {
     "name": "goatedskills",
-    "generated_at": "2026-04-19T04:21:26.230788-04:00",
+    "generated_at": "2026-04-19T04:43:48.210533-04:00",
     "generator": "build-skill-graph.py"
   },
   "nodes": [
