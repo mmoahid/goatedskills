@@ -368,6 +368,75 @@ Note: Cloud MCPs (Gmail, Slack, Calendar, Stripe, Fireflies) are configured via 
 
 ---
 
+### Phase 12.5: MiniMax Coding Plan Backend (Optional)
+
+Install the MiniMax M2.7 wrappers (`claude-mm`, `ct-mm`, `claw-mm`, `claude-mm-sync`) so Claude Code / claw-code can run against MiniMax's Anthropic-compatible endpoint. Required by the **llm-council** skill (Step 4b fans out to MiniMax) and unlocks flat-rate Token Plan use.
+
+Skipped silently if the user has no MiniMax Token Plan — the `--no-prompt` path exits 10 but setup-skill-packs treats that as "deferred, not failed" and moves on.
+
+**Detect + delegate to `minimax-setup` skill (lives in goatedskills repo):**
+
+```bash
+# Phase 12.5 runs AFTER Phase 10 (goatedskills sync), so the skill is already
+# in ~/.claude/skills/minimax-setup/. Delegate the actual install to it.
+MINIMAX_SKILL="$HOME/.claude/skills/minimax-setup"
+
+if [ ! -d "$MINIMAX_SKILL" ]; then
+  echo "  [skip]   minimax-setup skill not present — skipping Phase 12.5"
+  echo "           (run Phase 10 first, or sync skills manually)"
+else
+  # Already configured? Short-circuit without touching anything.
+  if command -v claude-mm >/dev/null 2>&1 \
+     && command -v ct-mm >/dev/null 2>&1 \
+     && [ -r "$HOME/.config/minimax/token-plan.key" ] \
+     && [ -s "$HOME/.config/minimax/token-plan.key" ]; then
+    echo "  [ok]     MiniMax wrappers + key already configured"
+  else
+    # Interactive machines get the key prompt; CI / non-tty get --no-prompt
+    # which exits 10 if the key is missing — we treat that as deferred, not failed.
+    if [ -t 0 ]; then
+      bash "$MINIMAX_SKILL/scripts/install.sh" || {
+        code=$?
+        if [ "$code" = "10" ]; then
+          echo "  [defer]  wrappers installed; key deferred (add later with minimax-setup)"
+        else
+          echo "  [warn]   install.sh exited $code — review output above"
+        fi
+      }
+    else
+      bash "$MINIMAX_SKILL/scripts/install.sh" --no-prompt || {
+        code=$?
+        if [ "$code" = "10" ]; then
+          echo "  [defer]  wrappers installed; add key later:"
+          echo "           bash $MINIMAX_SKILL/scripts/install.sh"
+        else
+          echo "  [warn]   install.sh exited $code"
+        fi
+      }
+    fi
+  fi
+
+  # Verify (offline only — network probe runs in Phase 14)
+  if command -v claude-mm >/dev/null 2>&1; then
+    bash "$MINIMAX_SKILL/scripts/verify.sh" --no-network >/dev/null 2>&1 \
+      && echo "  [ok]     minimax-setup verify --no-network passed"
+  fi
+fi
+```
+
+**What gets installed:**
+| Component | Destination | Source of truth |
+|---|---|---|
+| 4 wrapper scripts | `~/.local/bin/{claude-mm,ct-mm,claw-mm,claude-mm-sync}` | symlinks to `~/.claude/skills/minimax-setup/bin/` |
+| API key | `~/.config/minimax/token-plan.key` (chmod 600) | user-provided, never synced |
+| Profile dirs | `~/.claude-minimax/`, `~/.claude-minimax-teams/` | created on first `claude-mm` / `ct-mm` launch |
+
+**Get a key:** https://platform.minimax.io/subscribe/coding-plan (Token Plan keys start with `sk-cp-`).
+
+**Network verification** runs in Phase 14 (`verify.sh` without `--no-network`) so a fresh bootstrap exits Phase 12.5 quickly even if DNS is flaky.
+
+---
+
 ### Phase 13: Code Intelligence (GitNexus + Graphify) — Harness-Aware
 
 Install the dual code graph stack. Both power deep-sweep and deep-build structural awareness. Installed or upgraded in place; MCP + per-harness integrations wired based on which harnesses are present.
@@ -841,6 +910,24 @@ echo "  codex:   $(codex --version 2>/dev/null || echo 'NOT INSTALLED')"
 echo "  pipx:    $(pipx --version 2>/dev/null || echo 'MISSING')"
 echo "  uv:      $(uv --version 2>/dev/null || echo 'MISSING')"
 
+# MiniMax backend (from Phase 12.5)
+echo ""
+echo "MiniMax backend:"
+if [ -d "$HOME/.claude/skills/minimax-setup" ]; then
+  if command -v claude-mm >/dev/null 2>&1 && command -v ct-mm >/dev/null 2>&1; then
+    if [ -r "$HOME/.config/minimax/token-plan.key" ] && [ -s "$HOME/.config/minimax/token-plan.key" ]; then
+      # Full end-to-end verify including network probe
+      bash "$HOME/.claude/skills/minimax-setup/scripts/verify.sh" 2>&1 | sed 's/^/  /'
+    else
+      echo "  wrappers on PATH but key missing (add later: bash $HOME/.claude/skills/minimax-setup/scripts/install.sh)"
+    fi
+  else
+    echo "  skill present but wrappers not on PATH — re-run Phase 12.5"
+  fi
+else
+  echo "  minimax-setup skill not installed (sync goatedskills repo to pull it in)"
+fi
+
 echo ""
 echo "============================================================"
 echo "  SETUP COMPLETE"
@@ -865,6 +952,7 @@ echo "============================================================"
 | 10 | Goatedskills Sync | git | No |
 | 11 | Hooks + Patches | ECC (4) | Hooks optional, patches mandatory if hooks enabled |
 | 12 | MCP Essentials | codex CLI (2) | No |
+| 12.5 | MiniMax Coding Plan Backend | Goatedskills (10) | Yes — skipped if no Token Plan key |
 | 13 | Code Intelligence | pipx (2), MCP (12) | Recommended |
 | 14 | Final Verification | all above | No |
 | 15 | Get Shit Done (GSD) — Absorbed | git + Goatedskills (10) | No (enhanced skills come from Phase 10) |
@@ -919,3 +1007,9 @@ Or use `/gstack-upgrade` for gstack self-update, `/pull-skills` for goatedskills
 **Python 3.10+ not found** — `brew install python@3.13` (Mac) or `sudo apt install python3.13` (Linux).
 
 **Codex CLI not working** — Set `OPENAI_API_KEY` in `~/.zshrc` or `~/.bashrc`.
+
+**`claude-mm: command not found` after Phase 12.5** — `~/.local/bin` isn't on PATH. Add `export PATH="$HOME/.local/bin:$PATH"` to your shell rc. Phase 2 does this for new installs; older bootstraps may have missed it.
+
+**MiniMax wrappers installed but `llm-council` fails at MiniMax step** — Key file missing. Run `bash ~/.claude/skills/minimax-setup/scripts/install.sh` on an interactive terminal and paste the key when prompted, or verify with `bash ~/.claude/skills/minimax-setup/scripts/verify.sh`.
+
+**MiniMax returns 401** — Key is stale or malformed. Rotate at https://platform.minimax.io/subscribe/coding-plan and re-save via the install script.

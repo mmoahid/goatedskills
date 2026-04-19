@@ -4430,6 +4430,21 @@
       "triggers": []
     },
     {
+      "id": "minimax-setup",
+      "label": "minimax-setup",
+      "description": "Install and verify the MiniMax M2.7 Coding Plan backend \u2014 Token Plan key, Anthropic-compatible endpoint, and the four wrapper scripts (claude-mm, ct-mm, claw-mm, claude-mm-sync) that route Claude Code / claw-code at MiniMax. Idempotent; safe to re-run. Use when: setting up a fresh machine, `ct-mm` / `claude-mm` not on PATH, `llm-council` skill failing at MiniMax step, or user asks to \"set up minimax\", \"install minimax wrappers\", \"add minimax backend\".",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/minimax-setup/SKILL.md",
+      "source_location": "L1",
+      "community": 99,
+      "triggers": [
+        "set up minimax",
+        "install minimax wrappers",
+        "add minimax backend"
+      ]
+    },
+    {
       "id": "mo-book-creator",
       "label": "mo-book-creator",
       "description": "Convert any book (PDF, URL, or raw text) into a comprehensive, LLM-optimized Goated Skill. Runs a multi-phase pipeline: TOC extraction \u2192 parallel chapter summarization \u2192 knowledge synthesis \u2192 skill assembly \u2192 local install + repo push. Output skills are named mo-book-[title] and structured with chapter summary files as reference knowledge. Use whenever Mo sends a book and says 'build a skill from this' or 'do the same.",
@@ -22541,6 +22556,30 @@
       "weight": 1.0,
       "_src": "mermaid-diagrams",
       "_tgt": "pptx",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "minimax-setup",
+      "target": "llm-council",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/minimax-setup/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "minimax-setup",
+      "_tgt": "llm-council",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "minimax-setup",
+      "target": "setup-skill-packs",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/minimax-setup/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "minimax-setup",
+      "_tgt": "setup-skill-packs",
       "confidence_score": 1.0
     },
     {
