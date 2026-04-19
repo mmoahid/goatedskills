@@ -578,6 +578,16 @@
       ]
     },
     {
+      "id": "browser-harness",
+      "label": "browser-harness",
+      "description": "Default browser automation in the user's real, already-logged-in Chrome. Use whenever the user wants to automate, scrape, click through, fill out, test, or interact with a webpage \u2014 shopping, logins, form filling, outreach on LinkedIn, GitHub actions, content posting, TikTok uploads, multi-step flows. Connects directly to the user's running Chrome via CDP so cookies, logins, and profiles are preserved. The agent writes and edits helpers.py mid-task when a capability is missing (self-healing). Searches domain-skills/<site>/ before inventing a new approach. Prefer over playwright-skill, playwright, browser-automation, browse-qa, browser-qa, gstack-browse, live-env-playwright, and webapp-testing whenever work should happen in the user's real browser. Use playwright-skill instead only for isolated/headless E2E tests or CI pipelines.",
+      "file_type": "skill",
+      "source_file": "skills/browser-harness/SKILL.md",
+      "source_location": "L1",
+      "community": 114,
+      "triggers": []
+    },
+    {
       "id": "browser-qa",
       "label": "browser-qa",
       "description": "Use this skill to automate visual testing and UI interaction verification using browser automation after deploying features.",
@@ -6317,6 +6327,24 @@
       "source_location": "L1",
       "community": 10,
       "triggers": []
+    },
+    {
+      "id": "verify",
+      "label": "verify",
+      "description": "Post-execution quality gate combining goal-backward verification and 8-track cleanup into one coherent skill. Absorbs phase-review (verify outcomes against plan.md, map evidence to success criteria) and deep-clean (dedup, typing, unused code, circular deps, error handling, legacy paths, AI artifacts, error handling) with a unified workflow. Adds GSD agents gsd-verifier (goal-backward), gsd-doc-verifier (doc accuracy), gsd-ui-auditor (UI review), and gsd-security-auditor (security review). Use when: \"verify this phase\", \"audit the build\", \"verify and clean up\", \"phase verify\", \"post-execution audit\", \"did we deliver what we promised\", \"clean up and verify\". For analysis-only see deep-sweep. For execution see deep-build.",
+      "file_type": "skill",
+      "source_file": "skills/verify/SKILL.md",
+      "source_location": "L1",
+      "community": 4,
+      "triggers": [
+        "verify this phase",
+        "audit the build",
+        "verify and clean up",
+        "phase verify",
+        "post-execution audit",
+        "did we deliver what we promised",
+        "clean up and verify"
+      ]
     },
     {
       "id": "video-downloader",
@@ -24199,6 +24227,90 @@
       "weight": 1.0,
       "_src": "update-readiness",
       "_tgt": "healthcheck",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "verify",
+      "target": "deep-build",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/verify/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "verify",
+      "_tgt": "deep-build",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "verify",
+      "target": "deep-clean",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/verify/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "verify",
+      "_tgt": "deep-clean",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "verify",
+      "target": "deep-sweep",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/verify/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "verify",
+      "_tgt": "deep-sweep",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "verify",
+      "target": "phase-gaps",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/verify/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "verify",
+      "_tgt": "phase-gaps",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "verify",
+      "target": "phase-plan",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/verify/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "verify",
+      "_tgt": "phase-plan",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "verify",
+      "target": "phase-review",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/verify/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "verify",
+      "_tgt": "phase-review",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "verify",
+      "target": "terminus-maximus",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/verify/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "verify",
+      "_tgt": "terminus-maximus",
       "confidence_score": 1.0
     },
     {
