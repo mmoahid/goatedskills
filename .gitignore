@@ -7,3 +7,4 @@ skills/everything-claude-code/
 .gitnexus
 *.pyc
 __pycache__/
+graphify-out/cache/

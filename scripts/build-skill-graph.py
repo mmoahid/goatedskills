@@ -110,12 +110,16 @@ def build_graph(skills_dir: Path) -> tuple[dict, dict]:
         }
 
     # Build networkx graph
+    # file_type must be one of graphify's valid enum: code|document|paper|image|rationale.
+    # Skills are instructional documents → file_type="document"; fine-grained skill-ness
+    # lives in the "category" attribute.
     for skill_id, data in parsed.items():
         G.add_node(
             skill_id,
             label=skill_id,
             description=data["description"],
-            file_type="skill",
+            file_type="document",
+            category="skill",
             source_file=f"skills/{data['dir_name']}/SKILL.md",
             source_location="L1",
             triggers=data["triggers"],
@@ -149,7 +153,8 @@ def build_graph(skills_dir: Path) -> tuple[dict, dict]:
             "id": node_id,
             "label": attrs.get("label", node_id),
             "description": attrs.get("description", ""),
-            "file_type": attrs.get("file_type", "skill"),
+            "file_type": attrs.get("file_type", "document"),
+            "category": attrs.get("category", "skill"),
             "source_file": attrs.get("source_file", ""),
             "source_location": attrs.get("source_location", "L1"),
             "community": attrs.get("community", -1),

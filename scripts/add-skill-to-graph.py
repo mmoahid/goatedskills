@@ -83,11 +83,15 @@ def add_skill(
     community = find_neighbor_community(graph, related)
 
     # Add node
+    # file_type must be one of graphify's valid enum: code|document|paper|image|rationale.
+    # We use "document" (skills are instructional documents) and carry the fine-grained
+    # skill-ness in a separate "category" field.
     graph["nodes"].append({
         "id": skill_id,
         "label": skill_id,
         "description": description,
-        "file_type": "skill",
+        "file_type": "document",
+        "category": "skill",
         "source_file": f"skills/{skill_dir.name}/SKILL.md",
         "source_location": "L1",
         "community": community,

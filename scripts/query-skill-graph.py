@@ -182,7 +182,10 @@ def query(
     scores: dict[str, float] = {}
     explanations: dict[str, dict] = {}
     for node in graph["nodes"]:
-        if node.get("file_type") != "skill":
+        # Filter by category=="skill" (new schema). Fall back to legacy file_type=="skill"
+        # for graphs built before the graphify-compat migration.
+        is_skill = node.get("category") == "skill" or node.get("file_type") == "skill"
+        if not is_skill:
             continue
         s, expl = score_skill(node, task_tokens, task_lower, explain=explain)
         if s > 0:
