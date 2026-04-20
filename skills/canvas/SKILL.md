@@ -1,3 +1,14 @@
+---
+name: canvas
+description: >
+  Display HTML content on connected OpenClaw nodes using the canvas host and
+  node bridge workflow.
+metadata:
+  author: podhi
+  version: 1.0.0
+related_skills: [openclaw-relay]
+---
+
 # Canvas Skill
 
 Display HTML content on connected OpenClaw nodes (Mac app, iOS, Android).

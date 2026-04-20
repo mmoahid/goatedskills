@@ -1,3 +1,14 @@
+---
+name: openclaw-update-approve
+description: >
+  Handle explicit approval or cancellation of a pending OpenClaw update by
+  checking the pending state and running or cancelling the update workflow.
+metadata:
+  author: podhi
+  version: 1.0.0
+related_skills: [gstack-ship, gstack-guard, gstack-careful]
+---
+
 # SKILL: openclaw-update-approve
 # Triggered by: AR saying "approve openclaw update" or "cancel openclaw update"
 # Version: 1.0 | Owner: Podhi | Created: 2026-03-30

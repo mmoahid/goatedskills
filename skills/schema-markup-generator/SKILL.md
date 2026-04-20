@@ -1,6 +1,8 @@
 ---
 name: schema-markup-generator
-description: ''
+description: >
+  Generate valid JSON-LD schema markup from a live URL, local HTML file, or
+  pasted HTML without inventing missing data.
 compatibility: [claude-code, gemini-cli, github-copilot]
 author: OpenDirectory
 version: 1.0.0
@@ -186,7 +188,6 @@ QA: Was the output placed correctly? Are all MISSING fields clearly communicated
 - Invalid JSON (trailing comma, unbalanced brackets)
 - Wrong schema type for the page content
 - Silent omission of required fields without flagging them
-
 
 
 

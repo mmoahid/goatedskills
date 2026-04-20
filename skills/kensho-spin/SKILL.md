@@ -1,3 +1,14 @@
+---
+name: kensho-spin
+description: >
+  Conversational psychology toolkit for reframing outbound messages,
+  follow-ups, pitch language, and sales conversations in Kensho's style.
+metadata:
+  author: podhi
+  version: 1.0.0
+related_skills: [mo-writing-voice-system, professional-communication]
+---
+
 # Kensho Spin
 
 Conversational psychology toolkit extracted from Kensho's real-world meeting behavior. Use when drafting replies, networking messages, sales conversations, event talking points, or any outbound communication where you need to reframe, compress, or close without sounding like you're selling.

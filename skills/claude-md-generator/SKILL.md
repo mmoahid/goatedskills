@@ -1,6 +1,8 @@
 ---
 name: claude-md-generator
-description: ''
+description: >
+  Read a codebase and draft a concise CLAUDE.md that captures only the
+  non-obvious guidance Claude needs.
 compatibility: [claude-code, gemini-cli, github-copilot]
 author: OpenDirectory
 version: 1.0.0
@@ -248,7 +250,6 @@ If user says **cancel**: stop.
 - Content that duplicates README.md
 - Inline code examples or multi-line snippets
 - Anything that would be identical for any project using the same stack
-
 
 
 

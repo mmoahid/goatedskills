@@ -724,6 +724,17 @@
       ]
     },
     {
+      "id": "canvas",
+      "label": "canvas",
+      "description": "Display HTML content on connected OpenClaw nodes using the canvas host and node bridge workflow.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/canvas/SKILL.md",
+      "source_location": "L1",
+      "community": 65,
+      "triggers": []
+    },
+    {
       "id": "canvas-design",
       "label": "canvas-design",
       "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. Use when the user asks to create a poster, piece of art, design, or other static visual piece. Creates original visual designs.",
@@ -861,6 +872,17 @@
       "source_file": "skills/claude-devfleet/SKILL.md",
       "source_location": "L1",
       "community": 99,
+      "triggers": []
+    },
+    {
+      "id": "claude-md-generator",
+      "label": "claude-md-generator",
+      "description": "Read a codebase and draft a concise CLAUDE.md that captures only the non-obvious guidance Claude needs.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/claude-md-generator/SKILL.md",
+      "source_location": "L1",
+      "community": 121,
       "triggers": []
     },
     {
@@ -4091,6 +4113,17 @@
       "triggers": []
     },
     {
+      "id": "kensho-spin",
+      "label": "kensho-spin",
+      "description": "Conversational psychology toolkit for reframing outbound messages, follow-ups, pitch language, and sales conversations in Kensho's style.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/kensho-spin/SKILL.md",
+      "source_location": "L1",
+      "community": 43,
+      "triggers": []
+    },
+    {
       "id": "kill-the-standup",
       "label": "kill-the-standup",
       "description": "Reads yesterday's Linear issues and GitHub commits for the authenticated user, formats a standup update (done / doing / blockers), and posts it to Slack. Use when asked to write a standup, generate a standup update, post to the standup channel, summarize yesterday's work, or automate the daily standup. Trigger when a user says \"write my standup\", \"post standup\", \"generate standup update\", \"what did I do yesterday\", or \"kill the standup\".",
@@ -4587,6 +4620,17 @@
       "triggers": [
         "you need to remember something important (curate) or recall past decisions"
       ]
+    },
+    {
+      "id": "memorybench",
+      "label": "memorybench",
+      "description": "Benchmark a custom memory implementation against systems like Supermemory, Mem0, and Zep with guided setup and automated comparisons.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/memorybench/SKILL.md",
+      "source_location": "L1",
+      "community": 89,
+      "triggers": []
     },
     {
       "id": "mermaid-diagrams",
@@ -5232,6 +5276,17 @@
       "triggers": []
     },
     {
+      "id": "openclaw-update-approve",
+      "label": "openclaw-update-approve",
+      "description": "Handle explicit approval or cancellation of a pending OpenClaw update by checking the pending state and running or cancelling the update workflow.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/openclaw-update-approve/SKILL.md",
+      "source_location": "L1",
+      "community": 36,
+      "triggers": []
+    },
+    {
       "id": "openhue",
       "label": "openhue",
       "description": "Control Philips Hue lights and scenes via the OpenHue CLI.",
@@ -5595,6 +5650,17 @@
       "triggers": []
     },
     {
+      "id": "pr-description-writer",
+      "label": "pr-description-writer",
+      "description": "Read the current branch diff and write or update a complete GitHub pull request description with clear, reviewer-friendly structure.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/pr-description-writer/SKILL.md",
+      "source_location": "L1",
+      "community": 122,
+      "triggers": []
+    },
+    {
       "id": "preauthenticated-chrome",
       "label": "preauthenticated-chrome",
       "description": "Use the user's real, already signed-in Google Chrome window instead of sandboxed browser contexts when browser auth, passkeys, existing cookies, or anti-bot checks matter. Trigger when the user says to use their Chrome instance, mentions they are already logged in, needs native passkey prompts, or when Playwright/browser automation is blocked by login friction, Turnstile, MFA, or missing session state.",
@@ -5692,6 +5758,17 @@
         "create or update their product marketing context document",
         "the user mentions 'product context"
       ]
+    },
+    {
+      "id": "producthunt-launch-kit",
+      "label": "producthunt-launch-kit",
+      "description": "Generate Product Hunt launch assets including listing copy, maker comment, and day-one social posts.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/producthunt-launch-kit/SKILL.md",
+      "source_location": "L1",
+      "community": 123,
+      "triggers": []
     },
     {
       "id": "production-scheduling",
@@ -6187,6 +6264,17 @@
         "breadcrumb schema.",
         "add, fix, or optimize schema markup and structured data on their site"
       ]
+    },
+    {
+      "id": "schema-markup-generator",
+      "label": "schema-markup-generator",
+      "description": "Generate valid JSON-LD schema markup from a live URL, local HTML file, or pasted HTML without inventing missing data.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/schema-markup-generator/SKILL.md",
+      "source_location": "L1",
+      "community": 124,
+      "triggers": []
     },
     {
       "id": "screenshot",
@@ -10396,6 +10484,18 @@
       "weight": 1.0,
       "_src": "canonical-meeting-archive",
       "_tgt": "skill-creator",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "canvas",
+      "target": "openclaw-relay",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/canvas/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "canvas",
+      "_tgt": "openclaw-relay",
       "confidence_score": 1.0
     },
     {
@@ -21739,6 +21839,30 @@
       "confidence_score": 1.0
     },
     {
+      "source": "kensho-spin",
+      "target": "mo-writing-voice-system",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/kensho-spin/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "kensho-spin",
+      "_tgt": "mo-writing-voice-system",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "kensho-spin",
+      "target": "professional-communication",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/kensho-spin/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "kensho-spin",
+      "_tgt": "professional-communication",
+      "confidence_score": 1.0
+    },
+    {
       "source": "knowledge-base",
       "target": "lastXdays",
       "relation": "related_to",
@@ -22735,6 +22859,30 @@
       "confidence_score": 1.0
     },
     {
+      "source": "memorybench",
+      "target": "memory-systems",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/memorybench/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "memorybench",
+      "_tgt": "memory-systems",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "memorybench",
+      "target": "supermemory",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/memorybench/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "memorybench",
+      "_tgt": "supermemory",
+      "confidence_score": 1.0
+    },
+    {
       "source": "mermaid-diagrams",
       "target": "pptx",
       "relation": "related_to",
@@ -23524,6 +23672,42 @@
       "weight": 1.0,
       "_src": "openclaw-persona-forge",
       "_tgt": "skill-creator",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "openclaw-update-approve",
+      "target": "gstack-careful",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/openclaw-update-approve/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "openclaw-update-approve",
+      "_tgt": "gstack-careful",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "openclaw-update-approve",
+      "target": "gstack-guard",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/openclaw-update-approve/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "openclaw-update-approve",
+      "_tgt": "gstack-guard",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "openclaw-update-approve",
+      "target": "gstack-ship",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/openclaw-update-approve/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "openclaw-update-approve",
+      "_tgt": "gstack-ship",
       "confidence_score": 1.0
     },
     {

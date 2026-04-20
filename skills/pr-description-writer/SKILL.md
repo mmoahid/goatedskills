@@ -1,6 +1,8 @@
 ---
 name: pr-description-writer
-description: ''
+description: >
+  Read the current branch diff and write or update a complete GitHub pull
+  request description with clear, reviewer-friendly structure.
 compatibility: [claude-code, gemini-cli, github-copilot]
 author: OpenDirectory
 version: 1.0.0
@@ -135,7 +137,6 @@ EOF
 **Output only:** Present the title and body in a code block for manual copy-paste.
 
 After creating or updating, confirm: "PR description updated. View it at: [URL]"
-
 
 
 

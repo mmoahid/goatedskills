@@ -1,6 +1,8 @@
 ---
 name: producthunt-launch-kit
-description: ''
+description: >
+  Generate Product Hunt launch assets including listing copy, maker comment,
+  and day-one social posts.
 compatibility: [claude-code, gemini-cli, github-copilot]
 author: OpenDirectory
 version: 1.0.0
@@ -374,7 +376,6 @@ First-hour velocity matters more than final count. 100 upvotes in the first hour
 - [ ] Do not ask for upvotes directly: ask people to "check it out" or "share feedback"
 - [ ] First comment (with any promo code) posted within 5 minutes of launch
 ```
-
 
 
 
