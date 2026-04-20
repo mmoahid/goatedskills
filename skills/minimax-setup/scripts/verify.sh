@@ -73,7 +73,7 @@ fi
 echo ""
 echo "Endpoint probe (api.minimax.io/anthropic):"
 KEY="$(tr -d '\n\r' < "$KEY_FILE")"
-PAYLOAD='{"model":"MiniMax-M2.7-highspeed","max_tokens":16,"messages":[{"role":"user","content":"ping"}]}'
+PAYLOAD='{"model":"MiniMax-M2.7","max_tokens":16,"messages":[{"role":"user","content":"ping"}]}'
 
 HTTP_CODE=$(curl -sS -o /tmp/minimax-verify-$$.json -w "%{http_code}" \
   -X POST https://api.minimax.io/anthropic/v1/messages \

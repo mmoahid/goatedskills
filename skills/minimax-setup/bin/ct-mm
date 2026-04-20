@@ -40,10 +40,10 @@ unset ANTHROPIC_API_KEY
 # Pin every Claude Code model slot to MiniMax so subagents, summarization,
 # and haiku-fast-path calls don't send unknown model IDs to MiniMax.
 export ANTHROPIC_MODEL="MiniMax-M2.7"
-export ANTHROPIC_SMALL_FAST_MODEL="MiniMax-M2.7-highspeed"
+export ANTHROPIC_SMALL_FAST_MODEL="MiniMax-M2.7"
 export ANTHROPIC_DEFAULT_SONNET_MODEL="MiniMax-M2.7"
 export ANTHROPIC_DEFAULT_OPUS_MODEL="MiniMax-M2.7"
-export ANTHROPIC_DEFAULT_HAIKU_MODEL="MiniMax-M2.7-highspeed"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="MiniMax-M2.7"
 
 # Profile dir: sessions stay isolated from the main Anthropic profile, but
 # claude-mm-sync symlinks shared resources (skills, agents, memories, hooks,
