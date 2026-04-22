@@ -886,6 +886,19 @@
       "triggers": []
     },
     {
+      "id": "claw-mm-grunt",
+      "label": "claw-mm-grunt",
+      "description": "Run one-shot, non-interactive MiniMax M2.7 repo analysis and audit tasks through `claw-mm` prompt mode. Use when the user wants cheap grunt-work passes like repo audits, dead-code scans, flaky-test reviews, file or symbol surveys, JSON summaries, or other read-mostly analysis without opening the interactive REPL.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/claw-mm-grunt/SKILL.md",
+      "source_location": "L1",
+      "community": 125,
+      "triggers": [
+        "the user wants cheap grunt-work passes like repo audits"
+      ]
+    },
+    {
       "id": "clawhub",
       "label": "clawhub",
       "description": "Use the ClawHub CLI to search, install, update, and publish agent skills from clawhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawhub CLI.",
@@ -4139,6 +4152,22 @@
         "what did i do yesterday",
         "kill the standup",
         "asked to write a standup"
+      ]
+    },
+    {
+      "id": "kimi-setup",
+      "label": "kimi-setup",
+      "description": "Install and verify the Kimi K2.6 Coding Plan backend \u2014 sk-kimi API key, Kimi Code endpoint (api.kimi.com/coding), and three wrapper scripts (claude-kk, ct-kk, claude-kk-sync) that route Claude Code at Kimi K2.6. Idempotent; safe to re-run. Use when: fresh machine, `ct-kk`/`claude-kk` not on PATH, user asks to \"set up kimi\", \"install kimi wrappers\", \"add kimi backend\", or \"configure kimi k2.6\".",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/kimi-setup/SKILL.md",
+      "source_location": "L1",
+      "community": 99,
+      "triggers": [
+        "set up kimi",
+        "install kimi wrappers",
+        "add kimi backend",
+        "configure kimi k2.6"
       ]
     },
     {
@@ -21860,6 +21889,42 @@
       "weight": 1.0,
       "_src": "kensho-spin",
       "_tgt": "professional-communication",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "kimi-setup",
+      "target": "llm-council",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/kimi-setup/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "kimi-setup",
+      "_tgt": "llm-council",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "kimi-setup",
+      "target": "minimax-setup",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/kimi-setup/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "kimi-setup",
+      "_tgt": "minimax-setup",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "kimi-setup",
+      "target": "setup-skill-packs",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/kimi-setup/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "kimi-setup",
+      "_tgt": "setup-skill-packs",
       "confidence_score": 1.0
     },
     {

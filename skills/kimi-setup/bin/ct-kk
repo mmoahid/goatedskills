@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# ct-kk — cmux claude-teams with Kimi K2.6 as the backend for every pane.
+#
+# Spawns multiple parallel claude-code agents (via cmux), each inheriting
+# the Kimi env vars — so every pane talks to api.kimi.com/coding
+# instead of api.anthropic.com. Kimi K2.6 is the flagship coding model.
+
+set -euo pipefail
+
+KIMI_KEY="sk-kimi-Hit1rMzEFcuTC5Bd5YMfiqAnRvZqc9LVQtGIY72D4RMi33bPadjri6Ope7Oi9OYt"
+CMUX_BIN="/Applications/cmux.app/Contents/Resources/bin/cmux"
+
+if [[ ! -x "$CMUX_BIN" ]]; then
+  echo "ct-kk: cmux not found at ${CMUX_BIN}" >&2
+  exit 1
+fi
+
+# Route every request through Kimi's coding agent endpoint.
+export ANTHROPIC_BASE_URL="https://api.kimi.com/coding/"
+export ANTHROPIC_API_KEY="$KIMI_KEY"
+export ANTHROPIC_AUTH_TOKEN="$KIMI_KEY"
+
+# Pin every Claude Code model slot to Kimi K2.6 so subagents, summarization,
+# and haiku-fast-path calls don't send unknown model IDs to Kimi.
+export ANTHROPIC_MODEL="kimi-k2.6"
+export ANTHROPIC_SMALL_FAST_MODEL="kimi-k2.6"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="kimi-k2.6"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="kimi-k2.6"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="kimi-k2.6"
+export ANTHROPIC_MAX_TOKENS="32000"
+export ANTHROPIC_CONTEXT_BUDGET="262144"
+
+# Profile dir: sessions stay isolated from the main Anthropic profile, but
+# claude-kk-sync symlinks shared resources (skills, agents, memories, hooks,
+# MCP, settings) so the Kimi-teams profile leverages your main ~/.claude.
+# CLAUDE_CONFIG_DIR_OVERRIDE lets you pin a different profile (e.g. a
+# project-scoped one). Auto-sync runs before launch to pick up new skills.
+export CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR_OVERRIDE:-${HOME}/.claude-kimi-teams}"
+mkdir -p "$CLAUDE_CONFIG_DIR"
+if [[ -z "${CLAUDE_CONFIG_DIR_OVERRIDE:-}" ]] && command -v claude-kk-sync >/dev/null 2>&1; then
+  claude-kk-sync teams >/dev/null 2>&1 || true
+fi
+
+# Hand off to cmux claude-teams. Your existing `ct` alias uses
+# --dangerously-skip-permissions, so we mirror that default but let you
+# override by passing your own flags.
+exec "$CMUX_BIN" claude-teams --dangerously-skip-permissions "$@"

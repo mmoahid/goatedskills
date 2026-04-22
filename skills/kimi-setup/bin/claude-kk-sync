@@ -1,0 +1,147 @@
+#!/usr/bin/env bash
+# claude-kk-sync — idempotently symlink shared resources from main ~/.claude
+# into the Kimi profile dirs (~/.claude-kimi for solo, ~/.claude-kimi-teams for teams).
+#
+# Shared: skills, agents, commands, rules, contexts, hooks, plugins, plans,
+#         chrome, ide, CLAUDE.md, .claude.json, settings
+# Isolated: sessions stay in each profile dir (projects/<workspace>/sessions/)
+#
+# Flags:
+#   --dry-run   show what would change without changing anything
+#   --force     replace existing symlinks without asking
+#   solo        sync only the solo profile (~/.claude-kimi)
+#   teams       sync only the teams profile (~/.claude-kimi-teams)
+#   (no args)   sync both profiles
+
+set -euo pipefail
+
+DRY_RUN=0
+FORCE=0
+TARGET="${1:-both}"
+
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run) DRY_RUN=1 ;;
+    --force)   FORCE=1 ;;
+  esac
+done
+
+MAIN="$HOME/.claude"
+SYNC_SOURCE="$MAIN"  # we sync FROM the main profile
+
+# Resources to symlink (src relative to $MAIN, dst relative to profile root)
+SHARED_RESOURCES=(
+  "skills"
+  "agents"
+  "commands"
+  "rules"
+  "contexts"
+  "hooks"
+  "plugins"
+  "plans"
+  "chrome"
+  "ide"
+  "CLAUDE.md"
+  ".claude.json"
+  "settings.json"
+)
+
+pass() { printf "  \033[32m✓\033[0m  %s\n" "$1"; }
+skip() { printf "  \033[33m-\033[0m  %s\n" "$1"; }
+info() { printf "  \033[36m?\033[0m  %s\n" "$1"; }
+
+sync_profile() {
+  local profile_dir="$1"
+  local profile_name="$2"
+
+  if [[ ! -d "$profile_dir" ]]; then
+    mkdir -p "$profile_dir"
+  fi
+
+  echo ""
+  echo "Syncing [$profile_name] from $MAIN -> $profile_dir"
+
+  local synced=0
+  local skipped=0
+
+  for res in "${SHARED_RESOURCES[@]}"; do
+    local src="$MAIN/$res"
+    local dst="$profile_dir/$res"
+
+    if [[ ! -e "$src" ]]; then
+      # Don't symlink non-existent resources — just skip silently
+      (( skipped++ ))
+      continue
+    fi
+
+    if [[ -L "$dst" ]]; then
+      local current=$(readlink "$dst")
+      if [[ "$current" == "$src" ]]; then
+        (( skipped++ ))
+        continue
+      fi
+      if (( DRY_RUN )); then
+        info "replace  $res (was $current -> $src)"
+      else
+        if (( FORCE )); then
+          rm "$dst"
+          ln -s "$src" "$dst"
+          pass "replace  $res"
+        else
+          skip "skip     $res (exists, use --force to replace)"
+          (( skipped++ ))
+          continue
+        fi
+      fi
+    elif [[ -e "$dst" ]]; then
+      if (( DRY_RUN )); then
+        info "skip     $res (real file exists)"
+      else
+        skip "skip     $res (real file — not a symlink)"
+      fi
+      (( skipped++ ))
+      continue
+    else
+      if (( DRY_RUN )); then
+        info "link     $res -> $src"
+      else
+        ln -s "$src" "$dst"
+        pass "link     $res"
+      fi
+    fi
+    (( synced++ ))
+  done
+
+  # Audit agent files for hardcoded claude-sonnet-4-6 literals
+  local agent_dir="$profile_dir/agents"
+  if [[ -d "$agent_dir" ]]; then
+    local Sonnet_refs=$(grep -r "claude-sonnet-4-6" "$agent_dir" 2>/dev/null | wc -l | tr -d ' ')
+    if (( Sonnet_refs > 0 )); then
+      info "audit    $Sonnet_refs agent file(s) still reference claude-sonnet-4-6"
+    fi
+  fi
+
+  echo ""
+  if (( DRY_RUN )); then
+    echo "  [$profile_name] $synced to update, $skipped unchanged (dry run)"
+  else
+    echo "  [$profile_name] $synced linked, $skipped unchanged"
+  fi
+}
+
+case "$TARGET" in
+  solo)
+    sync_profile "$HOME/.claude-kimi" "solo"
+    ;;
+  teams)
+    sync_profile "$HOME/.claude-kimi-teams" "teams"
+    ;;
+  both)
+    sync_profile "$HOME/.claude-kimi" "solo"
+    sync_profile "$HOME/.claude-kimi-teams" "teams"
+    ;;
+  *)
+    echo "usage: claude-kk-sync [--dry-run] [--force] [solo|teams|both]" >&2
+    exit 1
+    ;;
+esac

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# claude-kk — run the real Claude Code TUI with Kimi K2.6 as the backend.
+#
+# Claude Code speaks Anthropic's API. Kimi's coding endpoint
+# (https://api.kimi.com/coding) is Anthropic-compatible. So we just
+# override the base URL + auth token and Claude Code can't tell the
+# difference — you get the full Claude Code TUI (sidebar, diffs, todos,
+# slash commands, MCP, sub-agents) but every request lands on Kimi K2.6.
+
+set -euo pipefail
+
+KIMI_KEY="sk-kimi-Hit1rMzEFcuTC5Bd5YMfiqAnRvZqc9LVQtGIY72D4RMi33bPadjri6Ope7Oi9OYt"
+
+# Backend: Kimi's Anthropic-compatible coding endpoint.
+export ANTHROPIC_BASE_URL="https://api.kimi.com/coding/"
+export ANTHROPIC_API_KEY="$KIMI_KEY"
+export ANTHROPIC_AUTH_TOKEN="$KIMI_KEY"
+
+# Route every Claude Code model slot to Kimi K2.6. Claude Code uses several
+# role-specific model slots internally (sub-agents, summarization, haiku-for-
+# fast-tasks). If any slot is left as a claude-* ID, Kimi will likely reject it.
+export ANTHROPIC_MODEL="kimi-k2.6"
+export ANTHROPIC_SMALL_FAST_MODEL="kimi-k2.6"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="kimi-k2.6"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="kimi-k2.6"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="kimi-k2.6"
+export ANTHROPIC_MAX_TOKENS="32000"
+export ANTHROPIC_CONTEXT_BUDGET="262144"
+
+# Profile dir: sessions stay isolated from the main Anthropic profile, but
+# claude-kk-sync symlinks shared resources (skills, agents, memories, hooks,
+# MCP, settings) so the Kimi profile leverages your main ~/.claude setup.
+# Auto-run sync on launch so new skills/projects from the main profile pick
+# up without having to remember to re-sync.
+export CLAUDE_CONFIG_DIR="${HOME}/.claude-kimi"
+mkdir -p "$CLAUDE_CONFIG_DIR"
+if command -v claude-kk-sync >/dev/null 2>&1; then
+  claude-kk-sync solo >/dev/null 2>&1 || true
+fi
+
+exec /Applications/cmux.app/Contents/Resources/bin/claude "$@"

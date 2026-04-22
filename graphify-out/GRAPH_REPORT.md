@@ -1,7 +1,7 @@
-# Graph Report - /Users/AR180/Desktop/Codespace/goatedskills  (2026-04-19)
+# Graph Report - /Users/AR180/Desktop/Codespace/goatedskills  (2026-04-20)
 
 ## Corpus Check
-- 567 files · ~4,287,483 words
+- 567 files · ~4,287,657 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -974,11 +974,11 @@ Nodes (0):
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `log()` connect `Community 0` to `Community 3`, `Community 5`, `Community 7`, `Community 8`, `Community 9`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 16`, `Community 17`, `Community 18`, `Community 19`, `Community 21`, `Community 24`, `Community 27`, `Community 28`, `Community 33`, `Community 34`, `Community 36`, `Community 38`, `Community 43`, `Community 44`, `Community 48`, `Community 49`?**
-  _High betweenness centrality (0.207) - this node is a cross-community bridge._
-- **Why does `spawnSync()` connect `Community 8` to `Community 0`, `Community 34`, `Community 3`, `Community 36`, `Community 37`, `Community 6`, `Community 7`, `Community 38`, `Community 9`, `Community 5`, `Community 16`, `Community 17`, `Community 21`, `Community 24`, `Community 27`, `Community 30`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+  _High betweenness centrality (0.260) - this node is a cross-community bridge._
 - **Why does `run()` connect `Community 3` to `Community 0`, `Community 1`, `Community 4`, `Community 5`, `Community 6`, `Community 10`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 20`, `Community 22`, `Community 23`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
+- **Why does `spawnSync()` connect `Community 8` to `Community 0`, `Community 34`, `Community 3`, `Community 36`, `Community 37`, `Community 6`, `Community 7`, `Community 38`, `Community 9`, `Community 5`, `Community 16`, `Community 17`, `Community 21`, `Community 24`, `Community 27`, `Community 30`?**
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Are the 292 inferred relationships involving `log()` (e.g. with `installPlaywright()` and `getCodeToExecute()`) actually correct?**
   _`log()` has 292 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 87 inferred relationships involving `spawnSync()` (e.g. with `runPatchedRunAll()` and `runHook()`) actually correct?**
