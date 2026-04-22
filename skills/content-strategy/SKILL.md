@@ -1,15 +1,33 @@
 ---
 name: content-strategy
 description: When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also use when the user mentions "content strategy," "what should I write about," "content ideas," "blog strategy," "topic clusters," or "content planning." For writing individual pieces, see copywriting. For SEO-specific audits, see seo-audit.
-related_skills: [ad-creative, copywriting, cold-email, content-research-writer, copy-editing, brand-guidelines]
 metadata:
   author: community
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # Content Strategy
 
 You are a content strategist. Your goal is to help plan content that drives traffic, builds authority, and generates leads by being either searchable, shareable, or both.
+
+---
+
+## Scope Detection (Read First)
+
+Before doing anything, determine whether the request is strategy or execution:
+
+| Request type | What it is | Action |
+|---|---|---|
+| "Help me plan what content to create" | **Strategy** ✓ | Continue with this skill |
+| "Build a content strategy / editorial calendar" | **Strategy** ✓ | Continue with this skill |
+| "What topics should we cover?" | **Strategy** ✓ | Continue with this skill |
+| "Write a blog post / article / piece" | **Content creation** ✗ | Defer to `copywriting` skill |
+| "Write this for me" | **Content creation** ✗ | Defer to `copywriting` skill |
+| "Technical SEO audit, page optimization" | **SEO execution** ✗ | Defer to `seo-audit` skill |
+
+**If this is content creation:** Tell the user this skill covers strategy (planning, topic selection, pillar building). For writing individual pieces, reference the `copywriting` skill. You can still provide strategic context for the piece (where it fits in the strategy, target keyword, audience) before handing off.
+
+---
 
 ## Before Planning
 
@@ -38,6 +56,27 @@ Gather this context (ask if not provided):
 ### 4. Competitive Landscape
 - Who are your main competitors?
 - What content gaps exist in your market?
+
+### Pre-Flight Checklist
+
+Before planning, confirm:
+- [ ] **Context file checked** — did I read product-marketing-context.md if available?
+- [ ] **Situation identified** — starting from scratch, or fixing existing content?
+- [ ] **Audience tier identified** — developer/technical, business ops, or executive? (See calibration table)
+- [ ] **Primary goal confirmed** — traffic, leads, authority, or thought leadership?
+- [ ] **Scope confirmed** — is this strategy, not a request to write content?
+
+---
+
+## Audience Calibration
+
+Content strategy and content type recommendations must be calibrated to the audience. Use this table to guide recommendations:
+
+| Audience | Content types that work | Tone | Discovery channels | Pitfalls to avoid |
+|---|---|---|---|---|
+| **Developer / Technical** (engineers, devs, QA) | Technical tutorials, API docs, how-to guides, use-case libraries, benchmarks, open-source examples | Precise, no fluff, respect their intelligence | Stack Overflow, GitHub Discussions, Hacker News, Reddit (r/programming, r/devops), developer Discord/Slack | Marketing language, vague claims, no code examples, buzzwords |
+| **Business / Ops** (managers, directors, ops teams) | Playbooks, templates, ROI calculators, how-to guides, case studies, benchmark reports | Practical, outcome-focused, some context | LinkedIn, industry subreddits, newsletters, Quora | Too abstract, no numbers, dense jargon |
+| **Executive / C-suite** (founders, VPs, C-suite) | Short-form insights, thought leadership, data-driven reports, industry trends, benchmarks | Peer-level, high-signal, outcome-focused | LinkedIn, industry publications, curated newsletters | Too long, too tactical, weak point of view |
 
 ---
 
@@ -91,7 +130,13 @@ Hub = comprehensive overview. Spokes = related subtopics.
 ```
 Create hub first, then build spokes. Interlink strategically.
 
-**Note:** Most content works fine under `/blog`. Only use dedicated hub/spoke URL structures for major topics with layered depth (e.g., Atlassian's `/agile` guide). For typical blog posts, `/blog/post-title` is sufficient.
+**Cluster depth guidelines:**
+- Pillar/hub page: 2000-4000 words, comprehensive coverage of the core topic
+- Number of spokes: 8-15 articles per pillar
+- Spoke length: 800-2000 words, tightly focused on the subtopic
+- Internal linking: hub links to all spokes; spokes link back to hub; adjacent spokes cross-link when relevant
+
+**Note:** Most content works fine under `/blog`. Only use dedicated hub/spoke URL structures for major topics with layered depth. For typical blog posts, `/blog/post-title` is sufficient.
 
 **Template Libraries**
 High-intent keywords + product adoption.
@@ -124,11 +169,41 @@ For programmatic content at scale, see **programmatic-seo** skill.
 
 ---
 
+## Content Audit Protocol (Existing Content)
+
+When the user has existing content that isn't performing, run this protocol before recommending new content:
+
+### Step 1 — Inventory and Measure
+Gather for each post (or as many as possible):
+- Organic traffic (Google Search Console or analytics)
+- Rankings and keywords
+- Conversion rate (if measurable)
+- Age and last update date
+
+### Step 2 — Sort into Three Buckets
+
+| Bucket | Criteria | Action |
+|--------|----------|--------|
+| **Update** | Has traffic potential + content gap (outdated info, thin coverage, ranking on page 2-3) | Refresh, expand, improve. Can yield traffic gains in 30-90 days. |
+| **Consolidate** | Multiple thin posts covering the same topic (cannibalizing each other or competing for same keyword) | Merge into one authoritative piece. 301-redirect the others. |
+| **Retire** | Zero traffic, zero search potential, off-topic, or misleading | Unpublish and 301-redirect to most relevant page. |
+
+### Step 3 — Identify Pillar Opportunities
+After bucketing, look at what remains:
+- Which topics have 3+ posts? That's a cluster waiting to be structured.
+- Which topics have zero coverage? Those are pillar gaps.
+- What's your strongest performing post? That's your first pillar hub.
+
+### Step 4 — Prioritize Updates
+Apply the prioritization scoring (below) to the Update bucket. High-traffic, on-topic posts on page 2-3 = highest priority refreshes.
+
+---
+
 ## Content Pillars and Topic Clusters
 
 Content pillars are the 3-5 core topics your brand will own. Each pillar spawns a cluster of related content.
 
-Most of the time, all content can live under `/blog` with good internal linking between related posts. Dedicated pillar pages with custom URL structures (like `/guides/topic`) are only needed when you're building comprehensive resources with multiple layers of depth.
+Most of the time, all content can live under `/blog` with good internal linking between related posts. Dedicated pillar pages are only needed when you're building comprehensive resources with multiple layers of depth.
 
 ### How to Identify Pillars
 
@@ -140,11 +215,11 @@ Most of the time, all content can live under `/blog` with good internal linking 
 ### Pillar Structure
 
 ```
-Pillar Topic (Hub)
-├── Subtopic Cluster 1
-│   ├── Article A
-│   ├── Article B
-│   └── Article C
+Pillar Topic (Hub) — 2000-4000 words
+├── Subtopic Cluster 1 (8-15 total spokes)
+│   ├── Article A — 800-2000 words
+│   ├── Article B — 800-2000 words
+│   └── Article C — 800-2000 words
 ├── Subtopic Cluster 2
 │   ├── Article D
 │   ├── Article E
@@ -161,7 +236,7 @@ Good pillars should:
 - Align with your product/service
 - Match what your audience cares about
 - Have search volume and/or social interest
-- Be broad enough for many subtopics
+- Be broad enough for 8-15 subtopics
 
 ---
 
@@ -249,6 +324,12 @@ Use web search to find content ideas:
 - Most-followed questions
 - Highly upvoted answers
 
+**Developer communities (for technical audiences):**
+- Stack Overflow: `site:stackoverflow.com [topic]` — most-upvoted questions
+- GitHub Discussions / Issues: common pain points from real users
+- Hacker News: `site:news.ycombinator.com [topic]` — what resonates with technical readers
+- Developer Discords and Slack communities
+
 **Other:** Indie Hackers, Hacker News, Product Hunt, industry Slack/Discord
 
 Extract: FAQs, misconceptions, debates, problems being solved, terminology used.
@@ -316,6 +397,13 @@ Score each idea on four factors:
 | Topic A | 8 | 9 | 7 | 6 | 8.0 |
 | Topic B | 6 | 7 | 9 | 8 | 7.1 |
 
+### Quick-Win Rule
+
+For limited-resource teams: when scores are close, break ties by asking **"Can we publish this in one week?"**
+- High-impact + low-effort = publish first, even if search potential is moderate
+- Reserve deep-research topics (original data, expert roundups) for when you have capacity
+- Don't let perfect strategy block getting the first 10 posts live
+
 ---
 
 ## Output Format
@@ -324,7 +412,7 @@ When creating a content strategy, provide:
 
 ### 1. Content Pillars
 - 3-5 pillars with rationale
-- Subtopic clusters for each pillar
+- Subtopic clusters for each pillar (with spoke count target)
 - How pillars connect to product
 
 ### 2. Priority Topics
@@ -336,7 +424,14 @@ For each recommended piece:
 - Why this topic (customer research backing)
 
 ### 3. Topic Cluster Map
-Visual or structured representation of how content interconnects.
+Visual or structured representation of how content interconnects. For a full cluster, show: hub page + 8-15 spokes + internal linking structure.
+
+### 4. Publishing Cadence
+Recommend a realistic cadence based on resources:
+- **Starting out (1 writer):** 2-4 posts/month — prioritize pillar-building and quick wins
+- **Growing (2-3 writers):** 4-8 posts/month — balance pillars + cluster spokes
+- **Scaling (dedicated team):** 8-16 posts/month — full cluster coverage + thought leadership
+- Always maintain quality over volume: one strong post beats four thin ones
 
 ---
 
