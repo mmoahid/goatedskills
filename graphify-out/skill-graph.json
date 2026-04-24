@@ -5660,6 +5660,19 @@
       "triggers": []
     },
     {
+      "id": "install",
+      "label": "install",
+      "description": "Deprecated pointer. The install workflow has been replaced by the `setup` skill (skills/setup/SKILL.md). Kept as a tombstone so users who invoke \"install\" still land on the right place. Do not extend \u2014 extend `setup` instead.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/install/SKILL.md",
+      "source_location": "L1",
+      "community": 302,
+      "triggers": [
+        "install"
+      ]
+    },
+    {
       "id": "instruments-profiling",
       "label": "instruments-profiling",
       "description": "Use when profiling native macOS or iOS apps with Instruments/xctrace. Covers correct binary selection, CLI arguments, exports, and common gotchas.",
