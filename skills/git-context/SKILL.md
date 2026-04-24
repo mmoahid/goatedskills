@@ -1,4 +1,5 @@
 ---
+name: git-context
 description: Git-aware code review with live repository context
 when_to_use: When reviewing code changes in a git repository, understanding recent commit history, or providing context-aware code review
 allowed-tools:

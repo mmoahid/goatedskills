@@ -96,7 +96,27 @@ This appends new skill nodes + edges to `graphify-out/skill-graph.json` (the ski
 registry — distinct from graphify's full AST graph at `graphify-out/graph.json`).
 Skills already in the graph are skipped. No rebuild needed.
 
-### Step 5 — Security scan (blocks push on HIGH/CRITICAL)
+### Step 5 — Validate SKILL.md frontmatter (blocks push on invalid YAML)
+
+Claude Code and Codex CLI both require every SKILL.md to begin with a
+`---`-delimited YAML block containing at minimum `name:` and `description:`.
+A missing or malformed block makes the loader silently skip the skill and
+print a warning on every user session. Catch it here, once, before push:
+
+```bash
+cd "$REPO"
+if ! python3 scripts/validate-skill-frontmatter.py --skills-dir "$REPO/skills"; then
+  echo "ERROR: One or more SKILL.md files have invalid frontmatter. Push blocked."
+  echo "Each SKILL.md must start with:"
+  echo "  ---"
+  echo "  name: <skill-name>"
+  echo "  description: <one-line description>"
+  echo "  ---"
+  exit 1
+fi
+```
+
+### Step 6 — Security scan (blocks push on HIGH/CRITICAL)
 
 Run the static security scanner on the merged skills before pushing:
 
@@ -110,7 +130,7 @@ fi
 echo "Security scan passed — no HIGH or CRITICAL findings."
 ```
 
-### Step 6 — Commit and push if there are changes
+### Step 7 — Commit and push if there are changes
 ```bash
 cd "$REPO"
 if [ -n "$(git status --porcelain -- skills graphify-out)" ]; then
@@ -122,7 +142,7 @@ else
 fi
 ```
 
-### Step 7 — Distribute to other consumers (additive, no --delete)
+### Step 8 — Distribute to other consumers (additive, no --delete)
 ```bash
 for CONSUMER in "${CONSUMERS[@]}"; do
   if [ -d "$CONSUMER" ]; then
@@ -132,7 +152,7 @@ for CONSUMER in "${CONSUMERS[@]}"; do
 done
 ```
 
-### Step 8 — Confirm
+### Step 9 — Confirm
 ```bash
 echo "claude: $(ls "$SKILLS" | wc -l) skills"
 for CONSUMER in "${CONSUMERS[@]}"; do
@@ -147,7 +167,7 @@ All counts should match.
 ## Quick Summary
 
 ```
-pull remote → merge repo into local → merge local into repo → security scan → commit+push → distribute
+pull remote → merge repo into local → merge local into repo → graph update → validate frontmatter → security scan → commit+push → distribute
 ```
 
 ## Important: No --delete
