@@ -1,6 +1,8 @@
 # Multi-Agent Coordination
 
-When multiple agents work concurrently on the same codebase, conflicts and dependencies can arise. This reference provides procedures to detect and handle these situations.
+When multiple agents work concurrently on the same codebase, conflicts and
+dependencies can arise. This reference provides procedures to detect and handle
+these situations.
 
 ## When to Apply
 
@@ -16,7 +18,8 @@ Apply multi-agent coordination checks whenever:
 
 ### Step 1 — Scan Recent Phases
 
-Before starting implementation work, scan the last 10 phases for potential overlaps:
+Before starting implementation work, scan the last 10 phases for potential
+overlaps:
 
 ```bash
 # List last 10 phases by modification time
@@ -27,7 +30,8 @@ For each recent phase, check its `plan.md` for:
 
 1. **Purpose** — Does it touch similar domain areas?
 2. **Subphase Index** — Do any subphases mention files you plan to modify?
-3. **Phase Summary** (if exists) — What files/artifacts were produced?
+3. **Agent Team / lanes** — Are there active parallel lanes on the same surface?
+4. **Phase Summary** (if exists) — What files/artifacts were produced?
 
 ### Step 2 — Check Git Status for Uncommitted Changes
 
@@ -44,14 +48,16 @@ If files you need to modify appear in uncommitted changes:
 1. Read the current file content (it may have changed since your last read)
 2. Check `docs/planning/phase-*` directories to identify which phase made the changes
 3. Align your implementation with those changes
+4. Update your lane boundaries if the shared surface is larger than expected
 
 ### Step 3 — Check for Active Concurrent Work
 
 Look for signals that another agent is actively working:
 
-1. **Partially completed plan.md files** — Output/Handoff sections empty
+1. **Partially completed plan.md files** — Output Contract / Downstream Consumers sections empty
 2. **Recent file modifications** — `git log -1 --format="%ar" -- <filepath>` shows "seconds ago" or "minutes ago"
 3. **Build failures** — May indicate incomplete work from another agent
+4. **Shared dependency nodes** — multiple plans depend on the same contract, schema, or integration subphase
 
 ## Conflict Resolution Strategies
 
@@ -64,6 +70,7 @@ When you need to modify a file that another phase has changed:
 3. **Understand their changes** — Read the other phase's plan.md to understand intent
 4. **Merge semantically** — Don't just resolve git conflicts; ensure the combined behavior is correct
 5. **Document the merge** — Note in your Output section which phase's changes you integrated
+6. **Re-check parallel safety** — If both lanes now need the same file, collapse to serial execution or add an integration owner
 
 ### Dependency Conflicts
 
@@ -73,6 +80,7 @@ When your work depends on another phase's incomplete work:
 2. **Create interface contracts** — Define the expected interface and implement against it
 3. **Add a dependency note** — Document in your plan.md that you depend on Phase N's completion
 4. **Consider reordering** — If possible, do independent work first while waiting
+5. **Prefer synthesis lanes** — If multiple outputs converge, route them through a named integrator instead of direct cross-lane edits
 
 ### Semantic Conflicts
 
@@ -94,6 +102,8 @@ Include these checks in your workflow:
 - [ ] Ran `git status` — no unexpected modifications to files I'll touch
 - [ ] Scanned last 10 phases — no overlap with my target files
 - [ ] Read current state of files I'll modify (not relying on cached content)
+- [ ] Verified my lane still has isolated file / contract ownership
+- [ ] Identified the synthesis owner for any shared outputs
 ```
 
 ### When You Encounter an Unexpected State
@@ -115,6 +125,7 @@ Include these checks in your workflow:
 **Files modified:** <list of files you changed>
 **Potential conflicts with:** <list any phases working on related areas>
 **Integration notes:** <any special handling needed when merging>
+**Lane update:** <did this stay parallel-safe, or require serialization?>
 ```
 
 ## Quick Reference: Common Scenarios
@@ -126,6 +137,7 @@ Include these checks in your workflow:
 | Schema changes from another phase | Prisma generate fails | Run `npm run db:push`, align with new schema |
 | API contract changed | TypeScript errors on imports | Check recent phases, update usage |
 | Test failures on unrelated code | Tests reference shared fixtures | Coordinate fixture changes |
+| Parallel lanes collide on same file | Subphase target files drift together | Serialize or create integration owner |
 
 ## Communication Pattern
 

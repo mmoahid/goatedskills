@@ -50,6 +50,11 @@ npm install -g @xdevplatform/xurl
 
 ### Shell script
 
+> SECURITY: Piping a raw GitHub URL to bash is a supply-chain risk. Prefer
+> `brew install --cask xdevplatform/tap/xurl` (macOS) or `npm install -g @xdevplatform/xurl`
+> which use signed packages. If you must use the shell script, download and inspect it first:
+> `curl -fsSL https://raw.githubusercontent.com/xdevplatform/xurl/main/install.sh -o /tmp/xurl-install.sh`
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/xdevplatform/xurl/main/install.sh | bash
 ```

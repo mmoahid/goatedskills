@@ -96,7 +96,21 @@ This appends new skill nodes + edges to `graphify-out/skill-graph.json` (the ski
 registry — distinct from graphify's full AST graph at `graphify-out/graph.json`).
 Skills already in the graph are skipped. No rebuild needed.
 
-### Step 5 — Commit and push if there are changes
+### Step 5 — Security scan (blocks push on HIGH/CRITICAL)
+
+Run the static security scanner on the merged skills before pushing:
+
+```bash
+cd "$REPO"
+if ! python3 scripts/scan-skills-security.py --skills-dir "$REPO/skills" --fail-on HIGH; then
+  echo "ERROR: Security scan found HIGH or CRITICAL findings. Push blocked."
+  echo "Fix the findings or update the whitelist in scripts/scan-skills-security.py"
+  exit 1
+fi
+echo "Security scan passed — no HIGH or CRITICAL findings."
+```
+
+### Step 6 — Commit and push if there are changes
 ```bash
 cd "$REPO"
 if [ -n "$(git status --porcelain -- skills graphify-out)" ]; then
@@ -108,7 +122,7 @@ else
 fi
 ```
 
-### Step 6 — Distribute to other consumers (additive, no --delete)
+### Step 7 — Distribute to other consumers (additive, no --delete)
 ```bash
 for CONSUMER in "${CONSUMERS[@]}"; do
   if [ -d "$CONSUMER" ]; then
@@ -118,7 +132,7 @@ for CONSUMER in "${CONSUMERS[@]}"; do
 done
 ```
 
-### Step 7 — Confirm
+### Step 8 — Confirm
 ```bash
 echo "claude: $(ls "$SKILLS" | wc -l) skills"
 for CONSUMER in "${CONSUMERS[@]}"; do
@@ -133,7 +147,7 @@ All counts should match.
 ## Quick Summary
 
 ```
-pull remote → merge repo into local → merge local into repo → commit+push → distribute
+pull remote → merge repo into local → merge local into repo → security scan → commit+push → distribute
 ```
 
 ## Important: No --delete

@@ -14,11 +14,33 @@ If phase-1 and phase-3 exist (gap at 2), still pick `max + 1` (phase-4).
 
 ## Ambiguous subtasks
 
-Derive the smallest reasonable set from the conversation. Prefer fewer, clearer subphases over many vague ones.
+Derive the smallest reasonable set from the conversation. Prefer fewer, clearer
+subphases over many vague ones.
+
+## No safe parallelism
+
+If the work touches one file, one contract, or one tightly coupled invariant,
+the plan may remain serial. Record the reason explicitly in the root plan
+instead of pretending parallelism exists.
+
+## Too many candidate lanes
+
+If the plan wants more than 5 active lanes:
+
+- collapse related work into broader packets
+- add a synthesis lane
+- or recommend `deep-sweep` / `claude-devfleet` for execution
+
+## Shared integration hotspot
+
+If multiple subphases will converge on the same schema, API contract, or core
+file set, add an explicit integration subphase instead of allowing unbounded
+parallel edits.
 
 ## User wants no files
 
-If the user asks for planning but explicitly wants no files written, do not run this skill. Produce an in-chat plan instead.
+If the user asks for planning but explicitly wants no files written, do not run
+this skill. Produce an in-chat plan instead.
 
 ## Examples
 

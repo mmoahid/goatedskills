@@ -1,12 +1,12 @@
-# Graph Report - /Users/AR180/Desktop/Codespace/goatedskills  (2026-04-20)
+# Graph Report - /Users/AR180/Desktop/Codespace/goatedskills  (2026-04-24)
 
 ## Corpus Check
-- 567 files · ~4,287,657 words
+- 621 files · ~4,601,792 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4851 nodes · 10164 edges · 155 communities detected
-- Extraction: 71% EXTRACTED · 29% INFERRED · 0% AMBIGUOUS · INFERRED: 2900 edges (avg confidence: 0.78)
+- 5429 nodes · 11808 edges · 215 communities detected
+- Extraction: 68% EXTRACTED · 32% INFERRED · 0% AMBIGUOUS · INFERRED: 3828 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
@@ -165,196 +165,256 @@
 - [[_COMMUNITY_Community 152|Community 152]]
 - [[_COMMUNITY_Community 153|Community 153]]
 - [[_COMMUNITY_Community 154|Community 154]]
+- [[_COMMUNITY_Community 155|Community 155]]
+- [[_COMMUNITY_Community 156|Community 156]]
+- [[_COMMUNITY_Community 157|Community 157]]
+- [[_COMMUNITY_Community 158|Community 158]]
+- [[_COMMUNITY_Community 159|Community 159]]
+- [[_COMMUNITY_Community 160|Community 160]]
+- [[_COMMUNITY_Community 161|Community 161]]
+- [[_COMMUNITY_Community 162|Community 162]]
+- [[_COMMUNITY_Community 163|Community 163]]
+- [[_COMMUNITY_Community 164|Community 164]]
+- [[_COMMUNITY_Community 165|Community 165]]
+- [[_COMMUNITY_Community 166|Community 166]]
+- [[_COMMUNITY_Community 167|Community 167]]
+- [[_COMMUNITY_Community 168|Community 168]]
+- [[_COMMUNITY_Community 169|Community 169]]
+- [[_COMMUNITY_Community 170|Community 170]]
+- [[_COMMUNITY_Community 171|Community 171]]
+- [[_COMMUNITY_Community 172|Community 172]]
+- [[_COMMUNITY_Community 173|Community 173]]
+- [[_COMMUNITY_Community 174|Community 174]]
+- [[_COMMUNITY_Community 175|Community 175]]
+- [[_COMMUNITY_Community 176|Community 176]]
+- [[_COMMUNITY_Community 177|Community 177]]
+- [[_COMMUNITY_Community 178|Community 178]]
+- [[_COMMUNITY_Community 179|Community 179]]
+- [[_COMMUNITY_Community 180|Community 180]]
+- [[_COMMUNITY_Community 181|Community 181]]
+- [[_COMMUNITY_Community 182|Community 182]]
+- [[_COMMUNITY_Community 183|Community 183]]
+- [[_COMMUNITY_Community 184|Community 184]]
+- [[_COMMUNITY_Community 185|Community 185]]
+- [[_COMMUNITY_Community 186|Community 186]]
+- [[_COMMUNITY_Community 187|Community 187]]
+- [[_COMMUNITY_Community 188|Community 188]]
+- [[_COMMUNITY_Community 189|Community 189]]
+- [[_COMMUNITY_Community 190|Community 190]]
+- [[_COMMUNITY_Community 191|Community 191]]
+- [[_COMMUNITY_Community 192|Community 192]]
+- [[_COMMUNITY_Community 193|Community 193]]
+- [[_COMMUNITY_Community 194|Community 194]]
+- [[_COMMUNITY_Community 195|Community 195]]
+- [[_COMMUNITY_Community 196|Community 196]]
+- [[_COMMUNITY_Community 197|Community 197]]
+- [[_COMMUNITY_Community 198|Community 198]]
+- [[_COMMUNITY_Community 199|Community 199]]
+- [[_COMMUNITY_Community 200|Community 200]]
+- [[_COMMUNITY_Community 201|Community 201]]
+- [[_COMMUNITY_Community 202|Community 202]]
+- [[_COMMUNITY_Community 203|Community 203]]
+- [[_COMMUNITY_Community 204|Community 204]]
+- [[_COMMUNITY_Community 205|Community 205]]
+- [[_COMMUNITY_Community 206|Community 206]]
+- [[_COMMUNITY_Community 207|Community 207]]
+- [[_COMMUNITY_Community 208|Community 208]]
+- [[_COMMUNITY_Community 209|Community 209]]
+- [[_COMMUNITY_Community 210|Community 210]]
+- [[_COMMUNITY_Community 211|Community 211]]
+- [[_COMMUNITY_Community 212|Community 212]]
+- [[_COMMUNITY_Community 213|Community 213]]
+- [[_COMMUNITY_Community 214|Community 214]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `log()` - 296 edges
-2. `spawnSync()` - 88 edges
-3. `TailwindConfigGenerator` - 86 edges
-4. `test()` - 70 edges
-5. `ShadcnInstaller` - 56 edges
-6. `BrowserManager` - 50 edges
-7. `parse_args()` - 49 edges
-8. `Dashboard` - 46 edges
-9. `run()` - 42 edges
-10. `read_text()` - 42 edges
+2. `log()` - 293 edges
+3. `spawnSync()` - 88 edges
+4. `error()` - 88 edges
+5. `TailwindConfigGenerator` - 86 edges
+6. `ok()` - 78 edges
+7. `test()` - 72 edges
+8. `parse_args()` - 57 edges
+9. `ShadcnInstaller` - 56 edges
+10. `run()` - 53 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `waitForPageReady()` --calls--> `warn()`  [INFERRED]
-  /Users/AR180/Desktop/Codespace/goatedskills/skills/playwright-skill/lib/helpers.js → /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/scripts/codex/merge-mcp-config.js
-- `log()` --calls--> `test()`  [INFERRED]
-  /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/skills/videodb/scripts/ws_listener.py → /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/opencode-config.test.js
-- `log()` --calls--> `test()`  [INFERRED]
-  /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/skills/videodb/scripts/ws_listener.py → /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/codex-config.test.js
-- `log()` --calls--> `test()`  [INFERRED]
-  /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/skills/videodb/scripts/ws_listener.py → /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/hooks/post-bash-hooks.test.js
-- `log()` --calls--> `test()`  [INFERRED]
-  /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/skills/videodb/scripts/ws_listener.py → /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/hooks/observe-subdirectory-detection.test.js
+- `getHookCommandByDescription()` --calls--> `ok()`  [INFERRED]
+  /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/integration/hooks.test.js → /Users/AR180/Desktop/Codespace/goatedskills/skills/tutor/init.py
+- `runPatchedRunAll()` --calls--> `spawnSync()`  [INFERRED]
+  /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/hooks/hooks.test.js → /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/lib/tmux-worktree-orchestrator.test.js
+- `runScript()` --calls--> `spawnSync()`  [INFERRED]
+  /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/hooks/post-bash-hooks.test.js → /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/lib/tmux-worktree-orchestrator.test.js
+- `runEvaluate()` --calls--> `spawnSync()`  [INFERRED]
+  /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/hooks/evaluate-session.test.js → /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/lib/tmux-worktree-orchestrator.test.js
+- `runScript()` --calls--> `spawnSync()`  [INFERRED]
+  /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/hooks/doc-file-warning.test.js → /Users/AR180/Desktop/Codespace/goatedskills/skills/everything-claude-code/tests/lib/tmux-worktree-orchestrator.test.js
 
 ## Communities
 
 ### Community 0 - "Community 0"
 Cohesion: 0.01
-Nodes (213): runTests(), test(), loginAndSaveSession(), runTests(), test(), runScript(), runTests(), test() (+205 more)
+Nodes (273): runTests(), test(), loginAndSaveSession(), runScript(), runTests(), test(), buildCatalog(), evaluateExpectations() (+265 more)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.01
-Nodes (278): add_skill(), existing_ids(), find_neighbor_community(), load_graph(), main(), Load existing graph.json., Write graph.json back., Get set of all node IDs in the graph. (+270 more)
+Nodes (286): count_commands(), decode_project_path(), extract_files(), extract_text_content(), extract_title(), extract_tool_uses(), format_json(), format_text() (+278 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.01
-Nodes (229): create_bounce_animation(), Create frames for a bouncing animation.      Args:         object_type: 'circle', get_palette(), Get a color palette by name.      Args:         name: Palette name (vibrant, pas, main(), Create a basic spreadsheet with two sheets and a simple formula.  Usage:   pytho, create_montage(), _load_images_with_placeholders() (+221 more)
+Nodes (258): buildAgentCatalog(), compressToCatalog(), compressToSummary(), extractSummary(), lazyLoadAgent(), loadAgent(), loadAgents(), parseFrontmatter() (+250 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.02
-Nodes (215): emitActivity(), filterArgs(), getActivityAfter(), getActivityHistory(), truncateResult(), buildAgentCatalog(), compressToCatalog(), compressToSummary() (+207 more)
+Cohesion: 0.01
+Nodes (225): requireApiKey(), resolveApiKey(), saveApiKey(), briefToPrompt(), parseBrief(), checkCommand(), checkMockup(), acquireServerLock() (+217 more)
 
 ### Community 4 - "Community 4"
 Cohesion: 0.02
-Nodes (122): subscribe(), run(), check_sessions(), resume_crashed_sessions(), resume_crashed_sessions_keeps_live_running_sessions_running(), resume_crashed_sessions_marks_dead_running_sessions_failed(), resume_crashed_sessions_with(), run() (+114 more)
+Nodes (173): subscribe(), run(), Get playback status of a DLNA device.      DEVICE_NAME: Name of the DLNA device, status(), check_sessions(), resume_crashed_sessions(), resume_crashed_sessions_keeps_live_running_sessions_running(), resume_crashed_sessions_marks_dead_running_sessions_failed() (+165 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.02
-Nodes (115): BrowserManager, computeSpecificity(), detachSession(), formatInspectorResult(), getModificationHistory(), getOrCreateSession(), inspectElement(), modifyStyle() (+107 more)
+Cohesion: 0.01
+Nodes (224): add_skill(), existing_ids(), find_neighbor_community(), load_graph(), main(), Load existing graph.json., Write graph.json back., Get set of all node IDs in the graph. (+216 more)
 
 ### Community 6 - "Community 6"
 Cohesion: 0.02
-Nodes (176): aggregate_rankings(), LLMClient, main(), parse_ranking(), randomize_for_judge(), Minimal provider abstraction. Defaults to OpenAI (project preference)., Shuffle A/B/AB and relabel as Proposal 1/2/3. Returns (text, order-dict)., Extract 'RANKING: a, b, c' line. Scans backwards — judges often reason first. (+168 more)
+Nodes (205): filterByPeriod(), formatReport(), main(), parseJSONL(), runScript(), planOperations(), bucketByDay(), formatPercent() (+197 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.02
-Nodes (158): filterByPeriod(), formatReport(), main(), parseJSONL(), runScript(), planOperations(), buildCatalog(), evaluateExpectations() (+150 more)
+Nodes (176): create_bounce_animation(), Create frames for a bouncing animation.      Args:         object_type: 'circle', get_palette(), Get a color palette by name.      Args:         name: Palette name (vibrant, pas, create_montage(), _load_images_with_placeholders(), main(), _make_placeholder() (+168 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.02
-Nodes (122): requireApiKey(), resolveApiKey(), saveApiKey(), runScript(), runTests(), test(), briefToPrompt(), parseBrief() (+114 more)
+Nodes (136): best_sentence(), fts_query_from_question(), key_terms(), main(), tokenize(), build_index(), dedupe_roots(), discover_workspace_roots() (+128 more)
 
 ### Community 9 - "Community 9"
-Cohesion: 0.03
-Nodes (133): hydrateSessionFromPath(), isSessionFileTarget(), parseClaudeTarget(), resolveSessionRecord(), main(), extractSection(), readFile(), detectFromLockFile() (+125 more)
+Cohesion: 0.02
+Nodes (112): CompressionEvaluator, CriterionResult, evaluate_compression_quality(), EvaluationResult, Probe, ProbeGenerator, ProbeType, Context Compression Evaluation  This module provides utilities for evaluating co (+104 more)
 
 ### Community 10 - "Community 10"
-Cohesion: 0.03
-Nodes (149): cmd_evolve(), cmd_export(), cmd_import(), cmd_projects(), cmd_promote(), cmd_prune(), cmd_status(), _collect_pending_dirs() (+141 more)
+Cohesion: 0.02
+Nodes (94): emitActivity(), filterArgs(), getActivityAfter(), getActivityHistory(), truncateResult(), BrowserManager, computeSpecificity(), detachSession() (+86 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.02
-Nodes (94): AgentCommunication, AgentFailureHandler, AgentMessage, ConsensusManager, HandoffProtocol, MessageType, Multi-Agent Coordination  This module provides utilities for implementing multi-, Assign a subtask to a worker agent. (+86 more)
+Cohesion: 0.03
+Nodes (155): cmd_evolve(), cmd_export(), cmd_import(), cmd_projects(), cmd_promote(), cmd_prune(), cmd_status(), _collect_pending_dirs() (+147 more)
 
 ### Community 12 - "Community 12"
 Cohesion: 0.03
-Nodes (132): best_sentence(), fts_query_from_question(), key_terms(), main(), tokenize(), build_index(), dedupe_roots(), discover_workspace_roots() (+124 more)
+Nodes (110): hydrateSessionFromPath(), isSessionFileTarget(), parseClaudeTarget(), resolveSessionRecord(), main(), extractSection(), readFile(), detectFromLockFile() (+102 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.04
-Nodes (94): classify_events(), _parse_classification(), Classify tool calls against compliance steps using LLM., Classify which tool calls match which compliance steps.      Returns {step_id: [, Parse LLM classification output into {step_id: [event_indices]}., _check_temporal_order(), ComplianceResult, grade() (+86 more)
+Cohesion: 0.03
+Nodes (49): play(), Play a media URL on a DLNA device.      URL: Media URL to play (http://...), createTestWorktree(), getWorktreeManager(), harvestAndCleanup(), MathScene, 对数函数图形理解 - Lg3-1 Manim视频, NetworkGraphExplainer (+41 more)
 
 ### Community 14 - "Community 14"
 Cohesion: 0.03
-Nodes (96): checkHealth(), executeCommand(), fetchAndRelayRefs(), getBaseUrl(), injectInspector(), loadAuthToken(), loadPort(), notifyContentScripts() (+88 more)
+Nodes (95): checkHealth(), executeCommand(), fetchAndRelayRefs(), getBaseUrl(), injectInspector(), loadAuthToken(), loadPort(), notifyContentScripts() (+87 more)
 
 ### Community 15 - "Community 15"
+Cohesion: 0.05
+Nodes (77): classify_events(), _parse_classification(), Classify tool calls against compliance steps using LLM., Classify which tool calls match which compliance steps.      Returns {step_id: [, Parse LLM classification output into {step_id: [event_indices]}., _check_temporal_order(), ComplianceResult, grade() (+69 more)
+
+### Community 16 - "Community 16"
+Cohesion: 0.03
+Nodes (68): chromiumEpochToUnix(), chromiumNow(), CookieImportError, decryptCookieValue(), deriveKey(), findBrowserMatch(), findInstalledBrowsers(), getBaseDir() (+60 more)
+
+### Community 17 - "Community 17"
 Cohesion: 0.04
 Nodes (55): main(), Add custom font families.          Args:             fonts: Dict of font_type: [, Add custom spacing values.          Args:             spacing: Dict of name: val, Add custom breakpoints.          Args:             breakpoints: Dict of name: wi, Add plugin requirements.          Args:             plugins: List of plugin name, Get plugin recommendations based on configuration.          Returns:, Generate Tailwind CSS configuration files., Generate configuration file content.          Returns:             Configuration (+47 more)
 
-### Community 16 - "Community 16"
-Cohesion: 0.05
-Nodes (86): addCard(), addHeader(), addIconBadge(), addImage(), addMetricCard(), addNotes(), addPlate(), addReferenceCaption() (+78 more)
-
-### Community 17 - "Community 17"
-Cohesion: 0.03
-Nodes (54): logCodexCost(), recordCodexE2E(), createTestWorktree(), describeIfSelected(), describeWithWorktree(), dumpOutcomeDiagnostic(), finalizeEvalCollector(), getWorktreeManager() (+46 more)
-
 ### Community 18 - "Community 18"
-Cohesion: 0.04
-Nodes (58): chromiumEpochToUnix(), chromiumNow(), CookieImportError, decryptCookieValue(), deriveKey(), findBrowserMatch(), findInstalledBrowsers(), getBaseDir() (+50 more)
+Cohesion: 0.05
+Nodes (84): addCard(), addHeader(), addIconBadge(), addImage(), addMetricCard(), addNotes(), addPlate(), addReferenceCaption() (+76 more)
 
 ### Community 19 - "Community 19"
-Cohesion: 0.04
-Nodes (63): BM25, detect_domain(), get_cip_brief(), _load_csv(), Load CSV and return list of dicts, Load CSV and return list of dicts, Core search function using BM25, Core search function using BM25 (+55 more)
+Cohesion: 0.03
+Nodes (69): bump_version(), main(), parse_version(), Parse semantic version string into tuple., Bump semantic version., Update version in both plugin.json and marketplace.json., update_plugin_version(), cli() (+61 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.06
-Nodes (55): ErrorMessageGenerator, generate_tool_description(), generate_usage_context(), Tool Description Engineering  This module provides utilities for generating and, Generate error message from template., Set description sections., Add parameter definition., Set return value definition. (+47 more)
+Cohesion: 0.04
+Nodes (65): escapeRegExp(), getTomlSection(), test(), extractHookSafetyProse(), extractNameAndDescription(), transformFrontmatter(), createStateStore(), openDatabase() (+57 more)
 
 ### Community 21 - "Community 21"
-Cohesion: 0.06
-Nodes (61): bucketByDay(), formatPercent(), getTrendArrow(), groupRecordsBySkill(), horizontalBar(), panelBox(), renderAmendmentPanel(), renderDashboard() (+53 more)
+Cohesion: 0.04
+Nodes (62): BaseChecker, analyze_agent_context(), analyze_context_structure(), ContextHealthAnalyzer, detect_lost_in_middle(), _estimate_attention(), measure_attention_distribution(), PoisoningDetector (+54 more)
 
 ### Community 22 - "Community 22"
+Cohesion: 0.04
+Nodes (57): cleanupPayloadFile(), closetab(), isExecutable(), js(), loadHtml(), newtab(), optionsToPdfFlags(), pdf() (+49 more)
+
+### Community 23 - "Community 23"
+Cohesion: 0.09
+Nodes (60): Retrieve observation by reference ID., _add_create_args(), _add_download_args(), _add_json_out(), _add_poll_args(), _add_prompt_args(), _augment_prompt(), _augment_prompt_fields() (+52 more)
+
+### Community 24 - "Community 24"
 Cohesion: 0.06
 Nodes (39): main(), Add all available shadcn/ui components.          Args:             overwrite: If, List installed components.          Returns:             Tuple of (success, mess, Handle shadcn/ui component installation., Initialize installer.          Args:             project_root: Project root dire, Check if shadcn is initialized in project.          Returns:             True if, Get list of already installed components.          Returns:             List of, Add shadcn/ui components.          Args:             components: List of compone (+31 more)
 
-### Community 23 - "Community 23"
+### Community 25 - "Community 25"
 Cohesion: 0.08
 Nodes (56): main(), MemeGenerator, Suggest a template based on context.          Args:             context: Descrip, List all available templates with descriptions.          Returns:             Di, Generate markdown for embedding the meme image.          Args:             url:, CLI interface for the meme generator., Generate memes using the memegen.link API., Initialize the meme generator. (+48 more)
-
-### Community 24 - "Community 24"
-Cohesion: 0.07
-Nodes (38): askClaude(), branchSession(), buildPrompt(), compactSession(), estimateTokenCount(), exportSession(), getClawDir(), getSessionMetrics() (+30 more)
-
-### Community 25 - "Community 25"
-Cohesion: 0.06
-Nodes (30): CompressionEvaluator, CriterionResult, evaluate_compression_quality(), EvaluationResult, Probe, ProbeGenerator, ProbeType, Context Compression Evaluation  This module provides utilities for evaluating co (+22 more)
 
 ### Community 26 - "Community 26"
 Cohesion: 0.06
 Nodes (33): calculate_cache_metrics(), categorize_messages(), ContextBudget, design_stable_prompt(), estimate_message_tokens(), estimate_token_count(), generate_cache_recommendations(), ObservationStore (+25 more)
 
 ### Community 27 - "Community 27"
-Cohesion: 0.07
-Nodes (20): createStateStore(), openDatabase(), resolveStateStorePath(), wrapSqlJsDatabase(), applyMigrations(), ensureMigrationTable(), getAppliedMigrations(), classifyOutcome() (+12 more)
+Cohesion: 0.12
+Nodes (35): activate_app(), capture_linux(), capture_macos(), default_dir(), default_filename(), ensure_macos_permissions(), ensure_parent(), Get-DefaultDirectory() (+27 more)
 
 ### Community 28 - "Community 28"
 Cohesion: 0.08
 Nodes (26): createProposalId(), proposeSkillAmendment(), summarizePatchPreview(), createClaudeHistoryAdapter(), buildSourceTarget(), createDmuxTmuxAdapter(), isPlanFileTarget(), buildSkillHealthReport() (+18 more)
 
 ### Community 29 - "Community 29"
+Cohesion: 0.1
+Nodes (30): apply_color(), apply_viewbox_size(), buildTree(), check_logo_required(), classifyFiles(), enhance_prompt(), extract_svgs(), generate_batch() (+22 more)
+
+### Community 30 - "Community 30"
 Cohesion: 0.08
 Nodes (24): build_agent_context(), ContextBuilder, count_tokens_by_type(), estimate_message_tokens(), estimate_token_count(), ProgressiveDisclosureManager, Context Management Utilities  This module provides utilities for managing contex, Build context within token limit. (+16 more)
 
-### Community 30 - "Community 30"
+### Community 31 - "Community 31"
 Cohesion: 0.13
 Nodes (21): contextMdPath(), contextPath(), daysAgoLabel(), encodeProjectPath(), gitLogSince(), gitSummary(), loadContext(), nativeMemoryDir() (+13 more)
 
-### Community 31 - "Community 31"
-Cohesion: 0.09
-Nodes (21): analyze_agent_context(), analyze_context_structure(), ContextHealthAnalyzer, detect_lost_in_middle(), _estimate_attention(), measure_attention_distribution(), PoisoningDetector, Context Degradation Detection  This module provides utilities for detecting and (+13 more)
-
 ### Community 32 - "Community 32"
-Cohesion: 0.07
-Nodes (13): bump_version(), main(), parse_version(), Parse semantic version string into tuple., Bump semantic version., Update version in both plugin.json and marketplace.json., update_plugin_version(), Tests for models module. (+5 more)
+Cohesion: 0.11
+Nodes (23): BM25, detect_domain(), _load_csv(), Load CSV and return list of dicts, Load CSV and return list of dicts, Core search function using BM25, Core search function using BM25, Auto-detect the most relevant domain from query (+15 more)
 
 ### Community 33 - "Community 33"
-Cohesion: 0.13
-Nodes (24): buildAggregates(), deriveClaudeWorkerId(), deriveDmuxSessionState(), deriveWorkerHealth(), ensureInteger(), ensureOptionalString(), ensureString(), getFallbackSessionRecordingPath() (+16 more)
-
-### Community 34 - "Community 34"
-Cohesion: 0.15
-Nodes (24): analyzeTextLayout(), axisGap(), axisOverlap(), checkTextboxFit(), edgeMarginExempt(), fitSample(), inspectNdjson(), inspectPptx() (+16 more)
-
-### Community 35 - "Community 35"
 Cohesion: 0.08
 Nodes (8): parse_date(), Tests for dates module., TestDaysAgo, TestGetDateConfidence, TestGetDateRange, TestParseDate, TestRecencyScore, TestTimestampToDate
 
-### Community 36 - "Community 36"
-Cohesion: 0.12
-Nodes (13): assertNoProjectDetectionSideEffects(), assertObserveSkipBeforeProjectDetection(), asyncTest(), cleanupTestDir(), createTestDir(), fromBashPath(), normalizeComparablePath(), readCommandLog() (+5 more)
+### Community 34 - "Community 34"
+Cohesion: 0.1
+Nodes (20): Encodable, evaluate_config(), EvaluationCase, format_table(), load_cases(), load_router(), main(), percentile() (+12 more)
 
-### Community 37 - "Community 37"
+### Community 35 - "Community 35"
+Cohesion: 0.12
+Nodes (16): assertNoProjectDetectionSideEffects(), assertObserveSkipBeforeProjectDetection(), asyncTest(), cleanupTestDir(), createTestDir(), fromBashPath(), getHookCommandByDescription(), getSessionStartAdditionalContext() (+8 more)
+
+### Community 36 - "Community 36"
 Cohesion: 0.19
 Nodes (25): attemptReconnect(), configPaths(), detectFailureCode(), emitLogs(), envNumber(), extractMcpTarget(), extractMcpTargetFromRaw(), failureSummary() (+17 more)
 
-### Community 38 - "Community 38"
-Cohesion: 0.15
-Nodes (21): loadPlanConfig(), main(), parseArgs(), printDryRun(), usage(), branchExists(), buildOrchestrationPlan(), buildSessionBannerCommand() (+13 more)
-
-### Community 39 - "Community 39"
+### Community 37 - "Community 37"
 Cohesion: 0.08
 Nodes (8): Tests for score module., TestComputeRedditEngagementRaw, TestComputeXEngagementRaw, TestLog1pSafe, TestNormalizeTo100, TestScoreRedditItems, TestScoreXItems, TestSortItems
 
-### Community 40 - "Community 40"
+### Community 38 - "Community 38"
 Cohesion: 0.16
-Nodes (20): applyInstallPlan(), buildMergedSettings(), findHooksSourcePath(), mergeHookEntries(), readJsonObject(), writeState(), buildDiscoveryRecord(), writeState() (+12 more)
+Nodes (22): buildAggregates(), deriveClaudeWorkerId(), deriveDmuxSessionState(), deriveWorkerHealth(), ensureInteger(), ensureOptionalString(), ensureString(), getFallbackSessionRecordingPath() (+14 more)
+
+### Community 39 - "Community 39"
+Cohesion: 0.17
+Nodes (21): askClaude(), branchSession(), buildPrompt(), compactSession(), estimateTokenCount(), exportSession(), getClawDir(), getSessionMetrics() (+13 more)
+
+### Community 40 - "Community 40"
+Cohesion: 0.17
+Nodes (20): applyInstallPlan(), buildMergedSettings(), findHooksSourcePath(), mergeHookEntries(), readJsonObject(), writeState(), writeState(), assertValidInstallState() (+12 more)
 
 ### Community 41 - "Community 41"
 Cohesion: 0.09
@@ -365,143 +425,143 @@ Cohesion: 0.09
 Nodes (6): Tests for dedupe module., TestDedupeItems, TestFindDuplicates, TestGetNgrams, TestJaccardSimilarity, TestNormalizeText
 
 ### Community 43 - "Community 43"
-Cohesion: 0.18
-Nodes (16): detect_framework(), extract_classes(), extract_functions(), extract_routes(), get_annotation(), get_docstring(), main(), docs-from-code — Python Code Extractor Uses Python's built-in `ast` module to ex (+8 more)
+Cohesion: 0.19
+Nodes (16): branchExists(), buildOrchestrationPlan(), buildSessionBannerCommand(), buildWorkerArtifacts(), canonicalizePath(), cleanupExisting(), commandSucceeds(), executePlan() (+8 more)
 
 ### Community 44 - "Community 44"
-Cohesion: 0.26
-Nodes (17): buildReport(), countFiles(), detectTargetMode(), fileExists(), findPluginInstall(), getConsumerChecks(), getRepoChecks(), hasFileWithExtension() (+9 more)
+Cohesion: 0.11
+Nodes (12): ErrorMessageGenerator, generate_tool_description(), generate_usage_context(), Tool Description Engineering  This module provides utilities for generating and, Set description sections., Add parameter definition., Set return value definition., Add error definition. (+4 more)
 
 ### Community 45 - "Community 45"
 Cohesion: 0.12
 Nodes (16): blend_colors(), create_gradient_colors(), darken_color(), get_complementary_color(), get_emoji_palette(), get_impact_color(), get_text_color_for_background(), lighten_color() (+8 more)
 
 ### Community 46 - "Community 46"
+Cohesion: 0.21
+Nodes (15): detect_framework(), extract_classes(), extract_functions(), extract_routes(), get_annotation(), get_docstring(), main(), docs-from-code — Python Code Extractor Uses Python's built-in `ast` module to ex (+7 more)
+
+### Community 47 - "Community 47"
 Cohesion: 0.15
 Nodes (6): generateInvokeSkill(), generateBenefitsFrom(), generatePlanCompletionAuditInner(), generatePlanCompletionAuditReview(), generatePlanCompletionAuditShip(), generatePlanFileDiscovery()
 
-### Community 47 - "Community 47"
+### Community 48 - "Community 48"
 Cohesion: 0.23
 Nodes (14): generateAskUserFormat(), generateCompletenessSection(), generateCompletionStatus(), generateContributorMode(), generateLakeIntro(), generatePreamble(), generatePreambleBash(), generateProactivePrompt() (+6 more)
 
-### Community 48 - "Community 48"
-Cohesion: 0.23
-Nodes (9): runCatalogValidator(), runSourceViaTempFile(), runTests(), runValidatorWithDir(), runValidatorWithDirs(), stripShebang(), test(), writeInstallComponentsManifest() (+1 more)
-
 ### Community 49 - "Community 49"
-Cohesion: 0.3
-Nodes (13): artifactToolPackageFromNodeModules(), cleanSlug(), defaultRuntimeNodeModules(), defaultSlides(), ensureBuilderModulePackage(), installArtifactToolPackageLink(), isGeneratedArtifactToolPackage(), main() (+5 more)
+Cohesion: 0.33
+Nodes (13): assertValidProvenance(), classifySkillPath(), getProvenancePath(), getSkillRoots(), isIsoTimestamp(), isWithinRoot(), normalizeSkillDir(), readProvenance() (+5 more)
 
 ### Community 50 - "Community 50"
-Cohesion: 0.29
-Nodes (10): collectDangerousInvisibleMatches(), collectMatches(), isAllowedEmojiLikeSymbol(), isDangerousInvisibleCodePoint(), isTextFile(), lineAndColumn(), listFiles(), sanitizeText() (+2 more)
+Cohesion: 0.27
+Nodes (7): runCatalogValidator(), runSourceViaTempFile(), runValidatorWithDir(), runValidatorWithDirs(), stripShebang(), writeInstallComponentsManifest(), writeJson()
 
 ### Community 51 - "Community 51"
-Cohesion: 0.2
-Nodes (7): Encodable, Response, Bounds, Response, value(), WindowInfo, PostsController
-
-### Community 52 - "Community 52"
-Cohesion: 0.17
-Nodes (5): Tests for render module., TestGetContextPath, TestRenderCompact, TestRenderContextSnippet, TestRenderFullReport
-
-### Community 53 - "Community 53"
-Cohesion: 0.36
-Nodes (8): buildValidationIssue(), createFlatRuleOperations(), createManagedOperation(), createNamespacedFlatRuleOperations(), createRemappedOperation(), defaultValidateAdapterInput(), listRelativeFiles(), normalizeRelativePath()
-
-### Community 54 - "Community 54"
-Cohesion: 0.18
-Nodes (4): Tests for cache module., TestCacheValidity, TestGetCacheKey, TestModelCache
-
-### Community 55 - "Community 55"
 Cohesion: 0.18
 Nodes (4): Tests for normalize module., TestItemsToDicts, TestNormalizeRedditItems, TestNormalizeXItems
 
-### Community 56 - "Community 56"
-Cohesion: 0.31
-Nodes (4): BaseChecker, ModuleStutterChecker, register(), to_camel()
+### Community 52 - "Community 52"
+Cohesion: 0.18
+Nodes (4): Tests for cache module., TestCacheValidity, TestGetCacheKey, TestModelCache
 
-### Community 57 - "Community 57"
+### Community 53 - "Community 53"
 Cohesion: 0.22
 Nodes (0): 
 
-### Community 58 - "Community 58"
-Cohesion: 0.5
-Nodes (8): add_chunk(), chunk_text(), ingest_epub(), ingest_pdf(), init_db(), main(), normalize_ws(), tokenize()
-
-### Community 59 - "Community 59"
+### Community 54 - "Community 54"
 Cohesion: 0.25
 Nodes (7): direct_scoring_example(), pairwise_comparison_example(), Advanced Evaluation Example  This script demonstrates the core evaluation patter, Pairwise comparison: Compare two responses and select the better one.     Includ, Direct scoring: Rate a single response against defined criteria.     Best for ob, Generate a domain-specific scoring rubric.     Rubrics reduce evaluation varianc, rubric_generation_example()
 
-### Community 60 - "Community 60"
+### Community 55 - "Community 55"
 Cohesion: 0.25
 Nodes (0): 
 
-### Community 61 - "Community 61"
+### Community 56 - "Community 56"
 Cohesion: 0.25
 Nodes (0): 
 
-### Community 62 - "Community 62"
+### Community 57 - "Community 57"
 Cohesion: 0.43
 Nodes (5): buildThemeMap(), codeToRuns(), getThemeMap(), loadPrismLanguage(), run()
 
-### Community 63 - "Community 63"
-Cohesion: 0.53
-Nodes (5): Get-DefaultDirectory(), Get-Timestamp(), New-DefaultFilename(), Parse-Region(), Resolve-OutputPath()
-
-### Community 64 - "Community 64"
+### Community 58 - "Community 58"
 Cohesion: 0.6
 Nodes (5): generateFindingsMerge(), generateRedTeam(), generateReviewArmy(), generateSpecialistDispatch(), generateSpecialistSelection()
 
-### Community 65 - "Community 65"
+### Community 59 - "Community 59"
 Cohesion: 0.6
 Nodes (3): main(), pick(), 使用 secrets 模块（直接读 os.urandom）确保真随机
 
-### Community 66 - "Community 66"
+### Community 60 - "Community 60"
 Cohesion: 0.4
 Nodes (1): Order
 
-### Community 67 - "Community 67"
+### Community 61 - "Community 61"
 Cohesion: 0.4
 Nodes (1): Order
 
-### Community 68 - "Community 68"
+### Community 62 - "Community 62"
 Cohesion: 0.5
 Nodes (0): 
 
-### Community 69 - "Community 69"
+### Community 63 - "Community 63"
 Cohesion: 0.5
+Nodes (0): 
+
+### Community 64 - "Community 64"
+Cohesion: 0.5
+Nodes (0): 
+
+### Community 65 - "Community 65"
+Cohesion: 0.67
+Nodes (0): 
+
+### Community 66 - "Community 66"
+Cohesion: 0.67
+Nodes (0): 
+
+### Community 67 - "Community 67"
+Cohesion: 0.67
+Nodes (0): 
+
+### Community 68 - "Community 68"
+Cohesion: 1.0
+Nodes (2): makeEntry(), makeResult()
+
+### Community 69 - "Community 69"
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 70 - "Community 70"
-Cohesion: 0.5
+Cohesion: 0.67
 Nodes (0): 
 
 ### Community 71 - "Community 71"
-Cohesion: 1.0
-Nodes (2): parseInput(), run()
+Cohesion: 0.67
+Nodes (1): BrowseClientError
 
 ### Community 72 - "Community 72"
-Cohesion: 0.67
+Cohesion: 1.0
 Nodes (0): 
 
 ### Community 73 - "Community 73"
-Cohesion: 0.67
+Cohesion: 1.0
 Nodes (0): 
 
 ### Community 74 - "Community 74"
-Cohesion: 0.67
+Cohesion: 1.0
 Nodes (0): 
 
 ### Community 75 - "Community 75"
 Cohesion: 1.0
-Nodes (2): makeEntry(), makeResult()
+Nodes (0): 
 
 ### Community 76 - "Community 76"
-Cohesion: 0.67
+Cohesion: 1.0
 Nodes (0): 
 
 ### Community 77 - "Community 77"
-Cohesion: 0.67
+Cohesion: 1.0
 Nodes (0): 
 
 ### Community 78 - "Community 78"
@@ -642,11 +702,11 @@ Nodes (0):
 
 ### Community 112 - "Community 112"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (1): Get the base URL for the server.
 
 ### Community 113 - "Community 113"
 Cohesion: 1.0
-Nodes (0): 
+Nodes (1): Load config from file.
 
 ### Community 114 - "Community 114"
 Cohesion: 1.0
@@ -812,178 +872,550 @@ Nodes (0):
 Cohesion: 1.0
 Nodes (0): 
 
+### Community 155 - "Community 155"
+Cohesion: 1.0
+Nodes (0): 
+
+### Community 156 - "Community 156"
+Cohesion: 1.0
+Nodes (1): Expand tokens using synonym map. Returns (expanded_tokens, expansion_log).
+
+### Community 157 - "Community 157"
+Cohesion: 1.0
+Nodes (1): Score a skill node against the task description.      Returns (score, explanatio
+
+### Community 158 - "Community 158"
+Cohesion: 1.0
+Nodes (1): Get 1-hop neighbors of a skill via links.
+
+### Community 159 - "Community 159"
+Cohesion: 1.0
+Nodes (1): Get the category label for a community from the most common category.
+
+### Community 160 - "Community 160"
+Cohesion: 1.0
+Nodes (1): Build community labels once per query.
+
+### Community 161 - "Community 161"
+Cohesion: 1.0
+Nodes (1): Score candidates for precision-stage ranking using match-type priors.
+
+### Community 162 - "Community 162"
+Cohesion: 1.0
+Nodes (1): Build the JSON payload sent to a downstream LLM precision filter.      The paylo
+
+### Community 163 - "Community 163"
+Cohesion: 1.0
+Nodes (1): Parse a precision-filter response into known skill IDs.
+
+### Community 164 - "Community 164"
+Cohesion: 1.0
+Nodes (1): Return selected candidates in selected_skill_ids order without mutation.
+
+### Community 165 - "Community 165"
+Cohesion: 1.0
+Nodes (1): Deterministic precision-stage fallback using match-type weights.
+
+### Community 166 - "Community 166"
+Cohesion: 1.0
+Nodes (1): Filter broad-recall candidates through an injected LLM selector.
+
+### Community 167 - "Community 167"
+Cohesion: 1.0
+Nodes (1): Run an external LLM precision-filter command with JSON over stdin.
+
+### Community 168 - "Community 168"
+Cohesion: 1.0
+Nodes (1): Filter candidates by delegating selection to an external command.
+
+### Community 169 - "Community 169"
+Cohesion: 1.0
+Nodes (1): Query the graph for skills matching the task.      Router acts as a broad-recall
+
+### Community 170 - "Community 170"
+Cohesion: 1.0
+Nodes (1): Return 1-based line number for a character offset.
+
+### Community 171 - "Community 171"
+Cohesion: 1.0
+Nodes (1): Check whether the matched region is surrounded by 'safe context' keywords.     W
+
+### Community 172 - "Community 172"
+Cohesion: 1.0
+Nodes (1): Scan a single SKILL.md and return findings.
+
+### Community 173 - "Community 173"
+Cohesion: 1.0
+Nodes (1): Scan entire skill corpus and return aggregate report.
+
+### Community 174 - "Community 174"
+Cohesion: 1.0
+Nodes (1): Quiet HTTP request handler that doesn't log requests.
+
+### Community 175 - "Community 175"
+Cohesion: 1.0
+Nodes (1): HTTP server for serving media files to DLNA devices.
+
+### Community 176 - "Community 176"
+Cohesion: 1.0
+Nodes (1): Start the HTTP server. Returns the actual port.
+
+### Community 177 - "Community 177"
+Cohesion: 1.0
+Nodes (1): Stop the HTTP server.
+
+### Community 178 - "Community 178"
+Cohesion: 1.0
+Nodes (1): Get the base URL for the server.
+
+### Community 179 - "Community 179"
+Cohesion: 1.0
+Nodes (1): Get local IP address.
+
+### Community 180 - "Community 180"
+Cohesion: 1.0
+Nodes (1): URL-encode scoped packages: @org/pkg -> %40org%2Fpkg
+
+### Community 181 - "Community 181"
+Cohesion: 1.0
+Nodes (1): Load the skill graph once for all tests.
+
+### Community 182 - "Community 182"
+Cohesion: 1.0
+Nodes (1): Load synonyms from the graph output directory.
+
+### Community 183 - "Community 183"
+Cohesion: 1.0
+Nodes (1): Load regression fixtures.
+
+### Community 184 - "Community 184"
+Cohesion: 1.0
+Nodes (1): Build id→node lookup.
+
+### Community 185 - "Community 185"
+Cohesion: 1.0
+Nodes (1): ck' must not match inside 'track'.
+
+### Community 186 - "Community 186"
+Cohesion: 1.0
+Nodes (1): Explicit /skill mention should still match.
+
+### Community 187 - "Community 187"
+Cohesion: 1.0
+Nodes (1): Dedicated test for the critical ZOS prompt negative assertions.
+
+### Community 188 - "Community 188"
+Cohesion: 1.0
+Nodes (1): Verify --explain output contains expected keys.
+
+### Community 189 - "Community 189"
+Cohesion: 1.0
+Nodes (1): Seeds with score < 8.0 must not expand neighbors.
+
+### Community 190 - "Community 190"
+Cohesion: 1.0
+Nodes (1): Seeds with strong score+reason should expand via graph.
+
+### Community 191 - "Community 191"
+Cohesion: 1.0
+Nodes (1): Results below min_score should be excluded.
+
+### Community 192 - "Community 192"
+Cohesion: 1.0
+Nodes (1): Load synonyms.json if it exists.
+
+### Community 193 - "Community 193"
+Cohesion: 1.0
+Nodes (1): Split text into lowercase tokens, stripping punctuation.
+
+### Community 194 - "Community 194"
+Cohesion: 1.0
+Nodes (1): Expand tokens using synonym map. Returns (expanded_tokens, expansion_log).
+
+### Community 195 - "Community 195"
+Cohesion: 1.0
+Nodes (1): Score a skill node against the task description.      Returns (score, explanatio
+
+### Community 196 - "Community 196"
+Cohesion: 1.0
+Nodes (1): Get 1-hop neighbors of a skill via links.
+
+### Community 197 - "Community 197"
+Cohesion: 1.0
+Nodes (1): Get the category label for a community from the most common category.
+
+### Community 198 - "Community 198"
+Cohesion: 1.0
+Nodes (1): Query the graph for skills matching the task.      Router acts as a broad-recall
+
+### Community 199 - "Community 199"
+Cohesion: 1.0
+Nodes (1): Verify --explain output contains expected keys.
+
+### Community 200 - "Community 200"
+Cohesion: 1.0
+Nodes (1): Seeds with strong score+reason should expand neighbors.
+
+### Community 201 - "Community 201"
+Cohesion: 1.0
+Nodes (1): Neighbors without their own match signal (score == 0) are omitted.
+
+### Community 202 - "Community 202"
+Cohesion: 1.0
+Nodes (1): Load synonyms.json if it exists.
+
+### Community 203 - "Community 203"
+Cohesion: 1.0
+Nodes (1): Split text into lowercase tokens, stripping punctuation.
+
+### Community 204 - "Community 204"
+Cohesion: 1.0
+Nodes (1): Expand tokens using synonym map. Returns (expanded_tokens, expansion_log).
+
+### Community 205 - "Community 205"
+Cohesion: 1.0
+Nodes (1): Score a skill node against the task description.      Returns (score, explanatio
+
+### Community 206 - "Community 206"
+Cohesion: 1.0
+Nodes (1): Get 1-hop neighbors of a skill via links.
+
+### Community 207 - "Community 207"
+Cohesion: 1.0
+Nodes (1): Get the category label for a community from the most common category.
+
+### Community 208 - "Community 208"
+Cohesion: 1.0
+Nodes (1): Query the graph for skills matching the task.      Returns (results, debug_info)
+
+### Community 209 - "Community 209"
+Cohesion: 1.0
+Nodes (1): Score a skill node against the task description.      Returns (score, explanatio
+
+### Community 210 - "Community 210"
+Cohesion: 1.0
+Nodes (1): Get 1-hop neighbors of a skill via links.
+
+### Community 211 - "Community 211"
+Cohesion: 1.0
+Nodes (1): Get the category label for a community from the most common category.
+
+### Community 212 - "Community 212"
+Cohesion: 1.0
+Nodes (1): Query the graph for skills matching the task.      Returns (results, debug_info)
+
+### Community 213 - "Community 213"
+Cohesion: 1.0
+Nodes (1): Scan a single SKILL.md and return findings.
+
+### Community 214 - "Community 214"
+Cohesion: 1.0
+Nodes (1): Scan entire skill corpus and return aggregate report.
+
 ## Knowledge Gaps
-- **614 isolated node(s):** `Load synonyms.json if it exists.`, `Split text into lowercase tokens, stripping punctuation.`, `Expand tokens using synonym map. Returns (expanded_tokens, expansion_log).`, `Score a skill node against the task description.      Returns (score, explanatio`, `Get 1-hop neighbors of a skill via links.` (+609 more)
+- **791 isolated node(s):** `Load the skill graph once for all tests.`, `Load synonyms from the graph output directory.`, `Load regression fixtures.`, `Build id→node lookup.`, `ck' must not match inside 'track'.` (+786 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **Thin community `Community 78`** (2 nodes): `htmlToMarkdown()`, `content.js`
+- **Thin community `Community 72`** (2 nodes): `htmlToMarkdown()`, `content.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 79`** (2 nodes): `check_auth_status()`, `auth_check.py`
+- **Thin community `Community 73`** (2 nodes): `check_auth_status()`, `auth_check.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 80`** (2 nodes): `evaluateICP()`, `icp-filter.ts`
+- **Thin community `Community 74`** (2 nodes): `run()`, `session-end-marker.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 81`** (2 nodes): `extractJobDetails()`, `extractor.ts`
+- **Thin community `Community 75`** (2 nodes): `resolveEccRoot()`, `resolve-ecc-root.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 82`** (2 nodes): `validateImage()`, `imageValidator.js`
+- **Thin community `Community 76`** (2 nodes): `planOperations()`, `cursor-project.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 83`** (2 nodes): `run()`, `session-end-marker.js`
+- **Thin community `Community 77`** (2 nodes): `createTestPng()`, `gallery.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 84`** (2 nodes): `resolveEccRoot()`, `resolve-ecc-root.js`
+- **Thin community `Community 78`** (2 nodes): `writeFixture()`, `skill-parser.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 85`** (2 nodes): `planOperations()`, `cursor-project.js`
+- **Thin community `Community 79`** (2 nodes): `skeleton()`, `skill-validation.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 86`** (2 nodes): `createTestPng()`, `gallery.test.ts`
+- **Thin community `Community 80`** (2 nodes): `run()`, `review-log.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 87`** (2 nodes): `writeFixture()`, `skill-parser.test.ts`
+- **Thin community `Community 81`** (2 nodes): `codexErrorHandling()`, `constants.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 88`** (2 nodes): `skeleton()`, `skill-validation.test.ts`
+- **Thin community `Community 82`** (2 nodes): `generateConfidenceCalibration()`, `confidence.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 89`** (2 nodes): `run()`, `review-log.test.ts`
+- **Thin community `Community 83`** (2 nodes): `sliceBetween()`, `server-auth.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 90`** (2 nodes): `loadResult()`, `eval-compare.ts`
+- **Thin community `Community 84`** (2 nodes): `shutdown()`, `snapshot.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 91`** (2 nodes): `codexErrorHandling()`, `constants.ts`
+- **Thin community `Community 85`** (2 nodes): `isPathWithin()`, `platform.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 92`** (2 nodes): `generateConfidenceCalibration()`, `confidence.ts`
+- **Thin community `Community 86`** (2 nodes): `util.js`, `safeOuterShadow()`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 93`** (2 nodes): `sliceBetween()`, `server-auth.test.ts`
+- **Thin community `Community 87`** (2 nodes): `check_domain()`, `domain_checker.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 94`** (2 nodes): `shutdown()`, `snapshot.test.ts`
+- **Thin community `Community 88`** (1 nodes): `index.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 95`** (2 nodes): `isPathWithin()`, `platform.ts`
+- **Thin community `Community 89`** (1 nodes): `install.ps1`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 96`** (2 nodes): `util.js`, `safeOuterShadow()`
+- **Thin community `Community 90`** (1 nodes): `commitlint.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 97`** (1 nodes): `index.js`
+- **Thin community `Community 91`** (1 nodes): `eslint.config.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 98`** (1 nodes): `install.ps1`
+- **Thin community `Community 92`** (1 nodes): `mod.rs`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 99`** (1 nodes): `commitlint.config.js`
+- **Thin community `Community 93`** (1 nodes): `post-edit-typecheck.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 100`** (1 nodes): `eslint.config.js`
+- **Thin community `Community 94`** (1 nodes): `post-bash-build-complete.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 101`** (1 nodes): `mod.rs`
+- **Thin community `Community 95`** (1 nodes): `pre-write-doc-warn.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 102`** (1 nodes): `post-edit-typecheck.js`
+- **Thin community `Community 96`** (1 nodes): `auto-tmux-dev.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 103`** (1 nodes): `post-bash-build-complete.js`
+- **Thin community `Community 97`** (1 nodes): `pre-bash-git-push-reminder.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 104`** (1 nodes): `pre-write-doc-warn.js`
+- **Thin community `Community 98`** (1 nodes): `pre-bash-tmux-reminder.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 105`** (1 nodes): `auto-tmux-dev.js`
+- **Thin community `Community 99`** (1 nodes): `check-hook-enabled.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 106`** (1 nodes): `pre-bash-git-push-reminder.js`
+- **Thin community `Community 100`** (1 nodes): `check-console-log.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 107`** (1 nodes): `pre-bash-tmux-reminder.js`
+- **Thin community `Community 101`** (1 nodes): `post-edit-console-warn.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 108`** (1 nodes): `check-hook-enabled.js`
+- **Thin community `Community 102`** (1 nodes): `post-bash-pr-created.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 109`** (1 nodes): `check-console-log.js`
+- **Thin community `Community 103`** (1 nodes): `session-aliases.d.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 110`** (1 nodes): `post-edit-console-warn.js`
+- **Thin community `Community 104`** (1 nodes): `session-manager.d.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 111`** (1 nodes): `post-bash-pr-created.js`
+- **Thin community `Community 105`** (1 nodes): `package-manager.d.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 112`** (1 nodes): `session-aliases.d.ts`
+- **Thin community `Community 106`** (1 nodes): `utils.d.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 113`** (1 nodes): `session-manager.d.ts`
+- **Thin community `Community 107`** (1 nodes): `opencode-home.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 114`** (1 nodes): `package-manager.d.ts`
+- **Thin community `Community 108`** (1 nodes): `claude-home.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 115`** (1 nodes): `utils.d.ts`
+- **Thin community `Community 109`** (1 nodes): `codex-home.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 116`** (1 nodes): `opencode-home.js`
+- **Thin community `Community 110`** (1 nodes): `index.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 117`** (1 nodes): `claude-home.js`
+- **Thin community `Community 111`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 118`** (1 nodes): `codex-home.js`
+- **Thin community `Community 112`** (1 nodes): `Get the base URL for the server.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 119`** (1 nodes): `index.js`
+- **Thin community `Community 113`** (1 nodes): `Load config from file.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 120`** (1 nodes): `__init__.py`
+- **Thin community `Community 114`** (1 nodes): `text-animations-word-highlight.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 121`** (1 nodes): `commands.ts`
+- **Thin community `Community 115`** (1 nodes): `charts-bar-chart.tsx`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 122`** (1 nodes): `global-discover.test.ts`
+- **Thin community `Community 116`** (1 nodes): `commands.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 123`** (1 nodes): `uninstall.test.ts`
+- **Thin community `Community 117`** (1 nodes): `global-discover.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 124`** (1 nodes): `gemini-session-runner.test.ts`
+- **Thin community `Community 118`** (1 nodes): `uninstall.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 125`** (1 nodes): `observability.test.ts`
+- **Thin community `Community 119`** (1 nodes): `gemini-session-runner.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 126`** (1 nodes): `session-runner.test.ts`
+- **Thin community `Community 120`** (1 nodes): `observability.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 127`** (1 nodes): `index.ts`
+- **Thin community `Community 121`** (1 nodes): `session-runner.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 128`** (1 nodes): `index.ts`
+- **Thin community `Community 122`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 129`** (1 nodes): `index.ts`
+- **Thin community `Community 123`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 130`** (1 nodes): `eval-summary.ts`
+- **Thin community `Community 124`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 131`** (1 nodes): `eval-list.ts`
+- **Thin community `Community 125`** (1 nodes): `eval-summary.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 132`** (1 nodes): `eval-select.ts`
+- **Thin community `Community 126`** (1 nodes): `eval-list.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 133`** (1 nodes): `skill-check.ts`
+- **Thin community `Community 127`** (1 nodes): `eval-select.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 134`** (1 nodes): `types.ts`
+- **Thin community `Community 128`** (1 nodes): `skill-check.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 135`** (1 nodes): `index.ts`
+- **Thin community `Community 129`** (1 nodes): `types.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 136`** (1 nodes): `url-validation.test.ts`
+- **Thin community `Community 130`** (1 nodes): `index.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 137`** (1 nodes): `adversarial-security.test.ts`
+- **Thin community `Community 131`** (1 nodes): `url-validation.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 138`** (1 nodes): `sidebar-unit.test.ts`
+- **Thin community `Community 132`** (1 nodes): `adversarial-security.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 139`** (1 nodes): `commands.test.ts`
+- **Thin community `Community 133`** (1 nodes): `sidebar-unit.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 140`** (1 nodes): `platform.test.ts`
+- **Thin community `Community 134`** (1 nodes): `commands.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 141`** (1 nodes): `sidebar-ux.test.ts`
+- **Thin community `Community 135`** (1 nodes): `platform.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 142`** (1 nodes): `path-validation.test.ts`
+- **Thin community `Community 136`** (1 nodes): `sidebar-ux.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 143`** (1 nodes): `activity.test.ts`
+- **Thin community `Community 137`** (1 nodes): `path-validation.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 144`** (1 nodes): `handoff.test.ts`
+- **Thin community `Community 138`** (1 nodes): `activity.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 145`** (1 nodes): `bun-polyfill.test.ts`
+- **Thin community `Community 139`** (1 nodes): `handoff.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 146`** (1 nodes): `watch.test.ts`
+- **Thin community `Community 140`** (1 nodes): `bun-polyfill.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 147`** (1 nodes): `state-ttl.test.ts`
+- **Thin community `Community 141`** (1 nodes): `watch.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 148`** (1 nodes): `browser-manager-unit.test.ts`
+- **Thin community `Community 142`** (1 nodes): `state-ttl.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 149`** (1 nodes): `config.test.ts`
+- **Thin community `Community 143`** (1 nodes): `browser-manager-unit.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 150`** (1 nodes): `find-browse.test.ts`
+- **Thin community `Community 144`** (1 nodes): `config.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 151`** (1 nodes): `index.js`
+- **Thin community `Community 145`** (1 nodes): `find-browse.test.ts`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 152`** (1 nodes): `__init__.py`
+- **Thin community `Community 146`** (1 nodes): `index.js`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 153`** (1 nodes): `export_radar_candidates.js`
+- **Thin community `Community 147`** (1 nodes): `__init__.py`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
-- **Thin community `Community 154`** (1 nodes): `__init__.py`
+- **Thin community `Community 148`** (1 nodes): `browseClient.test.ts`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 149`** (1 nodes): `pdftotext.test.ts`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 150`** (1 nodes): `render.test.ts`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 151`** (1 nodes): `commands.ts`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 152`** (1 nodes): `export_radar_candidates.js`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 153`** (1 nodes): `text-animations-word-highlight.tsx`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 154`** (1 nodes): `charts-bar-chart.tsx`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 155`** (1 nodes): `__init__.py`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 156`** (1 nodes): `Expand tokens using synonym map. Returns (expanded_tokens, expansion_log).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 157`** (1 nodes): `Score a skill node against the task description.      Returns (score, explanatio`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 158`** (1 nodes): `Get 1-hop neighbors of a skill via links.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 159`** (1 nodes): `Get the category label for a community from the most common category.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 160`** (1 nodes): `Build community labels once per query.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 161`** (1 nodes): `Score candidates for precision-stage ranking using match-type priors.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 162`** (1 nodes): `Build the JSON payload sent to a downstream LLM precision filter.      The paylo`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 163`** (1 nodes): `Parse a precision-filter response into known skill IDs.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 164`** (1 nodes): `Return selected candidates in selected_skill_ids order without mutation.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 165`** (1 nodes): `Deterministic precision-stage fallback using match-type weights.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 166`** (1 nodes): `Filter broad-recall candidates through an injected LLM selector.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 167`** (1 nodes): `Run an external LLM precision-filter command with JSON over stdin.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 168`** (1 nodes): `Filter candidates by delegating selection to an external command.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 169`** (1 nodes): `Query the graph for skills matching the task.      Router acts as a broad-recall`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 170`** (1 nodes): `Return 1-based line number for a character offset.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 171`** (1 nodes): `Check whether the matched region is surrounded by 'safe context' keywords.     W`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 172`** (1 nodes): `Scan a single SKILL.md and return findings.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 173`** (1 nodes): `Scan entire skill corpus and return aggregate report.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 174`** (1 nodes): `Quiet HTTP request handler that doesn't log requests.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 175`** (1 nodes): `HTTP server for serving media files to DLNA devices.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 176`** (1 nodes): `Start the HTTP server. Returns the actual port.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 177`** (1 nodes): `Stop the HTTP server.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 178`** (1 nodes): `Get the base URL for the server.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 179`** (1 nodes): `Get local IP address.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 180`** (1 nodes): `URL-encode scoped packages: @org/pkg -> %40org%2Fpkg`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 181`** (1 nodes): `Load the skill graph once for all tests.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 182`** (1 nodes): `Load synonyms from the graph output directory.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 183`** (1 nodes): `Load regression fixtures.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 184`** (1 nodes): `Build id→node lookup.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 185`** (1 nodes): `ck' must not match inside 'track'.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 186`** (1 nodes): `Explicit /skill mention should still match.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 187`** (1 nodes): `Dedicated test for the critical ZOS prompt negative assertions.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 188`** (1 nodes): `Verify --explain output contains expected keys.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 189`** (1 nodes): `Seeds with score < 8.0 must not expand neighbors.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 190`** (1 nodes): `Seeds with strong score+reason should expand via graph.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 191`** (1 nodes): `Results below min_score should be excluded.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 192`** (1 nodes): `Load synonyms.json if it exists.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 193`** (1 nodes): `Split text into lowercase tokens, stripping punctuation.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 194`** (1 nodes): `Expand tokens using synonym map. Returns (expanded_tokens, expansion_log).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 195`** (1 nodes): `Score a skill node against the task description.      Returns (score, explanatio`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 196`** (1 nodes): `Get 1-hop neighbors of a skill via links.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 197`** (1 nodes): `Get the category label for a community from the most common category.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 198`** (1 nodes): `Query the graph for skills matching the task.      Router acts as a broad-recall`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 199`** (1 nodes): `Verify --explain output contains expected keys.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 200`** (1 nodes): `Seeds with strong score+reason should expand neighbors.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 201`** (1 nodes): `Neighbors without their own match signal (score == 0) are omitted.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 202`** (1 nodes): `Load synonyms.json if it exists.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 203`** (1 nodes): `Split text into lowercase tokens, stripping punctuation.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 204`** (1 nodes): `Expand tokens using synonym map. Returns (expanded_tokens, expansion_log).`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 205`** (1 nodes): `Score a skill node against the task description.      Returns (score, explanatio`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 206`** (1 nodes): `Get 1-hop neighbors of a skill via links.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 207`** (1 nodes): `Get the category label for a community from the most common category.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 208`** (1 nodes): `Query the graph for skills matching the task.      Returns (results, debug_info)`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 209`** (1 nodes): `Score a skill node against the task description.      Returns (score, explanatio`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 210`** (1 nodes): `Get 1-hop neighbors of a skill via links.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 211`** (1 nodes): `Get the category label for a community from the most common category.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 212`** (1 nodes): `Query the graph for skills matching the task.      Returns (results, debug_info)`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 213`** (1 nodes): `Scan a single SKILL.md and return findings.`
+  Too small to be a meaningful cluster - may be noise or needs more connections extracted.
+- **Thin community `Community 214`** (1 nodes): `Scan entire skill corpus and return aggregate report.`
   Too small to be a meaningful cluster - may be noise or needs more connections extracted.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `log()` connect `Community 0` to `Community 3`, `Community 5`, `Community 7`, `Community 8`, `Community 9`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 16`, `Community 17`, `Community 18`, `Community 19`, `Community 21`, `Community 24`, `Community 27`, `Community 28`, `Community 33`, `Community 34`, `Community 36`, `Community 38`, `Community 43`, `Community 44`, `Community 48`, `Community 49`?**
-  _High betweenness centrality (0.260) - this node is a cross-community bridge._
-- **Why does `run()` connect `Community 3` to `Community 0`, `Community 1`, `Community 4`, `Community 5`, `Community 6`, `Community 10`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 20`, `Community 22`, `Community 23`?**
-  _High betweenness centrality (0.047) - this node is a cross-community bridge._
-- **Why does `spawnSync()` connect `Community 8` to `Community 0`, `Community 34`, `Community 3`, `Community 36`, `Community 37`, `Community 6`, `Community 7`, `Community 38`, `Community 9`, `Community 5`, `Community 16`, `Community 17`, `Community 21`, `Community 24`, `Community 27`, `Community 30`?**
-  _High betweenness centrality (0.047) - this node is a cross-community bridge._
-- **Are the 292 inferred relationships involving `log()` (e.g. with `installPlaywright()` and `getCodeToExecute()`) actually correct?**
-  _`log()` has 292 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `log()` connect `Community 0` to `Community 32`, `Community 2`, `Community 3`, `Community 35`, `Community 6`, `Community 39`, `Community 8`, `Community 10`, `Community 12`, `Community 14`, `Community 16`, `Community 18`, `Community 20`, `Community 21`, `Community 28`, `Community 29`?**
+  _High betweenness centrality (0.095) - this node is a cross-community bridge._
+- **Why does `log()` connect `Community 0` to `Community 32`, `Community 2`, `Community 35`, `Community 4`, `Community 3`, `Community 6`, `Community 39`, `Community 8`, `Community 9`, `Community 10`, `Community 12`, `Community 14`, `Community 16`, `Community 18`, `Community 20`, `Community 21`, `Community 28`, `Community 29`?**
+  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+- **Why does `spawnSync()` connect `Community 3` to `Community 0`, `Community 2`, `Community 35`, `Community 36`, `Community 6`, `Community 39`, `Community 10`, `Community 43`, `Community 12`, `Community 13`, `Community 18`, `Community 20`, `Community 31`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Are the 291 inferred relationships involving `log()` (e.g. with `info()` and `installPlaywright()`) actually correct?**
+  _`log()` has 291 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 290 inferred relationships involving `log()` (e.g. with `installPlaywright()` and `getCodeToExecute()`) actually correct?**
+  _`log()` has 290 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 87 inferred relationships involving `spawnSync()` (e.g. with `runPatchedRunAll()` and `runHook()`) actually correct?**
   _`spawnSync()` has 87 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 65 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestTailwindConfigGenerator` and `Test TailwindConfigGenerator class.`) actually correct?**
-  _`TailwindConfigGenerator` has 65 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 69 inferred relationships involving `test()` (e.g. with `matchesTestGlob()` and `log()`) actually correct?**
-  _`test()` has 69 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 84 inferred relationships involving `error()` (e.g. with `installPlaywright()` and `getCodeToExecute()`) actually correct?**
+  _`error()` has 84 INFERRED edges - model-reasoned connections that need verification._

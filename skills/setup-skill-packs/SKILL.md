@@ -75,6 +75,11 @@ Install all CLI tools that later phases depend on. This must run before everythi
 
 **Bun** (required by gstack):
 
+> SECURITY: The command below pipes a remote install script directly to bash.
+> For supply-chain safety, prefer `brew install bun` (macOS) or inspect the
+> script before executing: `curl -fsSL https://bun.sh/install -o /tmp/bun-install.sh`
+> then review `/tmp/bun-install.sh` before running `bash /tmp/bun-install.sh`.
+
 ```bash
 if ! command -v bun >/dev/null 2>&1; then
   curl -fsSL https://bun.sh/install | bash
@@ -100,7 +105,12 @@ echo "pipx: $(pipx --version 2>/dev/null || echo 'FAILED')"
 # uv
 if ! command -v uv >/dev/null 2>&1; then
   if [ "$OS" = "Darwin" ]; then brew install uv
-  else curl -LsSf https://astral.sh/uv/install.sh | sh; fi
+  else
+    # SECURITY: Piping remote scripts to shell is a supply-chain risk.
+    # Prefer package managers when available. If you must use curl|sh,
+    # download first and inspect: curl -fsSL https://astral.sh/uv/install.sh -o /tmp/uv-install.sh
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+  fi
 fi
 echo "uv: $(uv --version 2>/dev/null || echo 'FAILED')"
 
