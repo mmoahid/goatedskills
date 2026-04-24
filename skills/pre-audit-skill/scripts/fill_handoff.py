@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""
+fill_handoff.py — Fill Pre_Audit_Client_Handoff.docx from extracted JSON data.
+
+Usage:
+    python fill_handoff.py --data '{"company_name": "Acme", ...}'
+    python fill_handoff.py --data-file data.json
+    echo '{"company_name": "Acme"}' | python fill_handoff.py
+
+Output: Pre_Audit_Client_Handoff_[company]_[YYYY-MM-DD].docx in current dir
+"""
+
+import json
+import shutil
+import sys
+import argparse
+import re
+from pathlib import Path
+from datetime import date
+
+try:
+    from docx import Document
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+except ImportError:
+    print("ERROR: python-docx not installed. Run: pip install python-docx")
+    sys.exit(1)
+
+TEMPLATE = Path(__file__).parent.parent / "assets" / "Pre_Audit_Client_Handoff.docx"
+
+# Body element indices for free-text paragraph targets (verified against document XML).
+# Each index points to the FIRST empty paragraph after its section label.
+PARA_TARGETS = {
+    "business_description": 16,   # after "Notes:" under Company Profile
+    "decision_process": 24,       # after "Decision-making process..."
+    "trigger_event": 30,          # after "What triggered this conversation..."
+    "past_attempts": 37,          # after "Have they tried to solve this before?..."
+    "most_emotional_pain": 48,    # after "Most emotionally charged pain..."
+    "ai_tools": 56,               # after "AI tools currently in use..."
+    "ai_vision": 60,              # after "Their vision for AI..."
+    "ai_use_cases": 65,           # after "Use cases they mentioned..."
+    "ai_concerns": 69,            # after "Concerns or reservations..."
+    "legacy_systems": 81,         # after "Any legacy systems or hard constraints..."
+    "personal_success": 93,       # after "What does success look like personally..."
+    "external_pressure": 97,      # after "Is there external pressure..."
+    "past_consultant_experience": 101,  # after "Any past experience with technology consultants..."
+    "audit_narrative": 110,       # after "In 3-5 sentences: who is this client..."
+    "audit_lead_notes": 119,      # after "Key things the audit lead should know..."
+    "competitive_context": 124,   # after "Competitive context..."
+    "gut_read": 128,              # after "Sales rep gut read..."
+}
+
+
+def slugify(text: str) -> str:
+    text = re.sub(r"[^\w\s-]", "", text.lower())
+    return re.sub(r"[\s_]+", "-", text.strip())[:40]
+
+
+def _make_run(text: str):
+    """Create a <w:r><w:t> element with space-preserve."""
+    r = OxmlElement("w:r")
+    t = OxmlElement("w:t")
+    t.text = text
+    t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    r.append(t)
+    return r
+
+
+def set_body_para(doc, body_idx: int, text: str):
+    """Write text into a specific body-level paragraph, clearing existing runs."""
+    if not text:
+        return
+    elements = list(doc.element.body)
+    if body_idx >= len(elements):
+        return
+    elem = elements[body_idx]
+    if not elem.tag.endswith("}p"):
+        return
+    for r in elem.findall(qn("w:r")):
+        elem.remove(r)
+    elem.append(_make_run(text))
+
+
+def append_to_cell(cell, text: str):
+    """Append value text to a table cell using the first empty paragraph, or a new one."""
+    if not text:
+        return
+    for para in cell.paragraphs:
+        if not para.text.strip():
+            para.add_run(text)
+            return
+    cell.add_paragraph(text)
+
+
+def fill_handoff(data: dict, output_path: str = None) -> Path:
+    if not TEMPLATE.exists():
+        raise FileNotFoundError(f"Template not found: {TEMPLATE}")
+
+    company = data.get("company_name", "Client")
+    today = data.get("handoff_date", date.today().isoformat())
+    filename = f"Pre_Audit_Client_Handoff_{slugify(company)}_{today}.docx"
+    out = Path(output_path) if output_path else Path.cwd() / filename
+
+    shutil.copy(TEMPLATE, out)
+    doc = Document(str(out))
+    tbl = doc.tables
+
+    # ── TABLE 0: Header row ─────────────────────────────────
+    append_to_cell(tbl[0].rows[0].cells[0], data.get("handoff_date", ""))
+    append_to_cell(tbl[0].rows[0].cells[1], data.get("sales_rep", ""))
+    append_to_cell(tbl[0].rows[0].cells[2], data.get("audit_lead", ""))
+    append_to_cell(tbl[0].rows[0].cells[3], data.get("audit_call_date", ""))
+
+    # ── TABLE 1: Company name / website / industry ──────────
+    append_to_cell(tbl[1].rows[0].cells[0], data.get("company_name", ""))
+    append_to_cell(tbl[1].rows[0].cells[1], data.get("website", ""))
+    append_to_cell(tbl[1].rows[0].cells[2], data.get("industry", ""))
+
+    # ── TABLE 2: Employees / revenue / stage / ownership ────
+    append_to_cell(tbl[2].rows[0].cells[0], data.get("employee_count", ""))
+    append_to_cell(tbl[2].rows[0].cells[1], data.get("revenue_range", ""))
+    append_to_cell(tbl[2].rows[0].cells[2], data.get("company_stage", ""))
+    append_to_cell(tbl[2].rows[0].cells[3], data.get("ownership", ""))
+
+    # ── Free text: Brief business description (body[16]) ────
+    set_body_para(doc, 16, data.get("business_description", ""))
+
+    # ── TABLE 3: Key contacts (rows 1–5) ────────────────────
+    contact_keys = [
+        "primary_contact",
+        "economic_buyer",
+        "champion",
+        "skeptic",
+        "other_stakeholder",
+    ]
+    contacts = data.get("contacts", {})
+    for i, key in enumerate(contact_keys, start=1):
+        if i >= len(tbl[3].rows):
+            break
+        c = contacts.get(key, {})
+        row = tbl[3].rows[i]
+        append_to_cell(row.cells[0], c.get("name", ""))
+        append_to_cell(row.cells[1], c.get("title", ""))
+        append_to_cell(row.cells[2], c.get("involved", ""))
+        append_to_cell(row.cells[3], c.get("decision_power", ""))
+        append_to_cell(row.cells[4], c.get("notes", ""))
+
+    # ── Free text: Decision process (body[24]) ───────────────
+    set_body_para(doc, 24, data.get("decision_process", ""))
+
+    # ── Free text: Trigger event (body[30]) ─────────────────
+    set_body_para(doc, 30, data.get("trigger_event", ""))
+
+    # ── TABLE 4: Timeline / urgency ─────────────────────────
+    append_to_cell(tbl[4].rows[0].cells[0], data.get("timeline", ""))
+    append_to_cell(tbl[4].rows[0].cells[1], data.get("urgency_level", ""))
+
+    # ── Free text: Past attempts (body[37]) ─────────────────
+    set_body_para(doc, 37, data.get("past_attempts", ""))
+
+    # ── TABLE 5: Pain points (rows 1–5) ─────────────────────
+    for i, pp in enumerate(data.get("pain_points", [])[:5], start=1):
+        row = tbl[5].rows[i]
+        append_to_cell(row.cells[0], pp.get("pain", ""))
+        append_to_cell(row.cells[1], pp.get("context", ""))
+        append_to_cell(row.cells[2], pp.get("impact", ""))
+
+    # ── Free text: Most emotional pain (body[48]) ────────────
+    set_body_para(doc, 48, data.get("most_emotional_pain", ""))
+
+    # ── TABLE 6: AI maturity / formal strategy ───────────────
+    append_to_cell(tbl[6].rows[0].cells[0], data.get("ai_maturity", ""))
+    append_to_cell(tbl[6].rows[0].cells[1], data.get("ai_strategy", ""))
+
+    # ── Free text: AI tools (body[56]) ──────────────────────
+    set_body_para(doc, 56, data.get("ai_tools", ""))
+
+    # ── Free text: AI vision (body[60]) ─────────────────────
+    set_body_para(doc, 60, data.get("ai_vision", ""))
+
+    # ── Free text: AI use cases (body[65]) ──────────────────
+    set_body_para(doc, 65, data.get("ai_use_cases", ""))
+
+    # ── Free text: AI concerns (body[69]) ───────────────────
+    set_body_para(doc, 69, data.get("ai_concerns", ""))
+
+    # ── TABLE 7: Tech tools (rows 1–6) ──────────────────────
+    tech_keys = ["crm", "project_mgmt", "communication", "erp_finance", "bi_reporting", "other"]
+    tech = data.get("tech_tools", {})
+    for i, key in enumerate(tech_keys, start=1):
+        if i >= len(tbl[7].rows):
+            break
+        tool = tech.get(key, {})
+        row = tbl[7].rows[i]
+        append_to_cell(row.cells[1], tool.get("name", ""))
+        append_to_cell(row.cells[2], tool.get("notes", ""))
+
+    # ── TABLE 8: Integration level / data quality ────────────
+    append_to_cell(tbl[8].rows[0].cells[0], data.get("systems_integration", ""))
+    append_to_cell(tbl[8].rows[0].cells[1], data.get("data_quality", ""))
+
+    # ── Free text: Legacy systems (body[81]) ─────────────────
+    set_body_para(doc, 81, data.get("legacy_systems", ""))
+
+    # ── TABLE 9: Budget status / leadership approval ─────────
+    append_to_cell(tbl[9].rows[0].cells[0], data.get("budget_status", ""))
+    append_to_cell(tbl[9].rows[0].cells[1], data.get("budget_approved", ""))
+
+    # ── TABLE 10: Investment range / desired timeline ────────
+    append_to_cell(tbl[10].rows[0].cells[0], data.get("investment_range", ""))
+    append_to_cell(tbl[10].rows[0].cells[1], data.get("desired_timeline", ""))
+
+    # ── Free text: Personal success (body[93]) ───────────────
+    set_body_para(doc, 93, data.get("personal_success", ""))
+
+    # ── Free text: External pressure (body[97]) ──────────────
+    set_body_para(doc, 97, data.get("external_pressure", ""))
+
+    # ── Free text: Past consultant experience (body[101]) ────
+    set_body_para(doc, 101, data.get("past_consultant_experience", ""))
+
+    # ── Free text: Audit narrative (body[110]) ───────────────
+    set_body_para(doc, 110, data.get("audit_narrative", ""))
+
+    # ── TABLE 11: Top 3 pain points ──────────────────────────
+    for i, pain in enumerate(data.get("top_3_pains", [])[:3]):
+        append_to_cell(tbl[11].rows[i].cells[1], pain)
+
+    # ── Free text: Audit lead notes (body[119]) ──────────────
+    set_body_para(doc, 119, data.get("audit_lead_notes", ""))
+
+    # ── Free text: Competitive context (body[124]) ───────────
+    set_body_para(doc, 124, data.get("competitive_context", ""))
+
+    # ── Free text: Sales gut read (body[128]) ────────────────
+    set_body_para(doc, 128, data.get("gut_read", ""))
+
+    doc.save(str(out))
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", help="JSON string with extracted data")
+    parser.add_argument("--data-file", help="Path to JSON file")
+    parser.add_argument("--output", help="Output file path (default: auto-named in cwd)")
+    args = parser.parse_args()
+
+    if args.data:
+        data = json.loads(args.data)
+    elif args.data_file:
+        data = json.loads(Path(args.data_file).read_text(encoding="utf-8"))
+    elif not sys.stdin.isatty():
+        data = json.loads(sys.stdin.read())
+    else:
+        parser.print_help()
+        sys.exit(1)
+
+    out = fill_handoff(data, args.output)
+    print(f"Saved: {out}")
+
+
+if __name__ == "__main__":
+    main()

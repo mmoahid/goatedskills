@@ -1,0 +1,5 @@
+interface:
+  display_name: "Sales Call Handoff"
+  short_description: "Transcript → Pre-Audit Client Handoff Doc"
+  icon_small: "./assets/icon.svg"
+  default_prompt: "Use $proposal-skill to fill out the pre-audit handoff from this transcript: [paste transcript or file path]"
