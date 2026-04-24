@@ -1,5 +1,5 @@
 ---
-name: carrier-relationship-management
+name: ecc-carrier-relationship-management
 description: >
   Codified expertise for managing carrier portfolios, negotiating freight rates,
   tracking carrier performance, allocating freight, and maintaining strategic

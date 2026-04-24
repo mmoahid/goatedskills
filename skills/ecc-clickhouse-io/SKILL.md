@@ -1,5 +1,5 @@
 ---
-name: clickhouse-io
+name: ecc-clickhouse-io
 description: ClickHouse database patterns, query optimization, analytics, and data engineering best practices for high-performance analytical workloads.
 origin: ECC
 ---

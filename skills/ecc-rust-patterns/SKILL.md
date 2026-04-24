@@ -1,5 +1,5 @@
 ---
-name: rust-patterns
+name: ecc-rust-patterns
 description: Idiomatic Rust patterns, ownership, error handling, traits, concurrency, and best practices for building safe, performant applications.
 origin: ECC
 related_skills:

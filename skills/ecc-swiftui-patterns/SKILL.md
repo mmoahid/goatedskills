@@ -1,5 +1,5 @@
 ---
-name: swiftui-patterns
+name: ecc-swiftui-patterns
 description: SwiftUI architecture patterns, state management with @Observable, view composition, navigation, performance optimization, and modern iOS/macOS UI best practices.
 related_skills:
   - frontend-patterns

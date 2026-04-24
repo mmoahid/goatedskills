@@ -1,5 +1,5 @@
 ---
-name: cost-aware-llm-pipeline
+name: ecc-cost-aware-llm-pipeline
 description: Cost optimization patterns for LLM API usage — model routing by task complexity, budget tracking, retry logic, and prompt caching.
 origin: ECC
 related_skills:

@@ -1,5 +1,5 @@
 ---
-name: android-clean-architecture
+name: ecc-android-clean-architecture
 description: Clean Architecture patterns for Android and Kotlin Multiplatform projects — module structure, dependency rules, UseCases, Repositories, and data layer patterns.
 origin: ECC
 related_skills:

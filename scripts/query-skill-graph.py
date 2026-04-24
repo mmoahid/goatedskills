@@ -136,6 +136,19 @@ def score_skill(
         r'\b' + re.escape(label.lower()) + r'\b',
         r'\b' + re.escape(label.replace("-", " ").lower()) + r'\b',
     ]
+    # Namespace-prefix aliases: `ecc-ck` should still name-match on `/ck` so
+    # users don't have to type the prefix. Prefixes are identity metadata,
+    # not part of how people invoke the skill.
+    stripped_name = skill_id.lower()
+    for _ns in ("ecc-", "impeccable-", "gstack-"):
+        if stripped_name.startswith(_ns):
+            stripped_name = stripped_name[len(_ns):]
+            break
+    if stripped_name != skill_id.lower():
+        name_patterns.extend([
+            r'\b' + re.escape(stripped_name) + r'\b',
+            r'\b' + re.escape(stripped_name.replace("-", " ")) + r'\b',
+        ])
     if any(re.search(p, task_lower) for p in name_patterns):
         score += 10.0
         reasons["name_match"].append(skill_id)
@@ -182,7 +195,14 @@ def score_skill(
     # Only match complete hyphen-separated segments; score first-segment
     # matches higher than secondary segments to avoid generic tokens like
     # "search" leaking into "brave-search".
-    segments = skill_id.lower().split("-")
+    # Namespace prefixes (ecc-, impeccable-, gstack-) are organizational,
+    # not semantic — strip them so the primary segment is the real first word.
+    segment_source = skill_id.lower()
+    for ns in ("ecc-", "impeccable-", "gstack-"):
+        if segment_source.startswith(ns):
+            segment_source = segment_source[len(ns):]
+            break
+    segments = segment_source.split("-")
     task_token_counts = Counter(meaningful_task_tokens)
     matched_segments: set[str] = set()
     for token, count in task_token_counts.items():

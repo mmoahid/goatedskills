@@ -1,5 +1,5 @@
 ---
-name: cpp-testing
+name: ecc-cpp-testing
 description: Use only when writing/updating/fixing C++ tests, configuring GoogleTest/CTest, diagnosing failing or flaky tests, or adding coverage/sanitizers.
 origin: ECC
 related_skills:

@@ -1,5 +1,5 @@
 ---
-name: strategic-compact
+name: ecc-strategic-compact
 description: Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction.
 origin: ECC
 related_skills:

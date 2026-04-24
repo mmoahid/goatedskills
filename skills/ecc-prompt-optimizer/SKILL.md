@@ -1,5 +1,5 @@
 ---
-name: prompt-optimizer
+name: ecc-prompt-optimizer
 description: >-
   Analyze raw prompts, identify intent and gaps, match ECC components
   (skills/commands/agents/hooks), and output a ready-to-paste optimized

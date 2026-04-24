@@ -1,5 +1,5 @@
 ---
-name: golang-patterns
+name: ecc-golang-patterns
 description: Idiomatic Go patterns, best practices, and conventions for building robust, efficient, and maintainable Go applications.
 origin: ECC
 related_skills:

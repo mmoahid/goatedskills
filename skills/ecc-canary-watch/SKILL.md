@@ -1,5 +1,5 @@
 ---
-name: canary-watch
+name: ecc-canary-watch
 description: Use this skill to monitor a deployed URL for regressions after deploys, merges, or dependency upgrades.
 origin: ECC
 related_skills:

@@ -1,5 +1,5 @@
 ---
-name: postgres-patterns
+name: ecc-postgres-patterns
 description: PostgreSQL database patterns for query optimization, schema design, indexing, and security. Based on Supabase best practices.
 origin: ECC
 related_skills:

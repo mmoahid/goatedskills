@@ -1,5 +1,5 @@
 ---
-name: inventory-demand-planning
+name: ecc-inventory-demand-planning
 description: >
   Codified expertise for demand forecasting, safety stock optimization,
   replenishment planning, and promotional lift estimation at multi-location

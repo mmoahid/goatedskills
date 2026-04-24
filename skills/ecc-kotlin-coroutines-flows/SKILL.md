@@ -1,5 +1,5 @@
 ---
-name: kotlin-coroutines-flows
+name: ecc-kotlin-coroutines-flows
 description: Kotlin Coroutines and Flow patterns for Android and KMP — structured concurrency, Flow operators, StateFlow, error handling, and testing.
 origin: ECC
 related_skills:

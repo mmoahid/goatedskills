@@ -1,5 +1,5 @@
 ---
-name: django-security
+name: ecc-django-security
 description: Django security best practices, authentication, authorization, CSRF protection, SQL injection prevention, XSS prevention, and secure deployment configurations.
 origin: ECC
 related_skills:

@@ -1,5 +1,5 @@
 ---
-name: visa-doc-translate
+name: ecc-visa-doc-translate
 description: Translate visa application documents (images) to English and create a bilingual PDF with original and translation
 related_skills:
   - canvas-design

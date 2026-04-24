@@ -1,5 +1,5 @@
 ---
-name: csharp-testing
+name: ecc-csharp-testing
 description: C# and .NET testing patterns with xUnit, FluentAssertions, mocking, integration tests, and test organization best practices.
 origin: ECC
 ---

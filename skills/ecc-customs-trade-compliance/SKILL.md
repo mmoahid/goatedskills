@@ -1,5 +1,5 @@
 ---
-name: customs-trade-compliance
+name: ecc-customs-trade-compliance
 description: >
   Codified expertise for customs documentation, tariff classification, duty
   optimization, restricted party screening, and regulatory compliance across

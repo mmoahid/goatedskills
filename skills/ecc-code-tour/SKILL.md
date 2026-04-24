@@ -1,5 +1,5 @@
 ---
-name: code-tour
+name: ecc-code-tour
 description: Create CodeTour `.tour` files — persona-targeted, step-by-step walkthroughs with real file and line anchors. Use for onboarding tours, architecture walkthroughs, PR tours, RCA tours, and structured "explain how this works" requests.
 origin: ECC
 ---

@@ -1,5 +1,5 @@
 ---
-name: nuxt4-patterns
+name: ecc-nuxt4-patterns
 description: Nuxt 4 app patterns for hydration safety, performance, route rules, lazy loading, and SSR-safe data fetching with useFetch and useAsyncData.
 origin: ECC
 related_skills:

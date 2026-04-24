@@ -1,5 +1,5 @@
 ---
-name: frontend-design
+name: ecc-frontend-design
 description: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications. Generates creative, polished code that avoids generic AI aesthetics.
 license: Apache 2.0. Based on Anthropic's frontend-design skill. See NOTICE.md for attribution.
 related_skills: [frontend-coding-agent, canvas-design, design-system-starter, tool-design, impeccable-adapt, impeccable-animate, impeccable-audit, impeccable-bolder, impeccable-clarify, impeccable-colorize, impeccable-critique, impeccable-delight, impeccable-extract, impeccable-harden, impeccable-normalize, impeccable-onboard, impeccable-optimize, impeccable-polish, impeccable-quieter, impeccable-rams, impeccable-simplify, impeccable-teach-impeccable]

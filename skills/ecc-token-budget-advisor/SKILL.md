@@ -1,5 +1,5 @@
 ---
-name: token-budget-advisor
+name: ecc-token-budget-advisor
 description: >-
   Offers the user an informed choice about how much response depth to
   consume before answering. Use this skill when the user explicitly

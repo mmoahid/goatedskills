@@ -1,5 +1,5 @@
 ---
-name: team-builder
+name: ecc-team-builder
 description: Interactive agent picker for composing and dispatching parallel teams
 origin: community
 ---

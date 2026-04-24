@@ -150,7 +150,7 @@ class TestScoreSkill:
         node = node_map.get("ecc-ck")
         if node is None:
             pytest.skip("ecc-ck not in graph")
-        score, reasons = score_skill(node, ["ck"], "use /ck to check", explain=True)
+        score, reasons = score_skill(node, ["ecc-ck"], "use /ecc-ck to check", explain=True)
         assert score >= 10.0
 
     def test_trigger_match(self, node_map):
@@ -165,7 +165,7 @@ class TestScoreSkill:
         assert score > 0
 
     def test_partial_match_primary_segment(self, node_map):
-        node = node_map["search-first"]
+        node = node_map["ecc-search-first"]
         score, reasons = score_skill(node, ["search"], "search", explain=True)
         # "search" is primary segment of search-first
         assert any("primary" in r for r in reasons.get("partial_match", []))

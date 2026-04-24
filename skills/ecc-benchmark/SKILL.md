@@ -1,5 +1,5 @@
 ---
-name: benchmark
+name: ecc-benchmark
 description: Use this skill to measure performance baselines, detect regressions before/after PRs, and compare stack alternatives.
 origin: ECC
 related_skills:

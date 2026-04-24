@@ -1,5 +1,5 @@
 ---
-name: kotlin-ktor-patterns
+name: ecc-kotlin-ktor-patterns
 description: Ktor server patterns including routing DSL, plugins, authentication, Koin DI, kotlinx.serialization, WebSockets, and testApplication testing.
 origin: ECC
 related_skills:

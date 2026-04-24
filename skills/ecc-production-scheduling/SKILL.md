@@ -1,5 +1,5 @@
 ---
-name: production-scheduling
+name: ecc-production-scheduling
 description: >
   Codified expertise for production scheduling, job sequencing, line balancing,
   changeover optimization, and bottleneck resolution in discrete and batch

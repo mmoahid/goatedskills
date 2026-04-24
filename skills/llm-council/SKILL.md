@@ -12,11 +12,11 @@ description: >
   --lens flag. Combines between-model diversity, within-model diversity
   (Verbalized Sampling), and analytical diversity (lenses) — all three layers
   from Alex Prompter's stack. For single-model brainstorming, see moa. For
-  adversarial verification loops, see santa-method.
+  adversarial verification loops, see ecc-santa-method.
 metadata:
   author: AR180
   version: 1.0.0
-related_skills: [moa, santa-method, codex, deep-sweep, multi-agent-patterns]
+related_skills: [moa, ecc-santa-method, codex, deep-sweep, multi-agent-patterns]
 ---
 
 # LLM Council
@@ -328,7 +328,7 @@ a concrete verdict + a falsifiable test for this week.
 ## Related Skills
 
 - **moa** — For single-prompt fanout without the VS wrapper or synthesis structure. Lighter weight.
-- **santa-method** — Adversarial multi-agent verification with convergence. Use when you need a *proof* rather than a *decision*.
+- **ecc-santa-method** — Adversarial multi-agent verification with convergence. Use when you need a *proof* rather than a *decision*.
 - **deep-sweep** — Cross-model deep analysis of code/architecture (not decisions). Orchestrates Opus + GPT-5.4 for technical verification.
 - **codex** — Upstream dependency. Source of truth for all `codex exec` patterns used here.
 - **multi-agent-patterns** — Theory: when council-style fanout helps vs. single-agent workflows.

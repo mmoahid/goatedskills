@@ -1,5 +1,5 @@
 ---
-name: laravel-tdd
+name: ecc-laravel-tdd
 description: Test-driven development for Laravel with PHPUnit and Pest, factories, database testing, fakes, and coverage targets.
 origin: ECC
 related_skills:

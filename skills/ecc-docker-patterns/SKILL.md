@@ -1,5 +1,5 @@
 ---
-name: docker-patterns
+name: ecc-docker-patterns
 description: Docker and Docker Compose patterns for local development, container security, networking, volume strategies, and multi-service orchestration.
 origin: ECC
 related_skills:

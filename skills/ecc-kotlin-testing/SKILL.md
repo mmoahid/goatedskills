@@ -1,5 +1,5 @@
 ---
-name: kotlin-testing
+name: ecc-kotlin-testing
 description: Kotlin testing patterns with Kotest, MockK, coroutine testing, property-based testing, and Kover coverage. Follows TDD methodology with idiomatic Kotlin practices.
 origin: ECC
 related_skills:

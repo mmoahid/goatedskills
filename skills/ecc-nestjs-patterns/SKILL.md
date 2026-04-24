@@ -1,5 +1,5 @@
 ---
-name: nestjs-patterns
+name: ecc-nestjs-patterns
 description: NestJS architecture patterns for modules, controllers, providers, DTO validation, guards, interceptors, config, and production-grade TypeScript backends.
 origin: ECC
 ---

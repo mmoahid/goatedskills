@@ -1,5 +1,5 @@
 ---
-name: continuous-learning
+name: ecc-continuous-learning
 description: Automatically extract reusable patterns from Claude Code sessions and save them as learned skills for future use.
 origin: ECC
 related_skills:

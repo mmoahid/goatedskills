@@ -1,5 +1,5 @@
 ---
-name: logistics-exception-management
+name: ecc-logistics-exception-management
 description: >
   Codified expertise for handling freight exceptions, shipment delays,
   damages, losses, and carrier disputes. Informed by logistics professionals

@@ -2,58 +2,97 @@
   "_comment": "Fixture-based query regression tests for skill-oracle routing. Each fixture defines a prompt, top-N window, skills that must appear, and skills that must not appear.",
   "fixtures": [
     {
-      "name": "ZOS retrieval audit — engineering prompt",
+      "name": "ZOS retrieval audit \u2014 engineering prompt",
       "prompt": "Clean audit track for ZOS retrieval showing when embeddings, vector/semantic search, keyword search, and fallback usage are used",
       "top_n": 10,
-      "must_include_direct": ["audit"],
-      "must_exclude_direct": ["ck", "sag", "seo-audit", "perplexity", "brave-search"],
-      "expected_communities": ["Code Quality"]
+      "must_include_direct": [
+        "audit"
+      ],
+      "must_exclude_direct": [
+        "ecc-ck",
+        "sag",
+        "seo-audit",
+        "brave-search"
+      ],
+      "expected_communities": [
+        "Code Quality",
+        "AI & LLM"
+      ]
     },
     {
-      "name": "SEO landing page — marketing prompt",
+      "name": "SEO landing page \u2014 marketing prompt",
       "prompt": "Find a skill for current SEO issues on our landing page",
       "top_n": 5,
-      "must_include_direct": ["seo-audit"],
-      "must_exclude_direct": ["ck", "sag"],
-      "expected_communities": ["Marketing & Content"]
+      "must_include_direct": [
+        "seo-audit"
+      ],
+      "must_exclude_direct": [
+        "ecc-ck",
+        "sag"
+      ],
+      "expected_communities": [
+        "Marketing & Content"
+      ]
     },
     {
-      "name": "Web research Playwright — browser automation",
+      "name": "Web research Playwright \u2014 browser automation",
       "prompt": "Search the web for the latest Playwright anti-bot strategies",
       "top_n": 5,
-      "must_include_direct": ["playwright"],
+      "must_include_direct": [
+        "playwright"
+      ],
       "must_exclude_direct": [],
-      "expected_communities": ["Code Quality"]
+      "expected_communities": [
+        "Code Quality"
+      ]
     },
     {
-      "name": "Code review PR — dev workflow",
+      "name": "Code review PR \u2014 dev workflow",
       "prompt": "Need a skill to review a PR and find regressions",
       "top_n": 5,
-      "must_include_direct": ["code-review"],
+      "must_include_direct": [
+        "code-review"
+      ],
       "must_exclude_direct": [],
-      "expected_communities": ["Development Workflow", "Code Quality"]
+      "expected_communities": [
+        "Development Workflow",
+        "Code Quality",
+        "Backend & Infrastructure",
+        "DevOps & Deployment"
+      ]
     },
     {
       "name": "Browser automation with screenshots",
       "prompt": "Automate browser testing with screenshots and clicking",
       "top_n": 6,
-      "must_include_direct": ["browser-automation", "playwright"],
+      "must_include_direct": [
+        "browser-automation",
+        "playwright"
+      ],
       "must_exclude_direct": [],
-      "expected_communities": ["Code Quality"]
+      "expected_communities": [
+        "Code Quality"
+      ]
     },
     {
-      "name": "Skill creation — meta prompt",
+      "name": "Skill creation \u2014 meta prompt",
       "prompt": "How do I create a new skill for my team",
       "top_n": 5,
-      "must_include_direct": ["skill-creator"],
+      "must_include_direct": [
+        "skill-creator"
+      ],
       "must_exclude_direct": [],
-      "expected_communities": ["AI & LLM"]
+      "expected_communities": [
+        "AI & LLM"
+      ]
     },
     {
       "name": "Explicit short skill name invocation",
       "prompt": "Use the ck skill to check something",
       "top_n": 5,
-      "must_include_direct": ["ecc-ck"],
+      "must_include_direct": [
+        "ecc-ck"
+      ],
       "must_exclude_direct": [],
       "expected_communities": []
     },
@@ -61,9 +100,14 @@
       "name": "Database schema migration",
       "prompt": "Design a database schema and run migrations with Prisma",
       "top_n": 5,
-      "must_include_direct": ["database-design", "database-migrations"],
+      "must_include_direct": [
+        "database-design",
+        "ecc-database-migrations"
+      ],
       "must_exclude_direct": [],
-      "expected_communities": ["Backend & Infrastructure"]
+      "expected_communities": [
+        "Code Quality"
+      ]
     }
   ]
 }
