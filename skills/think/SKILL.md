@@ -60,12 +60,23 @@ Follow these steps in order. Do not skip steps.
 ### Step 1 — Locate the repo and read state
 
 ```bash
-if [ -d "$HOME/Desktop/Codespace/goatedskills" ]; then
+# Resolve the goatedskills repo. Priority order:
+#   1) GOATEDSKILLS_REPO env var (explicit override)
+#   2) git rev-parse --show-toplevel, if cwd is inside a goatedskills checkout
+#   3) Common fallback paths (Desktop, /workspace, openclaw workspace)
+if [ -n "$GOATEDSKILLS_REPO" ] && [ -d "$GOATEDSKILLS_REPO/skills/think" ]; then
+  REPO="$GOATEDSKILLS_REPO"
+elif TOP=$(git rev-parse --show-toplevel 2>/dev/null) && [ -d "$TOP/skills/think" ]; then
+  REPO="$TOP"
+elif [ -d "$HOME/Desktop/Codespace/goatedskills/skills/think" ]; then
   REPO="$HOME/Desktop/Codespace/goatedskills"
-elif [ -d "$HOME/.openclaw/workspace/goatedskills" ]; then
+elif [ -d "/workspace/goatedskills/skills/think" ]; then
+  REPO="/workspace/goatedskills"
+elif [ -d "$HOME/.openclaw/workspace/goatedskills/skills/think" ]; then
   REPO="$HOME/.openclaw/workspace/goatedskills"
 else
-  echo "ERROR: goatedskills repo not found"; exit 1
+  echo "ERROR: goatedskills repo not found. Set GOATEDSKILLS_REPO or run from inside the checkout." >&2
+  exit 1
 fi
 
 # Build catalog if not present (one-time)

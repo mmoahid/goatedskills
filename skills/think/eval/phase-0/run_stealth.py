@@ -17,6 +17,7 @@ Subcommands:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -187,6 +188,19 @@ OUTPUT FORMAT (return exactly this JSON, no preamble, no codeblock):
 {{"scores": {{"A": <int 1-7>, "B": <int 1-7>, "C": <int 1-7>}}, "best": "<A|B|C>", "rationale": "<2-3 sentence summary of why best wins>"}}"""
 
 
+def stable_seed(*parts: object) -> int:
+    """Deterministic 32-bit seed from arbitrary inputs.
+
+    Replaces Python's built-in `hash()`, which is process-randomized via
+    `PYTHONHASHSEED`. Using `hash()` for blinded-arm shuffling means
+    A/B/C label assignment varies across runs of the same (prompt, judge)
+    pair, introducing avoidable label-position variance into a 5-prompt
+    experiment where one swapped label can flip the verdict.
+    """
+    raw = "|".join(str(p) for p in parts).encode("utf-8")
+    return int.from_bytes(hashlib.sha256(raw).digest()[:4], "big")
+
+
 def shuffled_stealth_arms(seed: int) -> list[tuple[str, str]]:
     """Shuffle baseline/composed/stealth into A/B/C with given seed."""
     rng = random.Random(seed)
@@ -272,7 +286,7 @@ def judge_stealth(p: dict, judge: str) -> tuple[int, str, str]:
     if out_path.exists() and out_path.stat().st_size > 50:
         return p["id"], judge, "skipped (already exists)"
 
-    seed = hash((p["id"], judge, "stealth")) & 0xFFFFFFFF
+    seed = stable_seed(p["id"], judge, "stealth")
     mapping = shuffled_stealth_arms(seed)
 
     try:
@@ -348,19 +362,21 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
     """Compute per-prompt and aggregate results; print summary table."""
     prompts = load_target_prompts()
 
-    # Load stealth ratings
+    # Load stealth ratings — every (prompt, judge) is required for the verdict.
     rows: list[dict] = []
+    missing: list[tuple[int, str]] = []
+    parse_errors: list[tuple[int, str]] = []
     for p in prompts:
         for judge in STEALTH_JUDGES:
             path = RATINGS_DIR / f"{p['id']:02d}-stealth-{judge}.json"
             if not path.exists():
-                print(f"  [aggregate] missing: {path.name}", flush=True)
+                missing.append((p["id"], judge))
                 continue
             data = json.loads(path.read_text())
-            if data.get("parse_error"):
-                print(f"  [aggregate] parse_error: {path.name}", flush=True)
+            if data.get("parse_error") or "scores_by_arm" not in data:
+                parse_errors.append((p["id"], judge))
                 continue
-            for arm, score in data.get("scores_by_arm", {}).items():
+            for arm, score in data["scores_by_arm"].items():
                 rows.append({
                     "id": p["id"],
                     "category": p["category"],
@@ -368,6 +384,25 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
                     "arm": arm,
                     "score": score,
                 })
+
+    if missing or parse_errors:
+        print("\n[aggregate] FATAL: incomplete stealth rating matrix",
+              file=sys.stderr)
+        if missing:
+            print(f"  missing files ({len(missing)}):", file=sys.stderr)
+            for pid, j in missing:
+                print(f"    - prompt {pid:02d} judge {j}", file=sys.stderr)
+        if parse_errors:
+            print(f"  parse_error files ({len(parse_errors)}):", file=sys.stderr)
+            for pid, j in parse_errors:
+                print(f"    - prompt {pid:02d} judge {j}", file=sys.stderr)
+        if not getattr(args, "allow_incomplete", False):
+            print("  Re-run failed jobs, OR pass --allow-incomplete to compute "
+                  "an advisory verdict from partial data (NOT shippable).",
+                  file=sys.stderr)
+            sys.exit(1)
+        print("  --allow-incomplete: continuing with partial data; verdict is "
+              "advisory only, not shippable.", file=sys.stderr)
 
     if not rows:
         print("[aggregate] no stealth ratings found yet", flush=True)
@@ -504,7 +539,7 @@ def cmd_all(args: argparse.Namespace) -> None:
     cmd_judge(judge_args)
 
     print("\n[stealth] Phase 3: aggregate", flush=True)
-    agg_args = argparse.Namespace()
+    agg_args = argparse.Namespace(allow_incomplete=False)
     cmd_aggregate(agg_args)
 
 
@@ -522,6 +557,12 @@ def main() -> None:
     j.set_defaults(func=cmd_judge)
 
     a = sub.add_parser("aggregate", help="Aggregate results")
+    a.add_argument(
+        "--allow-incomplete",
+        action="store_true",
+        help="Compute a partial-data verdict even if (prompt, judge) ratings "
+             "are missing or unparsed. Default: fail fast on incomplete matrix.",
+    )
     a.set_defaults(func=cmd_aggregate)
 
     al = sub.add_parser("all", help="Run full pipeline")

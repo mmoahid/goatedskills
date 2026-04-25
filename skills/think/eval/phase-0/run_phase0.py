@@ -18,6 +18,7 @@ Layout:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -182,6 +183,18 @@ OUTPUT FORMAT (return exactly this JSON, no preamble, no codeblock):
 {{"scores": {{"A": <int 1-7>, "B": <int 1-7>, "C": <int 1-7>}}, "best": "<A|B|C>", "rationale": "<2-3 sentence summary of why best wins>"}}"""
 
 
+def stable_seed(*parts: object) -> int:
+    """Deterministic 32-bit seed from arbitrary inputs.
+
+    Replaces Python's built-in `hash()`, which is process-randomized via
+    `PYTHONHASHSEED`. Using `hash()` for blinded-arm shuffling means
+    A/B/C label assignment varies across runs of the same (prompt, judge)
+    pair, introducing avoidable label-position variance into the experiment.
+    """
+    raw = "|".join(str(p) for p in parts).encode("utf-8")
+    return int.from_bytes(hashlib.sha256(raw).digest()[:4], "big")
+
+
 def shuffled_arms(seed: int) -> list[tuple[str, str]]:
     rng = random.Random(seed)
     arms = list(ARMS)
@@ -260,7 +273,7 @@ def judge_one(p: dict, judge: str) -> tuple[int, str, str]:
     out_path = RATINGS_DIR / f"{p['id']:02d}-{judge}.json"
     if out_path.exists() and out_path.stat().st_size > 50:
         return p["id"], judge, "skipped (already exists)"
-    mapping = shuffled_arms(seed=hash((p["id"], judge)) & 0xFFFFFFFF)
+    mapping = shuffled_arms(seed=stable_seed(p["id"], judge))
     judge_prompt = judge_render(p, mapping)
     try:
         if judge == "kimi":
@@ -322,13 +335,21 @@ def cmd_judge(args: argparse.Namespace) -> None:
 def cmd_aggregate(args: argparse.Namespace) -> None:
     prompts = load_prompts()
     rows = []
+    missing: list[tuple[int, str]] = []
+    parse_errors: list[tuple[int, str]] = []
     for p in prompts:
         for judge in EXTERNAL_JUDGES + ["claude"]:
             path = RATINGS_DIR / f"{p['id']:02d}-{judge}.json"
             if not path.exists():
+                # Claude is partial-by-design (in-context, only run on disagreement set);
+                # only the external judges are required for the gate.
+                if judge in EXTERNAL_JUDGES:
+                    missing.append((p["id"], judge))
                 continue
             data = json.loads(path.read_text())
             if "scores_by_arm" not in data:
+                if judge in EXTERNAL_JUDGES:
+                    parse_errors.append((p["id"], judge))
                 continue
             for arm, score in data["scores_by_arm"].items():
                 rows.append({
@@ -338,6 +359,24 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
                     "arm": arm,
                     "score": score,
                 })
+
+    if missing or parse_errors:
+        print("\n[aggregate] FATAL: incomplete external-judge rating matrix",
+              file=sys.stderr)
+        if missing:
+            print(f"  missing files ({len(missing)}):", file=sys.stderr)
+            for pid, j in missing:
+                print(f"    - prompt {pid:02d} judge {j}", file=sys.stderr)
+        if parse_errors:
+            print(f"  parse_error files ({len(parse_errors)}):", file=sys.stderr)
+            for pid, j in parse_errors:
+                print(f"    - prompt {pid:02d} judge {j}", file=sys.stderr)
+        if not getattr(args, "allow_incomplete", False):
+            print("  Re-run failed jobs, OR pass --allow-incomplete to compute "
+                  "a partial-data verdict (NOT shippable).", file=sys.stderr)
+            sys.exit(1)
+        print("  --allow-incomplete: continuing with partial data; verdict is "
+              "advisory only, not shippable.", file=sys.stderr)
 
     if not rows:
         print("[aggregate] no ratings found yet", flush=True)
@@ -461,6 +500,12 @@ def main() -> None:
     j.set_defaults(func=cmd_judge)
 
     a = sub.add_parser("aggregate")
+    a.add_argument(
+        "--allow-incomplete",
+        action="store_true",
+        help="Compute a partial-data verdict even if external-judge ratings are "
+             "missing or unparsed. Default: fail fast on incomplete matrix.",
+    )
     a.set_defaults(func=cmd_aggregate)
 
     s = sub.add_parser("status")

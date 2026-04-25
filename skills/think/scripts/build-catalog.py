@@ -135,11 +135,14 @@ def build_catalog(repo_root: Path) -> list[dict]:
     if errors:
         for err in errors:
             print(err, file=sys.stderr)
-        # Any MISSING path is fatal; warnings are non-fatal
-        fatal = [e for e in errors if "MISSING" in e]
+        # All validation errors are fatal except those tagged WARNING.
+        # WARNING is reserved for soft issues (e.g., parseable but empty frontmatter).
+        # MISSING / DUPLICATE / REJECTED / missing-skill_md / missing-name all stop the build.
+        fatal = [e for e in errors if "WARNING" not in e]
         if fatal:
             print(
-                f"\nERROR: {len(fatal)} operator SKILL.md file(s) missing — aborting.",
+                f"\nERROR: {len(fatal)} validation failure(s) — aborting; "
+                f"fix every flagged entry in operators.json before regenerating.",
                 file=sys.stderr,
             )
             sys.exit(1)
