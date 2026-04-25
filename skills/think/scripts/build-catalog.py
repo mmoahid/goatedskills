@@ -71,14 +71,38 @@ def build_catalog(repo_root: Path) -> list[dict]:
 
     catalog: list[dict] = []
     errors: list[str] = []
+    seen_names: set[str] = set()
+
+    # Resolve allowed root once; every skill_md path must resolve inside it.
+    skills_root = (repo_root / "skills").resolve()
 
     for op in operators:
+        op_name = op.get("name", "")
+        if not op_name:
+            errors.append(f"  operator entry missing 'name' field: {op}")
+            continue
+        if op_name in seen_names:
+            errors.append(f"  DUPLICATE operator name in operators.json: {op_name!r}")
+            continue
+        seen_names.add(op_name)
+
         skill_md_rel = op.get("skill_md", "")
         if not skill_md_rel:
-            errors.append(f"  operator '{op.get('name', '<unnamed>')}' has no skill_md field")
+            errors.append(f"  operator {op_name!r} has no skill_md field")
             continue
 
-        skill_md_path = repo_root / skill_md_rel
+        # Reject absolute paths and parent-directory escapes; the relative path
+        # must resolve under repo_root/skills/.
+        candidate = (repo_root / skill_md_rel).resolve()
+        try:
+            candidate.relative_to(skills_root)
+        except ValueError:
+            errors.append(
+                f"  REJECTED (path escapes skills/): operator {op_name!r} → {skill_md_rel!r} "
+                f"resolves to {candidate}"
+            )
+            continue
+        skill_md_path = candidate
         if not skill_md_path.is_file():
             errors.append(f"  MISSING: {skill_md_path}")
             continue

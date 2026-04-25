@@ -219,10 +219,20 @@ No flag → rule-based from Section 2.
 
 | Mode | Trigger (default) | What user sees | Operators visible? | Phase 0 basis |
 |---|---|---|---|---|
-| **Stealth** | generation, critique, explain, decide, decompose, refine, explore, synthesize | One integrated answer | No | Stealth experiment: +0.90 vs visible composed; matches baseline |
-| **Transparent** | verify, source-grounded analysis, security audit, migration safety | Explicit step structure (tables, ladders, numbered findings) | No — structure is task-natural, not operator-named | Phase 0: +0.79 for verify; structure is the deliverable |
+| **Stealth** | generate, critique, decide, decompose, refine, explore, synthesize | One integrated answer | No | Stealth experiment (n=30, 2 judges): +0.90 vs visible composed on 5 generation+critique prompts; matched baseline (6.20/6.20) on the same set |
+| **Transparent** | verify, source-grounded analysis, security audit, migration safety | Explicit step structure (tables, ladders, numbered findings) | No — structure is task-natural, not operator-named | Phase 0 (n=225, 3 judges): +0.79 for verify under transparent rendering; structure is the deliverable |
+
+(`explain` and trivial prompts are Tier 0 passthrough; no render mode applies.)
 
 The architecture is not a choice between "compose or not compose." It is a choice between
-how to *render* composition. The empirical finding is: composition is competitive across
-all categories when rendered correctly. Rendering incorrectly (visible step headings,
-operator names) introduces a process-tax penalty that erases the substance benefit.
+how to *render* composition. What the data establishes:
+
+- Verification tasks win under transparent rendering (+0.79 vs baseline).
+- Generation and critique recover to baseline parity under stealth rendering (5 prompts, follow-up experiment).
+- Visible step headings and operator names triggered a process-tax penalty across the categories tested.
+
+What the data does NOT establish (and the planner should not assume): that stealth
+composition beats baseline on the non-verify, non-generation, non-critique categories
+(`decide`, `decompose`, `refine`, `explore`, `synthesize`) — those were not stealth-
+tested directly. Stealth is the safer default for them, but the upside is bounded by
+"competitive with baseline," not "wins."

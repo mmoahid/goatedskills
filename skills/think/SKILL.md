@@ -10,9 +10,11 @@ description: >
   benefit from a structured reasoning approach, or the user wants composed thinking
   (decompose + critique + verify) without exposing pipeline scaffolding. Backed by
   Phase 0 + stealth-experiment empirical findings (see eval/phase-0/REPORT.md and
-  STEALTH_REPORT.md). Composition wins on verification (+0.79); stealth-rendered
-  composition matches baseline on all other categories. Visible "Step N" scaffolding
-  triggers process-tax penalties — never expose pipeline structure in stealth mode.
+  STEALTH_REPORT.md). Composition wins on verification (+0.79 vs baseline). Stealth-
+  rendered composition recovered generation and critique to baseline parity in a
+  5-prompt follow-up; other non-verify categories were not stealth-tested directly,
+  so stealth is the safer default for them. Visible "Step N" scaffolding triggers
+  process-tax penalties — never expose pipeline structure in stealth mode.
 argument-hint: "<prompt> [--transparent] [--stealth] [--council] [--passthrough]"
 allowed-tools: [Bash, Read, Grep, Glob, Skill]
 related_skills: [skill-oracle, prompt-oracle, llm-council, ecc-council, autoreason, deep-sweep, ecc-blueprint, recursive-reasoning-operator, verify, ecc-santa-method, cross-modal-review, moa]
@@ -38,7 +40,7 @@ the deliverable (+0.79 vs baseline). See `data/render-modes.md` for the rules.
 - User explicitly invokes `/think <prompt>`
 - Verification, source-grounded analysis, security audit, migration safety (transparent value)
 - Generation, critique, decomposition, decision (stealth value)
-- Irreversible / contested high-stakes (Tier 4 council escalation)
+- Irreversible stakes, explicit `--council`, or hard-adversarial high-stakes non-verify prompts (Tier 4 council escalation)
 
 ## When NOT to use
 
@@ -118,65 +120,62 @@ Reason about each — do not pattern-match to a keyword table.
 
 ### Step 4 — Select tier
 
-The tier governs plan length and escalation behavior. Apply this logic — derived
-directly from the per-category recommendations in REPORT.md and STEALTH_REPORT.md:
+The tier governs plan length only. Render mode is set independently in Step 5.
+Apply this logic — derived directly from REPORT.md and STEALTH_REPORT.md:
 
 | Trigger | Tier | Plan length |
 |---|---|---|
 | Trivial (lookup, math, single fact, stylistic edit), `cognitive_task = explain`, OR `--passthrough` flag | **0 — passthrough** | 0 ops |
-| `cognitive_task ∈ {generate, critique, decide, decompose, refine, explore, synthesize}` AND non-trivial | **1 — single op (stealth)** | 1 op stealth |
-| Above AND (`domain_breadth = cross-domain` OR `stakes ∈ {high, irreversible}`) | **2 — composed (stealth)** | 2 ops stealth |
-| `cognitive_task = verify`, OR (`verification_need = source-grounded` AND `stakes ∈ {high, irreversible}`) | **2–3 — composed (transparent)** | 2–3 ops + optional gate, transparent |
+| One operator is the obvious clean fit (rare; usually skip to Tier 2) | **1 — single op** | 1 op |
+| `cognitive_task ∈ {generate, critique, decide, decompose, refine, explore, synthesize}` AND non-trivial | **2 — composed** | 2 ops |
+| `cognitive_task = verify`, OR (`verification_need = source-grounded` AND `stakes ∈ {high, irreversible}`) | **2–3 — composed (with optional gate)** | 2–3 ops; gate after op 2 if Tier 3 |
 | `--council` flag, OR `stakes = irreversible`, OR (`adversarial_pressure = hard` AND `stakes ∈ {high, irreversible}` AND `cognitive_task ≠ verify`) | **4 — council escalation** | delegates to `llm-council` |
 
-**Tier 4 precedence note**: when `cognitive_task = verify`, the verify row wins
-even if `adversarial_pressure = hard` AND stakes are high. Verification tasks
-are the home turf of the verify-family operators (transparent rendering, +0.79
-in Phase 0); escalating to a council instead would discard the comparative
-advantage. Tier 4 is for irreversible decisions, explicit `--council`, or hard-
-adversarial high-stakes prompts that are NOT verify tasks (e.g., a high-stakes
-generative prompt where adversarial output enumeration matters).
+**Precedence when multiple rows match**: Tier 4 wins over all others except when `cognitive_task = verify` (verify tasks have a comparative advantage at Tier 2–3 transparent — see the verify row precedence below). Tier 3 wins over Tier 2 when both apply. Otherwise pick the most specific row that fits.
 
 **Tier 0 is the first question.** For `explain` tasks, baseline beat composed by
 −0.58 in Phase 0 even with stealth. Pass through; do not route.
 
-**Tier 1 stealth is the floor for routing.** Single-operator was the worst arm in
-Phase 0 (5.53 vs 6.25 baseline) under visible rendering — but the stealth
-experiment recovered Tier 1 stealth on generation/critique to baseline parity.
-For `generate` and `critique`, Tier 1 stealth is the data-supported default;
-Tier 2 only when fingerprint warrants more.
+**Tier 1 is rare.** Phase 0 visible single-op was the worst arm (5.53 vs 6.25
+baseline). The stealth experiment did not test Tier 1 single-op — it tested
+Tier 2 stealth (the same 2-op composition as the original composed arm, just
+rendered without scaffolding). Use Tier 1 only when one operator is an obvious
+clean fit and adding a second would dilute it.
 
-**Tier 2 stealth** is justified for `decide` / `decompose` / `refine` / `explore` /
-`synthesize` when cross-domain breadth or high stakes warrant a second operator
-(decompose-then-synthesize patterns).
+**Tier 2 is the routing floor for non-verify cognitive tasks.** STEALTH_REPORT
+recommends Tier 1–stealth-composed (i.e., 2 operators with stealth rendering)
+for `generate` and `critique`; Tier 2 stealth applies the same logic to
+`decide` / `decompose` / `refine` / `explore` / `synthesize`. The render mode
+(stealth) is what made composition competitive — see Step 5.
 
-**Tier 2–3 transparent** is the home turf — Phase 0 showed +0.79 for `verify`
-tasks under transparent rendering. Visible structure IS the deliverable here.
+**Tier 2–3 (composed transparent in Step 5) is the home turf** — Phase 0 showed
++0.79 for `verify` tasks under transparent rendering. Visible structure IS the
+deliverable here. Tier 3 adds a verification gate after operator 2 (see Step 7).
 
-**Tier 4 council** is reserved for irreversible stakes, explicit `--council`
-flag, or hard-adversarial high-stakes prompts. Do not escalate contested
-high-stakes decisions automatically — Tier 2 stealth is the right tool unless
-the decision is genuinely irreversible.
+**Tier 4 verify carve-out**: when `cognitive_task = verify`, the verify row
+wins even if `adversarial_pressure = hard` AND stakes are high. Escalating
+verify tasks to a council discards the +0.79 comparative advantage.
+
+**Tier 4 council** is reserved for: irreversible stakes; explicit `--council`;
+or hard-adversarial high-stakes prompts that are NOT verify tasks. Do not
+escalate contested-but-recoverable high-stakes decisions — Tier 2 stealth is
+the right tool unless the decision is genuinely irreversible.
 
 ### Step 5 — Select render mode
 
-Apply the decision table from `data/render-modes.md`:
+Render mode is determined independently of tier. Apply this decision in order:
+
+1. Flag override: `--transparent` or `--stealth` wins if present.
+2. Force-transparent rule: if `cognitive_task = verify` OR (`verification_need = source-grounded` AND `stakes ∈ {high, irreversible}`), render mode is **transparent**. Security audits, migration safety, and source-grounded high-stakes analysis fall here.
+3. Otherwise, default by cognitive task:
 
 | Cognitive task | Default render mode |
 |---|---|
-| `verify` | **transparent** |
-| `generate` | **stealth** |
-| `critique` | **stealth** |
-| `explain` | Tier 0 passthrough (no render mode applies) |
-| `decide` | **stealth** |
-| `decompose` | **stealth** |
-| `refine` | **stealth** |
-| `explore` | **stealth** |
-| `synthesize` | **stealth** |
+| `verify` | (covered by force-transparent rule above) |
+| `explain` | n/a — Tier 0 passthrough has no render mode |
+| `generate`, `critique`, `decide`, `decompose`, `refine`, `explore`, `synthesize` | **stealth** |
 
-**Special case**: when `verification_need = source-grounded` AND `adversarial_pressure = hard`, force **transparent** regardless of cognitive task. Security audits and migration-safety analyses fall here.
-
-Flags `--transparent` / `--stealth` override the default.
+The two render modes are described in detail in `data/render-modes.md`.
 
 ### Step 6 — Select operator sequence
 
@@ -193,11 +192,12 @@ Pick 1–4 operators from `data/think-catalog.json` that match the fingerprint. 
 | Fingerprint shape | Likely sequence |
 |---|---|
 | explain + simple | (no operators — Tier 0 passthrough) |
-| generate + standard + narrow | `karpathy-guidelines` (Tier 1 stealth, single-op) |
+| generate + standard + narrow | `karpathy-guidelines → autoreason` (Tier 2 stealth) |
 | generate + cross-domain + high-stakes | `karpathy-guidelines → autoreason` (Tier 2 stealth, refine pass) |
-| critique + soft adversarial | `karpathy-guidelines` (Tier 1 stealth, single-op) |
-| decompose + ambiguous + narrow | `ecc-blueprint` (Tier 1 stealth, single-op) |
-| decide + standard + narrow | `ecc-blueprint` (Tier 1 stealth) |
+| critique + soft adversarial | `karpathy-guidelines → ecc-blueprint` (Tier 2 stealth) |
+| critique + obvious clean fit on one operator | `karpathy-guidelines` (Tier 1 stealth, exception) |
+| decompose + ambiguous + narrow | `ecc-blueprint → ecc-council` (Tier 2 stealth) |
+| decide + standard + narrow | `ecc-blueprint → ecc-council` (Tier 2 stealth) |
 | decide + ambiguous + cross-domain + soft adversarial | `ecc-blueprint → ecc-council` (Tier 2 stealth) |
 | explore + cross-domain | `comparative-analysis-orchestrator → ecc-council` (Tier 2 stealth) |
 | verify + source-grounded + hard adversarial | `recursive-reasoning-operator → ecc-santa-method` (Tier 2–3 transparent) |
@@ -325,7 +325,7 @@ catalog directly.
 
 **Fingerprint**: decide / ambiguous / high / decision / standard / cross-domain / soft / soft
 
-**Tier**: 2 — composed (`stakes = high` AND `domain_breadth = cross-domain` warrant a second operator; for a low-stakes narrow `decide`, Tier 1 stealth would be appropriate)
+**Tier**: 2 — composed (`decide` is a non-verify cognitive task → Tier 2 stealth is the routing floor; the high-stakes cross-domain fingerprint reinforces it)
 **Render mode**: stealth (cognitive_task = decide → stealth default)
 **Operators**: `ecc-blueprint` → `ecc-council`
 
@@ -401,7 +401,7 @@ Conditions to lift: add explicit role check inside the preview handler.
 
 1. **Do not expose the plan to the user in stealth mode.** No "Step 1...", no operator names, no pipeline preambles. The stealth experiment showed +0.90 quality recovery from removing this scaffolding.
 
-2. **Do not assume single-op routing is bad.** Phase 0 visible single-op was the worst arm (5.53 vs 6.25 baseline). The stealth experiment specifically revised this: Tier 1 *stealth* single-op for generation and critique matches baseline. The bad arm was visible rendering, not single-op composition. Tier 1 stealth is the data-supported floor for `generate` and `critique`.
+2. **Tier 2 stealth is the routing floor — not Tier 1.** Phase 0 visible single-op was the worst arm (5.53 vs 6.25). The stealth experiment recovered generation and critique to baseline parity by re-rendering the *2-operator composed plan* without visible scaffolding — it did not test Tier 1 single-op. The bad arm in Phase 0 was visible rendering, not composition. Default to Tier 2 stealth for non-verify cognitive tasks; reserve Tier 1 for cases where one operator is an obvious clean fit and a second would dilute.
 
 3. **Do not over-compose.** A 4-operator plan is rarely better than a 2-operator plan. If you can't articulate why each operator is load-bearing, drop it.
 
@@ -409,13 +409,15 @@ Conditions to lift: add explicit role check inside the preview handler.
 
 5. **Always pass through on `cognitive_task = explain`.** Phase 0 showed baseline beats composed by −0.58 on explanation, and the stealth experiment did not revise this. Explanation is the only category where the data unambiguously says "do not route."
 
-6. **Do not over-route generation and critique under transparent rendering.** Phase 0 visible composed lost −0.91 on generation and −0.73 on critique. The stealth experiment recovered both to baseline parity — but only at Tier 1 *stealth*. Transparent composition for these categories is the worst-case path; if you find yourself wanting transparent generation, stop and check whether the task is actually `verify`.
+6. **Do not over-route generation and critique under transparent rendering.** Phase 0 visible composed lost −0.91 on generation and −0.73 on critique. The stealth experiment recovered both to baseline parity at Tier 2 stealth (2 ops applied internally). Transparent composition for these categories is the worst-case path; if you find yourself wanting transparent generation, stop and check whether the task is actually `verify`.
 
 7. **Do not conflate stakes with verification need.** "Should we pivot our product?" is high-stakes but not source-grounded — it's a decision-framework prompt, not a recursive-extraction one. Stakes raises tier; verification need flips render mode to transparent.
 
 8. **Do not invoke operators just because their composes_well_with says so.** Composability is a *filter* against bad pairings, not a *signal* to compose. The fingerprint drives selection; composability rules out incompatible pairs after selection.
 
-9. **Do not escalate to Tier 4 for contested high-stakes decisions.** Tier 4 is reserved for irreversible stakes, the explicit `--council` flag, or hard-adversarial high-stakes prompts. A contested decision with `stakes = high` is a Tier 2 stealth job, not a council escalation.
+9. **Do not escalate to Tier 4 for contested high-stakes decisions.** Tier 4 is reserved for irreversible stakes, the explicit `--council` flag, or hard-adversarial high-stakes prompts that aren't verify tasks. A contested decision with `stakes = high` is a Tier 2 stealth job, not a council escalation.
+
+10. **Do not leak pipeline structure via softer scaffolding.** The Step 8 stealth rules ban `## Step N` headers and operator names — but watch for the equivalents that recreate the same process-tax signal: "Let me break this into three parts...", "First / second / finally..." numbered framings on tasks where a list isn't natural, headings that mirror staged reasoning ("Decompose / Critique / Synthesize"), or transitional phrases like "Now applying critique..." Stealth means task-natural prose, not the same pipeline with different labels. If you can reverse-engineer the operator sequence from the output's structure, you've leaked.
 
 ---
 
