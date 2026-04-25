@@ -19,7 +19,7 @@ import re
 import warnings
 from pathlib import Path
 from datetime import date, datetime
-from typing import Optional
+from typing import Any, Optional
 
 try:
     from docx import Document
@@ -54,7 +54,26 @@ PARA_TARGETS = {
 }
 
 
-def slugify(text: str) -> str:
+def stringify(value: Any) -> str:
+    """Normalize extracted JSON values before writing them into python-docx."""
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, bool):
+        return "Yes" if value else "No"
+    if isinstance(value, (int, float)):
+        return str(value)
+    if isinstance(value, list):
+        parts = [stringify(item) for item in value]
+        return "\n".join(part for part in parts if part)
+    if isinstance(value, dict):
+        return json.dumps(value, ensure_ascii=False)
+    return str(value)
+
+
+def slugify(text: Any) -> str:
+    text = stringify(text)
     text = re.sub(r"[^\w\s-]", "", text.lower())
     slug = re.sub(r"[\s_]+", "-", text.strip())
     slug = re.sub(r"-+", "-", slug).strip("-")
@@ -75,12 +94,13 @@ _DATE_FORMATS = (
 )
 
 
-def normalize_date(value: str) -> str:
+def normalize_date(value: Any) -> str:
     """Coerce a transcript date to ISO YYYY-MM-DD; fall back to today on failure.
 
     Filename composition needs path-safe input — raw values like '04/25/2026'
     would create nested directories under Path.cwd().
     """
+    value = stringify(value).strip()
     if value:
         for fmt in _DATE_FORMATS:
             try:
@@ -100,7 +120,7 @@ def _make_run(text: str):
     return r
 
 
-def set_body_para(doc, body_idx: int, text: str):
+def set_body_para(doc, body_idx: int, text: Any):
     """Write text into a specific body-level paragraph, clearing existing runs.
 
     Preserves the run properties (rPr) of the first existing run so the
@@ -108,6 +128,7 @@ def set_body_para(doc, body_idx: int, text: str):
     Emits a warning rather than silently no-oping when PARA_TARGETS drifts
     from the actual template structure.
     """
+    text = stringify(text)
     if not text:
         return
     elements = list(doc.element.body)
@@ -140,8 +161,9 @@ def set_body_para(doc, body_idx: int, text: str):
     elem.append(run)
 
 
-def append_to_cell(cell, text: str):
+def append_to_cell(cell, text: Any):
     """Append value text to a table cell using the first empty paragraph, or a new one."""
+    text = stringify(text)
     if not text:
         return
     for para in cell.paragraphs:
@@ -304,9 +326,7 @@ def fill_handoff(data: dict, output_path: Optional[str] = None) -> Path:
     for i, pain in enumerate(data.get("top_3_pains") or []):
         if i >= 3 or i >= len(tbl[11].rows):
             break
-        # Coerce to str defensively — LLM may emit dicts that look like pain_points entries.
-        value = pain if isinstance(pain, str) else str(pain)
-        append_to_cell(tbl[11].rows[i].cells[1], value)
+        append_to_cell(tbl[11].rows[i].cells[1], pain)
 
     # ── Free text: Audit lead notes ─────────────────────────
     set_body_para(doc, PARA_TARGETS["audit_lead_notes"], data.get("audit_lead_notes", ""))
