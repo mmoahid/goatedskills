@@ -40,13 +40,13 @@ Key extraction rules:
 Run the fill script with the extracted JSON:
 
 ```bash
-python skills/proposal-skill/scripts/fill_handoff.py --data '<json>'
+python skills/pre-audit-skill/scripts/fill_handoff.py --data '<json>'
 ```
 
 Or write the JSON to a file first and pass it:
 
 ```bash
-python skills/proposal-skill/scripts/fill_handoff.py --data-file /tmp/handoff_data.json
+python skills/pre-audit-skill/scripts/fill_handoff.py --data-file /tmp/handoff_data.json
 ```
 
 Requires `python-docx`:

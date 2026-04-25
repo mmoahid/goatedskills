@@ -53,7 +53,9 @@ PARA_TARGETS = {
 
 def slugify(text: str) -> str:
     text = re.sub(r"[^\w\s-]", "", text.lower())
-    return re.sub(r"[\s_]+", "-", text.strip())[:40]
+    slug = re.sub(r"[\s_]+", "-", text.strip())
+    slug = re.sub(r"-+", "-", slug).strip("-")
+    return (slug or "client")[:40]
 
 
 def _make_run(text: str):
@@ -122,8 +124,8 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
     append_to_cell(tbl[2].rows[0].cells[2], data.get("company_stage", ""))
     append_to_cell(tbl[2].rows[0].cells[3], data.get("ownership", ""))
 
-    # ── Free text: Brief business description (body[16]) ────
-    set_body_para(doc, 16, data.get("business_description", ""))
+    # ── Free text: Brief business description ──────────────
+    set_body_para(doc, PARA_TARGETS["business_description"], data.get("business_description", ""))
 
     # ── TABLE 3: Key contacts (rows 1–5) ────────────────────
     contact_keys = [
@@ -145,18 +147,18 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
         append_to_cell(row.cells[3], c.get("decision_power", ""))
         append_to_cell(row.cells[4], c.get("notes", ""))
 
-    # ── Free text: Decision process (body[24]) ───────────────
-    set_body_para(doc, 24, data.get("decision_process", ""))
+    # ── Free text: Decision process ─────────────────────────
+    set_body_para(doc, PARA_TARGETS["decision_process"], data.get("decision_process", ""))
 
-    # ── Free text: Trigger event (body[30]) ─────────────────
-    set_body_para(doc, 30, data.get("trigger_event", ""))
+    # ── Free text: Trigger event ────────────────────────────
+    set_body_para(doc, PARA_TARGETS["trigger_event"], data.get("trigger_event", ""))
 
     # ── TABLE 4: Timeline / urgency ─────────────────────────
     append_to_cell(tbl[4].rows[0].cells[0], data.get("timeline", ""))
     append_to_cell(tbl[4].rows[0].cells[1], data.get("urgency_level", ""))
 
-    # ── Free text: Past attempts (body[37]) ─────────────────
-    set_body_para(doc, 37, data.get("past_attempts", ""))
+    # ── Free text: Past attempts ────────────────────────────
+    set_body_para(doc, PARA_TARGETS["past_attempts"], data.get("past_attempts", ""))
 
     # ── TABLE 5: Pain points (rows 1–5) ─────────────────────
     for i, pp in enumerate(data.get("pain_points", [])[:5], start=1):
@@ -165,24 +167,24 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
         append_to_cell(row.cells[1], pp.get("context", ""))
         append_to_cell(row.cells[2], pp.get("impact", ""))
 
-    # ── Free text: Most emotional pain (body[48]) ────────────
-    set_body_para(doc, 48, data.get("most_emotional_pain", ""))
+    # ── Free text: Most emotional pain ──────────────────────
+    set_body_para(doc, PARA_TARGETS["most_emotional_pain"], data.get("most_emotional_pain", ""))
 
     # ── TABLE 6: AI maturity / formal strategy ───────────────
     append_to_cell(tbl[6].rows[0].cells[0], data.get("ai_maturity", ""))
     append_to_cell(tbl[6].rows[0].cells[1], data.get("ai_strategy", ""))
 
-    # ── Free text: AI tools (body[56]) ──────────────────────
-    set_body_para(doc, 56, data.get("ai_tools", ""))
+    # ── Free text: AI tools ─────────────────────────────────
+    set_body_para(doc, PARA_TARGETS["ai_tools"], data.get("ai_tools", ""))
 
-    # ── Free text: AI vision (body[60]) ─────────────────────
-    set_body_para(doc, 60, data.get("ai_vision", ""))
+    # ── Free text: AI vision ────────────────────────────────
+    set_body_para(doc, PARA_TARGETS["ai_vision"], data.get("ai_vision", ""))
 
-    # ── Free text: AI use cases (body[65]) ──────────────────
-    set_body_para(doc, 65, data.get("ai_use_cases", ""))
+    # ── Free text: AI use cases ─────────────────────────────
+    set_body_para(doc, PARA_TARGETS["ai_use_cases"], data.get("ai_use_cases", ""))
 
-    # ── Free text: AI concerns (body[69]) ───────────────────
-    set_body_para(doc, 69, data.get("ai_concerns", ""))
+    # ── Free text: AI concerns ──────────────────────────────
+    set_body_para(doc, PARA_TARGETS["ai_concerns"], data.get("ai_concerns", ""))
 
     # ── TABLE 7: Tech tools (rows 1–6) ──────────────────────
     tech_keys = ["crm", "project_mgmt", "communication", "erp_finance", "bi_reporting", "other"]
@@ -199,8 +201,8 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
     append_to_cell(tbl[8].rows[0].cells[0], data.get("systems_integration", ""))
     append_to_cell(tbl[8].rows[0].cells[1], data.get("data_quality", ""))
 
-    # ── Free text: Legacy systems (body[81]) ─────────────────
-    set_body_para(doc, 81, data.get("legacy_systems", ""))
+    # ── Free text: Legacy systems ───────────────────────────
+    set_body_para(doc, PARA_TARGETS["legacy_systems"], data.get("legacy_systems", ""))
 
     # ── TABLE 9: Budget status / leadership approval ─────────
     append_to_cell(tbl[9].rows[0].cells[0], data.get("budget_status", ""))
@@ -210,30 +212,30 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
     append_to_cell(tbl[10].rows[0].cells[0], data.get("investment_range", ""))
     append_to_cell(tbl[10].rows[0].cells[1], data.get("desired_timeline", ""))
 
-    # ── Free text: Personal success (body[93]) ───────────────
-    set_body_para(doc, 93, data.get("personal_success", ""))
+    # ── Free text: Personal success ─────────────────────────
+    set_body_para(doc, PARA_TARGETS["personal_success"], data.get("personal_success", ""))
 
-    # ── Free text: External pressure (body[97]) ──────────────
-    set_body_para(doc, 97, data.get("external_pressure", ""))
+    # ── Free text: External pressure ────────────────────────
+    set_body_para(doc, PARA_TARGETS["external_pressure"], data.get("external_pressure", ""))
 
-    # ── Free text: Past consultant experience (body[101]) ────
-    set_body_para(doc, 101, data.get("past_consultant_experience", ""))
+    # ── Free text: Past consultant experience ───────────────
+    set_body_para(doc, PARA_TARGETS["past_consultant_experience"], data.get("past_consultant_experience", ""))
 
-    # ── Free text: Audit narrative (body[110]) ───────────────
-    set_body_para(doc, 110, data.get("audit_narrative", ""))
+    # ── Free text: Audit narrative ──────────────────────────
+    set_body_para(doc, PARA_TARGETS["audit_narrative"], data.get("audit_narrative", ""))
 
     # ── TABLE 11: Top 3 pain points ──────────────────────────
     for i, pain in enumerate(data.get("top_3_pains", [])[:3]):
         append_to_cell(tbl[11].rows[i].cells[1], pain)
 
-    # ── Free text: Audit lead notes (body[119]) ──────────────
-    set_body_para(doc, 119, data.get("audit_lead_notes", ""))
+    # ── Free text: Audit lead notes ─────────────────────────
+    set_body_para(doc, PARA_TARGETS["audit_lead_notes"], data.get("audit_lead_notes", ""))
 
-    # ── Free text: Competitive context (body[124]) ───────────
-    set_body_para(doc, 124, data.get("competitive_context", ""))
+    # ── Free text: Competitive context ──────────────────────
+    set_body_para(doc, PARA_TARGETS["competitive_context"], data.get("competitive_context", ""))
 
-    # ── Free text: Sales gut read (body[128]) ────────────────
-    set_body_para(doc, 128, data.get("gut_read", ""))
+    # ── Free text: Sales gut read ───────────────────────────
+    set_body_para(doc, PARA_TARGETS["gut_read"], data.get("gut_read", ""))
 
     doc.save(str(out))
     return out
