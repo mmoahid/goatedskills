@@ -22,22 +22,31 @@ and pipeline preambles in every output.
 
 | Arm | Mean | vs baseline |
 |---|---|---|
-| baseline | 6.25 | — |
-| composed (visible structure) | 5.96 | −0.29 |
-| single-operator | 5.53 | −0.72 |
+| baseline | 6.20 | — |
+| composed (visible structure) | 5.85 | −0.35 |
+| single-operator | 5.57 | −0.63 |
 
 **Per-category quality deltas (composed − baseline, visible rendering)**:
 
 | Cognitive task | composed − baseline | Signal |
 |---|---|---|
-| `verify` | **+0.79** | Composer wins big; visible structure IS value |
-| `decide` | −0.23 | Close tie |
-| `decompose` | −0.36 | Close (single-op much worse) |
-| `explanation` | −0.58 | Baseline wins |
-| `critique` | −0.73 | Baseline wins |
-| `generation` | −0.91 | Baseline wins big |
+| `verify` | **+0.80** | Composer wins big; visible structure IS value |
+| `decide` | −0.30 | Close tie |
+| `decompose` | −0.30 | Close (single-op much worse) |
+| `explanation` | −0.50 | Baseline wins |
+| `critique` | −0.90 | Baseline wins |
+| `generation` | −0.90 | Baseline wins big |
 
 **The per-category data is the real architectural signal, not the aggregate FAIL.**
+
+**Methodology note (gate computation, added 2026-04-25)**: Phase 0 ran 30 prompts ×
+3 arms × 2 external judges (kimi K2.6, GPT-5.5 xhigh via codex) = 180 external
+ratings = 60 per arm. A Claude in-context tiebreaker rated the 15-prompt
+disagreement set, adding 45 more (225 total). The aggregate above is computed
+from external judges only (uniform 60-per-arm sampling); per-judge breakdowns
+in REPORT.md still show all 3 judges. Earlier publishings of these numbers
+(6.25 / 5.96 / 5.53 / +0.79 / etc.) included Claude's partial-set ratings in
+the gate, which biases the means.
 
 ### Stealth experiment key numbers
 
@@ -70,12 +79,12 @@ structure — the prompt was critique-with-verification-elements, not pure criti
 
 | Cognitive task | Default render mode | Empirical rationale |
 |---|---|---|
-| `verify` | **transparent** | Phase 0 +0.79; visible structure (attack vectors, invariant ladders) is the deliverable |
-| `generate` | **stealth** | Phase 0 −0.91 visible; stealth +1.00–1.50 recovery (prompts 16, 18) |
-| `critique` | **stealth** | Phase 0 −0.73 visible; stealth +0.50–1.50 recovery (prompts 21, 23) |
-| `explain` | **stealth** | Phase 0 −0.58 visible; baseline preferred; if routing, stealth only |
-| `decide` | **stealth** | Phase 0 −0.23 visible; close tie; stealth preferred to avoid process tax |
-| `decompose` | **stealth** | Phase 0 −0.36 visible; close tie; stealth avoids artifice |
+| `verify` | **transparent** | Phase 0 +0.80; visible structure (attack vectors, invariant ladders) is the deliverable |
+| `generate` | **stealth** | Phase 0 −0.90 visible; stealth +1.00–1.50 recovery (prompts 16, 18) |
+| `critique` | **stealth** | Phase 0 −0.90 visible; stealth +0.50–1.50 recovery (prompts 21, 23) |
+| `explain` | **stealth** | Phase 0 −0.50 visible; baseline preferred; if routing, stealth only |
+| `decide` | **stealth** | Phase 0 −0.30 visible; close tie; stealth preferred to avoid process tax |
+| `decompose` | **stealth** | Phase 0 −0.30 visible; close tie; stealth avoids artifice |
 | `refine` | **stealth** | Not directly tested; by analogy to `generation` (subjective output, directness valued) |
 | `explore` | **stealth** | Not directly tested; exploration benefits from integrated synthesis, not exposed pipeline |
 | `synthesize` | **stealth** | Not directly tested; synthesis value is in the integrated output, not the visible merge |
@@ -134,7 +143,7 @@ from seeing the analysis decomposed into auditable steps.
 
 ### When visible structure is appropriate
 
-Based on Phase 0 findings (+0.79 for `verify` tasks under transparent rendering):
+Based on Phase 0 findings (+0.80 for `verify` tasks under transparent rendering):
 
 - **Attack-vector tables**: enumerated exploitation paths with feasibility ratings, each
   traceable to specific diff lines or code locations
@@ -220,14 +229,14 @@ No flag → rule-based from Section 2.
 | Mode | Trigger (default) | What user sees | Operators visible? | Phase 0 basis |
 |---|---|---|---|---|
 | **Stealth** | generate, critique, decide, decompose, refine, explore, synthesize | One integrated answer | No | Stealth experiment (n=30, 2 judges): +0.90 vs visible composed on 5 generation+critique prompts; matched baseline (6.20/6.20) on the same set |
-| **Transparent** | verify, source-grounded analysis, security audit, migration safety | Explicit step structure (tables, ladders, numbered findings) | No — structure is task-natural, not operator-named | Phase 0 (n=225, 3 judges): +0.79 for verify under transparent rendering; structure is the deliverable |
+| **Transparent** | verify, source-grounded analysis, security audit, migration safety | Explicit step structure (tables, ladders, numbered findings) | No — structure is task-natural, not operator-named | Phase 0 (n=225, 3 judges): +0.80 for verify under transparent rendering; structure is the deliverable |
 
 (`explain` and trivial prompts are Tier 0 passthrough; no render mode applies.)
 
 The architecture is not a choice between "compose or not compose." It is a choice between
 how to *render* composition. What the data establishes:
 
-- Verification tasks win under transparent rendering (+0.79 vs baseline).
+- Verification tasks win under transparent rendering (+0.80 vs baseline).
 - Generation and critique recover to baseline parity under stealth rendering (5 prompts, follow-up experiment).
 - Visible step headings and operator names triggered a process-tax penalty across the categories tested.
 

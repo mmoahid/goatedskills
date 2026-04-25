@@ -8,7 +8,7 @@ description: >
   Use when: the user types `/think <prompt>`, the prompt is non-trivial and would
   benefit from structured reasoning, or the user wants composed thinking (decompose
   + critique + verify) without exposing pipeline scaffolding. Empirically grounded
-  (see eval/phase-0/REPORT.md, STEALTH_REPORT.md): verify wins +0.79 under transparent;
+  (see eval/phase-0/REPORT.md, STEALTH_REPORT.md): verify wins +0.80 under transparent;
   stealth recovers generation and critique to baseline. Never expose "Step N"
   scaffolding in stealth — process-tax penalty erases the substance benefit.
 argument-hint: "<prompt> [--transparent] [--stealth] [--council] [--passthrough]"
@@ -25,10 +25,10 @@ transparent), and a sequence of 1–4 operators from `data/think-catalog.json`.
 Then executes the plan and returns the answer.
 
 The two-render-mode architecture is empirically grounded — Phase 0 showed visible
-step scaffolding triggers a process-tax penalty (−0.29 vs baseline overall, up to
-−0.91 on generation), but stealth rendering recovers all lost ground (+0.90 vs
+step scaffolding triggers a process-tax penalty (−0.35 vs baseline overall, up to
+−0.90 on generation), but stealth rendering recovers all lost ground (+0.90 vs
 visible, matches baseline exactly). For verification tasks, visible structure IS
-the deliverable (+0.79 vs baseline). See `data/render-modes.md` for the rules.
+the deliverable (+0.80 vs baseline). See `data/render-modes.md` for the rules.
 
 ## When to use
 
@@ -141,9 +141,9 @@ Apply this logic — derived directly from REPORT.md and STEALTH_REPORT.md:
 **Precedence when multiple rows match**: Tier 4 wins over all others except when `cognitive_task = verify` (verify tasks have a comparative advantage at Tier 2–3 transparent — see the verify row precedence below). Tier 3 wins over Tier 2 when both apply. Otherwise pick the most specific row that fits.
 
 **Tier 0 is the first question.** For `explain` tasks, baseline beat composed by
-−0.58 in Phase 0 even with stealth. Pass through; do not route.
+−0.50 in Phase 0 even with stealth. Pass through; do not route.
 
-**Tier 1 is rare.** Phase 0 visible single-op was the worst arm (5.53 vs 6.25
+**Tier 1 is rare.** Phase 0 visible single-op was the worst arm (5.57 vs 6.20
 baseline). The stealth experiment did not test Tier 1 single-op — it tested
 Tier 2 stealth (the same 2-op composition as the original composed arm, just
 rendered without scaffolding). Use Tier 1 only when one operator is an obvious
@@ -156,12 +156,12 @@ for `generate` and `critique`; Tier 2 stealth applies the same logic to
 (stealth) is what made composition competitive — see Step 5.
 
 **Tier 2–3 (composed transparent in Step 5) is the home turf** — Phase 0 showed
-+0.79 for `verify` tasks under transparent rendering. Visible structure IS the
++0.80 for `verify` tasks under transparent rendering. Visible structure IS the
 deliverable here. Tier 3 adds a verification gate after operator 2 (see Step 7).
 
 **Tier 4 verify carve-out**: when `cognitive_task = verify`, the verify row
 wins even if `adversarial_pressure = hard` AND stakes are high. Escalating
-verify tasks to a council discards the +0.79 comparative advantage.
+verify tasks to a council discards the +0.80 comparative advantage.
 
 **Tier 4 council** is reserved for: irreversible stakes; explicit `--council`;
 or hard-adversarial high-stakes prompts that are NOT verify tasks. Do not
@@ -408,15 +408,15 @@ Conditions to lift: add explicit role check inside the preview handler.
 
 1. **Do not expose the plan to the user in stealth mode.** No "Step 1...", no operator names, no pipeline preambles. The stealth experiment showed +0.90 quality recovery from removing this scaffolding.
 
-2. **Tier 2 stealth is the routing floor — not Tier 1.** Phase 0 visible single-op was the worst arm (5.53 vs 6.25). The stealth experiment recovered generation and critique to baseline parity by re-rendering the *2-operator composed plan* without visible scaffolding — it did not test Tier 1 single-op. The bad arm in Phase 0 was visible rendering, not composition. Default to Tier 2 stealth for non-verify cognitive tasks; reserve Tier 1 for cases where one operator is an obvious clean fit and a second would dilute.
+2. **Tier 2 stealth is the routing floor — not Tier 1.** Phase 0 visible single-op was the worst arm (5.57 vs 6.20). The stealth experiment recovered generation and critique to baseline parity by re-rendering the *2-operator composed plan* without visible scaffolding — it did not test Tier 1 single-op. The bad arm in Phase 0 was visible rendering, not composition. Default to Tier 2 stealth for non-verify cognitive tasks; reserve Tier 1 for cases where one operator is an obvious clean fit and a second would dilute.
 
 3. **Do not over-compose.** A 4-operator plan is rarely better than a 2-operator plan. If you can't articulate why each operator is load-bearing, drop it.
 
 4. **Do not fake transparency.** Transparent mode means task-natural structure (attack vectors, invariants, plan/evidence/findings/verdict) — not operator-named sections.
 
-5. **Always pass through on `cognitive_task = explain`.** Phase 0 showed baseline beats composed by −0.58 on explanation, and the stealth experiment did not revise this. Explanation is the only category where the data unambiguously says "do not route."
+5. **Always pass through on `cognitive_task = explain`.** Phase 0 showed baseline beats composed by −0.50 on explanation, and the stealth experiment did not revise this. Explanation is the only category where the data unambiguously says "do not route."
 
-6. **Do not over-route generation and critique under transparent rendering.** Phase 0 visible composed lost −0.91 on generation and −0.73 on critique. The stealth experiment recovered both to baseline parity at Tier 2 stealth (2 ops applied internally). Transparent composition for these categories is the worst-case path; if you find yourself wanting transparent generation, stop and check whether the task is actually `verify`.
+6. **Do not over-route generation and critique under transparent rendering.** Phase 0 visible composed lost −0.90 on generation and −0.90 on critique. The stealth experiment recovered both to baseline parity at Tier 2 stealth (2 ops applied internally). Transparent composition for these categories is the worst-case path; if you find yourself wanting transparent generation, stop and check whether the task is actually `verify`.
 
 7. **Do not conflate stakes with verification need.** "Should we pivot our product?" is high-stakes but not source-grounded — it's a decision-framework prompt, not a recursive-extraction one. Stakes raises tier; verification need flips render mode to transparent.
 

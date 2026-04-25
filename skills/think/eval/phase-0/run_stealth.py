@@ -361,6 +361,15 @@ def cmd_judge(args: argparse.Namespace) -> None:
 def cmd_aggregate(args: argparse.Namespace) -> None:
     """Compute per-prompt and aggregate results; print summary table."""
     prompts = load_target_prompts()
+    # Allow --id to scope aggregation to a subset (mirrors generate/judge),
+    # so `run_stealth.py all --id 16` doesn't fail expecting prompts 18/21/22/23.
+    id_filter = getattr(args, "id", None)
+    if id_filter:
+        prompts = [p for p in prompts if p["id"] in id_filter]
+        if not prompts:
+            print(f"[aggregate] no target prompts match --id {id_filter}",
+                  file=sys.stderr)
+            sys.exit(1)
 
     # Load stealth ratings — every (prompt, judge) is required for the verdict.
     rows: list[dict] = []
@@ -539,7 +548,12 @@ def cmd_all(args: argparse.Namespace) -> None:
     cmd_judge(judge_args)
 
     print("\n[stealth] Phase 3: aggregate", flush=True)
-    agg_args = argparse.Namespace(allow_incomplete=False)
+    # Thread --id through to aggregation so `all --id 16` only requires that
+    # subset; otherwise aggregation would fail expecting 18/21/22/23.
+    agg_args = argparse.Namespace(
+        allow_incomplete=False,
+        id=getattr(args, "id", None),
+    )
     cmd_aggregate(agg_args)
 
 
@@ -557,6 +571,13 @@ def main() -> None:
     j.set_defaults(func=cmd_judge)
 
     a = sub.add_parser("aggregate", help="Aggregate results")
+    a.add_argument(
+        "--id",
+        type=int,
+        nargs="*",
+        help="Restrict aggregation to a subset of prompt IDs (default: all "
+             "target prompts). Mirrors generate/judge --id semantics.",
+    )
     a.add_argument(
         "--allow-incomplete",
         action="store_true",

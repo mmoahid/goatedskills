@@ -382,9 +382,16 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
         print("[aggregate] no ratings found yet", flush=True)
         return
 
-    # Group by arm
+    # Gate computation uses external judges ONLY. Claude is partial-by-design
+    # (in-context, only run on a disagreement subset) — including its rows in
+    # the means would shift composed/baseline deltas based on non-uniform
+    # sampling and could flip PASS/FAIL even when external-judge results are
+    # unchanged. Per-judge breakdown below still shows Claude separately.
+    gate_rows = [r for r in rows if r["judge"] in EXTERNAL_JUDGES]
+
+    # Group by arm (gate)
     by_arm: dict[str, list[int]] = {a: [] for a in ARMS}
-    for r in rows:
+    for r in gate_rows:
         by_arm[r["arm"]].append(r["score"])
 
     means = {a: (sum(s) / len(s) if s else 0.0) for a, s in by_arm.items()}
@@ -394,9 +401,9 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
     single_minus_baseline = means["single"] - means["baseline"]
     composed_minus_single = means["composed"] - means["single"]
 
-    # Per-category
+    # Per-category (gate-relevant; external judges only for the same reason)
     by_cat_arm: dict[tuple[str, str], list[int]] = {}
-    for r in rows:
+    for r in gate_rows:
         by_cat_arm.setdefault((r["category"], r["arm"]), []).append(r["score"])
     cat_means: dict[str, dict[str, float]] = {}
     for (cat, arm), scores in by_cat_arm.items():
