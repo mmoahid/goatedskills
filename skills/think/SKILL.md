@@ -1,20 +1,16 @@
 ---
 name: think
 description: >
-  Cognitive-planner meta-skill. For any prompt, extracts an 8-dimension cognitive
-  fingerprint, selects a tier (0–4) and a render mode (stealth or transparent),
-  composes 1–4 reasoning operators from the curated catalog, and executes — either
-  as one integrated answer (stealth, the default) or as visible structured analysis
-  (transparent — for verification, source-grounded, security audit, migration safety).
+  Cognitive-planner meta-skill. For any prompt, extracts an 8-dimension fingerprint,
+  selects a tier (0–4), a render mode, and 1–4 operators from a curated catalog, then
+  executes — as one integrated answer (stealth, default) or visible structured analysis
+  (transparent — for verify / source-grounded / security audit / migration safety).
   Use when: the user types `/think <prompt>`, the prompt is non-trivial and would
-  benefit from a structured reasoning approach, or the user wants composed thinking
-  (decompose + critique + verify) without exposing pipeline scaffolding. Backed by
-  Phase 0 + stealth-experiment empirical findings (see eval/phase-0/REPORT.md and
-  STEALTH_REPORT.md). Composition wins on verification (+0.79 vs baseline). Stealth-
-  rendered composition recovered generation and critique to baseline parity in a
-  5-prompt follow-up; other non-verify categories were not stealth-tested directly,
-  so stealth is the safer default for them. Visible "Step N" scaffolding triggers
-  process-tax penalties — never expose pipeline structure in stealth mode.
+  benefit from structured reasoning, or the user wants composed thinking (decompose
+  + critique + verify) without exposing pipeline scaffolding. Empirically grounded
+  (see eval/phase-0/REPORT.md, STEALTH_REPORT.md): verify wins +0.79 under transparent;
+  stealth recovers generation and critique to baseline. Never expose "Step N"
+  scaffolding in stealth — process-tax penalty erases the substance benefit.
 argument-hint: "<prompt> [--transparent] [--stealth] [--council] [--passthrough]"
 allowed-tools: [Bash, Read, Grep, Glob, Skill]
 related_skills: [skill-oracle, prompt-oracle, llm-council, ecc-council, autoreason, deep-sweep, ecc-blueprint, recursive-reasoning-operator, verify, ecc-santa-method, cross-modal-review, moa]
