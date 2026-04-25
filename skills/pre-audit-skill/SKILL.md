@@ -37,17 +37,29 @@ Key extraction rules:
 
 ### Step 2 — Fill the document
 
-Run the fill script with the extracted JSON:
+Run the fill script with the extracted JSON. Write the JSON to a file first
+and pass it via `--data-file` — transcripts frequently contain apostrophes
+(`we're`, `client's`) which break single-quoted shell args:
 
 ```bash
-python skills/pre-audit-skill/scripts/fill_handoff.py --data '<json>'
-```
+# Write extracted data to a temp file (apostrophe-safe)
+cat > /tmp/handoff_data.json <<'EOF'
+{"company_name": "Acme", "...": "..."}
+EOF
 
-Or write the JSON to a file first and pass it:
-
-```bash
 python skills/pre-audit-skill/scripts/fill_handoff.py --data-file /tmp/handoff_data.json
 ```
+
+Alternative (stdin, also apostrophe-safe via heredoc):
+
+```bash
+python skills/pre-audit-skill/scripts/fill_handoff.py <<'EOF'
+{"company_name": "Acme", "...": "..."}
+EOF
+```
+
+`--data '<json>'` is also supported but only safe when the JSON contains no
+single quotes — avoid it for transcript-derived input.
 
 Requires `python-docx`:
 ```bash
