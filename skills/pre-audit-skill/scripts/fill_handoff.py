@@ -98,8 +98,8 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
     if not TEMPLATE.exists():
         raise FileNotFoundError(f"Template not found: {TEMPLATE}")
 
-    company = data.get("company_name", "Client")
-    today = data.get("handoff_date", date.today().isoformat())
+    company = data.get("company_name") or "Client"
+    today = data.get("handoff_date") or date.today().isoformat()
     filename = f"Pre_Audit_Client_Handoff_{slugify(company)}_{today}.docx"
     out = Path(output_path) if output_path else Path.cwd() / filename
 
