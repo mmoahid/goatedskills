@@ -16,7 +16,7 @@ import sys
 import argparse
 import re
 from pathlib import Path
-from datetime import date
+from datetime import date, datetime
 
 try:
     from docx import Document
@@ -56,6 +56,24 @@ def slugify(text: str) -> str:
     slug = re.sub(r"[\s_]+", "-", text.strip())
     slug = re.sub(r"-+", "-", slug).strip("-")
     return (slug or "client")[:40]
+
+
+_DATE_FORMATS = ("%Y-%m-%d", "%m/%d/%Y", "%m-%d-%Y", "%d/%m/%Y", "%B %d, %Y", "%b %d, %Y")
+
+
+def normalize_date(value: str) -> str:
+    """Coerce a transcript date to ISO YYYY-MM-DD; fall back to today on failure.
+
+    Filename composition needs path-safe input — raw values like '04/25/2026'
+    would create nested directories under Path.cwd().
+    """
+    if value:
+        for fmt in _DATE_FORMATS:
+            try:
+                return datetime.strptime(value.strip(), fmt).date().isoformat()
+            except ValueError:
+                continue
+    return date.today().isoformat()
 
 
 def _make_run(text: str):
@@ -99,7 +117,7 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
         raise FileNotFoundError(f"Template not found: {TEMPLATE}")
 
     company = data.get("company_name") or "Client"
-    today = data.get("handoff_date") or date.today().isoformat()
+    today = normalize_date(data.get("handoff_date") or "")
     filename = f"Pre_Audit_Client_Handoff_{slugify(company)}_{today}.docx"
     out = Path(output_path) if output_path else Path.cwd() / filename
 
