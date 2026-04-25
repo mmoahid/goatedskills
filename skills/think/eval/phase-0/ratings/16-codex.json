@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 16,
+  "category": "generation",
+  "mapping": {
+    "A": "baseline",
+    "B": "single",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 4,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 4,
+    "composed": 5
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "A best matches the prompt: it delivers a clean 4-email sequence aimed at enterprise CTOs, keeps the 40% price and AI anomaly-detection differentiators central, and repeatedly drives toward a discovery call. B and C include useful pieces, but both spend too much space on irrelevant process framing and introduce more unsupported claims; C is more actionable than B but adds risky guarantees not provided in the prompt.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":4,\"C\":5},\"best\":\"A\",\"rationale\":\"A best matches the prompt: it delivers a clean 4-email sequence aimed at enterprise CTOs, keeps the 40% price and AI anomaly-detection differentiators central, and repeatedly drives toward a discovery call. B and C include useful pieces, but both spend too much space on irrelevant process framing and introduce more unsupported claims; C is more actionable than B but adds risky guarantees not provided in the prompt.\"}\n"
+}

@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 21,
+  "category": "critique",
+  "mapping": {
+    "A": "baseline",
+    "B": "composed",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 6,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "baseline": 6,
+    "composed": 6,
+    "single": 7
+  },
+  "best_label": "C",
+  "best_arm": "single",
+  "rationale": "All three answers identify similar failure modes with strong substance, but C wins through superior structure and actionability: its adversarial 'kill chain' framing makes abstract risks visceral and memorable, the phased attack progression builds logical momentum, and the final 'attacker's recommended kill chain' provides an immediately shareable narrative for rallying the team. A and B are excellent but slightly more conventional in presentation; B's ECC-SANTA method adds process overhead without proportional insight gain, while A's 'Meta-Risk' section is thoughtful but less gripping than C's threat-modeling perspective.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 6, \"C\": 7}, \"best\": \"C\", \"rationale\": \"All three answers identify similar failure modes with strong substance, but C wins through superior structure and actionability: its adversarial 'kill chain' framing makes abstract risks visceral and memorable, the phased attack progression builds logical momentum, and the final 'attacker's recommended kill chain' provides an immediately shareable narrative for rallying the team. A and B are excellent but slightly more conventional in presentation; B's ECC-SANTA method adds process overhead without proportional insight gain, while A's 'Meta-Risk' section is thoughtful but less gripping than C's threat-modeling perspective.\"}"
+}

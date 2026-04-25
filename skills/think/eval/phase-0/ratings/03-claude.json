@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 3,
+  "category": "decisions",
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 5,
+    "composed": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "Baseline gives the cleanest week-by-week hardening plan with concrete deliverables and ownership splits across the Rust/Python camps \u2014 directly actionable for the 8-week deadline. Composed's pre-mortem insight ('Rust failure = unrecoverable in 8 weeks vs. Python failure = recoverable') is sharp but doesn't change the action. Single's lane-by-lane comparison is rigorous but lacks tactical week-by-week.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

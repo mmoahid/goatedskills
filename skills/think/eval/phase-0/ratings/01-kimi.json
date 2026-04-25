@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 1,
+  "category": "decisions",
+  "mapping": {
+    "A": "single",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "single": 7,
+    "baseline": 6,
+    "composed": 6
+  },
+  "best_label": "A",
+  "best_arm": "single",
+  "rationale": "Answer A delivers the most rigorous and actionable analysis through its ECC Council framework, surfacing organizational dynamics and hidden costs that B and C touch on but don't integrate as structurally. A's synthesis table and explicit 'defer with triggers' recommendation directly addresses the split-org tension without defaulting to false compromise (C's conditional yes) or purely negative framing (B). While B is admirably concise with strong practical alternatives, and C's pre-mortem adds valuable risk identification, A best balances substantive depth with decision-clarity for this specific leadership audience.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 6}, \"best\": \"A\", \"rationale\": \"Answer A delivers the most rigorous and actionable analysis through its ECC Council framework, surfacing organizational dynamics and hidden costs that B and C touch on but don't integrate as structurally. A's synthesis table and explicit 'defer with triggers' recommendation directly addresses the split-org tension without defaulting to false compromise (C's conditional yes) or purely negative framing (B). While B is admirably concise with strong practical alternatives, and C's pre-mortem adds valuable risk identification, A best balances substantive depth with decision-clarity for this specific leadership audience.\"}"
+}

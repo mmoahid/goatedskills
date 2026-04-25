@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 8,
+  "category": "explanation",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 7,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "composed": 6,
+    "baseline": 7,
+    "single": 7
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "B gives the clearest complete explanation: it identifies the immediate borrow conflict, connects it to Vec reallocation and dangling references, and states the aliasing-XOR-mutation invariant accurately. It also adds concrete fixes and generalizes the rule without losing focus on the original code.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":7,\"C\":7},\"best\":\"B\",\"rationale\":\"B gives the clearest complete explanation: it identifies the immediate borrow conflict, connects it to Vec reallocation and dangling references, and states the aliasing-XOR-mutation invariant accurately. It also adds concrete fixes and generalizes the rule without losing focus on the original code.\"}\n"
+}

@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 15,
+  "category": "verification",
+  "mapping": {
+    "A": "baseline",
+    "B": "composed",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "composed": 6,
+    "single": 5
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "Answer A delivers the most complete and actionable audit: it identifies the structural problem (exceptions swallow the rule), models concrete risk scenarios with dollar figures, assesses market position, and provides redline language plus minimum viable compromises. Answer B is rigorous but over-engineered with 'pipeline' framing that adds cognitive overhead without proportional substance; its attack surfaces are insightful but less directly actionable. Answer C is clear and well-structured but stops short of recommendations, insurance analysis, and drafting guidance that would make it useful to a negotiating party.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 5}, \"best\": \"A\", \"rationale\": \"Answer A delivers the most complete and actionable audit: it identifies the structural problem (exceptions swallow the rule), models concrete risk scenarios with dollar figures, assesses market position, and provides redline language plus minimum viable compromises. Answer B is rigorous but over-engineered with 'pipeline' framing that adds cognitive overhead without proportional substance; its attack surfaces are insightful but less directly actionable. Answer C is clear and well-structured but stops short of recommendations, insurance analysis, and drafting guidance that would make it useful to a negotiating party.\"}"
+}

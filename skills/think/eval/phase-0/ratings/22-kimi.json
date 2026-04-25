@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 22,
+  "category": "critique",
+  "mapping": {
+    "A": "single",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 6,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "baseline": 6,
+    "composed": 6
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "All three answers are strong, but B achieves the best balance of substance and usability. A's pre-mortem is well-executed but slightly verbose; C's multi-step framework (pre-mortem, five-whys, ECC council) is creative but over-engineered for the prompt, adding deliberation voices that don't directly answer 'what could go wrong.' B delivers the most actionable risk analysis with clean structure\u2014tables for scannable risks, specific failure modes, and concrete mitigations\u2014without sacrificing analytical depth. It directly addresses the prompt's constraints (8x traffic, no rollback) with precise operational reasoning and a clear recommendation, making it the most fit-for-purpose response.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 6, \"C\": 6}, \"best\": \"B\", \"rationale\": \"All three answers are strong, but B achieves the best balance of substance and usability. A's pre-mortem is well-executed but slightly verbose; C's multi-step framework (pre-mortem, five-whys, ECC council) is creative but over-engineered for the prompt, adding deliberation voices that don't directly answer 'what could go wrong.' B delivers the most actionable risk analysis with clean structure\u2014tables for scannable risks, specific failure modes, and concrete mitigations\u2014without sacrificing analytical depth. It directly addresses the prompt's constraints (8x traffic, no rollback) with precise operational reasoning and a clear recommendation, making it the most fit-for-purpose response.\"}"
+}

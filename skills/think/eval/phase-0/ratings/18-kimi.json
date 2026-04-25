@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 18,
+  "category": "generation",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 5,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 5,
+    "baseline": 6,
+    "single": 5
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "Answer B delivers exactly what was requested with zero bloat: five distinct, non-generic names, each with a crisp one-sentence rationale, and all five work naturally as verbs. Answer A's elaborate SCAMPER/MOA/AUTOREASON framework is impressive scaffolding but mostly self-indulgent process theater\u2014the final names are fine but buried under methodology that adds no value to the user. Answer C similarly over-invests in framework (5 agents, synthesis table) and produces weaker outputs: 'Tine' and 'Kerf' are too obscure for product names, 'Shroud' carries negative connotations, and 'Wright' as a verb feels archaic and forced. B's 'Trench' and 'Anvil' are fresh, concrete, and immediately evocative without any interpretive overhead.",
+  "raw": "```json\n{\"scores\": {\"A\": 5, \"B\": 6, \"C\": 5}, \"best\": \"B\", \"rationale\": \"Answer B delivers exactly what was requested with zero bloat: five distinct, non-generic names, each with a crisp one-sentence rationale, and all five work naturally as verbs. Answer A's elaborate SCAMPER/MOA/AUTOREASON framework is impressive scaffolding but mostly self-indulgent process theater\u2014the final names are fine but buried under methodology that adds no value to the user. Answer C similarly over-invests in framework (5 agents, synthesis table) and produces weaker outputs: 'Tine' and 'Kerf' are too obscure for product names, 'Shroud' carries negative connotations, and 'Wright' as a verb feels archaic and forced. B's 'Trench' and 'Anvil' are fresh, concrete, and immediately evocative without any interpretive overhead.\"}\n```"
+}

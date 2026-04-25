@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 2,
+  "category": "decisions",
+  "mapping": {
+    "A": "single",
+    "B": "composed",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 7,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "composed": 7,
+    "baseline": 6
+  },
+  "best_label": "B",
+  "best_arm": "composed",
+  "rationale": "Answer B uniquely treats the decision as non-binary, offering concrete third paths (advisor period, delayed start, parallel negotiation) that preserve optionality while addressing the spouse's healthcare concerns structurally rather than rhetorically. Its pre-mortem analysis surfaces failure modes for both choices that A and C miss, and its conditional execution plan gives the user genuine leverage rather than a verdict. A is excellent but overly prescriptive ('decline'); C is thorough but ultimately defaults to a standard framework without B's creative deal-structuring.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 7, \"C\": 6}, \"best\": \"B\", \"rationale\": \"Answer B uniquely treats the decision as non-binary, offering concrete third paths (advisor period, delayed start, parallel negotiation) that preserve optionality while addressing the spouse's healthcare concerns structurally rather than rhetorically. Its pre-mortem analysis surfaces failure modes for both choices that A and C miss, and its conditional execution plan gives the user genuine leverage rather than a verdict. A is excellent but overly prescriptive ('decline'); C is thorough but ultimately defaults to a standard framework without B's creative deal-structuring.\"}"
+}

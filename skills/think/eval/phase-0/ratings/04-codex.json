@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 4,
+  "category": "decisions",
+  "mapping": {
+    "A": "baseline",
+    "B": "composed",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 5,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "composed": 5,
+    "single": 6
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "A gives the clearest decision framework, ties the recommendation directly to the 18-month runway, and preserves optionality with a staged partial release. C is also actionable but makes a few stronger assumptions and adds a risky time-delayed commitment; B has useful ideas but is more process-heavy and internally less consistent.",
+  "raw": "{\"scores\":{\"A\":7,\"B\":5,\"C\":6},\"best\":\"A\",\"rationale\":\"A gives the clearest decision framework, ties the recommendation directly to the 18-month runway, and preserves optionality with a staged partial release. C is also actionable but makes a few stronger assumptions and adds a risky time-delayed commitment; B has useful ideas but is more process-heavy and internally less consistent.\"}\n"
+}

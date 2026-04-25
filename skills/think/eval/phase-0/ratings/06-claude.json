@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 6,
+  "category": "explanation",
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 5,
+    "composed": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "Baseline's pedagogy is exceptional: weighted-averaging-with-context-aware-weights intuition first, then Q/K/V analogy table, then rigorous math with proper notation. Composed's five-whys feels artificial here (the 'why' chain doesn't deepen understanding the way the analogy does). Single's progressive Feynman rounds are good but baseline's structure is tighter.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 6,
+  "category": "explanation",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "composed": 7,
+    "baseline": 6,
+    "single": 6
+  },
+  "best_label": "A",
+  "best_arm": "composed",
+  "rationale": "Answer A uniquely delivers on the prompt's meta-structure (showing the refinement process) while maintaining exceptional clarity, precise tensor shapes, a worked numerical example, and a self-test 'explain it back' summary. Answer B is polished and thorough but slightly more conventional; Answer C's iterative format is creative but less information-dense and omits concrete shape annotations that would help an engineer implement.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 6}, \"best\": \"A\", \"rationale\": \"Answer A uniquely delivers on the prompt's meta-structure (showing the refinement process) while maintaining exceptional clarity, precise tensor shapes, a worked numerical example, and a self-test 'explain it back' summary. Answer B is polished and thorough but slightly more conventional; Answer C's iterative format is creative but less information-dense and omits concrete shape annotations that would help an engineer implement.\"}"
+}

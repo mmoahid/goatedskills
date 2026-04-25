@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 29,
+  "category": "decompose",
+  "mapping": {
+    "A": "baseline",
+    "B": "single",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 5,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 5,
+    "composed": 6
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "Answer A wins through superior actionability and production realism: weekly deliverables with specific artifacts, explicit risk mitigation, cost budgeting ($200-400/month GPU), and clear differentiation leveraging the user's SE background. It uniquely covers DPO alignment, model merging, and inference optimization (vLLM/TensorRT-LLM) critical for modern LLM deployment. Answer B is solid but more generic; Answer C's phase structure is strong but spreads MLOps too late (month 5) and lacks the granular weekly planning and resource specificity that makes A immediately executable.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 5, \"C\": 6}, \"best\": \"A\", \"rationale\": \"Answer A wins through superior actionability and production realism: weekly deliverables with specific artifacts, explicit risk mitigation, cost budgeting ($200-400/month GPU), and clear differentiation leveraging the user's SE background. It uniquely covers DPO alignment, model merging, and inference optimization (vLLM/TensorRT-LLM) critical for modern LLM deployment. Answer B is solid but more generic; Answer C's phase structure is strong but spreads MLOps too late (month 5) and lacks the granular weekly planning and resource specificity that makes A immediately executable.\"}"
+}

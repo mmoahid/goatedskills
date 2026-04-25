@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 1,
+  "category": "decisions",
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 6,
+    "composed": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "All three reach the same 'don't migrate' verdict. Baseline's directness with concrete decision framework and 3 alternatives (incremental ECS, EKS-for-one-workload, deepen ECS) is most actionable. Composed adds explicit SRE-burnout failure mode and structured re-evaluation gate but at process cost; single's 4-voice format is competitive. Tiebreak: actionability wins.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

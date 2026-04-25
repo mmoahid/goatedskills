@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 27,
+  "category": "decompose",
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 5,
+    "composed": 7
+  },
+  "best_arm": "composed",
+  "rationale": "Django-monolith-to-microservices is the kind of 200K-DAU complex multi-step problem where composition pays off. Composed's bounded-context table with extraction difficulty + service candidates + 'Month 8 stall scenario' identification (the migration-death-zone where content/feed extraction stalls) is uniquely valuable. Baseline's strangler-fig + outbox-code is sharp tactically but doesn't surface the death-zone dynamic explicitly.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

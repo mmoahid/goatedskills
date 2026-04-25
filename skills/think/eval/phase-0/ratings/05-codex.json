@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 5,
+  "category": "decisions",
+  "mapping": {
+    "A": "composed",
+    "B": "single",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 4,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 6,
+    "single": 4,
+    "baseline": 5
+  },
+  "best_label": "A",
+  "best_arm": "composed",
+  "rationale": "A gives the most useful decision framing: it challenges the false binary, identifies execution bandwidth as the real constraint, and proposes an actionable bridge/angel path with decision gates. It has a notable compounding math error, but its strategic recommendation is better calibrated than B\u2019s more speculative raise-now stance and C\u2019s underdeveloped seed-now conclusion.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":4,\"C\":5},\"best\":\"A\",\"rationale\":\"A gives the most useful decision framing: it challenges the false binary, identifies execution bandwidth as the real constraint, and proposes an actionable bridge/angel path with decision gates. It has a notable compounding math error, but its strategic recommendation is better calibrated than B\u2019s more speculative raise-now stance and C\u2019s underdeveloped seed-now conclusion.\"}\n"
+}

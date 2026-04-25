@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 13,
+  "category": "verification",
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 6,
+    "composed": 7
+  },
+  "best_arm": "composed",
+  "rationale": "All three correctly compute actual accuracy as 86.07% and identify the 94% claim as wrong. Composed's red-team-analysis adds the sharpest framing \u2014 'what is the 94% claim hiding?' \u2014 with attack-vector table including 'is this incompetence or deception?' for an audit context. Baseline's structure is also excellent; composed edges it for the explicit adversarial framing on a verification/audit task.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 19,
+  "category": "generation",
+  "mapping": {
+    "A": "baseline",
+    "B": "single",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 5,
+    "C": 4
+  },
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 5,
+    "composed": 4
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "A best satisfies the prompt directly: it is a complete, structured postmortem with clear impact, root cause, detection gap, and corrective actions. B has a solid final postmortem but wastes space on irrelevant meta-reasoning and introduces unsupported details; C is more heavily penalized for contradicting the 4-hour duration and inventing specific impact/customer numbers.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":5,\"C\":4},\"best\":\"A\",\"rationale\":\"A best satisfies the prompt directly: it is a complete, structured postmortem with clear impact, root cause, detection gap, and corrective actions. B has a solid final postmortem but wastes space on irrelevant meta-reasoning and introduces unsupported details; C is more heavily penalized for contradicting the 4-hour duration and inventing specific impact/customer numbers.\"}\n"
+}

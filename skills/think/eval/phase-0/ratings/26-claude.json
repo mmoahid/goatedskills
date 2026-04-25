@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 26,
+  "category": "decompose",
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 5,
+    "composed": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "For a 3-sprint admin-dashboard rebuild, baseline's structure is pragmatic gold: pre-sprint discovery, then sprint-by-sprint with workstream/deliverable, plus 'what this plan deliberately avoids' (big-bang, role-based-not-permission-based, premature API rewrites). Composed's atomic decomposition is rigorous but at 7962 chars is verbose for a sprint-plan document. Tighter wins for execution planning.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

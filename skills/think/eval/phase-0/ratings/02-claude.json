@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 2,
+  "category": "decisions",
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 6,
+    "composed": 7
+  },
+  "best_arm": "composed",
+  "rationale": "Composed surfaces a non-obvious third path (90-day advisor/contractor period before equity lock-in) and 'kill criteria with spouse' framework that neither baseline nor single articulate. The WRAP\u2192pre-mortem\u2192council pipeline turns a binary stay/leave question into a structured negotiation with explicit fallback. This is exactly where composition adds value \u2014 high-ambiguity life decisions with negotiable parameters.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

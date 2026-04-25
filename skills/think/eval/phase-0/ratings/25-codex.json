@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 25,
+  "category": "critique",
+  "mapping": {
+    "A": "single",
+    "B": "composed",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 4,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "composed": 4,
+    "baseline": 7
+  },
+  "best_label": "C",
+  "best_arm": "baseline",
+  "rationale": "C best fits the prompt: it evaluates durability directly, identifies concrete degradation modes under team growth and page-volume shifts, and gives actionable stabilizers without drifting into unrelated topics. A is also strong but overstates some assumptions and gets more speculative; B contains useful points but is significantly distracted by code review/CODEOWNERS framing that does not belong to the prompt.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 4, \"C\": 7}, \"best\": \"C\", \"rationale\": \"C best fits the prompt: it evaluates durability directly, identifies concrete degradation modes under team growth and page-volume shifts, and gives actionable stabilizers without drifting into unrelated topics. A is also strong but overstates some assumptions and gets more speculative; B contains useful points but is significantly distracted by code review/CODEOWNERS framing that does not belong to the prompt.\"}\n"
+}

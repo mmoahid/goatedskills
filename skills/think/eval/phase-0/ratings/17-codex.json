@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 17,
+  "category": "generation",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 7,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "composed": 6,
+    "baseline": 7,
+    "single": 6
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "B best satisfies the prompt directly: all three statements are two sentences, within the word range, and clearly tie Git-native storage to developer workflow benefits. A and C both produce usable final statements, but they include unnecessary process framing and have a few weaker or more awkward lines.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":7,\"C\":6},\"best\":\"B\",\"rationale\":\"B best satisfies the prompt directly: all three statements are two sentences, within the word range, and clearly tie Git-native storage to developer workflow benefits. A and C both produce usable final statements, but they include unnecessary process framing and have a few weaker or more awkward lines.\"}\n"
+}

@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 24,
+  "category": "critique",
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 6,
+    "composed": 7
+  },
+  "best_arm": "composed",
+  "rationale": "Composed's 5-whys ('why is scaling hard? \u2192 analytics on OLTP \u2192 no warehouse \u2192 team bandwidth \u2192 no SLO ownership \u2192 ROOT: organizational pattern not technical limit') reaches a non-obvious org-causal insight that neither single's pure red-team nor baseline's tabular workload-vs-DynamoDB analysis articulates. The conclusion 'change your data architecture not your engine' is the genuinely useful reframe.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

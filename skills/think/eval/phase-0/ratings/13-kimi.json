@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 13,
+  "category": "verification",
+  "mapping": {
+    "A": "composed",
+    "B": "single",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 7,
+    "single": 6,
+    "baseline": 5
+  },
+  "best_label": "A",
+  "best_arm": "composed",
+  "rationale": "Answer A delivers the most comprehensive and actionable evaluation. It rigorously verifies the accuracy discrepancy (86.07% vs 94%), surfaces critical concerns about class imbalance and asymmetric performance, and provides concrete investigative steps. The adversarial 'red-team' framing and explicit trust-collapse assessment make it exceptionally fit for the prompt's dual mandate of verification and concern-surfacing. Answer B is thorough but its recursive structure adds procedural overhead without commensurate analytical depth. Answer C is competent but contains a significant error in NPV interpretation (76.6% NPV means 23.4% of predicted negatives are false, not 'missed negative cases'), and its recommendations are slightly less structured.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 5}, \"best\": \"A\", \"rationale\": \"Answer A delivers the most comprehensive and actionable evaluation. It rigorously verifies the accuracy discrepancy (86.07% vs 94%), surfaces critical concerns about class imbalance and asymmetric performance, and provides concrete investigative steps. The adversarial 'red-team' framing and explicit trust-collapse assessment make it exceptionally fit for the prompt's dual mandate of verification and concern-surfacing. Answer B is thorough but its recursive structure adds procedural overhead without commensurate analytical depth. Answer C is competent but contains a significant error in NPV interpretation (76.6% NPV means 23.4% of predicted negatives are false, not 'missed negative cases'), and its recommendations are slightly less structured.\"}"
+}

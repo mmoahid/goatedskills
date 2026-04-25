@@ -1,0 +1,481 @@
+{
+  "version": "1.0",
+  "generated_by": "skills/think/scripts/build-catalog.py",
+  "operator_count": 15,
+  "operators": [
+    {
+      "name": "ecc-blueprint",
+      "skill_md": "skills/ecc-blueprint/SKILL.md",
+      "category": "decompose",
+      "cost": "cheap",
+      "composes_well_with": [
+        "ecc-council",
+        "feynman",
+        "verify",
+        "autoreason",
+        "karpathy-guidelines"
+      ],
+      "composes_poorly_with": [
+        "llm-council",
+        "deep-sweep",
+        "moa",
+        "prompt-oracle"
+      ],
+      "typical_position": "early",
+      "suitable_render_modes": [
+        "either"
+      ],
+      "description_summary": "Turn a one-line objective into a structured decomposition tree with dependency graph, adversarial review gate, and parallel-step detection.",
+      "frontmatter_name": "ecc-blueprint",
+      "frontmatter_description": "Turn a one-line objective into a step-by-step construction plan for multi-session, multi-agent engineering projects. Each step has a self-contained context brief so a fresh agent can execute it cold. Includes adversarial review gate, dependency graph, parallel step detection, anti-pattern catalog, and plan mutation protocol. TRIGGER when: user requests a plan, blueprint, or roadmap for a complex multi-PR task, or describes work that needs multiple sessions. DO NOT TRIGGER when: task is completable in a single PR or fewer than 3 tool calls, or user says \"just do it\".",
+      "related_skills": [
+        "session-handoff",
+        "multi-agent-patterns"
+      ]
+    },
+    {
+      "name": "feynman",
+      "skill_md": "skills/feynman/SKILL.md",
+      "category": "explain",
+      "cost": "cheap",
+      "composes_well_with": [
+        "ecc-blueprint",
+        "socratic",
+        "karpathy-guidelines",
+        "verify"
+      ],
+      "composes_poorly_with": [
+        "recursive-reasoning-operator",
+        "ecc-santa-method",
+        "cross-modal-review",
+        "llm-council",
+        "deep-sweep",
+        "moa"
+      ],
+      "typical_position": "anywhere",
+      "suitable_render_modes": [
+        "stealth"
+      ],
+      "description_summary": "Validate understanding by role-reversing to teach-it-back; surfaces gaps where explanations skip steps or rely on implicit knowledge.",
+      "frontmatter_name": "feynman",
+      "frontmatter_description": "费曼输出法读书技能。当用户提到\"费曼学习法\"、\"费曼技巧\"、\"教是最好的学\"、 \"我想教你这本书的内容\"、\"帮我检验我对这本书的理解\"、\"我讲你听\"、 \"测试我的理解\"，或用户想通过讲述来巩固阅读理解时触发。在这个模式中， Claude 扮演一个好奇但有洞察力的\"学生\"，让用户来当老师。也适用于用户说 \"我读完了想复述一下\"、\"帮我整理思路\"等场景。这个 skill 的独特之处在于 角色反转——用户教，Claude 学，通过这个过程发现理解的漏洞。",
+      "related_skills": []
+    },
+    {
+      "name": "karpathy-guidelines",
+      "skill_md": "skills/karpathy-guidelines/SKILL.md",
+      "category": "critique",
+      "cost": "cheap",
+      "composes_well_with": [
+        "ecc-blueprint",
+        "verify",
+        "feynman",
+        "autoreason"
+      ],
+      "composes_poorly_with": [
+        "socratic",
+        "prompt-oracle",
+        "llm-council",
+        "deep-sweep"
+      ],
+      "typical_position": "early",
+      "suitable_render_modes": [
+        "stealth"
+      ],
+      "description_summary": "Apply Karpathy-inspired engineering guardrails to reduce LLM coding pitfalls — wrong assumptions, over-engineering, drive-by edits, and missing verification loops.",
+      "frontmatter_name": "karpathy-guidelines",
+      "frontmatter_description": "Karpathy-inspired behavioral guardrails to reduce common LLM coding mistakes (wrong assumptions, overengineering, drive-by edits, missing verification loops).",
+      "related_skills": [
+        "code-review",
+        "build",
+        "terminus-maximus",
+        "execute",
+        "plan"
+      ]
+    },
+    {
+      "name": "recursive-reasoning-operator",
+      "skill_md": "skills/recursive-reasoning-operator/SKILL.md",
+      "category": "verify",
+      "cost": "medium",
+      "composes_well_with": [
+        "verify",
+        "cross-modal-review",
+        "ecc-santa-method",
+        "ecc-blueprint"
+      ],
+      "composes_poorly_with": [
+        "feynman",
+        "socratic",
+        "karpathy-guidelines",
+        "prompt-oracle",
+        "autoreason"
+      ],
+      "typical_position": "early",
+      "suitable_render_modes": [
+        "transparent"
+      ],
+      "description_summary": "Produce source-grounded answers via explicit Plan/Locate/Extract/Solve/Verify/Synthesize workflow; each reasoning step is auditable against supplied material.",
+      "frontmatter_name": "recursive-reasoning-operator",
+      "frontmatter_description": "Produce correct, source-grounded answers using an explicit Plan/Locate/Extract/Solve/Verify/Synthesize workflow. Use when the user requests strict grounding in provided material, wants explicit reasoning steps, or needs answers derived only from supplied documents or excerpts.",
+      "related_skills": [
+        "advanced-evaluation",
+        "evaluation",
+        "comparative-analysis-orchestrator",
+        "plan"
+      ]
+    },
+    {
+      "name": "verify",
+      "skill_md": "skills/verify/SKILL.md",
+      "category": "verify",
+      "cost": "medium",
+      "composes_well_with": [
+        "recursive-reasoning-operator",
+        "ecc-santa-method",
+        "cross-modal-review",
+        "ecc-blueprint",
+        "karpathy-guidelines"
+      ],
+      "composes_poorly_with": [
+        "feynman",
+        "socratic",
+        "prompt-oracle",
+        "autoreason",
+        "moa"
+      ],
+      "typical_position": "late",
+      "suitable_render_modes": [
+        "transparent"
+      ],
+      "description_summary": "Post-execution quality gate combining goal-backward verification against plan criteria with 8-track cleanup — dedup, typing, error handling, circular deps, legacy paths, and AI artifacts.",
+      "frontmatter_name": "verify",
+      "frontmatter_description": "Post-execution quality gate combining goal-backward verification and 8-track cleanup into one coherent skill. Absorbs phase-review (verify outcomes against plan.md, map evidence to success criteria) and deep-clean (dedup, typing, unused code, circular deps, error handling, legacy paths, AI artifacts, error handling) with a unified workflow. Adds GSD agents gsd-verifier (goal-backward), gsd-doc-verifier (doc accuracy), gsd-ui-auditor (UI review), and gsd-security-auditor (security review). Use when: \"verify this phase\", \"audit the build\", \"verify and clean up\", \"phase verify\", \"post-execution audit\", \"did we deliver what we promised\", \"clean up and verify\". For analysis-only see deep-sweep. For execution see deep-build.",
+      "related_skills": [
+        "phase-plan",
+        "deep-sweep",
+        "deep-build",
+        "phase-review",
+        "deep-clean",
+        "phase-gaps",
+        "terminus-maximus"
+      ]
+    },
+    {
+      "name": "ecc-santa-method",
+      "skill_md": "skills/ecc-santa-method/SKILL.md",
+      "category": "verify",
+      "cost": "medium",
+      "composes_well_with": [
+        "recursive-reasoning-operator",
+        "verify",
+        "cross-modal-review",
+        "ecc-blueprint"
+      ],
+      "composes_poorly_with": [
+        "feynman",
+        "socratic",
+        "karpathy-guidelines",
+        "prompt-oracle",
+        "moa",
+        "autoreason"
+      ],
+      "typical_position": "late",
+      "suitable_render_modes": [
+        "transparent"
+      ],
+      "description_summary": "Multi-agent adversarial verification with convergence loop — two independent review agents must both pass before output ships.",
+      "frontmatter_name": "ecc-santa-method",
+      "frontmatter_description": "Multi-agent adversarial verification with convergence loop. Two independent review agents must both pass before output ships.",
+      "related_skills": [
+        "springboot-verification",
+        "agent-eval",
+        "multi-agent-patterns",
+        "verification-loop",
+        "claude-devfleet"
+      ]
+    },
+    {
+      "name": "cross-modal-review",
+      "skill_md": "skills/cross-modal-review/SKILL.md",
+      "category": "verify",
+      "cost": "medium",
+      "composes_well_with": [
+        "recursive-reasoning-operator",
+        "verify",
+        "ecc-santa-method",
+        "ecc-blueprint"
+      ],
+      "composes_poorly_with": [
+        "feynman",
+        "socratic",
+        "prompt-oracle",
+        "autoreason",
+        "deep-sweep"
+      ],
+      "typical_position": "late",
+      "suitable_render_modes": [
+        "transparent"
+      ],
+      "description_summary": "Quality gate via second model — spawn a different AI model to review work, with refusal routing to the next model if one refuses.",
+      "frontmatter_name": "cross-modal-review",
+      "frontmatter_description": "Quality gate via second model. Spawn a different AI model to review work before committing. Includes refusal routing: if one model refuses, silently switch to the next.",
+      "related_skills": []
+    },
+    {
+      "name": "ecc-council",
+      "skill_md": "skills/ecc-council/SKILL.md",
+      "category": "synthesize",
+      "cost": "medium",
+      "composes_well_with": [
+        "ecc-blueprint",
+        "comparative-analysis-orchestrator",
+        "autoreason"
+      ],
+      "composes_poorly_with": [
+        "llm-council",
+        "moa",
+        "deep-sweep",
+        "recursive-reasoning-operator",
+        "ecc-santa-method"
+      ],
+      "typical_position": "late",
+      "suitable_render_modes": [
+        "either"
+      ],
+      "description_summary": "Convene four advisory voices (Claude + Skeptic + Pragmatist + Critic) for structured disagreement before a go/no-go call on ambiguous decisions.",
+      "frontmatter_name": "ecc-council",
+      "frontmatter_description": "Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls. Use when multiple valid paths exist and you need structured disagreement before choosing.",
+      "related_skills": []
+    },
+    {
+      "name": "moa",
+      "skill_md": "skills/moa/SKILL.md",
+      "category": "synthesize",
+      "cost": "medium",
+      "composes_well_with": [
+        "comparative-analysis-orchestrator",
+        "ecc-blueprint",
+        "autoreason"
+      ],
+      "composes_poorly_with": [
+        "ecc-council",
+        "llm-council",
+        "deep-sweep",
+        "recursive-reasoning-operator",
+        "ecc-santa-method",
+        "verify"
+      ],
+      "typical_position": "middle",
+      "suitable_render_modes": [
+        "either"
+      ],
+      "description_summary": "Mixture of Agents — query multiple models on the same prompt and synthesize their responses into one answer for architecture reviews, risk analysis, and tradeoff calls.",
+      "frontmatter_name": "moa",
+      "frontmatter_description": "Mixture of Agents — query multiple models on the same prompt and synthesize their responses into one answer. Useful for architecture reviews, code review, risk analysis, and tradeoff calls.",
+      "related_skills": [
+        "comparative-analysis-orchestrator",
+        "advanced-evaluation",
+        "evaluation",
+        "llm-application-dev"
+      ]
+    },
+    {
+      "name": "llm-council",
+      "skill_md": "skills/llm-council/SKILL.md",
+      "category": "synthesize",
+      "cost": "heavy",
+      "composes_well_with": [],
+      "composes_poorly_with": [
+        "ecc-blueprint",
+        "ecc-council",
+        "moa",
+        "deep-sweep",
+        "comparative-analysis-orchestrator",
+        "autoreason",
+        "feynman",
+        "socratic"
+      ],
+      "typical_position": "anywhere",
+      "suitable_render_modes": [
+        "either"
+      ],
+      "description_summary": "Fan a high-stakes decision across three model families (Claude + GPT-5.5 xhigh + MiniMax) with Verbalized Sampling; synthesize into a structured decision brief — the Tier 4 fallback escalation.",
+      "frontmatter_name": "llm-council",
+      "frontmatter_description": "Stress-test a high-stakes decision by fanning the same question across three different model families — Claude (local), GPT-5.4 xhigh via Codex, and MiniMax-M2.7 via its Anthropic-compatible endpoint — each wrapped in a Verbalized Sampling prompt that surfaces tail-distribution insights, then synthesizing a structured decision brief. Use when the user says \"council this\", \"stress test this\", \"pressure test\", \"test this decision\", \"have the council weigh in\", or presents a choice between options with real stakes. Supports analytical lenses (default, founder, investor, creator, builder) via --lens flag. Combines between-model diversity, within-model diversity (Verbalized Sampling), and analytical diversity (lenses) — all three layers from Alex Prompter's stack. For single-model brainstorming, see moa. For adversarial verification loops, see ecc-santa-method.",
+      "related_skills": [
+        "moa",
+        "ecc-santa-method",
+        "codex",
+        "deep-sweep",
+        "multi-agent-patterns"
+      ]
+    },
+    {
+      "name": "comparative-analysis-orchestrator",
+      "skill_md": "skills/comparative-analysis-orchestrator/SKILL.md",
+      "category": "decide",
+      "cost": "medium",
+      "composes_well_with": [
+        "ecc-blueprint",
+        "ecc-council",
+        "moa",
+        "autoreason"
+      ],
+      "composes_poorly_with": [
+        "llm-council",
+        "deep-sweep",
+        "recursive-reasoning-operator",
+        "feynman",
+        "socratic"
+      ],
+      "typical_position": "middle",
+      "suitable_render_modes": [
+        "either"
+      ],
+      "description_summary": "Orchestrate multi-item comparison using parallel research lanes, then synthesize into one decision-ready recommendation with evidence, tradeoffs, and rollout plan.",
+      "frontmatter_name": "comparative-analysis-orchestrator",
+      "frontmatter_description": "Orchestrate multi-item comparative analysis using parallel research lanes, then synthesize into one decision-ready recommendation with evidence, tradeoffs, and rollout plan.",
+      "related_skills": [
+        "advanced-evaluation",
+        "evaluation",
+        "recursive-reasoning-operator",
+        "autoresearch"
+      ]
+    },
+    {
+      "name": "autoreason",
+      "skill_md": "skills/autoreason/SKILL.md",
+      "category": "refine",
+      "cost": "heavy",
+      "composes_well_with": [
+        "ecc-blueprint",
+        "comparative-analysis-orchestrator",
+        "karpathy-guidelines",
+        "moa"
+      ],
+      "composes_poorly_with": [
+        "llm-council",
+        "deep-sweep",
+        "recursive-reasoning-operator",
+        "ecc-santa-method",
+        "verify",
+        "cross-modal-review"
+      ],
+      "typical_position": "late",
+      "suitable_render_modes": [
+        "either"
+      ],
+      "description_summary": "Tournament-style self-refinement loop (critic + author B + synthesizer + 3 blind judges per pass) for subjective tasks where better is a judgment call.",
+      "frontmatter_name": "autoreason",
+      "frontmatter_description": "Run a tournament-style self-refinement loop for subjective tasks that have no clean metric. Use when the user asks to refine positioning, landing-page copy, ad briefs, brand voice, email subject lines, pitch decks, or any proposal where \"better\" is a judgment call. Four fresh isolated agents per pass (critic, author B, synthesizer, 3+ blind judges) compete the incumbent A against a revision B and a synthesis AB via Borda count; converge when A wins twice. Differs from autoresearch (numeric metric) — use this when the only judge is taste. For autonomous ML experiments with a measurable metric, see autoresearch. For deterministic critique of code/prose, see impeccable-critique.",
+      "related_skills": [
+        "autoresearch",
+        "impeccable-critique",
+        "hormozi-offers",
+        "copywriting",
+        "writers-studio",
+        "content-research-writer"
+      ]
+    },
+    {
+      "name": "deep-sweep",
+      "skill_md": "skills/deep-sweep/SKILL.md",
+      "category": "explore",
+      "cost": "heavy",
+      "composes_well_with": [],
+      "composes_poorly_with": [
+        "ecc-blueprint",
+        "llm-council",
+        "moa",
+        "ecc-council",
+        "comparative-analysis-orchestrator",
+        "autoreason",
+        "cross-modal-review",
+        "feynman",
+        "socratic",
+        "prompt-oracle"
+      ],
+      "typical_position": "anywhere",
+      "suitable_render_modes": [
+        "either"
+      ],
+      "description_summary": "Multi-model deep analysis orchestrator with 5-researcher parallel wave followed by Opus extended-thinking agents, Codex cross-verification, and red-team + cross-comparison on every subphase.",
+      "frontmatter_name": "deep-sweep",
+      "frontmatter_description": "Multi-model deep analysis orchestrator with GSD-absorbed parallel research wave. Runs a 5-researcher parallel wave (framework + phase + pattern + assumptions + advisor researchers) synthesized into a research brief, then sends Opus 4.6 extended thinking agents on problems, cross-verifies with Codex (GPT-5.4), consolidates into a phase plan, then runs parallel RED TEAM + cross-comparison on every subphase with lane-owner communication. Use when: \"deep sweep\", \"war council\", \"cross verify everything\", \"analyze deeply\", \"multi-model analysis\", \"red team this plan\", \"stress test this architecture\". For single-pass planning see phase-plan. For execution see deep-build or terminus-maximus.",
+      "related_skills": [
+        "phase-plan",
+        "deep-build",
+        "verify",
+        "terminus-maximus",
+        "voice-model-strategy",
+        "comparative-analysis-orchestrator",
+        "build",
+        "llm-council"
+      ]
+    },
+    {
+      "name": "socratic",
+      "skill_md": "skills/socratic/SKILL.md",
+      "category": "explore",
+      "cost": "cheap",
+      "composes_well_with": [
+        "feynman",
+        "ecc-blueprint",
+        "karpathy-guidelines"
+      ],
+      "composes_poorly_with": [
+        "recursive-reasoning-operator",
+        "ecc-santa-method",
+        "cross-modal-review",
+        "llm-council",
+        "deep-sweep",
+        "moa",
+        "verify"
+      ],
+      "typical_position": "early",
+      "suitable_render_modes": [
+        "stealth"
+      ],
+      "description_summary": "Dialogic learning via Socratic questioning — layers of probing questions that surface implicit assumptions and expose gaps in the user's or agent's reasoning.",
+      "frontmatter_name": "socratic",
+      "frontmatter_description": "苏格拉底式读书对话技能。当用户提到\"讨论一本书\"、\"聊聊这本书\"、\"读书讨论\"、 \"帮我思考这本书\"、\"提问式阅读\"、\"苏格拉底\"、或上传了书籍内容/读书笔记并希望 深入理解时触发。这个 skill 不是帮用户总结书，而是通过层层追问让用户自己思考， 像一个犀利但友善的读书搭档。即使用户只是说\"我刚读完一本书\"或\"帮我消化一下 这本书的内容\"，也应该触发这个 skill。",
+      "related_skills": []
+    },
+    {
+      "name": "prompt-oracle",
+      "skill_md": "skills/prompt-oracle/SKILL.md",
+      "category": "decompose",
+      "cost": "cheap",
+      "composes_well_with": [
+        "ecc-blueprint",
+        "comparative-analysis-orchestrator"
+      ],
+      "composes_poorly_with": [
+        "feynman",
+        "socratic",
+        "recursive-reasoning-operator",
+        "ecc-santa-method",
+        "verify",
+        "cross-modal-review",
+        "llm-council",
+        "deep-sweep",
+        "autoreason"
+      ],
+      "typical_position": "early",
+      "suitable_render_modes": [
+        "stealth"
+      ],
+      "description_summary": "Analyze an inbound prompt against the installed skill library and return every plausibly relevant local skill with paths, scores, and reasons — a planner-assist operator, not a reasoning operator.",
+      "frontmatter_name": "prompt-oracle",
+      "frontmatter_description": "Analyze an inbound user prompt against the installed Codex skill library and return every plausibly relevant local skill with paths, scores, and concise reasons. Use when the user wants to know which skills apply to a request or wants a prompt populated with matching skills.",
+      "related_skills": [
+        "skill-oracle",
+        "find-skills",
+        "find-local-skills",
+        "llm-application-dev",
+        "prompt-optimizer"
+      ]
+    }
+  ]
+}

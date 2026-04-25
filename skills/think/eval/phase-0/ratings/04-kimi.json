@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 4,
+  "category": "decisions",
+  "mapping": {
+    "A": "single",
+    "B": "composed",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 6,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "composed": 6,
+    "baseline": 7
+  },
+  "best_label": "C",
+  "best_arm": "baseline",
+  "rationale": "C wins on ruthless prioritization of the 18-month runway constraint, with explicit thresholds (0.3 FTE maintenance limit, 6-month competitive replication test, 2-month evaluation gates) that make it immediately actionable for a resource-constrained team. A and B are both excellent but slightly over-engineered\u2014A's four-voice deliberation and B's multi-step pipeline add cognitive overhead without proportional decision value, while C's staged release with hard constraints directly addresses survival risk. C also uniquely challenges the 'recruiting' assumption rather than accepting it, adding diagnostic value.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 6, \"C\": 7}, \"best\": \"C\", \"rationale\": \"C wins on ruthless prioritization of the 18-month runway constraint, with explicit thresholds (0.3 FTE maintenance limit, 6-month competitive replication test, 2-month evaluation gates) that make it immediately actionable for a resource-constrained team. A and B are both excellent but slightly over-engineered\u2014A's four-voice deliberation and B's multi-step pipeline add cognitive overhead without proportional decision value, while C's staged release with hard constraints directly addresses survival risk. C also uniquely challenges the 'recruiting' assumption rather than accepting it, adding diagnostic value.\"}"
+}

@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 7,
+  "category": "explanation",
+  "mapping": {
+    "A": "baseline",
+    "B": "single",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 5,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 5,
+    "composed": 6
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "A best matches the requested walkthrough structure, covers every named stage with concrete failure modes, and stays technically substantive without losing actionability. C is also strong and more concise, but it includes unnecessary meta-workflow sections and a few shakier claims; B has good content but spends too much space on process and its final answer is less aligned with the requested 2-3 sentence per-step format.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":5,\"C\":6},\"best\":\"A\",\"rationale\":\"A best matches the requested walkthrough structure, covers every named stage with concrete failure modes, and stays technically substantive without losing actionability. C is also strong and more concise, but it includes unnecessary meta-workflow sections and a few shakier claims; B has good content but spends too much space on process and its final answer is less aligned with the requested 2-3 sentence per-step format.\"}\n"
+}

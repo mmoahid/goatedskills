@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 10,
+  "category": "explanation",
+  "mapping": {
+    "A": "single",
+    "B": "composed",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 5,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "single": 5,
+    "composed": 6,
+    "baseline": 5
+  },
+  "best_label": "B",
+  "best_arm": "composed",
+  "rationale": "B gives the clearest end-to-end path from TLS certificate presentation through OpenSSL chain building to practical diagnosis and fixes, and it correctly ties the Node error to `UNABLE_TO_VERIFY_LEAF_SIGNATURE`. It has some simplifications and a few rough diagnostics, but it is more actionable and less technically misleading than A or C, both of which misidentify the exact OpenSSL verification error.",
+  "raw": "{\"scores\":{\"A\":5,\"B\":6,\"C\":5},\"best\":\"B\",\"rationale\":\"B gives the clearest end-to-end path from TLS certificate presentation through OpenSSL chain building to practical diagnosis and fixes, and it correctly ties the Node error to `UNABLE_TO_VERIFY_LEAF_SIGNATURE`. It has some simplifications and a few rough diagnostics, but it is more actionable and less technically misleading than A or C, both of which misidentify the exact OpenSSL verification error.\"}\n"
+}

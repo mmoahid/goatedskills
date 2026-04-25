@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 22,
+  "category": "critique",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 7,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "composed": 6,
+    "baseline": 7,
+    "single": 6
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "B wins because it directly identifies the core business and operational risks without overcommitting to invented numbers, and it gives practical mitigations tied to the specific Black Friday/no-rollback context. A is substantive but too speculative and process-heavy, while C is solid but less complete on attribution, traffic-mix validity, and concrete containment options.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":7,\"C\":6},\"best\":\"B\",\"rationale\":\"B wins because it directly identifies the core business and operational risks without overcommitting to invented numbers, and it gives practical mitigations tied to the specific Black Friday/no-rollback context. A is substantive but too speculative and process-heavy, while C is solid but less complete on attribution, traffic-mix validity, and concrete containment options.\"}\n"
+}

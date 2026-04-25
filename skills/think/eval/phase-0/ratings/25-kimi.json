@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 25,
+  "category": "critique",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 6,
+    "baseline": 6,
+    "single": 5
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "B wins through superior precision and actionable specificity. While A is impressively structured with its pipeline methodology, it drifts into tangential territory (CODEOWNERS comparison, code review bottlenecks) that isn't core to the prompt. C's pre-mortem is vivid but leans heavily on psychological/emotional degradation without equivalent technical rigor. B most directly addresses the prompt's focus: what degrades as team grows or page volume changes, with clean degradation vectors, quantified thresholds, concrete failure sequences, and genuinely useful stabilization interventions. B's analysis of geographic load asymmetry and static escalation thresholds is particularly incisive and prompt-fitted.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 6, \"C\": 5}, \"best\": \"B\", \"rationale\": \"B wins through superior precision and actionable specificity. While A is impressively structured with its pipeline methodology, it drifts into tangential territory (CODEOWNERS comparison, code review bottlenecks) that isn't core to the prompt. C's pre-mortem is vivid but leans heavily on psychological/emotional degradation without equivalent technical rigor. B most directly addresses the prompt's focus: what degrades as team grows or page volume changes, with clean degradation vectors, quantified thresholds, concrete failure sequences, and genuinely useful stabilization interventions. B's analysis of geographic load asymmetry and static escalation thresholds is particularly incisive and prompt-fitted.\"}"
+}

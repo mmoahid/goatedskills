@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 30,
+  "category": "decompose",
+  "mapping": {
+    "A": "baseline",
+    "B": "single",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 6,
+    "composed": 6
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "Answer A wins on actionability and completeness: it provides specific, ready-to-execute checklists with exact times, pre-written title options, response rules for common HN scenarios, and explicit 'what not to do' guidance. B's dependency-graph structure is clever but over-engineered for a solo founder launch, and its 'notify amplifiers' suggestion risks HN penalties. C's pre-mortem is insightful but front-loads failure analysis over practical execution, and its 'success metric' redefinition feels like a hedge. A best balances substance, accuracy, and immediate usability without sacrificing strategic depth.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 6}, \"best\": \"A\", \"rationale\": \"Answer A wins on actionability and completeness: it provides specific, ready-to-execute checklists with exact times, pre-written title options, response rules for common HN scenarios, and explicit 'what not to do' guidance. B's dependency-graph structure is clever but over-engineered for a solo founder launch, and its 'notify amplifiers' suggestion risks HN penalties. C's pre-mortem is insightful but front-loads failure analysis over practical execution, and its 'success metric' redefinition feels like a hedge. A best balances substance, accuracy, and immediate usability without sacrificing strategic depth.\"}"
+}

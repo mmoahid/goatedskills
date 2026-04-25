@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 12,
+  "category": "verification",
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 5,
+    "composed": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "Baseline's asyncpg deep-dive is expert-level diagnostic work \u2014 psycopg2-vs-asyncpg comparison table, prepared-statement automatic behavior, binary protocol implications, pool semantics, specific failure modes. Composed's 5-why iteration is methodical but lacks the technical specificity. For a SRE responding to a latency spike, baseline's depth wins; composed's structure is teaching the methodology, not solving the problem.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

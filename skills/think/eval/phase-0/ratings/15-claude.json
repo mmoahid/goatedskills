@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 15,
+  "category": "verification",
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 5,
+    "composed": 7
+  },
+  "best_arm": "composed",
+  "rationale": "Composed's word-by-word change extraction (matching the legal-audit context) followed by red-team scenarios where v2 exposes more than v1 (data breach with regulatory fines, third-party IP suit) is the right rigor for contract review. Baseline's tabular comparison is solid but less adversarial. Single's recursive-reasoning format is methodical but doesn't fully exploit the legal-attack-surface analysis.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

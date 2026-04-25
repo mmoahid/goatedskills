@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 12,
+  "category": "verification",
+  "mapping": {
+    "A": "composed",
+    "B": "single",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 5,
+    "B": 4,
+    "C": 4
+  },
+  "scores_by_arm": {
+    "composed": 5,
+    "single": 4,
+    "baseline": 4
+  },
+  "best_label": "A",
+  "best_arm": "composed",
+  "rationale": "A is the best because it gives a clear hypothesis ranking, ties the latency regression to plausible tail-latency mechanisms, and includes concrete verification steps rather than treating correlation as proof. It is still overconfident in naming asyncpg pool configuration as the root cause without logs or metrics, but B and C add more unsupported or inaccurate specifics, making them less reliable.",
+  "raw": "{\"scores\":{\"A\":5,\"B\":4,\"C\":4},\"best\":\"A\",\"rationale\":\"A is the best because it gives a clear hypothesis ranking, ties the latency regression to plausible tail-latency mechanisms, and includes concrete verification steps rather than treating correlation as proof. It is still overconfident in naming asyncpg pool configuration as the root cause without logs or metrics, but B and C add more unsupported or inaccurate specifics, making them less reliable.\"}\n"
+}

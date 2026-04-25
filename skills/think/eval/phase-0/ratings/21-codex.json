@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 21,
+  "category": "critique",
+  "mapping": {
+    "A": "single",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 7,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "single": 7,
+    "baseline": 7,
+    "composed": 5
+  },
+  "best_label": "A",
+  "best_arm": "single",
+  "rationale": "A gives the most complete failure-mode review: it identifies weak gates, non-representative canary risk, missing rollback/kill switch, monitoring blind spots, timing pressure, and announcement coupling, then maps them to concrete mitigations. B is also strong and more concise, but A is more thorough on launch sequencing and scale-dependent failure modes; C covers many right points but has distracting invented methodology and some less grounded additions.",
+  "raw": "{\"scores\":{\"A\":7,\"B\":7,\"C\":5},\"best\":\"A\",\"rationale\":\"A gives the most complete failure-mode review: it identifies weak gates, non-representative canary risk, missing rollback/kill switch, monitoring blind spots, timing pressure, and announcement coupling, then maps them to concrete mitigations. B is also strong and more concise, but A is more thorough on launch sequencing and scale-dependent failure modes; C covers many right points but has distracting invented methodology and some less grounded additions.\"}\n"
+}

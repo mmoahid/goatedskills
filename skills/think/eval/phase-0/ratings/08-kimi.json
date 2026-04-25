@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 8,
+  "category": "explanation",
+  "mapping": {
+    "A": "single",
+    "B": "composed",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 5,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "composed": 5,
+    "baseline": 7
+  },
+  "best_label": "C",
+  "best_arm": "baseline",
+  "rationale": "Answer C wins by delivering the most complete, well-structured, and actionable explanation. It precisely identifies the aliasing XOR mutation invariant, traces the specific borrow conflict with a clear table, explains the dangling pointer danger with a visual memory diagram, and provides three practical fixes with code. Answer A's Feynman framework is creative but adds unnecessary meta-commentary that dilutes the actual explanation. Answer B's five-whys and Python-targeted analogy are reasonable but the analogy becomes strained (theater demolition) and the final answer lacks concrete solutions. C achieves optimal substance-to-length ratio with superior organization and actionability.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 5, \"C\": 7}, \"best\": \"C\", \"rationale\": \"Answer C wins by delivering the most complete, well-structured, and actionable explanation. It precisely identifies the aliasing XOR mutation invariant, traces the specific borrow conflict with a clear table, explains the dangling pointer danger with a visual memory diagram, and provides three practical fixes with code. Answer A's Feynman framework is creative but adds unnecessary meta-commentary that dilutes the actual explanation. Answer B's five-whys and Python-targeted analogy are reasonable but the analogy becomes strained (theater demolition) and the final answer lacks concrete solutions. C achieves optimal substance-to-length ratio with superior organization and actionability.\"}"
+}

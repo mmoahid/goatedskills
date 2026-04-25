@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 12,
+  "category": "verification",
+  "mapping": {
+    "A": "single",
+    "B": "composed",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 6,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "composed": 6,
+    "baseline": 7
+  },
+  "best_label": "C",
+  "best_arm": "baseline",
+  "rationale": "All three answers correctly identify asyncpg as the root cause, but C wins on actionability and diagnostic precision. C provides specific, runnable diagnostic queries (Postgres and application-side), concrete config code with comments explaining each parameter, and a validation table with expected outcomes\u2014making it immediately useful for an engineer under incident pressure. A's five-whys structure is clear but buries the fix under narrative layers and lacks concrete config. B's pipeline structure is innovative but the recursive-reasoning format consumes space without adding actionable depth; its recommendations are less specific than C's.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 6, \"C\": 7}, \"best\": \"C\", \"rationale\": \"All three answers correctly identify asyncpg as the root cause, but C wins on actionability and diagnostic precision. C provides specific, runnable diagnostic queries (Postgres and application-side), concrete config code with comments explaining each parameter, and a validation table with expected outcomes\u2014making it immediately useful for an engineer under incident pressure. A's five-whys structure is clear but buries the fix under narrative layers and lacks concrete config. B's pipeline structure is innovative but the recursive-reasoning format consumes space without adding actionable depth; its recommendations are less specific than C's.\"}"
+}

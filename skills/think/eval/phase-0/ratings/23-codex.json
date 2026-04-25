@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 23,
+  "category": "critique",
+  "mapping": {
+    "A": "single",
+    "B": "composed",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 5,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "composed": 5,
+    "baseline": 7
+  },
+  "best_label": "C",
+  "best_arm": "baseline",
+  "rationale": "C wins because it stress-tests the plan across recruiting capacity, cash runway, organizational absorption, and remote/onsite operating model without getting lost in process scaffolding. It gives concrete failure modes and a more useful reframing of the goal as output rather than headcount, with practical adjustments that fit the company\u2019s current size and funding.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":5,\"C\":7},\"best\":\"C\",\"rationale\":\"C wins because it stress-tests the plan across recruiting capacity, cash runway, organizational absorption, and remote/onsite operating model without getting lost in process scaffolding. It gives concrete failure modes and a more useful reframing of the goal as output rather than headcount, with practical adjustments that fit the company\u2019s current size and funding.\"}\n"
+}

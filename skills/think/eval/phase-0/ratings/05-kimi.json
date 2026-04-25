@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 5,
+  "category": "decisions",
+  "mapping": {
+    "A": "composed",
+    "B": "single",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 7,
+    "single": 6,
+    "baseline": 5
+  },
+  "best_label": "A",
+  "best_arm": "composed",
+  "rationale": "Answer A best addresses the prompt by identifying the false binary in the question and offering a creative, actionable hybrid path (bridge/alt financing) that preserves optionality while solving the core execution bottleneck. Its structured pre-mortem analysis surfaces asymmetric risks others miss, and it explicitly challenges the arbitrary '9 months' assumption. Answer B is strong but ultimately defaults to a conventional seed raise with only a weak contingency; Answer C is competent but makes several unsupported claims (e.g., 'seed rounds at your metrics can command better terms than 9 months ago') and its recommendation is less nuanced despite being more concise.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 5}, \"best\": \"A\", \"rationale\": \"Answer A best addresses the prompt by identifying the false binary in the question and offering a creative, actionable hybrid path (bridge/alt financing) that preserves optionality while solving the core execution bottleneck. Its structured pre-mortem analysis surfaces asymmetric risks others miss, and it explicitly challenges the arbitrary '9 months' assumption. Answer B is strong but ultimately defaults to a conventional seed raise with only a weak contingency; Answer C is competent but makes several unsupported claims (e.g., 'seed rounds at your metrics can command better terms than 9 months ago') and its recommendation is less nuanced despite being more concise.\"}"
+}

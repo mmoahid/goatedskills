@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 11,
+  "category": "verification",
+  "mapping": {
+    "A": "single",
+    "B": "composed",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "composed": 6,
+    "baseline": 5
+  },
+  "best_label": "B",
+  "best_arm": "composed",
+  "rationale": "B provides the most thorough security analysis by explicitly red-teaming attack vectors to set `bypass_lock`, verifying invariants against the original code's implied guarantees, and listing concrete pre-deployment controls. While A has excellent structure and correctly identifies the change as additive, B goes further by treating this as a security policy change requiring threat modeling rather than just a logic analysis. C is adequate but less rigorous\u2014its 'semantic inversion risk' is actually a non-issue (the logic is clear), and its recommendations, while sensible, lack the adversarial depth and invariant verification that B provides.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 6, \"C\": 5}, \"best\": \"B\", \"rationale\": \"B provides the most thorough security analysis by explicitly red-teaming attack vectors to set `bypass_lock`, verifying invariants against the original code's implied guarantees, and listing concrete pre-deployment controls. While A has excellent structure and correctly identifies the change as additive, B goes further by treating this as a security policy change requiring threat modeling rather than just a logic analysis. C is adequate but less rigorous\u2014its 'semantic inversion risk' is actually a non-issue (the logic is clear), and its recommendations, while sensible, lack the adversarial depth and invariant verification that B provides.\"}"
+}

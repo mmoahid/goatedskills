@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 11,
+  "category": "verification",
+  "mapping": {
+    "A": "composed",
+    "B": "single",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 5,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "composed": 6,
+    "single": 5,
+    "baseline": 7
+  },
+  "best_label": "C",
+  "best_arm": "baseline",
+  "rationale": "C gives the clearest balanced answer: the behavior changes specifically for locked users with bypass enabled, and safety depends on how that flag is controlled. It is actionable without overclaiming, and it calls out the right checks: assignment control, audit logging, and targeted tests.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 5, \"C\": 7}, \"best\": \"C\", \"rationale\": \"C gives the clearest balanced answer: the behavior changes specifically for locked users with bypass enabled, and safety depends on how that flag is controlled. It is actionable without overclaiming, and it calls out the right checks: assignment control, audit logging, and targeted tests.\"}\n"
+}

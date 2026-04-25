@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 18,
+  "category": "generation",
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 5,
+    "composed": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "For a creative-naming task, baseline's 5 names (Forge, Trench, Anvil, Drift, Kindle) with 1-line rationales is exactly what the prompt asked for \u2014 concise, evocative, all verb-able. Single's 5-fictional-agents is theatrical and inflates word count without improving outputs. Composed's SCAMPER+MOA process is interesting but the final 5 names (Helm, Sift, Loom, Surge, Whet) aren't measurably better than baseline's. Directness wins for creative deliverables.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

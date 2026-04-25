@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 28,
+  "category": "decompose",
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 5,
+    "composed": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "For SOC 2 90-day execution, baseline's day-by-day plan with key success metrics ('100% MFA enrollment by Day 21', 'auditor engaged by Day 75') and the front-loaded observation period is the cleanest action document. Composed's Day-90-outcome reality check ('audit-ready not audit-complete') is a sharp insight worth keeping but doesn't change the bulk of the plan.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}
