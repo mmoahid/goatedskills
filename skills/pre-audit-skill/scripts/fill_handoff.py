@@ -10,13 +10,16 @@ Usage:
 Output: Pre_Audit_Client_Handoff_[company]_[YYYY-MM-DD].docx in current dir
 """
 
+import copy
 import json
 import shutil
 import sys
 import argparse
 import re
+import warnings
 from pathlib import Path
 from datetime import date, datetime
+from typing import Optional
 
 try:
     from docx import Document
@@ -58,7 +61,18 @@ def slugify(text: str) -> str:
     return (slug or "client")[:40]
 
 
-_DATE_FORMATS = ("%Y-%m-%d", "%m/%d/%Y", "%m-%d-%Y", "%d/%m/%Y", "%B %d, %Y", "%b %d, %Y")
+# Order matters: unambiguous formats first. US slash-style (m/d/Y) takes
+# precedence over EU (d/m/Y) for ambiguous values like "01/02/2026" — that
+# case will parse as Jan 2, not Feb 1. Document the assumption rather than
+# guess from locale.
+_DATE_FORMATS = (
+    "%Y-%m-%d",       # ISO — unambiguous
+    "%B %d, %Y",      # "April 25, 2026" — unambiguous long month
+    "%b %d, %Y",      # "Apr 25, 2026" — unambiguous short month
+    "%m/%d/%Y",       # US slash — preferred over EU when ambiguous
+    "%m-%d-%Y",       # US dash
+    "%d/%m/%Y",       # EU slash — only matches when day > 12
+)
 
 
 def normalize_date(value: str) -> str:
@@ -87,18 +101,43 @@ def _make_run(text: str):
 
 
 def set_body_para(doc, body_idx: int, text: str):
-    """Write text into a specific body-level paragraph, clearing existing runs."""
+    """Write text into a specific body-level paragraph, clearing existing runs.
+
+    Preserves the run properties (rPr) of the first existing run so the
+    replacement text inherits the template's formatting (font, size, etc.).
+    Emits a warning rather than silently no-oping when PARA_TARGETS drifts
+    from the actual template structure.
+    """
     if not text:
         return
     elements = list(doc.element.body)
     if body_idx >= len(elements):
+        warnings.warn(
+            f"set_body_para: body index {body_idx} out of range "
+            f"(doc has {len(elements)} elements) — text dropped",
+            stacklevel=2,
+        )
         return
     elem = elements[body_idx]
     if not elem.tag.endswith("}p"):
+        warnings.warn(
+            f"set_body_para: element at index {body_idx} is {elem.tag!r}, "
+            f"not a paragraph — text dropped",
+            stacklevel=2,
+        )
         return
-    for r in elem.findall(qn("w:r")):
+    existing_runs = elem.findall(qn("w:r"))
+    rpr = None
+    if existing_runs:
+        rpr_elem = existing_runs[0].find(qn("w:rPr"))
+        if rpr_elem is not None:
+            rpr = copy.deepcopy(rpr_elem)
+    for r in existing_runs:
         elem.remove(r)
-    elem.append(_make_run(text))
+    run = _make_run(text)
+    if rpr is not None:
+        run.insert(0, rpr)
+    elem.append(run)
 
 
 def append_to_cell(cell, text: str):
@@ -112,14 +151,21 @@ def append_to_cell(cell, text: str):
     cell.add_paragraph(text)
 
 
-def fill_handoff(data: dict, output_path: str = None) -> Path:
+def fill_handoff(data: dict, output_path: Optional[str] = None) -> Path:
     if not TEMPLATE.exists():
         raise FileNotFoundError(f"Template not found: {TEMPLATE}")
 
     company = data.get("company_name") or "Client"
     today = normalize_date(data.get("handoff_date") or "")
     filename = f"Pre_Audit_Client_Handoff_{slugify(company)}_{today}.docx"
-    out = Path(output_path) if output_path else Path.cwd() / filename
+    if output_path:
+        out = Path(output_path)
+        # If caller passes a directory, land the auto-named file inside it
+        # rather than corrupting Document() with a directory path.
+        if out.is_dir():
+            out = out / filename
+    else:
+        out = Path.cwd() / filename
 
     shutil.copy(TEMPLATE, out)
     doc = Document(str(out))
@@ -153,11 +199,15 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
         "skeptic",
         "other_stakeholder",
     ]
-    contacts = data.get("contacts", {})
+    contacts = data.get("contacts") or {}
+    if not isinstance(contacts, dict):
+        contacts = {}
     for i, key in enumerate(contact_keys, start=1):
         if i >= len(tbl[3].rows):
             break
-        c = contacts.get(key, {})
+        c = contacts.get(key) or {}
+        if not isinstance(c, dict):
+            c = {}
         row = tbl[3].rows[i]
         append_to_cell(row.cells[0], c.get("name", ""))
         append_to_cell(row.cells[1], c.get("title", ""))
@@ -179,7 +229,11 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
     set_body_para(doc, PARA_TARGETS["past_attempts"], data.get("past_attempts", ""))
 
     # ── TABLE 5: Pain points (rows 1–5) ─────────────────────
-    for i, pp in enumerate(data.get("pain_points", [])[:5], start=1):
+    for i, pp in enumerate(data.get("pain_points") or [], start=1):
+        if i > 5 or i >= len(tbl[5].rows):
+            break
+        if not isinstance(pp, dict):
+            continue
         row = tbl[5].rows[i]
         append_to_cell(row.cells[0], pp.get("pain", ""))
         append_to_cell(row.cells[1], pp.get("context", ""))
@@ -206,11 +260,15 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
 
     # ── TABLE 7: Tech tools (rows 1–6) ──────────────────────
     tech_keys = ["crm", "project_mgmt", "communication", "erp_finance", "bi_reporting", "other"]
-    tech = data.get("tech_tools", {})
+    tech = data.get("tech_tools") or {}
+    if not isinstance(tech, dict):
+        tech = {}
     for i, key in enumerate(tech_keys, start=1):
         if i >= len(tbl[7].rows):
             break
-        tool = tech.get(key, {})
+        tool = tech.get(key) or {}
+        if not isinstance(tool, dict):
+            tool = {}
         row = tbl[7].rows[i]
         append_to_cell(row.cells[1], tool.get("name", ""))
         append_to_cell(row.cells[2], tool.get("notes", ""))
@@ -243,8 +301,12 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
     set_body_para(doc, PARA_TARGETS["audit_narrative"], data.get("audit_narrative", ""))
 
     # ── TABLE 11: Top 3 pain points ──────────────────────────
-    for i, pain in enumerate(data.get("top_3_pains", [])[:3]):
-        append_to_cell(tbl[11].rows[i].cells[1], pain)
+    for i, pain in enumerate(data.get("top_3_pains") or []):
+        if i >= 3 or i >= len(tbl[11].rows):
+            break
+        # Coerce to str defensively — LLM may emit dicts that look like pain_points entries.
+        value = pain if isinstance(pain, str) else str(pain)
+        append_to_cell(tbl[11].rows[i].cells[1], value)
 
     # ── Free text: Audit lead notes ─────────────────────────
     set_body_para(doc, PARA_TARGETS["audit_lead_notes"], data.get("audit_lead_notes", ""))
@@ -261,19 +323,36 @@ def fill_handoff(data: dict, output_path: str = None) -> Path:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", help="JSON string with extracted data")
-    parser.add_argument("--data-file", help="Path to JSON file")
+    src = parser.add_mutually_exclusive_group()
+    src.add_argument("--data", help="JSON string with extracted data")
+    src.add_argument("--data-file", help="Path to JSON file")
     parser.add_argument("--output", help="Output file path (default: auto-named in cwd)")
     args = parser.parse_args()
 
+    raw: Optional[str] = None
     if args.data:
-        data = json.loads(args.data)
+        raw = args.data
     elif args.data_file:
-        data = json.loads(Path(args.data_file).read_text(encoding="utf-8"))
+        path = Path(args.data_file)
+        if not path.exists():
+            print(f"ERROR: data file not found: {path}", file=sys.stderr)
+            sys.exit(1)
+        raw = path.read_text(encoding="utf-8")
     elif not sys.stdin.isatty():
-        data = json.loads(sys.stdin.read())
-    else:
+        raw = sys.stdin.read()
+
+    if not raw or not raw.strip():
         parser.print_help()
+        sys.exit(1)
+
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        print(f"ERROR: invalid JSON — {exc}", file=sys.stderr)
+        sys.exit(1)
+
+    if not isinstance(data, dict):
+        print("ERROR: JSON must be an object ({...}), not a list or scalar.", file=sys.stderr)
         sys.exit(1)
 
     out = fill_handoff(data, args.output)
