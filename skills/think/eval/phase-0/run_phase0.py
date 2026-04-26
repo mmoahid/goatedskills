@@ -314,9 +314,20 @@ def validate_judge_scores(parsed: dict[str, Any] | None) -> tuple[dict[str, int]
     return normalized, None
 
 
+def rating_file_is_complete(path: Path) -> bool:
+    """Treat only successful judge artifacts as cache hits."""
+    if not path.exists() or path.stat().st_size <= 50:
+        return False
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return False
+    return isinstance(data.get("scores_by_arm"), dict)
+
+
 def judge_one(p: dict, judge: str) -> tuple[int, str, str]:
     out_path = RATINGS_DIR / f"{p['id']:02d}-{judge}.json"
-    if out_path.exists() and out_path.stat().st_size > 50:
+    if rating_file_is_complete(out_path):
         return p["id"], judge, "skipped (already exists)"
     mapping = shuffled_arms(seed=stable_seed(p["id"], judge))
     judge_prompt = judge_render(p, mapping)
