@@ -21,6 +21,17 @@
       ]
     },
     {
+      "id": "Excel",
+      "label": "Excel",
+      "description": "Use this skill when a user requests to create, modify, analyze, visualize, or work with spreadsheet files (`.xlsx`, `.xls`, `.csv`, `.tsv`) with formulas, formatting, charts, tables, and recalculation.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/spreadsheets/SKILL.md",
+      "source_location": "L1",
+      "community": 345,
+      "triggers": []
+    },
+    {
       "id": "ab-test-setup",
       "label": "ab-test-setup",
       "description": "When the user wants to plan, design, or implement an A/B test or experiment. Also use when the user mentions \"A/B test,\" \"split test,\" \"experiment,\" \"test this change,\" \"variant copy,\" \"multivariate test,\" or \"hypothesis.\" For tracking implementation, see analytics-tracking.",
@@ -509,6 +520,19 @@
         "compare models",
         "model shootout",
         "which model is best"
+      ]
+    },
+    {
+      "id": "blog-cover-generator",
+      "label": "blog-cover-generator",
+      "description": "Use when the user asks to generate a blog cover image, thumbnail, or article header. Automatically uses modern typography, brand logos, and Google Search grounding to create beautiful 16:9 images with Gemini 3.1 Flash Image Preview.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/blog-cover-generator/SKILL.md",
+      "source_location": "L1",
+      "community": 335,
+      "triggers": [
+        "the user asks to generate a blog cover image"
       ]
     },
     {
@@ -4225,6 +4249,19 @@
       "triggers": []
     },
     {
+      "id": "email-ops",
+      "label": "email-ops",
+      "description": "Evidence-first mailbox triage, drafting, send verification, and sent-mail-safe follow-up workflow for ECC. Use when the user wants to organize email, draft or send through the real mail surface, or prove what landed in Sent.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/email-ops/SKILL.md",
+      "source_location": "L1",
+      "community": 336,
+      "triggers": [
+        "the user wants to organize email"
+      ]
+    },
+    {
       "id": "email-sequence",
       "label": "email-sequence",
       "description": "When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program. Also use when the user mentions \"email sequence,\" \"drip campaign,\" \"nurture sequence,\" \"onboarding emails,\" \"welcome sequence,\" \"re-engagement emails,\" \"email automation,\" or \"lifecycle emails.\" For in-app onboarding, see onboarding-cro.",
@@ -6586,6 +6623,19 @@
       ]
     },
     {
+      "id": "meta-ads-expert",
+      "label": "meta-ads-expert",
+      "description": "Use when interacting with the Meta Ads MCP server to manage accounts, campaigns, ads, insights, and targeting, or to troubleshoot OAuth token authentication. Act as an Expert Media Buyer.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/meta-ads-skill/SKILL.md",
+      "source_location": "L1",
+      "community": 337,
+      "triggers": [
+        "interacting with the meta ads mcp server to manage accounts"
+      ]
+    },
+    {
       "id": "migrate",
       "label": "migrate",
       "description": "Universal migration from Obsidian, Notion, Logseq, markdown, CSV, JSON, Roam",
@@ -6883,6 +6933,28 @@
       "source_file": "skills/mo-nano-banana-pro/SKILL.md",
       "source_location": "L1",
       "community": 215,
+      "triggers": []
+    },
+    {
+      "id": "mo-post-call-auditor",
+      "label": "mo-post-call-auditor",
+      "description": "Analyze sales, discovery, audit, scoping, implementation, advice, referral, and client calls from transcripts. Extract inflection points, diagnose seller and buyer behavior, score call quality, identify credibility leaks, recommend phase-1 offers and pricing, and always draft the best next follow-up message. Defaults to Tenex-style operator positioning and Hormozi commercial frameworks.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/mo-post-call-auditor/SKILL.md",
+      "source_location": "L1",
+      "community": 338,
+      "triggers": []
+    },
+    {
+      "id": "mo-pre-call-strategist",
+      "label": "mo-pre-call-strategist",
+      "description": "Prepare for buyer calls, advice calls, coffee chats, referral conversations, and implementation stakeholder meetings using the person\u2019s name, LinkedIn URL, relationship context, and company context. Produces a concise pre-call brief, call objective, talk tracks, questions, commercial traps to avoid, and the best path to a next step. Defaults to Tenex-style operator positioning and Hormozi commercial frameworks.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/mo-pre-call-strategist/SKILL.md",
+      "source_location": "L1",
+      "community": 339,
       "triggers": []
     },
     {
@@ -7204,6 +7276,17 @@
         "optimize post-signup onboarding",
         "the user mentions \"onboarding flow"
       ]
+    },
+    {
+      "id": "openai-docs",
+      "label": "openai-docs",
+      "description": "Use when the user asks how to build with OpenAI products or APIs and needs up-to-date official documentation with citations, help choosing the latest model for a use case, or explicit GPT-5.4 upgrade and prompt-upgrade guidance; prioritize OpenAI docs MCP tools, use bundled references only as helper context, and restrict any fallback browsing to official OpenAI domains.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/openai-docs/SKILL.md",
+      "source_location": "L1",
+      "community": 340,
+      "triggers": []
     },
     {
       "id": "openai-image-gen",
@@ -7640,6 +7723,19 @@
       ]
     },
     {
+      "id": "plugin-creator",
+      "label": "plugin-creator",
+      "description": "Create and scaffold plugin directories for Codex with a required `.codex-plugin/plugin.json`, optional plugin folders/files, and baseline placeholders you can edit before publishing or testing. Use when Codex needs to create a new local plugin, add optional plugin structure, or generate or update repo-root `.agents/plugins/marketplace.json` entries for plugin ordering and availability metadata.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/plugin-creator/SKILL.md",
+      "source_location": "L1",
+      "community": 341,
+      "triggers": [
+        "codex needs to create a new local plugin"
+      ]
+    },
+    {
       "id": "plugin-forge",
       "label": "plugin-forge",
       "description": "Create and manage Claude Code plugins with proper structure, manifests, and marketplace integration. Use when creating plugins for a marketplace, adding plugin components (commands, agents, hooks), bumping plugin versions, or working with plugin.json/marketplace.json manifests.",
@@ -7685,6 +7781,17 @@
         "create or optimize popups",
         "the user mentions \"exit intent"
       ]
+    },
+    {
+      "id": "position-me",
+      "label": "position-me",
+      "description": "Elite Website Reviewer Agent for AEO, GEO, SEO, UI/UX Psychology, and Copywriting. Use this skill when asked to review or evaluate a website's positioning. It conducts an EXHAUSTIVE, multi-page, psychologically-driven, and ruthless analysis of the entire website. Produces a massive, comprehensive, scored report with charts and actionable fixes. NO EMOJIS allowed.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/position-me/SKILL.md",
+      "source_location": "L1",
+      "community": 342,
+      "triggers": []
     },
     {
       "id": "pptx",
@@ -8432,6 +8539,19 @@
       ]
     },
     {
+      "id": "seo-keyword-research",
+      "label": "seo-keyword-research",
+      "description": "SEO keyword research workflow for blog generation using Google Trends data. Use when writing blog posts, planning content calendars, or optimizing articles for search engines. Finds breakout keywords, builds content structure, and generates SEO-optimized blog outlines targeting tech and developer audiences.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/seo-keyword-research/SKILL.md",
+      "source_location": "L1",
+      "community": 343,
+      "triggers": [
+        "writing blog posts"
+      ]
+    },
+    {
       "id": "session-handoff",
       "label": "session-handoff",
       "description": "Creates comprehensive handoff documents for seamless AI agent session transfers. Triggered when: (1) user requests handoff/memory/context save, (2) context window approaches capacity, (3) major task milestone completed, (4) work session ending, (5) user says 'save state', 'create handoff', 'I need to pause', 'context is getting full', (6) resuming work with 'load handoff', 'resume from', 'continue where we left off'. Proactively suggests handoffs after substantial work (multiple file edits, complex debugging, architecture decisions). Solves long-running agent context exhaustion by enabling fresh agents to continue with zero ambiguity.",
@@ -8607,6 +8727,19 @@
       "triggers": [
         "how do i write a skill.",
         "users want to create a new skill"
+      ]
+    },
+    {
+      "id": "skill-installer",
+      "label": "skill-installer",
+      "description": "Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private repos).",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/skill-installer/SKILL.md",
+      "source_location": "L1",
+      "community": 344,
+      "triggers": [
+        "a user asks to list installable skills"
       ]
     },
     {
@@ -9080,6 +9213,19 @@
       ]
     },
     {
+      "id": "think",
+      "label": "think",
+      "description": "Cognitive-planner meta-skill. For any prompt, extracts an 8-dimension fingerprint, selects a tier (0\u20134), a render mode, and 1\u20134 operators from a curated catalog, then executes \u2014 as one integrated answer (stealth, default) or visible structured analysis (transparent \u2014 for verify / source-grounded / security audit / migration safety). Use when: the user types `/think <prompt>`, the prompt is non-trivial and would benefit from structured reasoning, or the user wants composed thinking (decompose + critique + verify) without exposing pipeline scaffolding. Empirically grounded (see eval/phase-0/REPORT.md, STEALTH_REPORT.md): verify wins +0.80 under transparent; stealth recovers generation and critique to baseline. Never expose \"Step N\" scaffolding in stealth \u2014 process-tax penalty erases the substance benefit.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "L1",
+      "community": 169,
+      "triggers": [
+        "step n"
+      ]
+    },
+    {
       "id": "tiktok-app-marketing",
       "label": "tiktok-app-marketing",
       "description": "Automate TikTok slideshow marketing for any app or product. Researches competitors, generates AI images, adds text overlays, posts via Postiz, tracks analytics, and iterates on what works. Use when setting up TikTok marketing automation, creating slideshow posts, analyzing post performance, optimizing app marketing funnels, or when a user mentions TikTok growth, slideshow ads, or social media marketing for their app. Covers competitor research (browser-based), image generation, text overlays, TikTok posting (Postiz API), cross-posting to Instagram/YouTube/Threads, analytics tracking, hook testing, CTA optimization, conversion tracking with RevenueCat, and a full feedback loop that adjusts hooks and CTAs based on views vs conversions.",
@@ -9192,6 +9338,17 @@
       ]
     },
     {
+      "id": "twitter-GTM-find-Skill",
+      "label": "twitter-GTM-find-Skill",
+      "description": "End-to-end pipeline for scraping Twitter for GTM/DevRel tech startup jobs using Apify, and validating them against an Ideal Customer Profile (ICP) using Gemini's native Google Search Grounding. Use this skill when OpenClaw needs to find developer-first, funded startups actively hiring for GTM, DevRel, or Growth roles.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/twitter-GTM-find/SKILL.md",
+      "source_location": "L1",
+      "community": 346,
+      "triggers": []
+    },
+    {
       "id": "typeset",
       "label": "typeset",
       "description": "Improves typography by fixing font choices, hierarchy, sizing, weight, and readability so text feels intentional. Use when the user mentions fonts, type, readability, text hierarchy, sizing looks off, or wants more polished, intentional typography.",
@@ -9217,6 +9374,19 @@
         "domain model",
         "ddd",
         "user wants to define domain terms"
+      ]
+    },
+    {
+      "id": "ui-demo",
+      "label": "ui-demo",
+      "description": "Record polished UI demo videos using Playwright. Use when the user asks to create a demo, walkthrough, screen recording, or tutorial video of a web application. Produces WebM videos with visible cursor, natural pacing, and professional feel.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/ui-demo/SKILL.md",
+      "source_location": "L1",
+      "community": 347,
+      "triggers": [
+        "the user asks to create a demo"
       ]
     },
     {
@@ -9585,6 +9755,17 @@
       "source_file": "skills/xurl/SKILL.md",
       "source_location": "L1",
       "community": 300,
+      "triggers": []
+    },
+    {
+      "id": "yc-jobs-scraper",
+      "label": "yc-jobs-scraper",
+      "description": "Scrape daily job listings from YCombinator's Workatastartup platform without duplicates. Use this skill when asked to scrape YC jobs, update the YC companies list, or retrieve the latest startup jobs. It handles authentication, extracts company slugs via Inertia.js JSON payloads, falls back to public YC job pages when necessary, and maintains a local SQLite database to track historical jobs and prevent duplicates.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/yc-jobs-scraper/SKILL.md",
+      "source_location": "L1",
+      "community": 348,
       "triggers": []
     },
     {
@@ -22926,6 +23107,150 @@
       "source_location": "frontmatter",
       "weight": 1.0,
       "_src": "terminus-maximus",
+      "_tgt": "verify",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "autoreason",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "autoreason",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "cross-modal-review",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "cross-modal-review",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "deep-sweep",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "deep-sweep",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "ecc-blueprint",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "ecc-blueprint",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "ecc-council",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "ecc-council",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "ecc-santa-method",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "ecc-santa-method",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "llm-council",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "llm-council",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "moa",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "moa",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "prompt-oracle",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "prompt-oracle",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "recursive-reasoning-operator",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "recursive-reasoning-operator",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "skill-oracle",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
+      "_tgt": "skill-oracle",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "think",
+      "target": "verify",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/think/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "think",
       "_tgt": "verify",
       "confidence_score": 1.0
     },
