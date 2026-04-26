@@ -90,6 +90,12 @@ def build_catalog(repo_root: Path) -> list[dict]:
         if not skill_md_rel:
             errors.append(f"  operator {op_name!r} has no skill_md field")
             continue
+        if Path(skill_md_rel).is_absolute():
+            errors.append(
+                f"  REJECTED (absolute path not allowed): operator {op_name!r} "
+                f"→ {skill_md_rel!r}"
+            )
+            continue
 
         # Reject absolute paths and parent-directory escapes; the relative path
         # must resolve under repo_root/skills/.

@@ -472,6 +472,8 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
         print("  --allow-incomplete: continuing with partial data; verdict is "
               "advisory only, not shippable.", file=sys.stderr)
 
+    advisory_only = bool(missing or parse_errors)
+
     if not rows:
         print("[aggregate] no stealth ratings found yet", flush=True)
         return
@@ -523,6 +525,20 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
         verdict = "REFUTED"
         verdict_detail = "composition penalty was substantive, not cosmetic (stealth also loses)"
 
+    if advisory_only:
+        verdict_line = (
+            f"  VERDICT: ADVISORY ONLY — observed-subset signal = {verdict}; "
+            "partial data, NOT SHIPPABLE"
+        )
+        verdict_detail_lines = [
+            f"  observed-subset detail: {verdict_detail}",
+            "  matrix completeness: PARTIAL "
+            f"(missing={len(missing)}, parse_errors={len(parse_errors)})",
+        ]
+    else:
+        verdict_line = f"  VERDICT: {verdict} — {verdict_detail}"
+        verdict_detail_lines = []
+
     # Print summary
     lines = [
         "",
@@ -530,6 +546,13 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
         "STEALTH COMPOSITION EXPERIMENT — RESULTS",
         "=" * 70,
         "",
+    ]
+    if advisory_only:
+        lines += [
+            "STATUS: ADVISORY ONLY — partial stealth rating matrix; NOT SHIPPABLE",
+            "",
+        ]
+    lines += [
         "Prompts tested: " + ", ".join(str(i) for i in sorted(per_prompt_means.keys())),
         "",
         "-- Per-prompt means (aggregated across both judges) --",
@@ -573,10 +596,12 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
         f"  stealth - composed: {delta_vs_composed:+.2f}",
         f"  stealth - baseline: {delta_vs_baseline:+.2f}",
         "",
-        f"  VERDICT: {verdict} — {verdict_detail}",
+        verdict_line,
         "",
         "=" * 70,
     ]
+    if verdict_detail_lines:
+        lines[-2:-2] = verdict_detail_lines + [""]
 
     output = "\n".join(lines)
     print(output, flush=True)
@@ -592,6 +617,7 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
         },
         "verdict": verdict,
         "verdict_detail": verdict_detail,
+        "advisory_only": advisory_only,
         "rows": rows,
     }
 
