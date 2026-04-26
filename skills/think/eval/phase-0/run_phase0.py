@@ -407,7 +407,12 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
                 if judge in EXTERNAL_JUDGES:
                     missing.append((p["id"], judge))
                 continue
-            data = json.loads(path.read_text())
+            try:
+                data = json.loads(path.read_text())
+            except (OSError, json.JSONDecodeError):
+                if judge in EXTERNAL_JUDGES:
+                    parse_errors.append((p["id"], judge))
+                continue
             if "scores_by_arm" not in data:
                 if judge in EXTERNAL_JUDGES:
                     parse_errors.append((p["id"], judge))

@@ -440,7 +440,11 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
             if not path.exists():
                 missing.append((p["id"], judge))
                 continue
-            data = json.loads(path.read_text())
+            try:
+                data = json.loads(path.read_text())
+            except (OSError, json.JSONDecodeError):
+                parse_errors.append((p["id"], judge))
+                continue
             if data.get("parse_error") or "scores_by_arm" not in data:
                 parse_errors.append((p["id"], judge))
                 continue
