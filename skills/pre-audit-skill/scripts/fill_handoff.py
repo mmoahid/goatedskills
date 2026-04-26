@@ -251,15 +251,22 @@ def fill_handoff(data: dict, output_path: Optional[str] = None) -> Path:
     set_body_para(doc, PARA_TARGETS["past_attempts"], data.get("past_attempts", ""))
 
     # ── TABLE 5: Pain points (rows 1–5) ─────────────────────
-    for i, pp in enumerate(data.get("pain_points") or [], start=1):
-        if i > 5 or i >= len(tbl[5].rows):
-            break
-        if not isinstance(pp, dict):
-            continue
-        row = tbl[5].rows[i]
-        append_to_cell(row.cells[0], pp.get("pain", ""))
-        append_to_cell(row.cells[1], pp.get("context", ""))
-        append_to_cell(row.cells[2], pp.get("impact", ""))
+    pain_points = data.get("pain_points")
+    if isinstance(pain_points, list):
+        for i, pp in enumerate(pain_points, start=1):
+            if i > 5 or i >= len(tbl[5].rows):
+                break
+            if not isinstance(pp, dict):
+                continue
+            row = tbl[5].rows[i]
+            append_to_cell(row.cells[0], pp.get("pain", ""))
+            append_to_cell(row.cells[1], pp.get("context", ""))
+            append_to_cell(row.cells[2], pp.get("impact", ""))
+    elif pain_points not in (None, ""):
+        warnings.warn(
+            "pain_points must be a list; skipping invalid value",
+            stacklevel=2,
+        )
 
     # ── Free text: Most emotional pain ──────────────────────
     set_body_para(doc, PARA_TARGETS["most_emotional_pain"], data.get("most_emotional_pain", ""))
