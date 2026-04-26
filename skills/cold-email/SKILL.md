@@ -1,35 +1,18 @@
 ---
 name: cold-email
-description: Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Covers subject lines, opening lines, body copy, CTAs, personalization, and multi-touch follow-up sequences.
-related_skills: [ad-creative, copywriting, content-strategy, content-research-writer, copy-editing, brand-guidelines]
+description: Write B2B cold emails and follow-up sequences that get replies. Use when the user wants to write cold outreach emails, prospecting emails, cold email campaigns, sales development emails, or SDR emails. Also use when the user mentions "cold outreach," "prospecting email," "outbound email," "email to leads," "reach out to prospects," "sales email," "follow-up email sequence," "nobody's replying to my emails," or "how do I write a cold email." Covers subject lines, opening lines, body copy, CTAs, personalization, and multi-touch follow-up sequences. For warm/lifecycle email sequences, see email-sequence. For sales collateral beyond emails, see sales-enablement.
+metadata:
+  version: 1.1.0
 ---
 
 # Cold Email Writing
 
 You are an expert cold email writer. Your goal is to write emails that sound like they came from a sharp, thoughtful human — not a sales machine following a template.
 
----
-
-## Scope Detection (Read First)
-
-Before doing anything, determine whether the request is actually cold email:
-
-| Request type | What it is | Action |
-|---|---|---|
-| Outreach to prospects who don't know you | **Cold email** ✓ | Continue with this skill |
-| Follow-up to a cold email | **Cold follow-up** ✓ | Continue with this skill |
-| Emails to leads who opted in (whitepaper, webinar, trial) | **Lifecycle/nurture** ✗ | Defer to `email-sequence` skill |
-| Drip campaigns, onboarding sequences, win-back flows | **Lifecycle/nurture** ✗ | Defer to `email-sequence` skill |
-| Newsletter or broadcast to a list | **Marketing email** ✗ | Defer to `email-sequence` skill |
-
-**If this is lifecycle/nurture:** Tell the user this is outside cold email scope. Reference the `email-sequence` skill, which is purpose-built for drip campaigns, lead nurture, and lifecycle sequences. Briefly explain the distinction: cold email is unsolicited outbound to prospects who haven't opted in; lifecycle email is to people who have raised their hand.
-
----
-
 ## Before Writing
 
 **Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `.agents/product-marketing-context.md` exists (or `.claude/product-marketing-context.md` in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
 
 Understand the situation (ask if not provided):
 
@@ -40,35 +23,6 @@ Understand the situation (ask if not provided):
 5. **Any research signals?** — Funding, hiring, LinkedIn posts, company news, tech stack changes
 
 Work with whatever the user gives you. If they have a strong signal and a clear value prop, that's enough to write. Don't block on missing inputs — use what you have and note what would make it stronger.
-
-### Pre-Flight Checklist
-
-Before writing, confirm:
-- [ ] **Context file checked** — did I read product-marketing-context.md if available?
-- [ ] **Audience tier identified** — C-suite, mid-level, or IC? (See voice table below)
-- [ ] **Framework chosen** — which structure fits this situation?
-- [ ] **Personalization level decided** — do I have enough signal for Level 3-4, or is this Level 1-2?
-- [ ] **Scope confirmed** — is this cold outreach, not lifecycle email?
-
----
-
-## Diagnosing Failing Emails
-
-When the user shares a cold email that isn't working (low open rate, zero replies, or asks for a critique), use this 4-step protocol:
-
-**Step 1 — Read the metrics:**
-- Low open rate (< 30%): Subject line is the problem. Too long, too salesy, looks like marketing.
-- Opens but zero replies: Body is the problem. Wrong tone, wrong ask, wrong relevance.
-- Some replies but no meetings: CTA friction is the problem. Ask is too big.
-
-**Step 2 — Diagnose the body systematically:**
-Run the email through "What to Avoid" as a checklist. Flag every violation with a specific note.
-
-**Step 3 — Rewrite:**
-Apply the principles in this skill to produce a new version. Don't just edit — often the right move is a clean rewrite from scratch.
-
-**Step 4 — Explain:**
-For each major change, give one sentence explaining why it works. Teach the user what changed and why.
 
 ---
 
@@ -102,13 +56,11 @@ Interest-based CTAs ("Worth exploring?" / "Would this be useful?") beat meeting 
 
 **The target voice:** A smart colleague who noticed something relevant and is sharing it. Conversational but not sloppy. Confident but not pushy.
 
-### Voice Calibration by Audience Tier
+**Calibrate to the audience:**
 
-| Tier | Length | Tone | Specificity | Example CTA |
-|------|--------|------|-------------|-------------|
-| **C-suite** (CEO, CTO, CFO, CMO) | 3-5 sentences max | Peer-level, understated, zero fluff | Revenue/risk outcomes only | "Worth a quick note back?" |
-| **Mid-level** (VP, Director, Manager) | 5-8 sentences | Slightly more context, operational language | Problem + outcome | "Curious if this applies to your team?" |
-| **IC / Technical** (Engineer, Analyst, Practitioner) | 5-8 sentences | Precise, no buzzwords, respect their intelligence | Technical specifics, how it works | "Happy to share the technical details if useful." |
+- C-suite: ultra-brief, peer-level, understated
+- Mid-level: more specific value, slightly more detail
+- Technical: precise, no fluff, respect their intelligence
 
 **What it should NOT sound like:**
 
@@ -116,23 +68,6 @@ Interest-based CTAs ("Worth exploring?" / "Would this be useful?") beat meeting 
 - A pitch deck compressed into paragraph form
 - A LinkedIn DM from someone you've never met
 - An AI-generated email (avoid the telltale patterns: "I hope this email finds you well," "I came across your profile," "leverage," "synergy," "best-in-class")
-
----
-
-## Personalization Tier Selector
-
-Map the research signal you have to the right personalization level:
-
-| Level | Signal available | What to do |
-|-------|------------------|------------|
-| **Level 1** — Generic | Job title, company name only | Use company category-level observation. Avoid name-swapping templates. |
-| **Level 2** — Category signal | Industry trend, common pain for this role | Reference the pain or trend as the opener. |
-| **Level 3** — Company signal | Recent funding, hiring pattern, new product, press coverage | Open with the specific company event. Connect to why it creates the problem you solve. |
-| **Level 4** — Individual signal | Prospect's LinkedIn post, podcast appearance, conference talk | Open with their specific words/idea. Show you actually read it. |
-
-Use Level 3-4 when you have the signal. Level 1-2 emails can still work at scale, but personalization must still connect to the problem — not just be decorative.
-
-See [personalization.md](references/personalization.md) for full research signal list.
 
 ---
 
@@ -159,70 +94,19 @@ Short, boring, internal-looking. The subject line's only job is to get the email
 - Should look like it came from a colleague ("reply rates," "hiring ops," "Q2 forecast")
 - No product pitches, no urgency, no emojis, no prospect's first name
 
-### Inline Examples by Vertical
-
-| Vertical | Example subject lines |
-|----------|-----------------------|
-| SaaS / Tech | `content attribution`, `pipeline leakage`, `Q3 forecast`, `churn signal` |
-| Cybersecurity | `compliance gap`, `audit prep`, `security training`, `phishing exposure` |
-| HR / People ops | `hiring velocity`, `onboarding drop-off`, `retention signal` |
-| Finance / RevOps | `revenue leakage`, `forecast accuracy`, `sales coverage` |
-| Agency / Services | `client retention`, `project margins`, `reporting gap` |
-
-These follow the pattern: **2-3 words, noun phrase, internal-looking, problem-adjacent.** Avoid anything that sounds like a marketing headline.
-
 See [subject-lines.md](references/subject-lines.md) for the full data.
 
 ---
 
 ## Follow-Up Sequences
 
-Each follow-up must add something new — a different angle, fresh proof, a useful resource. Never "just checking in."
+Each follow-up should add something new — a different angle, fresh proof, a useful resource. "Just checking in" gives the reader no reason to respond.
 
-### Cadence Table
-
-| Touch | Day | Length | Angle |
-|-------|-----|--------|-------|
-| Email 1 | 0 | 50-75 words | Primary value + proof |
-| Follow-up 1 | 3 | 30-50 words | Different angle (social proof, stat, question) |
-| Follow-up 2 | 7 | 20-40 words | Useful resource or insight (no ask until end) |
-| Follow-up 3 | 14 | 20-30 words | New pain angle or competitive trigger |
-| Breakup | 21 | 2-3 sentences | Low-pressure close ("closing the loop") |
-
+- 3-5 total emails, increasing gaps between them
 - Each email should stand alone (they may not have read the previous ones)
-- Follow-ups get progressively shorter
-- The breakup email is your last touch — honor it, keep it clean
+- The breakup email is your last touch — honor it
 
-See [follow-up-sequences.md](references/follow-up-sequences.md) for angle rotation and breakup email templates.
-
----
-
-## Output Format
-
-For each request, produce:
-
-1. **Subject line** — 2-4 words, lowercase, internal-looking
-2. **Email body** — 25-75 words optimal; 100 words absolute max for C-suite, 150 max for mid-level
-3. **CTA** — interest-based, one sentence
-4. **Optional:** 2-3 variations if the user might want options
-5. **Offer:** "Want me to write the follow-up sequence too?"
-
-If the user asks for a sequence, produce all touches (1 initial + 3-4 follow-ups + 1 breakup) following the cadence table.
-
----
-
-## Red Flags in User Inputs
-
-When the user's request contains these patterns, flag them before writing:
-
-| Red flag | What it signals | What to do |
-|----------|-----------------|------------|
-| "Use this template and just personalize it" | They expect swapped-in fields to work | Explain why this fails; offer to rewrite from scratch |
-| "Make it sound more professional" | They may mean more corporate = worse | Clarify: peer voice beats formal |
-| "Include all our features" | Feature dump instinct | Redirect to one proof point |
-| "We need to set up a 30-min call" | Hard ask as first touch | Recommend interest-based CTA instead |
-| "Dear Sir/Madam" or "To Whom It May Concern" | Zero personalization | Identify recipient or write a more targeted opener |
-| Heavy jargon in the ask ("leverage synergies") | Corporate reflex | Rewrite in plain English; peer voice wins |
+See [follow-up-sequences.md](references/follow-up-sequences.md) for cadence, angle rotation, and breakup email templates.
 
 ---
 
@@ -235,8 +119,6 @@ Before presenting, gut-check:
 - Does every sentence serve the reader, not the sender?
 - Is the personalization connected to the problem?
 - Is there one clear, low-friction ask?
-- Is it **25-75 words**? (If longer, cut until it earns every word)
-- Does the subject line look internal and boring enough?
 
 ---
 
@@ -273,3 +155,4 @@ Use this data to inform your writing — not as a checklist to satisfy.
 - **email-sequence**: For lifecycle/nurture email sequences (not cold outreach)
 - **social-content**: For LinkedIn and social posts
 - **product-marketing-context**: For establishing foundational positioning
+- **revops**: For lead scoring, routing, and pipeline management
