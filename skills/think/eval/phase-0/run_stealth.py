@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import random
 import subprocess
@@ -187,6 +188,8 @@ ANSWER C:
 OUTPUT FORMAT (return exactly this JSON, no preamble, no codeblock):
 {{"scores": {{"A": <int 1-7>, "B": <int 1-7>, "C": <int 1-7>}}, "best": "<A|B|C>", "rationale": "<2-3 sentence summary of why best wins>"}}"""
 
+JUDGE_LABELS = ("A", "B", "C")
+
 
 def stable_seed(*parts: object) -> int:
     """Deterministic 32-bit seed from arbitrary inputs.
@@ -259,6 +262,48 @@ def extract_json_object(text: str) -> dict | None:
     return last_obj
 
 
+def validate_judge_scores(parsed: dict[str, Any] | None) -> tuple[dict[str, int] | None, str | None]:
+    """Validate and normalize judge score payloads before indexing labels."""
+    if not isinstance(parsed, dict):
+        return None, "response did not contain a JSON object"
+
+    scores = parsed.get("scores")
+    if not isinstance(scores, dict):
+        return None, "missing 'scores' object"
+
+    normalized: dict[str, int] = {}
+    for label in JUDGE_LABELS:
+        if label not in scores:
+            return None, f"missing scores.{label}"
+
+        raw_score = scores[label]
+        if isinstance(raw_score, bool):
+            return None, f"scores.{label} must be an integer 1-7, got boolean"
+
+        if isinstance(raw_score, (int, float)):
+            numeric = float(raw_score)
+        elif isinstance(raw_score, str):
+            try:
+                numeric = float(raw_score.strip())
+            except ValueError:
+                return None, f"scores.{label} must be numeric, got {raw_score!r}"
+        else:
+            return None, (
+                f"scores.{label} must be numeric, got {type(raw_score).__name__}"
+            )
+
+        if not math.isfinite(numeric) or not numeric.is_integer():
+            return None, f"scores.{label} must be an integer 1-7, got {raw_score!r}"
+
+        score = int(numeric)
+        if not 1 <= score <= 7:
+            return None, f"scores.{label} out of range: {score}"
+
+        normalized[label] = score
+
+    return normalized, None
+
+
 def call_codex(prompt_text: str) -> str:
     """Run codex gpt-5.5 high reasoning; feed prompt via stdin using '-' argument."""
     cmd = [
@@ -305,7 +350,8 @@ def judge_stealth(p: dict, judge: str) -> tuple[int, str, str]:
         return p["id"], judge, f"FAILED: {e}"
 
     parsed = extract_json_object(raw)
-    if not parsed or "scores" not in parsed:
+    scores_by_label, parse_error_reason = validate_judge_scores(parsed)
+    if parse_error_reason:
         out_path.write_text(json.dumps({
             "judge": judge,
             "id": p["id"],
@@ -314,11 +360,12 @@ def judge_stealth(p: dict, judge: str) -> tuple[int, str, str]:
             "mapping": dict(mapping),
             "raw": raw,
             "parse_error": True,
+            "parse_error_reason": parse_error_reason,
         }, indent=2), encoding="utf-8")
         return p["id"], judge, "PARSE FAILED (saved raw)"
 
     label_to_arm = dict(mapping)
-    arm_scores = {label_to_arm[lbl]: parsed["scores"][lbl] for lbl in ["A", "B", "C"]}
+    arm_scores = {label_to_arm[lbl]: scores_by_label[lbl] for lbl in JUDGE_LABELS}
     best_label = parsed.get("best", "")
     best_arm = label_to_arm.get(best_label, "") if best_label else ""
 
@@ -328,6 +375,7 @@ def judge_stealth(p: dict, judge: str) -> tuple[int, str, str]:
         "category": p["category"],
         "experiment": "stealth",
         "mapping": dict(mapping),
+        "scores_by_label": scores_by_label,
         "scores_by_arm": arm_scores,
         "best_arm": best_arm,
         "rationale": parsed.get("rationale", ""),
