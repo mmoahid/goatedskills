@@ -1,0 +1,9 @@
+# $pre-audit-skill is a skill-invocation token consumed by the agent runtime,
+# not a shell variable — keep it in double-quoted YAML and never pipe this
+# value through a shell (envsubst, eval, subprocess shell=True), which would
+# expand it to empty.
+interface:
+  display_name: "Sales Call Handoff"
+  short_description: "Transcript → Pre-Audit Client Handoff Doc"
+  icon_small: "./assets/icon.svg"
+  default_prompt: "Use $pre-audit-skill to fill out the pre-audit handoff from this transcript: [paste transcript or file path]"

@@ -276,6 +276,28 @@
       "triggers": []
     },
     {
+      "id": "aso-audit",
+      "label": "aso-audit",
+      "description": "When the user wants to audit or optimize an App Store or Google Play listing. Also use when the user mentions 'ASO audit,' 'app store optimization,' 'optimize my app listing,' 'improve app visibility,' 'app store ranking,' 'audit my listing,' 'why aren't people downloading my app,' 'improve my app conversion,' 'keyword optimization for app,' or 'compare my app to competitors.' Use when the user shares an App Store or Google Play URL and wants to improve it.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/aso-audit/SKILL.md",
+      "source_location": "L1",
+      "community": 304,
+      "triggers": [
+        "aso audit,",
+        "app store optimization,",
+        "optimize my app listing,",
+        "improve app visibility,",
+        "app store ranking,",
+        "audit my listing,",
+        "why aren",
+        "improve my app conversion,",
+        "keyword optimization for app,",
+        "compare my app to competitors."
+      ]
+    },
+    {
       "id": "audit",
       "label": "audit",
       "description": "Run technical quality checks across accessibility, performance, theming, responsive design, and anti-patterns. Generates a scored report with P0-P3 severity ratings and actionable plan. Use when the user wants an accessibility check, performance audit, or technical quality review.",
@@ -730,6 +752,24 @@
       ]
     },
     {
+      "id": "caveman",
+      "label": "caveman",
+      "description": "Ultra-compressed communication mode. Cuts token usage ~75% by dropping filler, articles, and pleasantries while keeping full technical accuracy. Use when user says \"caveman mode\", \"talk like caveman\", \"use caveman\", \"less tokens\", \"be brief\", or invokes /caveman.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/caveman/SKILL.md",
+      "source_location": "L1",
+      "community": 314,
+      "triggers": [
+        "caveman mode",
+        "talk like caveman",
+        "use caveman",
+        "less tokens",
+        "be brief",
+        "user says \"caveman mode\""
+      ]
+    },
+    {
       "id": "changelog-generator",
       "label": "changelog-generator",
       "description": "Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear, customer-friendly release notes. Turns hours of manual changelog writing into minutes of automated generation.",
@@ -1042,6 +1082,28 @@
       ]
     },
     {
+      "id": "community-marketing",
+      "label": "community-marketing",
+      "description": "Build and leverage online communities to drive product growth and brand loyalty. Use when the user wants to create a community strategy, grow a Discord or Slack community, manage a forum or subreddit, build brand advocates, increase word-of-mouth, drive community-led growth, engage users post-signup, or turn customers into evangelists. Trigger phrases: \\\"build a community,\\\" \\\"community strategy,\\\" \\\"Discord community,\\\" \\\"Slack community,\\\" \\\"community-led growth,\\\" \\\"brand advocates,\\\" \\\"user community,\\\" \\\"forum strategy,\\\" \\\"community engagement,\\\" \\\"grow our community,\\\" \\\"ambassador program,\\\" \\\"community flywheel.\\",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/community-marketing/SKILL.md",
+      "source_location": "L1",
+      "community": 305,
+      "triggers": [
+        "build a community,\\",
+        "community strategy,\\",
+        "discord community,\\",
+        "slack community,\\",
+        "community-led growth,\\",
+        "brand advocates,\\",
+        "user community,\\",
+        "forum strategy,\\",
+        "community engagement,\\",
+        "grow our community,\\"
+      ]
+    },
+    {
       "id": "comparative-analysis-orchestrator",
       "label": "comparative-analysis-orchestrator",
       "description": "Orchestrate multi-item comparative analysis using parallel research lanes, then synthesize into one decision-ready recommendation with evidence, tradeoffs, and rollout plan.",
@@ -1082,6 +1144,28 @@
         "competitive landing pages.",
         "create competitor comparison or alternative pages for seo and sales enablement",
         "the user mentions 'alternative page"
+      ]
+    },
+    {
+      "id": "competitor-profiling",
+      "label": "competitor-profiling",
+      "description": "When the user wants to research, profile, or analyze competitors from their URLs. Also use when the user mentions 'competitor profile,' 'competitor research,' 'competitor analysis,' 'profile this competitor,' 'analyze competitor,' 'competitive intelligence,' 'competitor deep dive,' 'who are my competitors,' 'competitor landscape,' 'competitor dossier,' 'competitive audit,' or 'research these competitors.' Input is a list of competitor URLs. Output is structured competitor profile markdown files. For creating comparison/alternative pages from profiles, see competitor-alternatives. For sales-specific battle cards, see sales-enablement.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/competitor-profiling/SKILL.md",
+      "source_location": "L1",
+      "community": 306,
+      "triggers": [
+        "competitor profile,",
+        "competitor research,",
+        "competitor analysis,",
+        "profile this competitor,",
+        "analyze competitor,",
+        "competitive intelligence,",
+        "competitor deep dive,",
+        "who are my competitors,",
+        "competitor landscape,",
+        "competitor dossier,"
       ]
     },
     {
@@ -1429,6 +1513,28 @@
       ]
     },
     {
+      "id": "customer-research",
+      "label": "customer-research",
+      "description": "When the user wants to conduct, analyze, or synthesize customer research. Use when the user mentions \"customer research,\" \"ICP research,\" \"talk to customers,\" \"analyze transcripts,\" \"customer interviews,\" \"survey analysis,\" \"support ticket analysis,\" \"voice of customer,\" \"VOC,\" \"build personas,\" \"customer personas,\" \"jobs to be done,\" \"JTBD,\" \"what do customers say,\" \"what are customers struggling with,\" \"Reddit mining,\" \"G2 reviews,\" \"review mining,\" \"digital watering holes,\" \"community research,\" \"forum research,\" \"competitor reviews,\" \"customer sentiment,\" or \"find out why customers churn/convert/buy.\" Use for both analyzing existing research assets AND gathering new research from online sources. For writing copy informed by research, see copywriting. For acting on research to improve pages, see page-cro.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/customer-research/SKILL.md",
+      "source_location": "L1",
+      "community": 307,
+      "triggers": [
+        "customer research,",
+        "icp research,",
+        "talk to customers,",
+        "analyze transcripts,",
+        "customer interviews,",
+        "survey analysis,",
+        "support ticket analysis,",
+        "voice of customer,",
+        "voc,",
+        "build personas,"
+      ]
+    },
+    {
       "id": "customs-trade-compliance",
       "label": "customs-trade-compliance",
       "description": "Codified expertise for customs documentation, tariff classification, duty optimization, restricted party screening, and regulatory compliance across multiple jurisdictions. Informed by trade compliance specialists with 15+ years experience. Includes HS classification logic, Incoterms application, FTA utilization, and penalty mitigation. Use when handling customs clearance, tariff classification, trade compliance, import/export documentation, or duty optimization.",
@@ -1672,6 +1778,20 @@
       "triggers": []
     },
     {
+      "id": "design-an-interface",
+      "label": "design-an-interface",
+      "description": "Generate multiple radically different interface designs for a module using parallel sub-agents. Use when user wants to design an API, explore interface options, compare module shapes, or mentions \"design it twice\".",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/design-an-interface/SKILL.md",
+      "source_location": "L1",
+      "community": 315,
+      "triggers": [
+        "design it twice",
+        "user wants to design an api"
+      ]
+    },
+    {
       "id": "design-system-starter",
       "label": "design-system-starter",
       "description": "Create and evolve design systems with design tokens, component architecture, accessibility guidelines, and documentation templates. Ensures consistent, scalable, and accessible UI across products.",
@@ -1747,6 +1867,28 @@
       "community": 165,
       "triggers": [
         "preparing for tough conversations"
+      ]
+    },
+    {
+      "id": "directory-submissions",
+      "label": "directory-submissions",
+      "description": "When the user wants to submit their product to startup, SaaS, AI, agent, MCP, no-code, or review directories for backlinks, domain rating, and discovery. Also use when the user mentions \"directory submissions,\" \"submit to directories,\" \"backlinks from directories,\" \"list my product,\" \"submit to Product Hunt,\" \"BetaList,\" \"TAAFT,\" \"Futurepedia,\" \"G2 listing,\" \"Capterra listing,\" \"AlternativeTo,\" \"SaaSHub,\" \"AI directories,\" \"MCP registry,\" \"agent directory,\" \"dofollow backlinks,\" \"launch directories,\" or \"directory tracker.\" Use this whenever someone is planning the directory layer of a product launch or an ongoing backlink campaign. For the broader launch moment, see launch-strategy. For programmatic SEO pages that should live behind these backlinks, see programmatic-seo. For AI citation optimization, see ai-seo.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/directory-submissions/SKILL.md",
+      "source_location": "L1",
+      "community": 308,
+      "triggers": [
+        "directory submissions,",
+        "submit to directories,",
+        "backlinks from directories,",
+        "list my product,",
+        "submit to product hunt,",
+        "betalist,",
+        "taaft,",
+        "futurepedia,",
+        "g2 listing,",
+        "capterra listing,"
       ]
     },
     {
@@ -1854,6 +1996,17 @@
       "source_file": "skills/domain-dns-ops/SKILL.md",
       "source_location": "L1",
       "community": 51,
+      "triggers": []
+    },
+    {
+      "id": "domain-model",
+      "label": "domain-model",
+      "description": "Grilling session that challenges your plan against the existing domain model, sharpens terminology, and updates documentation (CONTEXT.md, ADRs) inline as decisions crystallise. Use when user wants to stress-test a plan against their project's language and documented decisions.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/domain-model/SKILL.md",
+      "source_location": "L1",
+      "community": 316,
       "triggers": []
     },
     {
@@ -4048,6 +4201,19 @@
       ]
     },
     {
+      "id": "edit-article",
+      "label": "edit-article",
+      "description": "Edit and improve articles by restructuring sections, improving clarity, and tightening prose. Use when user wants to edit, revise, or improve an article draft.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/edit-article/SKILL.md",
+      "source_location": "L1",
+      "community": 317,
+      "triggers": [
+        "user wants to edit"
+      ]
+    },
+    {
       "id": "eightctl",
       "label": "eightctl",
       "description": "Control Eight Sleep pods (status, temperature, alarms, schedules).",
@@ -4451,6 +4617,19 @@
       "triggers": []
     },
     {
+      "id": "git-guardrails-claude-code",
+      "label": "git-guardrails-claude-code",
+      "description": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/git-guardrails-claude-code/SKILL.md",
+      "source_location": "L1",
+      "community": 318,
+      "triggers": [
+        "user wants to prevent destructive git operations"
+      ]
+    },
+    {
       "id": "github",
       "label": "github",
       "description": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs. NOT for: complex web UI interactions requiring manual browser flows (use browser tooling when available), bulk operations across many repos (script with gh api), or when gh auth is not configured.",
@@ -4460,6 +4639,19 @@
       "source_location": "L1",
       "community": 173,
       "triggers": []
+    },
+    {
+      "id": "github-triage",
+      "label": "github-triage",
+      "description": "Triage GitHub issues through a label-based state machine. Use when user wants to create an issue, triage issues, review incoming bugs or feature requests, prepare issues for an AFK agent, or manage issue workflow.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/github-triage/SKILL.md",
+      "source_location": "L1",
+      "community": 319,
+      "triggers": [
+        "user wants to create an issue"
+      ]
     },
     {
       "id": "gitnexus",
@@ -4655,6 +4847,20 @@
       "source_location": "L1",
       "community": 6,
       "triggers": []
+    },
+    {
+      "id": "grill-me",
+      "label": "grill-me",
+      "description": "Interview the user relentlessly about a plan or design until reaching shared understanding, resolving each branch of the decision tree. Use when user wants to stress-test a plan, get grilled on their design, or mentions \"grill me\".",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/grill-me/SKILL.md",
+      "source_location": "L1",
+      "community": 320,
+      "triggers": [
+        "grill me",
+        "user wants to stress-test a plan"
+      ]
     },
     {
       "id": "gstack",
@@ -5488,6 +5694,28 @@
       ]
     },
     {
+      "id": "image",
+      "label": "image",
+      "description": "When the user wants to create, generate, edit, or optimize images for marketing \u2014 blog heroes, social graphics, product mockups, profile banners, listing visuals, or brand assets. Also use when the user mentions 'AI image generation,' 'generate an image,' 'create a graphic,' 'product mockup,' 'hero image,' 'social media graphic,' 'banner image,' 'cover photo,' 'profile banner,' 'listing screenshot,' 'Flux,' 'Midjourney,' 'DALL-E,' 'GPT Image,' 'Ideogram,' 'Gemini image,' 'Canva,' 'Figma,' 'image optimization,' 'compress images,' 'WebP,' or 'OG image.' Use this for general-purpose marketing image creation and optimization. For paid ad image creative and platform-specific ad specs, see ad-creative. For video production, see video.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/image/SKILL.md",
+      "source_location": "L1",
+      "community": 309,
+      "triggers": [
+        "ai image generation,",
+        "generate an image,",
+        "create a graphic,",
+        "product mockup,",
+        "hero image,",
+        "social media graphic,",
+        "banner image,",
+        "cover photo,",
+        "profile banner,",
+        "listing screenshot,"
+      ]
+    },
+    {
       "id": "image-enhancer",
       "label": "image-enhancer",
       "description": "Improves the quality of images, especially screenshots, by enhancing resolution, sharpness, and clarity. Perfect for preparing images for presentations, documentation, or social media posts.",
@@ -5625,6 +5853,19 @@
       "source_location": "L1",
       "community": 196,
       "triggers": []
+    },
+    {
+      "id": "improve-codebase-architecture",
+      "label": "improve-codebase-architecture",
+      "description": "Find deepening opportunities in a codebase, informed by the domain language in CONTEXT.md and the decisions in docs/adr/. Use when the user wants to improve architecture, find refactoring opportunities, consolidate tightly-coupled modules, or make a codebase more testable and AI-navigable.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/improve-codebase-architecture/SKILL.md",
+      "source_location": "L1",
+      "community": 321,
+      "triggers": [
+        "the user wants to improve architecture"
+      ]
     },
     {
       "id": "imsg",
@@ -6146,6 +6387,22 @@
       ]
     },
     {
+      "id": "marketing-skills-pack",
+      "label": "marketing-skills-pack",
+      "description": "Install, update, and route to the Corey Haines Marketing Skills marketplace pack (40 skills, 52 tool integrations). Use when the user says \"install marketing skills\", \"update marketing skills\", \"marketing skills pack\", mentions Corey Haines marketing skills, or invokes the bundled commands /image (AI image generation), /video (AI video production), or asks about HeyGen, Hyperframes, Synthesia, Veo, Runway, Kling, or Pika integration. Wraps `npx skills add coreyhaines31/marketingskills` with idempotent install, update, and verify scripts. Stays current via the sync-skills refresh hook.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/marketing-skills-pack/SKILL.md",
+      "source_location": "L1",
+      "community": 191,
+      "triggers": [
+        "install marketing skills",
+        "update marketing skills",
+        "marketing skills pack",
+        "the user says \"install marketing skills\""
+      ]
+    },
+    {
       "id": "marp-slide",
       "label": "marp-slide",
       "description": "Create professional Marp presentation slides with 7 beautiful themes (default, minimal, colorful, dark, gradient, tech, business). Use when users request slide creation, presentations, or Marp documents. Supports custom themes, image layouts, and \"make it look good\" requests with automatic quality improvements.",
@@ -6157,6 +6414,21 @@
       "triggers": [
         "make it look good",
         "users request slide creation"
+      ]
+    },
+    {
+      "id": "matt-pocock-skills-pack",
+      "label": "matt-pocock-skills-pack",
+      "description": "Install, update, and route to the Matt Pocock Skills marketplace pack (engineering-focused: TDD, refactoring, code review, GitHub triage, pre-commit setup, skill authoring helpers, and more). Use when the user says \"install matt pocock skills\", \"update matt pocock skills\", or invokes any of the bundled commands like /tdd, /qa, /triage-issue, /to-prd, /to-issues, /write-a-skill, /scaffold-exercises, /zoom-out, /caveman, /obsidian-vault, /design-an-interface, /git-guardrails-claude-code, /improve-codebase-architecture, /domain-model, /ubiquitous-language. Wraps `npx skills add mattpocock/skills` with idempotent install / update / verify scripts. Stays current via the sync-skills refresh hook.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/matt-pocock-skills-pack/SKILL.md",
+      "source_location": "L1",
+      "community": 167,
+      "triggers": [
+        "install matt pocock skills",
+        "update matt pocock skills",
+        "the user says \"install matt pocock skills\""
       ]
     },
     {
@@ -6323,6 +6595,19 @@
       "source_location": "L1",
       "community": 211,
       "triggers": []
+    },
+    {
+      "id": "migrate-to-shoehorn",
+      "label": "migrate-to-shoehorn",
+      "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/migrate-to-shoehorn/SKILL.md",
+      "source_location": "L1",
+      "community": 322,
+      "triggers": [
+        "user mentions shoehorn"
+      ]
     },
     {
       "id": "minimalist-ui",
@@ -6886,6 +7171,19 @@
       ]
     },
     {
+      "id": "obsidian-vault",
+      "label": "obsidian-vault",
+      "description": "Search, create, and manage notes in the Obsidian vault with wikilinks and index notes. Use when user wants to find, create, or organize notes in Obsidian.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/obsidian-vault/SKILL.md",
+      "source_location": "L1",
+      "community": 323,
+      "triggers": [
+        "user wants to find"
+      ]
+    },
+    {
       "id": "onboarding-cro",
       "label": "onboarding-cro",
       "description": "When the user wants to optimize post-signup onboarding, user activation, first-run experience, or time-to-value. Also use when the user mentions \"onboarding flow,\" \"activation rate,\" \"user activation,\" \"first-run experience,\" \"empty states,\" \"onboarding checklist,\" \"aha moment,\" or \"new user experience.\" For signup/registration optimization, see signup-flow-cro. For ongoing email sequences, see email-sequence.",
@@ -7411,6 +7709,24 @@
       "triggers": []
     },
     {
+      "id": "pre-audit-skill",
+      "label": "pre-audit-skill",
+      "description": "Populate the Pre-Audit Client Handoff document from a sales call transcript. Use when a user provides a sales call transcript (pasted text, file path, or retrieved from Fireflies/Granola) and wants to fill out the pre-audit client brief. Triggers on: \"fill out the handoff\", \"populate the handoff doc\", \"pre-audit brief\", \"extract from transcript\", \"client handoff\", or when a sales call transcript is shared for the purpose of creating a client intelligence brief before an audit call.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/pre-audit-skill/SKILL.md",
+      "source_location": "L1",
+      "community": 303,
+      "triggers": [
+        "fill out the handoff",
+        "populate the handoff doc",
+        "pre-audit brief",
+        "extract from transcript",
+        "client handoff",
+        "a user provides a sales call transcript (pasted text"
+      ]
+    },
+    {
       "id": "preauthenticated-chrome",
       "label": "preauthenticated-chrome",
       "description": "Use the user's real, already signed-in Google Chrome window instead of sandboxed browser contexts when browser auth, passkeys, existing cookies, or anti-bot checks matter. Trigger when the user says to use their Chrome instance, mentions they are already logged in, needs native passkey prompts, or when Playwright/browser automation is blocked by login friction, Turnstile, MFA, or missing session state.",
@@ -7652,6 +7968,20 @@
       "triggers": []
     },
     {
+      "id": "qa",
+      "label": "qa",
+      "description": "Interactive QA session where user reports bugs or issues conversationally, and the agent files GitHub issues. Explores the codebase in the background for context and domain language. Use when user wants to report bugs, do QA, file issues conversationally, or mentions \"QA session\".",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/qa/SKILL.md",
+      "source_location": "L1",
+      "community": 324,
+      "triggers": [
+        "qa session",
+        "user wants to report bugs"
+      ]
+    },
+    {
       "id": "qa-regression",
       "label": "qa-regression",
       "description": "Automate QA regression testing with reusable test skills. Create login flows, dashboard checks, user creation, and other common test scenarios that run consistently.",
@@ -7884,6 +8214,19 @@
       "triggers": []
     },
     {
+      "id": "request-refactor-plan",
+      "label": "request-refactor-plan",
+      "description": "Create a detailed refactor plan with tiny commits via user interview, then file it as a GitHub issue. Use when user wants to plan a refactor, create a refactoring RFC, or break a refactor into safe incremental steps.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/request-refactor-plan/SKILL.md",
+      "source_location": "L1",
+      "community": 325,
+      "triggers": [
+        "user wants to plan a refactor"
+      ]
+    },
+    {
       "id": "requirements-clarity",
       "label": "requirements-clarity",
       "description": "Clarify ambiguous requirements through focused dialogue before implementation. Use when requirements are unclear, features are complex (>2 days), or involve cross-team coordination. Ask two core questions - Why? (YAGNI check) and Simpler? (KISS check) - to ensure clarity before coding.",
@@ -7910,6 +8253,28 @@
       ]
     },
     {
+      "id": "revops",
+      "label": "revops",
+      "description": "When the user wants help with revenue operations, lead lifecycle management, or marketing-to-sales handoff processes. Also use when the user mentions 'RevOps,' 'revenue operations,' 'lead scoring,' 'lead routing,' 'MQL,' 'SQL,' 'pipeline stages,' 'deal desk,' 'CRM automation,' 'marketing-to-sales handoff,' 'data hygiene,' 'leads aren't getting to sales,' 'pipeline management,' 'lead qualification,' or 'when should marketing hand off to sales.' Use this for anything involving the systems and processes that connect marketing to revenue. For cold outreach emails, see cold-email. For email drip campaigns, see email-sequence. For pricing decisions, see pricing-strategy.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/revops/SKILL.md",
+      "source_location": "L1",
+      "community": 310,
+      "triggers": [
+        "revops,",
+        "revenue operations,",
+        "lead scoring,",
+        "lead routing,",
+        "mql,",
+        "sql,",
+        "pipeline stages,",
+        "deal desk,",
+        "crm automation,",
+        "marketing-to-sales handoff,"
+      ]
+    },
+    {
       "id": "safety-guard",
       "label": "safety-guard",
       "description": "Use this skill to prevent destructive operations when working on production systems or running agents autonomously.",
@@ -7930,6 +8295,41 @@
       "source_location": "L1",
       "community": 254,
       "triggers": []
+    },
+    {
+      "id": "sales-enablement",
+      "label": "sales-enablement",
+      "description": "When the user wants to create sales collateral, pitch decks, one-pagers, objection handling docs, or demo scripts. Also use when the user mentions 'sales deck,' 'pitch deck,' 'one-pager,' 'leave-behind,' 'objection handling,' 'deal-specific ROI analysis,' 'demo script,' 'talk track,' 'sales playbook,' 'proposal template,' 'buyer persona card,' 'help my sales team,' 'sales materials,' or 'what should I give my sales reps.' Use this for any document or asset that helps a sales team close deals. For competitor comparison pages and battle cards, see competitor-alternatives. For marketing website copy, see copywriting. For cold outreach emails, see cold-email.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/sales-enablement/SKILL.md",
+      "source_location": "L1",
+      "community": 311,
+      "triggers": [
+        "sales deck,",
+        "pitch deck,",
+        "one-pager,",
+        "leave-behind,",
+        "objection handling,",
+        "deal-specific roi analysis,",
+        "demo script,",
+        "talk track,",
+        "sales playbook,",
+        "proposal template,"
+      ]
+    },
+    {
+      "id": "scaffold-exercises",
+      "label": "scaffold-exercises",
+      "description": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/scaffold-exercises/SKILL.md",
+      "source_location": "L1",
+      "community": 326,
+      "triggers": [
+        "user wants to scaffold exercises"
+      ]
     },
     {
       "id": "schema-markup",
@@ -8073,6 +8473,19 @@
       "triggers": []
     },
     {
+      "id": "setup-pre-commit",
+      "label": "setup-pre-commit",
+      "description": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/setup-pre-commit/SKILL.md",
+      "source_location": "L1",
+      "community": 327,
+      "triggers": [
+        "user wants to add pre-commit hooks"
+      ]
+    },
+    {
       "id": "setup-skill-packs",
       "label": "setup-skill-packs",
       "description": "One-shot bootstrap for a full AI coding environment: gstack, ECC, goatedskills (233+ custom skills), GitNexus + Graphify code intelligence, MCP servers, Codex CLI, and Python toolchain.",
@@ -8158,6 +8571,28 @@
         "account creation flow.",
         "optimize signup",
         "the user mentions \"signup conversions"
+      ]
+    },
+    {
+      "id": "site-architecture",
+      "label": "site-architecture",
+      "description": "When the user wants to plan, map, or restructure their website's page hierarchy, navigation, URL structure, or internal linking. Also use when the user mentions \"sitemap,\" \"site map,\" \"visual sitemap,\" \"site structure,\" \"page hierarchy,\" \"information architecture,\" \"IA,\" \"navigation design,\" \"URL structure,\" \"breadcrumbs,\" \"internal linking strategy,\" \"website planning,\" \"what pages do I need,\" \"how should I organize my site,\" or \"site navigation.\" Use this whenever someone is planning what pages a website should have and how they connect. NOT for XML sitemaps (that's technical SEO \u2014 see seo-audit). For SEO audits, see seo-audit. For structured data, see schema-markup.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/site-architecture/SKILL.md",
+      "source_location": "L1",
+      "community": 312,
+      "triggers": [
+        "sitemap,",
+        "site map,",
+        "visual sitemap,",
+        "site structure,",
+        "page hierarchy,",
+        "information architecture,",
+        "ia,",
+        "navigation design,",
+        "url structure,",
+        "breadcrumbs,"
       ]
     },
     {
@@ -8567,6 +9002,20 @@
       ]
     },
     {
+      "id": "tdd",
+      "label": "tdd",
+      "description": "Test-driven development with red-green-refactor loop. Use when user wants to build features or fix bugs using TDD, mentions \"red-green-refactor\", wants integration tests, or asks for test-first development.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/tdd/SKILL.md",
+      "source_location": "L1",
+      "community": 328,
+      "triggers": [
+        "red-green-refactor",
+        "user wants to build features or fix bugs using tdd"
+      ]
+    },
+    {
       "id": "team-builder",
       "label": "team-builder",
       "description": "Interactive agent picker for composing and dispatching parallel teams",
@@ -8655,6 +9104,32 @@
       "triggers": []
     },
     {
+      "id": "to-issues",
+      "label": "to-issues",
+      "description": "Break a plan, spec, or PRD into independently-grabbable GitHub issues using tracer-bullet vertical slices. Use when user wants to convert a plan into issues, create implementation tickets, or break down work into issues.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/to-issues/SKILL.md",
+      "source_location": "L1",
+      "community": 329,
+      "triggers": [
+        "user wants to convert a plan into issues"
+      ]
+    },
+    {
+      "id": "to-prd",
+      "label": "to-prd",
+      "description": "Turn the current conversation context into a PRD and submit it as a GitHub issue. Use when user wants to create a PRD from the current context.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/to-prd/SKILL.md",
+      "source_location": "L1",
+      "community": 330,
+      "triggers": [
+        "user wants to create a prd from the current context"
+      ]
+    },
+    {
       "id": "tool-design",
       "label": "tool-design",
       "description": "Design tools that agents can use effectively, including when to reduce tool complexity. Use when creating, optimizing, or reducing agent tool sets.",
@@ -8677,6 +9152,20 @@
       "source_location": "L1",
       "community": 286,
       "triggers": []
+    },
+    {
+      "id": "triage-issue",
+      "label": "triage-issue",
+      "description": "Triage a bug or issue by exploring the codebase to find root cause, then create a GitHub issue with a TDD-based fix plan. Use when user reports a bug, wants to file an issue, mentions \"triage\", or wants to investigate and plan a fix for a problem.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/triage-issue/SKILL.md",
+      "source_location": "L1",
+      "community": 331,
+      "triggers": [
+        "triage",
+        "user reports a bug"
+      ]
     },
     {
       "id": "tutor",
@@ -8713,6 +9202,21 @@
       "community": 289,
       "triggers": [
         "the user mentions fonts"
+      ]
+    },
+    {
+      "id": "ubiquitous-language",
+      "label": "ubiquitous-language",
+      "description": "Extract a DDD-style ubiquitous language glossary from the current conversation, flagging ambiguities and proposing canonical terms. Saves to UBIQUITOUS_LANGUAGE.md. Use when user wants to define domain terms, build a glossary, harden terminology, create a ubiquitous language, or mentions \"domain model\" or \"DDD\".",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/ubiquitous-language/SKILL.md",
+      "source_location": "L1",
+      "community": 332,
+      "triggers": [
+        "domain model",
+        "ddd",
+        "user wants to define domain terms"
       ]
     },
     {
@@ -8824,6 +9328,28 @@
         "post-execution audit",
         "did we deliver what we promised",
         "clean up and verify"
+      ]
+    },
+    {
+      "id": "video",
+      "label": "video",
+      "description": "When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks. Also use when the user mentions 'video production,' 'AI video,' 'Remotion,' 'Hyperframes,' 'HeyGen,' 'Synthesia,' 'Veo,' 'Runway,' 'Kling,' 'Pika,' 'video generation,' 'AI avatar,' 'talking head video,' 'programmatic video,' 'video template,' 'explainer video,' 'product demo video,' 'video pipeline,' or 'make me a video.' Use this for video creation, generation, and production workflows. For video content strategy and what to post, see social-content. For paid video ad creative, see ad-creative.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/video/SKILL.md",
+      "source_location": "L1",
+      "community": 313,
+      "triggers": [
+        "video production,",
+        "ai video,",
+        "remotion,",
+        "hyperframes,",
+        "heygen,",
+        "synthesia,",
+        "veo,",
+        "runway,",
+        "kling,",
+        "pika,"
       ]
     },
     {
@@ -8977,6 +9503,19 @@
       "triggers": []
     },
     {
+      "id": "write-a-skill",
+      "label": "write-a-skill",
+      "description": "Create new agent skills with proper structure, progressive disclosure, and bundled resources. Use when user wants to create, write, or build a new skill.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/write-a-skill/SKILL.md",
+      "source_location": "L1",
+      "community": 333,
+      "triggers": [
+        "user wants to create"
+      ]
+    },
+    {
       "id": "writers-studio",
       "label": "writers-studio",
       "description": "Rewrite any input into AR's authentic voice for any public-facing context: social media (X/LinkedIn), client emails, website copy, newsletters, or any external writing. Uses a deep voice analysis document to match AR's real writing patterns, then runs a mandatory humanizer pass to strip AI-generated patterns before output. Every piece of writing that leaves this skill sounds like AR wrote it by hand.",
@@ -9068,6 +9607,17 @@
         "\u5e2e\u6211\u63d0\u53d6\u8fd9\u672c\u4e66\u7684\u6838\u5fc3\u6982\u5ff5",
         "\u6574\u7406\u8fd9\u672c\u4e66\u7684\u7b14\u8bb0"
       ]
+    },
+    {
+      "id": "zoom-out",
+      "label": "zoom-out",
+      "description": "Tell the agent to zoom out and give broader context or a higher-level perspective. Use when you're unfamiliar with a section of code or need to understand how it fits into the bigger picture.",
+      "file_type": "document",
+      "category": "skill",
+      "source_file": "skills/zoom-out/SKILL.md",
+      "source_location": "L1",
+      "community": 334,
+      "triggers": []
     }
   ],
   "links": [
@@ -20256,6 +20806,66 @@
       "confidence_score": 1.0
     },
     {
+      "source": "marketing-skills-pack",
+      "target": "ad-creative",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/marketing-skills-pack/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "marketing-skills-pack",
+      "_tgt": "ad-creative",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "marketing-skills-pack",
+      "target": "copywriting",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/marketing-skills-pack/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "marketing-skills-pack",
+      "_tgt": "copywriting",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "marketing-skills-pack",
+      "target": "setup-skill-packs",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/marketing-skills-pack/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "marketing-skills-pack",
+      "_tgt": "setup-skill-packs",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "marketing-skills-pack",
+      "target": "social-content",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/marketing-skills-pack/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "marketing-skills-pack",
+      "_tgt": "social-content",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "marketing-skills-pack",
+      "target": "sync-skills",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/marketing-skills-pack/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "marketing-skills-pack",
+      "_tgt": "sync-skills",
+      "confidence_score": 1.0
+    },
+    {
       "source": "marp-slide",
       "target": "mermaid-diagrams",
       "relation": "related_to",
@@ -20301,6 +20911,42 @@
       "weight": 1.0,
       "_src": "marp-slide",
       "_tgt": "writing-clearly-and-concisely",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "matt-pocock-skills-pack",
+      "target": "marketing-skills-pack",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/matt-pocock-skills-pack/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "matt-pocock-skills-pack",
+      "_tgt": "marketing-skills-pack",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "matt-pocock-skills-pack",
+      "target": "skill-creator",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/matt-pocock-skills-pack/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "matt-pocock-skills-pack",
+      "_tgt": "skill-creator",
+      "confidence_score": 1.0
+    },
+    {
+      "source": "matt-pocock-skills-pack",
+      "target": "sync-skills",
+      "relation": "related_to",
+      "confidence": "EXTRACTED",
+      "source_file": "skills/matt-pocock-skills-pack/SKILL.md",
+      "source_location": "frontmatter",
+      "weight": 1.0,
+      "_src": "matt-pocock-skills-pack",
+      "_tgt": "sync-skills",
       "confidence_score": 1.0
     },
     {

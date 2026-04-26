@@ -1,0 +1,25 @@
+# matt-pocock-skills-pack manifest — mattpocock/skills
+# Skill names this marketplace pack installs. Used by sync-skills Step 1.6
+# to scope the repo-precedence restore pass — repo wins ONLY for these
+# names, preserving user edits to any other skill.
+caveman
+design-an-interface
+domain-model
+edit-article
+git-guardrails-claude-code
+github-triage
+grill-me
+improve-codebase-architecture
+migrate-to-shoehorn
+obsidian-vault
+qa
+request-refactor-plan
+scaffold-exercises
+setup-pre-commit
+tdd
+to-issues
+to-prd
+triage-issue
+ubiquitous-language
+write-a-skill
+zoom-out

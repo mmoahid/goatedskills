@@ -1,0 +1,46 @@
+# marketing-skills-pack manifest — coreyhaines31/marketingskills v1.9.0
+# Skill names this marketplace pack installs. Used by sync-skills Step 1.6 to
+# scope the "restore repo precedence" pass — repo wins ONLY for these names,
+# preserving user edits to any other skill.
+#
+# Update this list when the upstream pack adds or removes skills.
+ab-test-setup
+ad-creative
+ai-seo
+analytics-tracking
+aso-audit
+churn-prevention
+cold-email
+community-marketing
+competitor-alternatives
+competitor-profiling
+content-strategy
+copy-editing
+copywriting
+customer-research
+directory-submissions
+email-sequence
+form-cro
+free-tool-strategy
+image
+launch-strategy
+lead-magnets
+marketing-ideas
+marketing-psychology
+onboarding-cro
+page-cro
+paid-ads
+paywall-upgrade-cro
+popup-cro
+pricing-strategy
+product-marketing-context
+programmatic-seo
+referral-program
+revops
+sales-enablement
+schema-markup
+seo-audit
+signup-flow-cro
+site-architecture
+social-content
+video

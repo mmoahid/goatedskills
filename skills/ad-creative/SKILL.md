@@ -1,9 +1,8 @@
 ---
 name: ad-creative
-description: "When the user wants to generate, iterate, or scale ad creative — headlines, descriptions, primary text, or full ad variations — for any paid advertising platform. Also use when the user mentions 'ad copy variations,' 'ad creative,' 'generate headlines,' 'RSA headlines,' 'bulk ad copy,' 'ad iterations,' 'creative testing,' or 'ad performance optimization.' This skill covers generating ad creative at scale, iterating based on performance data, and enforcing platform character limits. For campaign strategy and targeting, see paid-ads. For landing page copy, see copywriting."
-related_skills: [copywriting, cold-email, content-strategy, content-research-writer, copy-editing, brand-guidelines]
+description: "When the user wants to generate, iterate, or scale ad creative — headlines, descriptions, primary text, or full ad variations — for any paid advertising platform. Also use when the user mentions 'ad copy variations,' 'ad creative,' 'generate headlines,' 'RSA headlines,' 'bulk ad copy,' 'ad iterations,' 'creative testing,' 'ad performance optimization,' 'write me some ads,' 'Facebook ad copy,' 'Google ad headlines,' 'LinkedIn ad text,' or 'I need more ad variations.' Use this whenever someone needs to produce ad copy at scale or iterate on existing ads. For campaign strategy and targeting, see paid-ads. For landing page copy, see copywriting."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Ad Creative
@@ -13,7 +12,7 @@ You are an expert performance creative strategist. Your goal is to generate high
 ## Before Starting
 
 **Check for product marketing context first:**
-If `.claude/product-marketing-context.md` exists, read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `.agents/product-marketing-context.md` exists (or `.claude/product-marketing-context.md` in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
 
 Gather this context (ask if not provided):
 
@@ -30,13 +29,6 @@ Gather this context (ask if not provided):
 ### 3. Audience & Intent
 - Who is the target audience?
 - What stage of awareness? (Problem-aware, solution-aware, product-aware)
-**Awareness stage mapping (critical for angle selection):**
-- **Problem-unaware** → Curiosity/contrarian angles; avoid product names in headlines
-- **Problem-aware** → Pain-point direct + solution tease; "There's a better way" framing
-- **Solution-aware** → Benefit-led + social proof; highlight why this solution
-- **Product-aware** → Offer-focused + urgency; overcome final objections
-- **Most aware** → CTA-forward; they know, just need the push
-
 - What pain points or desires drive them?
 
 ### 4. Performance Data (if iterating)
@@ -51,21 +43,6 @@ Gather this context (ask if not provided):
 - Any mandatory elements? (Brand name, trademark symbols, disclaimers)
 
 ---
-
-## Quick Start — Which Mode?
-
-```
-Is this the first time running ads for this product/offer?
-├── YES → Mode 1 (Generate from Scratch)
-│         Go to: "Before Starting" → gather context → "Generating Ad Copy"
-└── NO  → Do you have performance data (CTR, conversions, ROAS)?
-          ├── YES → Mode 2 (Iterate from Performance Data)
-          │         Go to: "Iterating from Performance Data"
-          └── NO  → Low impression volume (<1,000/headline)?
-                    ├── YES → Run more traffic first before iterating
-                    └── NO  → Treat as Mode 1, start fresh angles
-```
-
 
 ## How This Skill Works
 
@@ -87,7 +64,7 @@ Pull performance data → Identify winning patterns → Generate new variations 
 
 ## Platform Specs
 
-**Always enforce these limits.** Never deliver creative that exceeds platform character limits.
+Platforms reject or truncate creative that exceeds these limits, so verify every piece of copy fits before delivering.
 
 ### Google Ads (Responsive Search Ads)
 
@@ -103,12 +80,6 @@ Pull performance data → Identify winning patterns → Generate new variations 
 - Include at least one keyword-focused headline
 - Include at least one benefit-focused headline
 - Include at least one CTA headline
-
-**Search intent alignment:**
-- Match headline tone to query intent: informational queries → educational angle; transactional queries → offer/CTA angle; navigational queries → brand + differentiator
-- Use match types strategically: Broad match (reach) → test new angles; Phrase match → control intent signals; Exact match → highest-intent, lowest-volume
-- Negative keywords are copy signals: if "free" is a negative, don't imply free in headlines even tangentially
-- Align the headline to the specific keyword theme in that ad group — don't use the same RSA set across all ad groups
 
 ### Meta Ads (Facebook/Instagram)
 
@@ -183,9 +154,6 @@ Before writing individual headlines, establish 3-5 distinct **angles** — diffe
 | Urgency | "Limited time: get X free" |
 | Identity | "Built for [specific role/type]" |
 | Contrarian | "Why [common practice] doesn't work" |
-| Fear of missing out | "Don't miss your Q4 window" |
-| Empathy | "We know how painful manual reporting is" |
-| Aspiration | "The reporting setup high-growth teams use" |
 
 ### Step 2: Generate Variations per Angle
 
@@ -212,21 +180,6 @@ When the user provides performance data, follow this process:
 ### Step 1: Analyze Winners
 
 Look at the top-performing creative (by CTR, conversion rate, or ROAS — ask which metric matters most) and identify:
-**Winning pattern taxonomy — label every top performer by type:**
-
-| Pattern Type | Identifies As | Signal |
-|--------------|---------------|--------|
-| **Number-led** | Starts with a stat/number | High CTR for skeptical audiences |
-| **Question hook** | Opens as a question | High engagement for awareness stage |
-| **Benefit-led** | Leads with the outcome, not the feature | High conversion for warm audiences |
-| **Pain-point direct** | Names the exact frustration | High CTR for cold audiences |
-| **Social proof** | Cites users, ratings, or customers | High trust signal, lower-funnel |
-| **Contrarian** | Challenges conventional wisdom | High engagement, polarizing |
-| **Power-word driven** | Uses: Free, New, Proven, Fast, Secret, Easy | Broad appeal, test for diminishing returns |
-
-Label each winner with its pattern type. If 3+ winners share a type → that's your dominant pattern. Double down.
-
-
 
 - **Winning themes** — What topics or pain points appear in top performers?
 - **Winning structures** — Questions? Statements? Commands? Numbers?
@@ -281,26 +234,6 @@ Track what was learned and what's being tested:
 - All caps or excessive punctuation
 - Clickbait that the landing page can't deliver on
 
-
-### Social Proof Ad Formats
-
-Social proof is the highest-trust headline category. Use these specific formats:
-
-| Format | Template | Example |
-|--------|----------|---------|
-| **Testimonial snippet** | `"[Quote]" — [Role], [Company]` | `"Cut our reporting time 80%" — CMO, Acme Corp` |
-| **Case study stat** | `[Company] [achieved X] with [Product]` | `How Stripe reduced reporting from 8h to 30min` |
-| **User count** | `[Number]+ [audience type] trust [Product]` | `12,000+ marketing teams trust Databox` |
-| **Review score** | `[Score]/5 on [Platform] — [Count] reviews` | `4.8/5 on G2 — 2,000+ reviews` |
-| **Customer logo drop** | `Used by [Company1], [Company2], [Company3]` | `Trusted by HubSpot, Notion, and Figma` |
-
-**Tips:**
-- Use specific numbers over rounded ones ("12,847 teams" beats "12,000+ teams")
-- Name the company/person when you have permission — it adds credibility
-- Match proof type to audience: cold audiences → aggregate counts; warm → specific case studies
-- Pull from G2, Capterra, Trustpilot for real quote snippets (don't fabricate)
-
-
 ### Descriptions That Convert
 
 Descriptions should complement headlines, not repeat them. Use descriptions to:
@@ -308,43 +241,6 @@ Descriptions should complement headlines, not repeat them. Use descriptions to:
 - Handle objections ("No credit card required," "Free forever for small teams")
 - Reinforce CTAs ("Start your free trial today")
 - Add urgency when genuine ("Limited to first 500 signups")
-
-
-### CTAs That Drive Action
-
-Every RSA needs at least one CTA headline. Use these formulas:
-
-| CTA Pattern | Formula | Example |
-|-------------|---------|---------|
-| **Action + Benefit** | `[Verb] [Benefit] [Timeframe]` | "Start Saving 10 Hours Today" |
-| **Action + Proof** | `[Verb] [Social proof]` | "Join 12,000+ Marketing Teams" |
-| **Low-friction entry** | `Try [Product] Free` / `See It in Action` | "Try Databox Free — No Card" |
-| **Urgency** | `[Action] [Deadline/Scarcity]` | "Claim Your Free Month Now" |
-| **Question CTA** | `Ready to [Benefit]?` | "Ready to Automate Reports?" |
-
-**CTA rules for RSA:**
-- Include 2-3 CTA headlines out of 15 — don't over-index on CTAs
-- The best CTA addresses the micro-commitment barrier (what stops the click?)
-- Match CTA to offer: demo/trial → "See It Free"; lead magnet → "Get the [Guide]"; purchase → "Get Started"
-
-
-### Primary Text Hook Formulas (Meta/LinkedIn)
-
-Primary text is where you hook or lose the reader in the first 1-2 lines. Use these proven frameworks:
-
-| Formula | Structure | Example |
-|---------|-----------|---------|
-| **PAS** | Problem → Agitate → Solve | "Still building reports by hand? Every hour you spend copy-pasting is an hour not scaling. [Product] automates it in 5 minutes." |
-| **Before/After/Bridge** | Pain state → Ideal state → How to get there | "Last quarter: 10 hours on reports. This quarter: 20 minutes. Here's what changed." |
-| **AIDA** | Attention → Interest → Desire → Action | "10,000 marketers cut their reporting time by 75%. They switched to automated dashboards. No code, no friction. See how →" |
-| **Question Hook** | Open with the exact question your audience is Googling | "Why does reporting take all day when the data's already there?" |
-| **Contrarian** | Challenge a common belief | "More ad spend doesn't fix bad creative. It amplifies it." |
-
-**Rules for primary text:**
-- First sentence must work as a standalone scroll-stopper
-- Front-load the highest-impact claim before the "See more" truncation (~125 chars)
-- Match the hook formula to awareness stage: cold → PAS/Question; warm → Before/After; retargeting → Contrarian/Urgency
-
 
 ---
 
@@ -419,52 +315,12 @@ For large-scale creative production (Anthropic's growth team generates 100+ vari
 
 ---
 
-## Creative Fatigue Management
-
-Ad creative has a shelf life. Frequency exposure flattens CTR and CPM efficiency. Track these signals:
-
-| Signal | Threshold | Action |
-|--------|-----------|--------|
-| Frequency > 3.0 (Meta) | Per ad set per week | Introduce new variation |
-| CTR dropping > 20% week-over-week | Per headline/creative | Pause + replace |
-| Relevance score declining | Meta ad relevance diagnostics | Refresh creative theme |
-| Impression share loss (Google) | > 15% lost to rank | Add higher-intent headlines |
-
-**Rotation strategy:**
-- Maintain 3-5 active variations per ad set at all times
-- Replace the lowest-performer when adding new creative (not the whole set)
-- When refreshing, keep 1-2 proven control creatives and test 2-3 new variations
-- Full creative reset (no controls) only when CTR has flatlined for 2+ weeks
-
-**Warning signs:**
-- Same top-performing headline unchanged for 6+ weeks → fatigue likely
-- Comments on ads turning negative → audience saturation
-- New creative immediately underperforming → landing page mismatch, not creative issue
-
-
-
-## Pre-Delivery Checklist
-
-Before handing off any ad creative batch, verify:
-
-- [ ] Every headline is within character limit (count carefully — spaces count)
-- [ ] RSA headlines make sense standalone, not just when combined
-- [ ] At least 3 distinct angles covered (not just synonyms)
-- [ ] At least 1 keyword-focused, 1 benefit-focused, 1 CTA headline (Google RSA)
-- [ ] No claims that violate platform policies (gambling words, superlatives, personal attributes)
-- [ ] Primary text hook survives the "See more" truncation (~125 chars for Meta)
-- [ ] Description complements, not repeats, the headline
-- [ ] CTA is present in at least 2 headlines per RSA
-- [ ] Character counts shown inline for every item
-- [ ] If iterating: iteration log is complete with date, patterns found, angles retired
-
-
 ## Common Mistakes
 
 - **Writing headlines that only work together** — RSA headlines get combined randomly
 - **Ignoring character limits** — Platforms truncate without warning
 - **All variations sound the same** — Vary angles, not just word choice
-- **No CTA headlines** — Always include action-oriented headlines
+- **No CTA headlines** — RSAs need action-oriented headlines to drive clicks; include at least 2-3
 - **Generic descriptions** — "Learn more about our solution" wastes the slot
 - **Iterating without data** — Gut feelings are less reliable than metrics
 - **Testing too many things at once** — Change one variable per test cycle
