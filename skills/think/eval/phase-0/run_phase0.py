@@ -546,7 +546,7 @@ def cmd_status(args: argparse.Namespace) -> None:
     )
     judge_done = sum(
         1 for p in prompts for j in EXTERNAL_JUDGES + ["claude"]
-        if (RATINGS_DIR / f"{p['id']:02d}-{j}.json").exists()
+        if rating_file_is_complete(RATINGS_DIR / f"{p['id']:02d}-{j}.json")
     )
     print(f"  generations: {gen_done}/{len(prompts) * len(ARMS)}")
     print(f"  ratings: {judge_done}/{len(prompts) * (len(EXTERNAL_JUDGES) + 1)}")
