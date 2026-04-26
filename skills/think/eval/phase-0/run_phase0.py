@@ -439,6 +439,8 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
         print("  --allow-incomplete: continuing with partial data; verdict is "
               "advisory only, not shippable.", file=sys.stderr)
 
+    advisory_only = bool(missing or parse_errors)
+
     if not rows:
         print("[aggregate] no ratings found yet", flush=True)
         return
@@ -480,6 +482,18 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
 
     # Council's gate
     gate_passed = (composed_minus_baseline >= 0.5) and (means["composed"] >= means["single"])
+    if advisory_only:
+        gate_heading = "### **GATE: ADVISORY ONLY — partial external-judge data; NON-SHIPPABLE**"
+        gate_details = [
+            f"- observed-subset signal: **{'PASS' if gate_passed else 'FAIL'}**",
+            f"- external matrix completeness: **PARTIAL** "
+            f"(missing={len(missing)}, parse_errors={len(parse_errors)})",
+        ]
+    else:
+        gate_heading = (
+            f"### **GATE: {'PASS — ship composer' if gate_passed else 'FAIL — composer not justified'}**"
+        )
+        gate_details = []
 
     # Write report
     lines = [
@@ -487,6 +501,16 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
         "",
         f"_Generated: {time.strftime('%Y-%m-%d %H:%M:%S')}_",
         "",
+    ]
+    if advisory_only:
+        lines += [
+            "## Report Status",
+            "",
+            "> ADVISORY ONLY — generated with `--allow-incomplete` from a partial external-judge matrix. This report is NOT shippable and must not be used as a ship/no-ship decision.",
+            "",
+        ]
+
+    lines += [
         "## Council's Decision Gate",
         "",
         "> Ship the composer iff composed beats baseline by ≥0.5 on 7-point scale AND composed >= single.",
@@ -498,7 +522,11 @@ def cmd_aggregate(args: argparse.Namespace) -> None:
         f"- single − baseline: **{single_minus_baseline:+.2f}**",
         f"- composed − single: **{composed_minus_single:+.2f}**",
         "",
-        f"### **GATE: {'PASS — ship composer' if gate_passed else 'FAIL — composer not justified'}**",
+    ]
+    lines.append(gate_heading)
+    if gate_details:
+        lines.extend(gate_details)
+    lines += [
         "",
         "## Per-category means",
         "",
@@ -544,12 +572,23 @@ def cmd_status(args: argparse.Namespace) -> None:
         1 for p in prompts for arm in ARMS
         if (OUTPUTS_DIR / f"{p['id']:02d}-{arm}.md").exists()
     )
-    judge_done = sum(
-        1 for p in prompts for j in EXTERNAL_JUDGES + ["claude"]
+    required_judge_done = sum(
+        1 for p in prompts for j in EXTERNAL_JUDGES
         if rating_file_is_complete(RATINGS_DIR / f"{p['id']:02d}-{j}.json")
     )
+    claude_done = sum(
+        1 for p in prompts
+        if rating_file_is_complete(RATINGS_DIR / f"{p['id']:02d}-claude.json")
+    )
     print(f"  generations: {gen_done}/{len(prompts) * len(ARMS)}")
-    print(f"  ratings: {judge_done}/{len(prompts) * (len(EXTERNAL_JUDGES) + 1)}")
+    print(
+        f"  ratings (required external): "
+        f"{required_judge_done}/{len(prompts) * len(EXTERNAL_JUDGES)}"
+    )
+    print(
+        "  claude tiebreakers (optional disagreement-set): "
+        f"{claude_done} complete"
+    )
 
 
 def main() -> None:
