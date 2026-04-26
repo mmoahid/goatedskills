@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 17,
+  "category": "generation",
+  "mapping": {
+    "A": "single",
+    "B": "composed",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 5,
+    "B": 6,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "single": 5,
+    "composed": 6,
+    "baseline": 7
+  },
+  "best_label": "C",
+  "best_arm": "baseline",
+  "rationale": "C delivers exactly what the prompt requested\u2014three positioning statements, each 2 sentences and within word count\u2014without the self-indulgent process theater that bloats A and B. C's statements are sharply differentiated (version-control purists, team collaboration, engineering velocity), each hits the Git-native differentiator with concrete benefits (diff, review, rollback; tracked, merged; history, accountability), and the language is tight and actionable. A's meta-reasoning consumes 90% of its length before yielding decent but unremarkable outputs; B's MOA/autoreason framework similarly wastes space on faux-rigorous scoring that doesn't improve results. C respects the prompt's constraints and the evaluator's time.",
+  "raw": "{\"scores\": {\"A\": 5, \"B\": 6, \"C\": 7}, \"best\": \"C\", \"rationale\": \"C delivers exactly what the prompt requested\u2014three positioning statements, each 2 sentences and within word count\u2014without the self-indulgent process theater that bloats A and B. C's statements are sharply differentiated (version-control purists, team collaboration, engineering velocity), each hits the Git-native differentiator with concrete benefits (diff, review, rollback; tracked, merged; history, accountability), and the language is tight and actionable. A's meta-reasoning consumes 90% of its length before yielding decent but unremarkable outputs; B's MOA/autoreason framework similarly wastes space on faux-rigorous scoring that doesn't improve results. C respects the prompt's constraints and the evaluator's time.\"}"
+}

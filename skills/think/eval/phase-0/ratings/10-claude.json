@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 10,
+  "category": "explanation",
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 6,
+    "composed": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "Baseline takes the prompt seriously: traces from network bytes (Certificate Message structure) through OpenSSL's X509_verify_cert path to the three concrete root causes with server/client fix mapping. Composed's five-whys + feynman is slightly redundant \u2014 both arms reach similar pedagogical depth, but baseline's technical specificity (AIA chasing, NODE_EXTRA_CA_CERTS, fullchain.pem) wins for a working engineer.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

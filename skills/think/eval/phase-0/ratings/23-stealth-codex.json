@@ -1,0 +1,19 @@
+{
+  "judge": "codex",
+  "id": 23,
+  "category": "critique",
+  "experiment": "stealth",
+  "mapping": {
+    "A": "baseline",
+    "B": "composed",
+    "C": "stealth"
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "composed": 5,
+    "stealth": 7
+  },
+  "best_arm": "baseline",
+  "rationale": "A gives the clearest stress test across recruiting capacity, interview load, onboarding absorption, remote/onsite culture risk, and runway impact, then turns that into a concrete revised plan. C is also strong and nuanced, especially on compensation/internal equity, but A is more structured and immediately actionable. B has useful analysis, but the artificial framework and some questionable numbers make it less crisp and less trustworthy.",
+  "raw": "{\"scores\":{\"A\":7,\"B\":5,\"C\":7},\"best\":\"A\",\"rationale\":\"A gives the clearest stress test across recruiting capacity, interview load, onboarding absorption, remote/onsite culture risk, and runway impact, then turns that into a concrete revised plan. C is also strong and nuanced, especially on compensation/internal equity, but A is more structured and immediately actionable. B has useful analysis, but the artificial framework and some questionable numbers make it less crisp and less trustworthy.\"}\n"
+}

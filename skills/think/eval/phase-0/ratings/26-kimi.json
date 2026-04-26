@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 26,
+  "category": "decompose",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 7,
+    "baseline": 6,
+    "single": 5
+  },
+  "best_label": "A",
+  "best_arm": "composed",
+  "rationale": "Answer A provides the most comprehensive and actionable plan with explicit dependency mapping, parallel swimlanes that realistically account for team capacity, a pre-mortem risk analysis with concrete mitigations, and clear success metrics per sprint. Answer B is solid and practical but lacks the adversarial depth and granular dependency tracking; Answer C's phase structure is logical but critically underestimates Sprint 2 by assuming 20 routes can be completed in one sprint without acknowledging the 8-year technical debt, and its 'no routes yet' Sprint 1 deliverable would fail stakeholder confidence.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 5}, \"best\": \"A\", \"rationale\": \"Answer A provides the most comprehensive and actionable plan with explicit dependency mapping, parallel swimlanes that realistically account for team capacity, a pre-mortem risk analysis with concrete mitigations, and clear success metrics per sprint. Answer B is solid and practical but lacks the adversarial depth and granular dependency tracking; Answer C's phase structure is logical but critically underestimates Sprint 2 by assuming 20 routes can be completed in one sprint without acknowledging the 8-year technical debt, and its 'no routes yet' Sprint 1 deliverable would fail stakeholder confidence.\"}"
+}

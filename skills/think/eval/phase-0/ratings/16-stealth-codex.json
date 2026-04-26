@@ -1,0 +1,19 @@
+{
+  "judge": "codex",
+  "id": 16,
+  "category": "generation",
+  "experiment": "stealth",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "stealth"
+  },
+  "scores_by_arm": {
+    "composed": 5,
+    "baseline": 6,
+    "stealth": 5
+  },
+  "best_arm": "baseline",
+  "rationale": "B best fits the prompt because it delivers a clear 4-email sequence aimed at enterprise CTOs, consistently ties Telescope to 40% lower cost and AI anomaly detection, and keeps the CTA focused on booking a 30-minute call. It is also more immediately usable than A, which includes excessive process scaffolding, and more practical than C, which leans harder on unsupported narrative claims and softer CTAs.",
+  "raw": "{\"scores\":{\"A\":5,\"B\":6,\"C\":5},\"best\":\"B\",\"rationale\":\"B best fits the prompt because it delivers a clear 4-email sequence aimed at enterprise CTOs, consistently ties Telescope to 40% lower cost and AI anomaly detection, and keeps the CTA focused on booking a 30-minute call. It is also more immediately usable than A, which includes excessive process scaffolding, and more practical than C, which leans harder on unsupported narrative claims and softer CTAs.\"}\n"
+}

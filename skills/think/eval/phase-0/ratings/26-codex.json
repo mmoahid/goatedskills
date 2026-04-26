@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 26,
+  "category": "decompose",
+  "mapping": {
+    "A": "baseline",
+    "B": "composed",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "composed": 6,
+    "single": 5
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "A best matches the prompt with a realistic 3-sprint migration plan, clear deliverables, definitions of done, route prioritization, RBAC architecture, rollout strategy, and risk controls. B is also substantive but adds process noise and some questionable pacing, while C is more brittle and overconfident about migrating all route complexity within the sprint split.",
+  "raw": "{\"scores\":{\"A\":7,\"B\":6,\"C\":5},\"best\":\"A\",\"rationale\":\"A best matches the prompt with a realistic 3-sprint migration plan, clear deliverables, definitions of done, route prioritization, RBAC architecture, rollout strategy, and risk controls. B is also substantive but adds process noise and some questionable pacing, while C is more brittle and overconfident about migrating all route complexity within the sprint split.\"}\n"
+}

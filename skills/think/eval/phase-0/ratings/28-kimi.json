@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 28,
+  "category": "decompose",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 7,
+    "baseline": 6,
+    "single": 5
+  },
+  "best_label": "A",
+  "best_arm": "composed",
+  "rationale": "Answer A wins through its exceptional depth and actionable specificity: the pre-mortem analysis uniquely identifies failure modes most relevant to constrained startups, the anti-failure tactics are concrete (e.g., 'no Slack approvals; require ticket numbers in commits'), and the resource reality check with costed scenarios enables genuine decision-making. Answer B is strong but more conventional and slightly less tailored to the part-time engineer constraint. Answer C is competent but generic, lacking the granular week-by-week deliverables, specific tool recommendations, and risk-adjusted guidance that make A immediately executable.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 5}, \"best\": \"A\", \"rationale\": \"Answer A wins through its exceptional depth and actionable specificity: the pre-mortem analysis uniquely identifies failure modes most relevant to constrained startups, the anti-failure tactics are concrete (e.g., 'no Slack approvals; require ticket numbers in commits'), and the resource reality check with costed scenarios enables genuine decision-making. Answer B is strong but more conventional and slightly less tailored to the part-time engineer constraint. Answer C is competent but generic, lacking the granular week-by-week deliverables, specific tool recommendations, and risk-adjusted guidance that make A immediately executable.\"}"
+}

@@ -1,0 +1,19 @@
+{
+  "judge": "kimi",
+  "id": 21,
+  "category": "critique",
+  "experiment": "stealth",
+  "mapping": {
+    "A": "baseline",
+    "B": "composed",
+    "C": "stealth"
+  },
+  "scores_by_arm": {
+    "baseline": 6,
+    "composed": 6,
+    "stealth": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "All three answers identify critical gaps with strong substance and accuracy, but A wins on actionability and structure. A's explicit 'Suggested Additions (Minimal Viable)' block with ready-to-implement syntax, combined with its clear hierarchical organization and practical 'Meta-Risk' framing, makes it the most immediately usable for a team shipping Friday. B's multi-method framework is intellectually rigorous but slightly less direct; C's prose is insightful but lacks B's systematic coverage and A's actionable formatting.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 6, \"C\": 6}, \"best\": \"A\", \"rationale\": \"All three answers identify critical gaps with strong substance and accuracy, but A wins on actionability and structure. A's explicit 'Suggested Additions (Minimal Viable)' block with ready-to-implement syntax, combined with its clear hierarchical organization and practical 'Meta-Risk' framing, makes it the most immediately usable for a team shipping Friday. B's multi-method framework is intellectually rigorous but slightly less direct; C's prose is insightful but lacks B's systematic coverage and A's actionable formatting.\"}"
+}

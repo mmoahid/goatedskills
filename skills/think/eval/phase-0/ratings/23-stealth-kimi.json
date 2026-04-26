@@ -1,0 +1,19 @@
+{
+  "judge": "kimi",
+  "id": 23,
+  "category": "critique",
+  "experiment": "stealth",
+  "mapping": {
+    "A": "baseline",
+    "B": "stealth",
+    "C": "composed"
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "stealth": 6,
+    "composed": 5
+  },
+  "best_arm": "baseline",
+  "rationale": "Answer A delivers the most comprehensive and actionable stress-test, combining rigorous quantitative analysis (recruiting capacity, financial scenarios, organizational absorption) with nuanced qualitative insights about misaligned candidate value propositions and culture bifurcation risks. Its structured tables and explicit failure-mode analysis make it immediately usable for decision-makers, while the alternative framing at the end demonstrates strategic sophistication beyond mere critique. Answer B is strong on recruiting specifics and comp analysis but slightly less structured and misses some organizational dimensions. Answer C's pre-mortem and comparative matrix formats are creative but become unwieldy and repetitive, with lower information density and some questionable analytical moves (e.g., scoring methodology feels arbitrary).",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 5}, \"best\": \"A\", \"rationale\": \"Answer A delivers the most comprehensive and actionable stress-test, combining rigorous quantitative analysis (recruiting capacity, financial scenarios, organizational absorption) with nuanced qualitative insights about misaligned candidate value propositions and culture bifurcation risks. Its structured tables and explicit failure-mode analysis make it immediately usable for decision-makers, while the alternative framing at the end demonstrates strategic sophistication beyond mere critique. Answer B is strong on recruiting specifics and comp analysis but slightly less structured and misses some organizational dimensions. Answer C's pre-mortem and comparative matrix formats are creative but become unwieldy and repetitive, with lower information density and some questionable analytical moves (e.g., scoring methodology feels arbitrary).\"}"
+}

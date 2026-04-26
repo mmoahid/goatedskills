@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 20,
+  "category": "generation",
+  "mapping": {
+    "A": "single",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 5,
+    "B": 7,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "single": 5,
+    "baseline": 7,
+    "composed": 6
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "B best satisfies the prompt with 10 clear, differentiated legal-tech wedges, each tied to a concrete target user, sharp wedge, and plausible moat. It is especially strong on market specificity, AI/ML fit, and defensibility through outcome-labeled or hard-to-collect domain data, without getting distracted by process scaffolding.",
+  "raw": "{\"scores\":{\"A\":5,\"B\":7,\"C\":6},\"best\":\"B\",\"rationale\":\"B best satisfies the prompt with 10 clear, differentiated legal-tech wedges, each tied to a concrete target user, sharp wedge, and plausible moat. It is especially strong on market specificity, AI/ML fit, and defensibility through outcome-labeled or hard-to-collect domain data, without getting distracted by process scaffolding.\"}\n"
+}

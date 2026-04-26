@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 9,
+  "category": "explanation",
+  "mapping": {
+    "A": "single",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 7,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "baseline": 7,
+    "composed": 6
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "B wins by correctly parsing the prompt's subtlety: 'eventual-consistency tolerance' means accepting stale reads, not requiring them, and crucially identifies that true AP eventual consistency needs gossip/Cassandra-style systems, not consensus at all. B's recommendation of 'Raft with follower reads' precisely matches modern practice (TiKV, CockroachDB) and explicitly rejects raw PBFT and Paxos from scratch with clear reasoning. A is strong but slightly overengineered with its 'comparative-analysis-orchestrator' framing and misses the AP-system escape hatch; C's hybrid control/data plane suggestion is insightful but its claim that 'none give you eventual consistency' is misleading since Raft can be tuned for it, and its 'pick Raft' is less precisely argued than B's.",
+  "raw": "```json\n{\"scores\": {\"A\": 6, \"B\": 7, \"C\": 6}, \"best\": \"B\", \"rationale\": \"B wins by correctly parsing the prompt's subtlety: 'eventual-consistency tolerance' means accepting stale reads, not requiring them, and crucially identifies that true AP eventual consistency needs gossip/Cassandra-style systems, not consensus at all. B's recommendation of 'Raft with follower reads' precisely matches modern practice (TiKV, CockroachDB) and explicitly rejects raw PBFT and Paxos from scratch with clear reasoning. A is strong but slightly overengineered with its 'comparative-analysis-orchestrator' framing and misses the AP-system escape hatch; C's hybrid control/data plane suggestion is insightful but its claim that 'none give you eventual consistency' is misleading since Raft can be tuned for it, and its 'pick Raft' is less precisely argued than B's.\"}\n```"
+}

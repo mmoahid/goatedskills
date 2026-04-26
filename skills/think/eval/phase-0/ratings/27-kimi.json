@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 27,
+  "category": "decompose",
+  "mapping": {
+    "A": "baseline",
+    "B": "single",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 5,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 5,
+    "composed": 7
+  },
+  "best_label": "C",
+  "best_arm": "composed",
+  "rationale": "C uniquely combines thorough technical planning with organizational and risk-management rigor through its pre-mortem analysis, explicit anti-failure measures, and realistic resource constraints for a 14-engineer team. While A provides excellent technical depth with code examples and clear metrics, and B offers strong dependency mapping with the ecc-blueprint structure, C's forced 'disaster day' simulations, celebrity-load testing, and executive pre-commitment to rollback-as-learning directly address why most monolith-to-microservices migrations fail. C also makes harder architectural choices (DynamoDB for feeds, Temporal for billing) with explicit rationale rather than leaving them open, and its team allocation realistically accepts serialization where B over-parallelizes.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 5, \"C\": 7}, \"best\": \"C\", \"rationale\": \"C uniquely combines thorough technical planning with organizational and risk-management rigor through its pre-mortem analysis, explicit anti-failure measures, and realistic resource constraints for a 14-engineer team. While A provides excellent technical depth with code examples and clear metrics, and B offers strong dependency mapping with the ecc-blueprint structure, C's forced 'disaster day' simulations, celebrity-load testing, and executive pre-commitment to rollback-as-learning directly address why most monolith-to-microservices migrations fail. C also makes harder architectural choices (DynamoDB for feeds, Temporal for billing) with explicit rationale rather than leaving them open, and its team allocation realistically accepts serialization where B over-parallelizes.\"}"
+}

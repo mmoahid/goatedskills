@@ -1,0 +1,19 @@
+{
+  "judge": "kimi",
+  "id": 22,
+  "category": "critique",
+  "experiment": "stealth",
+  "mapping": {
+    "A": "composed",
+    "B": "stealth",
+    "C": "baseline"
+  },
+  "scores_by_arm": {
+    "composed": 7,
+    "stealth": 6,
+    "baseline": 6
+  },
+  "best_arm": "composed",
+  "rationale": "Answer A delivers exceptional depth through its structured pre-mortem, five-whys analysis, and deliberate council framework, surfacing not just what could go wrong but why the organization is tempted toward this error and how to reframe the decision. While B and C are strong\u2014B excels on compounding-risk narrative, C on concise operational specifics\u2014A's synthesis of strategic misclassification (pricing architecture change laundered as BF optimization), actionable January rollout plan, and multi-voice deliberation makes it more substantively transformative for the decision-maker.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 6}, \"best\": \"A\", \"rationale\": \"Answer A delivers exceptional depth through its structured pre-mortem, five-whys analysis, and deliberate council framework, surfacing not just what could go wrong but why the organization is tempted toward this error and how to reframe the decision. While B and C are strong\u2014B excels on compounding-risk narrative, C on concise operational specifics\u2014A's synthesis of strategic misclassification (pricing architecture change laundered as BF optimization), actionable January rollout plan, and multi-voice deliberation makes it more substantively transformative for the decision-maker.\"}"
+}

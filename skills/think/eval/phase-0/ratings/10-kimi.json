@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 10,
+  "category": "explanation",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 7,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 6,
+    "baseline": 7,
+    "single": 5
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "Answer B provides the most technically precise walkthrough from network bytes (ASN.1/DER structure, RFC references) through validation logic (actual OpenSSL C code paths, specific error codes) to root causes, with accurate diagnostic signatures and fixes. Answer A is well-structured and actionable but slightly less precise on low-level mechanics and mislabels the 'first certificate' at one point. Answer C's refined explanation incorrectly states the error refers to 'the first certificate after the leaf' rather than the leaf itself, which is a meaningful inaccuracy in the core technical claim.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 7, \"C\": 5}, \"best\": \"B\", \"rationale\": \"Answer B provides the most technically precise walkthrough from network bytes (ASN.1/DER structure, RFC references) through validation logic (actual OpenSSL C code paths, specific error codes) to root causes, with accurate diagnostic signatures and fixes. Answer A is well-structured and actionable but slightly less precise on low-level mechanics and mislabels the 'first certificate' at one point. Answer C's refined explanation incorrectly states the error refers to 'the first certificate after the leaf' rather than the leaf itself, which is a meaningful inaccuracy in the core technical claim.\"}"
+}

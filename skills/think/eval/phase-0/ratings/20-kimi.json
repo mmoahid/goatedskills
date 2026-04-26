@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 20,
+  "category": "generation",
+  "mapping": {
+    "A": "single",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "baseline": 6,
+    "composed": 5
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "Answer B delivers exactly 10 crisp, well-differentiated wedge ideas with clear target users, specific wedges, and genuine moats\u2014plus a sharp strategic framework that directly addresses the 2-engineer constraint. Answer A's MOA framing is clever but adds overhead without improving idea quality; its moats are sometimes speculative (e.g., 'sealed opinions from 200+ judges'). Answer C's elaborate methodology produces interesting analysis but only 3-4 truly strong ideas amid weaker filler; its SCAMPER process yields redundancy and several products with tenuous legal-market fit. B balances specificity, actionability, and strategic awareness most cleanly.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 6, \"C\": 5}, \"best\": \"B\", \"rationale\": \"Answer B delivers exactly 10 crisp, well-differentiated wedge ideas with clear target users, specific wedges, and genuine moats\u2014plus a sharp strategic framework that directly addresses the 2-engineer constraint. Answer A's MOA framing is clever but adds overhead without improving idea quality; its moats are sometimes speculative (e.g., 'sealed opinions from 200+ judges'). Answer C's elaborate methodology produces interesting analysis but only 3-4 truly strong ideas amid weaker filler; its SCAMPER process yields redundancy and several products with tenuous legal-market fit. B balances specificity, actionability, and strategic awareness most cleanly.\"}"
+}

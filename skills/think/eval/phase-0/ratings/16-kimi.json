@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 16,
+  "category": "generation",
+  "mapping": {
+    "A": "composed",
+    "B": "single",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 5,
+    "B": 6,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "composed": 5,
+    "single": 6,
+    "baseline": 7
+  },
+  "best_label": "C",
+  "best_arm": "baseline",
+  "rationale": "C wins for superior actionability and executive-fit: specific send times, concrete calendar proposals (not just links), and a calibrated tone that respects CTO attention without the self-indulgent meta-commentary that bloats A and B. A's multi-step 'moa/autoreason/red-team' framing adds zero value for the user and buries the actual deliverable; B's tournament narrative similarly wastes space and produces weaker emails (E4's 'three things' gimmick is overused). C's E3 migration table and E4's specific insight offer demonstrate true understanding of enterprise sales mechanics. Both A and B over-rely on '[peer company]' placeholders without C's discipline of grounding claims; C's '11 minutes before' and '16 days' specifics feel real and transferable. B's E1 '94% false positives' stat is unsourced and risky; C's measured claims build more trust. The 12-day cadence with exact times in C is immediately usable, while A/B require the user to extract signal from process theater.",
+  "raw": "{\"scores\": {\"A\": 5, \"B\": 6, \"C\": 7}, \"best\": \"C\", \"rationale\": \"C wins for superior actionability and executive-fit: specific send times, concrete calendar proposals (not just links), and a calibrated tone that respects CTO attention without the self-indulgent meta-commentary that bloats A and B. A's multi-step 'moa/autoreason/red-team' framing adds zero value for the user and buries the actual deliverable; B's tournament narrative similarly wastes space and produces weaker emails (E4's 'three things' gimmick is overused). C's E3 migration table and E4's specific insight offer demonstrate true understanding of enterprise sales mechanics. Both A and B over-rely on '[peer company]' placeholders without C's discipline of grounding claims; C's '11 minutes before' and '16 days' specifics feel real and transferable. B's E1 '94% false positives' stat is unsourced and risky; C's measured claims build more trust. The 12-day cadence with exact times in C is immediately usable, while A/B require the user to extract signal from process theater.\"}"
+}

@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 2,
+  "category": "decisions",
+  "mapping": {
+    "A": "single",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 4,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "single": 4,
+    "baseline": 6,
+    "composed": 5
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "B gives the most balanced, decision-useful answer: it treats equity, dilution, healthcare, family risk tolerance, and negotiation as concrete inputs rather than forcing a binary recommendation. A is substantive but overconfident and makes questionable assumptions about the current vesting cliff, while C is actionable but over-engineered and includes speculative scenarios and some unrealistic negotiation demands.",
+  "raw": "{\"scores\":{\"A\":4,\"B\":6,\"C\":5},\"best\":\"B\",\"rationale\":\"B gives the most balanced, decision-useful answer: it treats equity, dilution, healthcare, family risk tolerance, and negotiation as concrete inputs rather than forcing a binary recommendation. A is substantive but overconfident and makes questionable assumptions about the current vesting cliff, while C is actionable but over-engineered and includes speculative scenarios and some unrealistic negotiation demands.\"}\n"
+}

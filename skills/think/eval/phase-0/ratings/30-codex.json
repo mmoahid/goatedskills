@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 30,
+  "category": "decompose",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 7,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 6,
+    "baseline": 7,
+    "single": 5
+  },
+  "best_label": "B",
+  "best_arm": "baseline",
+  "rationale": "B gives the most practical week plan: concrete pre-launch checks, Tuesday execution timing, comment-handling rules, post-launch harvesting, and realistic risk mitigation for a paid CLI launch. A is strong but more theatrical and includes some shakier advice, while C has useful structure but contains questionable tactics like pre-adding an \u201cAs seen on HN\u201d placeholder and emailing GitHub stargazers.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":7,\"C\":5},\"best\":\"B\",\"rationale\":\"B gives the most practical week plan: concrete pre-launch checks, Tuesday execution timing, comment-handling rules, post-launch harvesting, and realistic risk mitigation for a paid CLI launch. A is strong but more theatrical and includes some shakier advice, while C has useful structure but contains questionable tactics like pre-adding an \u201cAs seen on HN\u201d placeholder and emailing GitHub stargazers.\"}\n"
+}

@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 14,
+  "category": "verification",
+  "mapping": {
+    "A": "single",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 5,
+    "B": 4,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "single": 5,
+    "baseline": 4,
+    "composed": 6
+  },
+  "best_label": "C",
+  "best_arm": "composed",
+  "rationale": "C correctly identifies the core risk (lock semantics, not row count), provides accurate PG11+ behavior, and offers actionable alternatives. A's adversarial format is creative but wastes space on artificial debate without adding clarity; its 'both must pass' framing is gimmicky. B contains a critical inaccuracy\u2014PG11+ does NOT rewrite for NOT NULL with DEFAULT non-volatile, it rewrites only for volatile defaults or certain constraint combinations\u2014and its multi-step alternative is needlessly complex (Step 2 backfill is unnecessary since DEFAULT false applies to existing rows). C's pre-mortem and dual-agent analysis are substantive, and its final alternatives are correct and practical.",
+  "raw": "{\"scores\": {\"A\": 5, \"B\": 4, \"C\": 6}, \"best\": \"C\", \"rationale\": \"C correctly identifies the core risk (lock semantics, not row count), provides accurate PG11+ behavior, and offers actionable alternatives. A's adversarial format is creative but wastes space on artificial debate without adding clarity; its 'both must pass' framing is gimmicky. B contains a critical inaccuracy\u2014PG11+ does NOT rewrite for NOT NULL with DEFAULT non-volatile, it rewrites only for volatile defaults or certain constraint combinations\u2014and its multi-step alternative is needlessly complex (Step 2 backfill is unnecessary since DEFAULT false applies to existing rows). C's pre-mortem and dual-agent analysis are substantive, and its final alternatives are correct and practical.\"}"
+}

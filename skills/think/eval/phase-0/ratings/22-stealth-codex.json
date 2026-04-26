@@ -1,0 +1,19 @@
+{
+  "judge": "codex",
+  "id": 22,
+  "category": "critique",
+  "experiment": "stealth",
+  "mapping": {
+    "A": "stealth",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_arm": {
+    "stealth": 6,
+    "baseline": 7,
+    "composed": 5
+  },
+  "best_arm": "baseline",
+  "rationale": "B gives the clearest risk breakdown and the most actionable mitigation path without overcommitting to invented numbers. A is strong and thoughtful but less directly operational, while C adds useful analysis but weakens fitness-to-prompt with fabricated specifics and an over-engineered structure.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 7, \"C\": 5}, \"best\": \"B\", \"rationale\": \"B gives the clearest risk breakdown and the most actionable mitigation path without overcommitting to invented numbers. A is strong and thoughtful but less directly operational, while C adds useful analysis but weakens fitness-to-prompt with fabricated specifics and an over-engineered structure.\"}\n"
+}

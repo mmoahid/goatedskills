@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 18,
+  "category": "generation",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 4,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 6,
+    "baseline": 4,
+    "single": 5
+  },
+  "best_label": "A",
+  "best_arm": "composed",
+  "rationale": "A wins because its final five names are the most usable overall: short, memorable, distinct enough, and all reasonably work as verbs. It is over-structured and some names are still somewhat generic, but the final set is stronger and more product-ready than B's safer/commoner options or C's more awkward/dark verb constructions.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":4,\"C\":5},\"best\":\"A\",\"rationale\":\"A wins because its final five names are the most usable overall: short, memorable, distinct enough, and all reasonably work as verbs. It is over-structured and some names are still somewhat generic, but the final set is stronger and more product-ready than B's safer/commoner options or C's more awkward/dark verb constructions.\"}\n"
+}

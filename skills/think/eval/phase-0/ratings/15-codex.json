@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 15,
+  "category": "verification",
+  "mapping": {
+    "A": "baseline",
+    "B": "single",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 4,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "baseline": 4,
+    "single": 6,
+    "composed": 5
+  },
+  "best_label": "B",
+  "best_arm": "single",
+  "rationale": "B best captures the key tradeoff: the 6-month cap is better for Provider on ordinary capped claims, but the new indemnity and confidentiality carve-outs likely make the clause materially worse overall. A and C are more actionable in places, but both incorrectly frame the 12-to-6-month cap reduction itself as worse for Provider, which is a significant analytical error.",
+  "raw": "{\"scores\": {\"A\": 4, \"B\": 6, \"C\": 5}, \"best\": \"B\", \"rationale\": \"B best captures the key tradeoff: the 6-month cap is better for Provider on ordinary capped claims, but the new indemnity and confidentiality carve-outs likely make the clause materially worse overall. A and C are more actionable in places, but both incorrectly frame the 12-to-6-month cap reduction itself as worse for Provider, which is a significant analytical error.\"}\n"
+}

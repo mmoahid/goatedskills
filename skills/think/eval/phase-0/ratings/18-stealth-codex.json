@@ -1,0 +1,19 @@
+{
+  "judge": "codex",
+  "id": 18,
+  "category": "generation",
+  "experiment": "stealth",
+  "mapping": {
+    "A": "stealth",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_arm": {
+    "stealth": 6,
+    "baseline": 5,
+    "composed": 5
+  },
+  "best_arm": "stealth",
+  "rationale": "A best satisfies the prompt with five distinct, memorable names and rationales that clearly test verb potential. B is usable but several names feel generic or collision-prone, while C has a decent final list but is overfit to process exposition and includes some awkward verb usages.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":5,\"C\":5},\"best\":\"A\",\"rationale\":\"A best satisfies the prompt with five distinct, memorable names and rationales that clearly test verb potential. B is usable but several names feel generic or collision-prone, while C has a decent final list but is overfit to process exposition and includes some awkward verb usages.\"}\n"
+}

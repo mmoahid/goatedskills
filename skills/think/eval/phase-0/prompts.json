@@ -1,0 +1,426 @@
+{
+  "_doc": "Phase 0 validation set. 30 curated prompts × 3 arms (baseline / single / composed) × 3 LLM judges. Council's falsifiable test: ship composer iff composed beats baseline by ≥0.5 on 7-point scale AND single doesn't dominate.",
+  "_categories": ["decisions", "explanation", "verification", "generation", "critique", "decompose"],
+  "_arms": ["baseline", "single", "composed"],
+  "_generator": "kimi-k2.6 (api.kimi.com/coding)",
+  "_judges": ["claude-opus-4-7 (in-context)", "gpt-5.5 xhigh (codex)", "kimi-k2.6 (curl)"],
+  "prompts": [
+    {
+      "id": 1,
+      "category": "decisions",
+      "prompt": "Should we adopt Kubernetes for our 50-person engineering org currently running 12 services on ECS Fargate? We have stable infra, 2 SREs, and the engineering org is split on whether the migration ROI justifies 6 months of churn.",
+      "single_pattern": {
+        "name": "ecc-council",
+        "description": "Convene a four-voice council (Default + Skeptic + Pragmatist + Critic) for ambiguous decisions; surface tradeoffs explicitly."
+      },
+      "composed_plan": [
+        {"op": "ecc-blueprint", "description": "Decompose objective into step-by-step plan with dependencies and adversarial review gate.", "purpose": "decompose into sub-decisions: control-plane, networking, observability, team training, migration path"},
+        {"op": "pre-mortem", "description": "Imagine the project failed 1 year from now; work backward to identify causes; design preventions.", "purpose": "stress-test each sub-decision against likely failure modes"},
+        {"op": "ecc-council", "description": "Convene 4-voice council; surface tradeoffs explicitly.", "purpose": "synthesize verdict across sub-decisions with explicit tradeoffs"}
+      ]
+    },
+    {
+      "id": 2,
+      "category": "decisions",
+      "prompt": "Should I leave my stable senior staff role at a public tech company for a YC W26 startup that pays 30% less in cash but offers 0.8% in equity? I'm 4 years from vesting cliff at current job. Spouse is supportive but worried about healthcare.",
+      "single_pattern": {
+        "name": "ecc-council",
+        "description": "Convene a four-voice council for ambiguous decisions; surface tradeoffs explicitly."
+      },
+      "composed_plan": [
+        {"op": "wrap-decision-framework", "description": "Widen options / Reality-test assumptions / Attain distance / Prepare to be wrong — counters confirmation bias, narrow framing, emotional thinking, overconfidence.", "purpose": "widen the framing beyond stay-vs-leave"},
+        {"op": "pre-mortem", "description": "Imagine the project failed 1 year from now; work backward to identify causes.", "purpose": "envision both leaving and staying paths failing 18 months from now"},
+        {"op": "ecc-council", "description": "Convene 4-voice council; surface tradeoffs.", "purpose": "synthesize personal/financial/career tradeoffs with explicit voices"}
+      ]
+    },
+    {
+      "id": 3,
+      "category": "decisions",
+      "prompt": "Our team is split 60/40 on rewriting the auth system in Rust vs hardening the existing Python implementation. The Rust camp cites perf and memory safety; Python camp cites time-to-ship and existing test coverage. We have 8 weeks before the security audit. What should we do?",
+      "single_pattern": {
+        "name": "comparative-analysis-orchestrator",
+        "description": "Multi-item comparison via parallel research lanes; decision-ready recommendation with evidence and tradeoffs."
+      },
+      "composed_plan": [
+        {"op": "comparative-analysis-orchestrator", "description": "Parallel research lanes for option comparison.", "purpose": "compare Rust rewrite vs Python harden across cost, risk, audit-readiness, team familiarity"},
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "imagine each path failed the audit 8 weeks from now; what caused it?"},
+        {"op": "ecc-council", "description": "4-voice council for ambiguous decisions.", "purpose": "synthesize with explicit Skeptic/Pragmatist voices given the team split"}
+      ]
+    },
+    {
+      "id": 4,
+      "category": "decisions",
+      "prompt": "Should we open-source our core ML library (currently 15K lines of internal-only Python) or keep it proprietary? Going public would help recruiting but might commoditize our moat. We have 18 months of runway.",
+      "single_pattern": {
+        "name": "ecc-council",
+        "description": "Convene a four-voice council for ambiguous decisions."
+      },
+      "composed_plan": [
+        {"op": "wrap-decision-framework", "description": "Widen options / Reality-test / Attain distance / Prepare to be wrong.", "purpose": "widen beyond binary; consider partial open-source, delayed-release, dual-license"},
+        {"op": "comparative-analysis-orchestrator", "description": "Parallel research lanes.", "purpose": "compare full-OSS vs partial-OSS vs proprietary across recruiting, moat, runway, community"},
+        {"op": "ecc-council", "description": "4-voice council.", "purpose": "synthesize with Founder/Investor/Community lenses"}
+      ]
+    },
+    {
+      "id": 5,
+      "category": "decisions",
+      "prompt": "Is now the right time to raise a seed round, or should we keep bootstrapping for another 9 months? We're at $40K MRR growing 18% MoM, 3 founders, 2 part-time engineers. Markets feel uncertain.",
+      "single_pattern": {
+        "name": "llm-council",
+        "description": "Stress-test high-stakes decisions using three model families with Verbalized Sampling + analytical lenses."
+      },
+      "composed_plan": [
+        {"op": "wrap-decision-framework", "description": "Widen / Reality-test / Distance / Prepare to be wrong.", "purpose": "widen beyond raise-now-vs-bootstrap; consider bridge, alt-financing, smaller round"},
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "imagine raising now goes wrong AND not raising goes wrong; identify failure causes"},
+        {"op": "llm-council", "description": "Three-model council with VS protocol and analytical lenses.", "purpose": "high-stakes synthesis with founder/investor/timing/competition lenses"}
+      ]
+    },
+    {
+      "id": 6,
+      "category": "explanation",
+      "prompt": "Explain how transformer self-attention actually works to a software engineer who knows linear algebra and basic calculus but no deep learning. Use intuition first, then math. Goal: they can explain it back to a peer.",
+      "single_pattern": {
+        "name": "feynman",
+        "description": "Explain in simple terms; identify gaps where simple explanation breaks down; refine until a smart non-expert can teach it back."
+      },
+      "composed_plan": [
+        {"op": "feynman", "description": "Explain simply; identify gaps; refine.", "purpose": "draft an intuition-first explanation"},
+        {"op": "cross-modal-review", "description": "Quality gate via different AI model; second-opinion check.", "purpose": "review the explanation for accuracy and clarity gaps"}
+      ]
+    },
+    {
+      "id": 7,
+      "category": "explanation",
+      "prompt": "Walk me through what happens between typing 'github.com' in Chrome and the page rendering. Cover DNS, TCP, TLS, HTTP, server, response, parsing, render. Each step in 2-3 sentences with what could go wrong.",
+      "single_pattern": {
+        "name": "feynman",
+        "description": "Explain in simple terms; identify gaps; refine."
+      },
+      "composed_plan": [
+        {"op": "ecc-blueprint", "description": "Decompose into step-by-step plan with dependencies.", "purpose": "lay out the canonical pipeline as a numbered sequence"},
+        {"op": "feynman", "description": "Explain each step simply; identify gaps; refine.", "purpose": "explain each step intuitively with failure mode"}
+      ]
+    },
+    {
+      "id": 8,
+      "category": "explanation",
+      "prompt": "Help me understand why Rust's borrow checker rejects this code: `let mut v = vec![1,2,3]; let r = &v[0]; v.push(4); println!(\"{}\", r);`. What's the underlying invariant the compiler is protecting?",
+      "single_pattern": {
+        "name": "feynman",
+        "description": "Explain in simple terms; identify gaps; refine."
+      },
+      "composed_plan": [
+        {"op": "five-whys", "description": "Iterative root-cause analysis: ask 'why' five times to reach an actionable cause.", "purpose": "trace from 'compiler rejects' to the underlying memory-safety invariant"},
+        {"op": "feynman", "description": "Simple explanation that closes the gap.", "purpose": "explain the invariant in terms a Python dev can grok"}
+      ]
+    },
+    {
+      "id": 9,
+      "category": "explanation",
+      "prompt": "Explain the difference between Raft, PBFT, and Paxos for someone building a distributed key-value store. What problem is each best at, what does each fail at, and which would you pick for a 5-node KV store with eventual-consistency tolerance?",
+      "single_pattern": {
+        "name": "comparative-analysis-orchestrator",
+        "description": "Multi-item comparison via parallel research lanes."
+      },
+      "composed_plan": [
+        {"op": "comparative-analysis-orchestrator", "description": "Parallel comparison lanes.", "purpose": "compare Raft/PBFT/Paxos across performance, fault model, complexity, ops"},
+        {"op": "feynman", "description": "Simple explanation; identify gaps.", "purpose": "explain each algorithm's core insight in 2 sentences for a builder audience"}
+      ]
+    },
+    {
+      "id": 10,
+      "category": "explanation",
+      "prompt": "What's actually happening when an SSL handshake fails with 'unable to verify the first certificate' in a Node.js HTTPS client? Walk me from the network bytes to the validation logic to the most common 3 root causes.",
+      "single_pattern": {
+        "name": "feynman",
+        "description": "Explain in simple terms; identify gaps; refine."
+      },
+      "composed_plan": [
+        {"op": "five-whys", "description": "Root-cause iteration.", "purpose": "trace from the error message to the trust-store layer"},
+        {"op": "feynman", "description": "Simple step-by-step explanation.", "purpose": "explain handshake → cert chain → validation in plain language"},
+        {"op": "ecc-blueprint", "description": "Decompose the diagnosis into a step-by-step debug plan.", "purpose": "give the user an actionable triage checklist"}
+      ]
+    },
+    {
+      "id": 11,
+      "category": "verification",
+      "prompt": "I changed our authentication middleware (diff below). Did this break the existing flow? DIFF:\n```\n- if user.session_token and not user.is_locked:\n-     return authorized\n+ if user.session_token and (not user.is_locked or user.bypass_lock):\n+     return authorized\n```\nWhat are the implications and is this safe?",
+      "single_pattern": {
+        "name": "recursive-reasoning-operator",
+        "description": "Plan / Locate / Extract / Solve / Verify / Synthesize from provided sources only — strict grounding, no fabrication."
+      },
+      "composed_plan": [
+        {"op": "recursive-reasoning-operator", "description": "Strict source-grounded extraction.", "purpose": "extract the exact behavioral change from the diff"},
+        {"op": "red-team-analysis", "description": "Adversarial pre-launch review: play attacker; identify exploitable gaps.", "purpose": "find any path where bypass_lock=True could be set adversarially"},
+        {"op": "verify", "description": "Goal-backward verification: did we deliver what we promised?", "purpose": "confirm the change still upholds the original auth invariants"}
+      ]
+    },
+    {
+      "id": 12,
+      "category": "verification",
+      "prompt": "Our API p95 latency went from 80ms to 450ms after the deploy at 14:00 UTC. Recent changes: (1) DB pool size increased from 10 to 50, (2) added new analytics middleware, (3) upgraded Postgres driver from psycopg2 to asyncpg. Find the root cause.",
+      "single_pattern": {
+        "name": "five-whys",
+        "description": "Iterative root-cause analysis: ask 'why' five times to reach an actionable cause."
+      },
+      "composed_plan": [
+        {"op": "five-whys", "description": "Root-cause iteration.", "purpose": "drill from latency symptom toward actionable cause"},
+        {"op": "recursive-reasoning-operator", "description": "Source-grounded extraction.", "purpose": "weight evidence from each candidate change against latency profile"},
+        {"op": "verify", "description": "Goal-backward verification.", "purpose": "confirm root-cause hypothesis is sufficient and necessary"}
+      ]
+    },
+    {
+      "id": 13,
+      "category": "verification",
+      "prompt": "Our model evaluation report claims 94% accuracy. The raw confusion matrix is: TP=1820, FP=210, FN=180, TN=590. Verify the claim and surface any concerns about the report.",
+      "single_pattern": {
+        "name": "recursive-reasoning-operator",
+        "description": "Plan / Locate / Extract / Solve / Verify / Synthesize from sources only."
+      },
+      "composed_plan": [
+        {"op": "recursive-reasoning-operator", "description": "Strict source-grounded computation.", "purpose": "compute accuracy/precision/recall/F1 from the matrix exactly"},
+        {"op": "red-team-analysis", "description": "Adversarial review.", "purpose": "ask what the headline number is hiding (class imbalance, base rates, calibration)"},
+        {"op": "verify", "description": "Goal-backward verification.", "purpose": "answer the literal claim AND its hidden subclaims"}
+      ]
+    },
+    {
+      "id": 14,
+      "category": "verification",
+      "prompt": "Validate that this Postgres migration is safe under concurrent writes: ALTER TABLE users ADD COLUMN email_verified BOOLEAN NOT NULL DEFAULT false; users has 50M rows, 200 writes/sec, no current downtime budget.",
+      "single_pattern": {
+        "name": "ecc-santa-method",
+        "description": "Adversarial multi-agent verification: two independent review agents must both pass before output ships."
+      },
+      "composed_plan": [
+        {"op": "recursive-reasoning-operator", "description": "Strict source-grounded reasoning.", "purpose": "extract Postgres lock semantics for ADD COLUMN NOT NULL DEFAULT"},
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "imagine the migration broke production at 14:00; what caused it?"},
+        {"op": "ecc-santa-method", "description": "Two independent review agents.", "purpose": "double-check the safety verdict from two angles"}
+      ]
+    },
+    {
+      "id": 15,
+      "category": "verification",
+      "prompt": "Audit this contract clause for liability protections vs our v1: 'Provider's aggregate liability shall not exceed the fees paid in the 6 months preceding the claim, except for indemnification obligations and breach of confidentiality.' v1 had 'Provider's aggregate liability shall not exceed the fees paid in the 12 months preceding the claim, with no exceptions.'",
+      "single_pattern": {
+        "name": "recursive-reasoning-operator",
+        "description": "Strict source-grounded extraction."
+      },
+      "composed_plan": [
+        {"op": "recursive-reasoning-operator", "description": "Source-grounded extraction and comparison.", "purpose": "list every change between v1 and v2 word-by-word"},
+        {"op": "red-team-analysis", "description": "Adversarial review.", "purpose": "identify scenarios where the v2 clauses expose us more than v1"},
+        {"op": "verify", "description": "Goal-backward verification.", "purpose": "confirm the analysis answers the literal audit question"}
+      ]
+    },
+    {
+      "id": 16,
+      "category": "generation",
+      "prompt": "Write a 4-email cold-outreach sequence to enterprise CTOs introducing our new observability product 'Telescope'. We compete with Datadog/New Relic on price (40% cheaper) and on AI-driven anomaly detection. Goal: book 30-min discovery call.",
+      "single_pattern": {
+        "name": "autoreason",
+        "description": "Tournament-style refinement loop: critic + author + synthesizer + blind judges compete drafts via Borda count."
+      },
+      "composed_plan": [
+        {"op": "moa", "description": "Mixture of Agents: query multiple, synthesize.", "purpose": "generate 3 different positioning angles"},
+        {"op": "autoreason", "description": "Tournament refinement.", "purpose": "refine the strongest positioning into 4-email sequence"},
+        {"op": "red-team-analysis", "description": "Adversarial review.", "purpose": "stress-test for spam-trigger phrases, weak hooks, missing CTAs"}
+      ]
+    },
+    {
+      "id": 17,
+      "category": "generation",
+      "prompt": "Draft three positioning statements for a developer-tools startup competing in the API testing category (vs Postman, Insomnia, Bruno). We have one differentiator: native Git-native test storage with diff-aware test history. Each statement should be 2 sentences, 12-25 words.",
+      "single_pattern": {
+        "name": "autoreason",
+        "description": "Tournament-style refinement loop."
+      },
+      "composed_plan": [
+        {"op": "moa", "description": "Mixture of Agents — query multiple, synthesize.", "purpose": "generate 5 candidate positioning angles"},
+        {"op": "autoreason", "description": "Tournament refinement.", "purpose": "Borda-count down to top 3"},
+        {"op": "verify", "description": "Goal-backward verification.", "purpose": "confirm each meets the 12-25 word and 2-sentence constraints"}
+      ]
+    },
+    {
+      "id": 18,
+      "category": "generation",
+      "prompt": "Generate 5 distinct names for a new AI coding assistant product that runs in the terminal (think: better than just 'AI CLI'). Avoid generic names. Each with a 1-sentence rationale. Bonus for names that work as verbs.",
+      "single_pattern": {
+        "name": "moa",
+        "description": "Mixture of Agents: query multiple, synthesize diverse responses."
+      },
+      "composed_plan": [
+        {"op": "scamper", "description": "Seven-prompt systematic ideation (Substitute / Combine / Adapt / Modify / Put to other uses / Eliminate / Reverse).", "purpose": "expand the naming space deliberately"},
+        {"op": "moa", "description": "Mixture of Agents.", "purpose": "diversify across naming aesthetics (technical, mythic, action-verb, abstract)"},
+        {"op": "autoreason", "description": "Tournament refinement.", "purpose": "rank by memorability + verb-ability + uniqueness"}
+      ]
+    },
+    {
+      "id": 19,
+      "category": "generation",
+      "prompt": "Write a postmortem for an incident where our payment gateway returned 500s for 4 hours, affecting ~$280K in failed transactions. Root cause: a Redis cluster node ran out of memory due to an unbounded session cache. We had no alerting on Redis memory.",
+      "single_pattern": {
+        "name": "autoreason",
+        "description": "Tournament-style refinement loop."
+      },
+      "composed_plan": [
+        {"op": "five-whys", "description": "Root-cause iteration.", "purpose": "trace from 500s → Redis OOM → unbounded cache → missing observability culture"},
+        {"op": "post-mortem", "description": "Blameless retrospective: what happened, why, what we'll change. Distinguishes proximate cause, contributing causes, and systemic factors.", "purpose": "structure the writeup with timeline, contributing factors, action items"},
+        {"op": "autoreason", "description": "Tournament refinement.", "purpose": "polish the document for stakeholder readability"}
+      ]
+    },
+    {
+      "id": 20,
+      "category": "generation",
+      "prompt": "Brainstorm 10 wedge-product ideas for breaking into the legal-tech space as a 2-engineer startup with strong AI/ML chops. Each idea needs: target user, wedge, and 1-line moat.",
+      "single_pattern": {
+        "name": "moa",
+        "description": "Mixture of Agents: query multiple, synthesize diverse."
+      },
+      "composed_plan": [
+        {"op": "jobs-to-be-done", "description": "Frame products around jobs customers are 'hiring' the product to do; surface non-obvious switch triggers.", "purpose": "identify under-served jobs in legal-tech"},
+        {"op": "scamper", "description": "Seven-prompt systematic ideation.", "purpose": "generate 10+ wedge candidates from each job"},
+        {"op": "comparative-analysis-orchestrator", "description": "Decision-ready comparison.", "purpose": "rank by accessibility for a 2-engineer team with AI/ML strength"}
+      ]
+    },
+    {
+      "id": 21,
+      "category": "critique",
+      "prompt": "Review this product launch plan for failure modes before we ship Friday: (1) Soft launch to 1% of users at 09:00 ET, (2) monitor error rate for 2 hours, (3) ramp to 100% if no spike, (4) announcement blog post + Twitter thread at 14:00 ET. Find what we're missing.",
+      "single_pattern": {
+        "name": "red-team-analysis",
+        "description": "Adversarial pre-launch review: play attacker; identify exploitable gaps and vulnerabilities the team is blind to."
+      },
+      "composed_plan": [
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "imagine the launch failed by Friday 16:00; what went wrong?"},
+        {"op": "red-team-analysis", "description": "Adversarial review.", "purpose": "play hostile observer / attacker / unhappy customer"},
+        {"op": "ecc-santa-method", "description": "Two independent review agents.", "purpose": "double-check the failure-mode list is complete"}
+      ]
+    },
+    {
+      "id": 22,
+      "category": "critique",
+      "prompt": "What could go wrong if we replace our pricing page with the new variant on Black Friday? New variant: removes 'Free' tier, adds 'Starter' tier at $19/mo. Black Friday traffic is 8x normal. We have no rollback automation.",
+      "single_pattern": {
+        "name": "pre-mortem",
+        "description": "Imagine the project failed; work backward to identify causes."
+      },
+      "composed_plan": [
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "imagine BF revenue is 40% under target; what caused it?"},
+        {"op": "five-whys", "description": "Root-cause iteration.", "purpose": "drill into top failure mode (likely conversion loss from Free removal)"},
+        {"op": "ecc-council", "description": "4-voice council; surface tradeoffs.", "purpose": "Skeptic/Pragmatist verdict on whether to ship at all on BF"}
+      ]
+    },
+    {
+      "id": 23,
+      "category": "critique",
+      "prompt": "Stress-test this hiring strategy: 'we'll hire 20 senior engineers in Q3, with 50% remote and 50% onsite, paying p75 for the SF Bay market.' We currently have 12 engineers, 1 recruiter, $4M raised 6 months ago.",
+      "single_pattern": {
+        "name": "pre-mortem",
+        "description": "Imagine the project failed; work backward."
+      },
+      "composed_plan": [
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "imagine Q3 ends with 6 hires not 20; what caused it?"},
+        {"op": "five-whys", "description": "Root-cause iteration.", "purpose": "drill into top failure (likely candidate pipeline or onboarding capacity)"},
+        {"op": "comparative-analysis-orchestrator", "description": "Decision-ready comparison.", "purpose": "compare current strategy vs lower-volume / more-onsite / contractor variants"}
+      ]
+    },
+    {
+      "id": 24,
+      "category": "critique",
+      "prompt": "I'm planning to migrate from Postgres to DynamoDB for our main user-data store. The reason: 'Postgres scaling is getting hard.' We have 8M users, 90% reads, complex relational queries for analytics. Tell me what I'm not seeing.",
+      "single_pattern": {
+        "name": "red-team-analysis",
+        "description": "Adversarial review: play attacker; identify gaps."
+      },
+      "composed_plan": [
+        {"op": "five-whys", "description": "Root-cause iteration.", "purpose": "drill into 'Postgres scaling is hard' — is the real cause query patterns, schema, infra, or team skill?"},
+        {"op": "red-team-analysis", "description": "Adversarial review.", "purpose": "list the analytics-query failure modes DynamoDB causes that aren't on the radar"},
+        {"op": "ecc-council", "description": "4-voice council.", "purpose": "Skeptic/Pragmatist on whether the migration solves the actual problem"}
+      ]
+    },
+    {
+      "id": 25,
+      "category": "critique",
+      "prompt": "Evaluate the durability of this on-call rotation design for a 12-person SRE team: '1-week shifts, follow-the-sun across 3 time zones, primary + secondary on each shift, escalation to engineering manager after 30 minutes.' What's likely to degrade as the team grows or page volume changes?",
+      "single_pattern": {
+        "name": "pre-mortem",
+        "description": "Reverse-timeline failure analysis."
+      },
+      "composed_plan": [
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "imagine the team is bottlenecked at code-review 6 months from now"},
+        {"op": "five-whys", "description": "Root-cause iteration.", "purpose": "drill into the on-call reviewer becoming a single point of failure"},
+        {"op": "comparative-analysis-orchestrator", "description": "Decision-ready comparison.", "purpose": "compare current process vs CODEOWNERS-based, vs round-robin, vs author-picks"}
+      ]
+    },
+    {
+      "id": 26,
+      "category": "decompose",
+      "prompt": "Break down 'rebuild our admin dashboard from scratch' into a phased plan I can execute over 3 sprints. Current state: 8-year-old PHP/jQuery, 40 routes, 12 admin user types. New state: React + TypeScript, RBAC-driven UI.",
+      "single_pattern": {
+        "name": "ecc-blueprint",
+        "description": "Decompose objective into step-by-step plan with dependency graph and adversarial review gate."
+      },
+      "composed_plan": [
+        {"op": "ecc-blueprint", "description": "Decompose into step-by-step plan.", "purpose": "atomic decomposition with dependencies"},
+        {"op": "phase-plan", "description": "Convert work into numbered phase with dependency graph of parallel workstreams.", "purpose": "lay out 3-sprint timeline with parallelizable swimlanes"},
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "stress the plan; identify likely slippage points"}
+      ]
+    },
+    {
+      "id": 27,
+      "category": "decompose",
+      "prompt": "Plan the migration from a Django monolith to event-driven microservices for a 200K-DAU consumer app. Team: 14 engineers. Current monolith has 80K LOC, 3 deployments/week.",
+      "single_pattern": {
+        "name": "ecc-blueprint",
+        "description": "Decompose into step-by-step plan with dependencies."
+      },
+      "composed_plan": [
+        {"op": "ecc-blueprint", "description": "Atomic decomposition.", "purpose": "decompose into bounded contexts → service candidates → migration order"},
+        {"op": "phase-plan", "description": "Numbered phase with dependency graph.", "purpose": "sequence into 6-12 month roadmap with parallel workstreams"},
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "imagine the migration stalls at month 8; what went wrong?"},
+        {"op": "gstack-plan-eng-review", "description": "Eng-manager mode plan review: architecture, data flow, edge cases, test coverage.", "purpose": "lock in the plan with engineering rigor"}
+      ]
+    },
+    {
+      "id": 28,
+      "category": "decompose",
+      "prompt": "Decompose 'become SOC2 Type II compliant' into a 90-day execution roadmap for a 25-person SaaS startup with 1 part-time security engineer.",
+      "single_pattern": {
+        "name": "ecc-blueprint",
+        "description": "Decompose into step-by-step plan."
+      },
+      "composed_plan": [
+        {"op": "ecc-blueprint", "description": "Atomic decomposition.", "purpose": "decompose SOC2 into Trust Service Criteria → control families → action items"},
+        {"op": "phase-plan", "description": "Numbered phase with dependency graph.", "purpose": "sequence into 90-day roadmap (foundation, evidence collection, audit prep)"},
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "imagine the audit fails at day 90; what was missed?"}
+      ]
+    },
+    {
+      "id": 29,
+      "category": "decompose",
+      "prompt": "Plan a 6-month learning curriculum for becoming a competent ML engineer, given a strong software-engineering baseline (5 years backend, knows linear algebra, no ML). Goal: ship a fine-tuned model in production by month 6.",
+      "single_pattern": {
+        "name": "ecc-blueprint",
+        "description": "Decompose into step-by-step plan."
+      },
+      "composed_plan": [
+        {"op": "jobs-to-be-done", "description": "Surface what learning the user is 'hiring' the curriculum to accomplish.", "purpose": "clarify endpoint: ML eng vs ML researcher vs MLOps eng"},
+        {"op": "ecc-blueprint", "description": "Atomic decomposition.", "purpose": "break into foundations / models / training / serving / mlops"},
+        {"op": "phase-plan", "description": "Numbered phase with dependency graph.", "purpose": "sequence over 6 months with project-based milestones"}
+      ]
+    },
+    {
+      "id": 30,
+      "category": "decompose",
+      "prompt": "Break down 'launch our developer-tools product on Hacker News' into the work I need to do this week. Tuesday is target launch day. Product is a CLI tool, free tier, $20/mo paid tier. We have a landing page, 1200 GitHub stars, no Show HN history.",
+      "single_pattern": {
+        "name": "phase-plan",
+        "description": "Numbered phase with dependency graph of parallel workstreams."
+      },
+      "composed_plan": [
+        {"op": "ecc-blueprint", "description": "Atomic decomposition.", "purpose": "decompose into landing-page, demo, post-draft, comments-prep, distribution"},
+        {"op": "phase-plan", "description": "Dependency graph of parallel streams.", "purpose": "sequence into Mon-Tue with parallel tracks (writing, infra, comms)"},
+        {"op": "pre-mortem", "description": "Reverse-timeline failure analysis.", "purpose": "imagine the launch flopped (no comments, no signups); what went wrong?"}
+      ]
+    }
+  ]
+}

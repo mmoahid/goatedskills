@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 29,
+  "category": "decompose",
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 5,
+    "composed": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "For a 6-month ML curriculum, baseline's month-by-month progression with weekly focus + deliverables + 'just-in-time theory' principle is concrete and motivating. Composed's jobs-to-be-done framing at the start ('clarify ML Engineer endpoint, not researcher') is helpful but the rest of composed largely retraces baseline's structure with more verbosity. Single's pure decomposition lacks the week-level concreteness.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

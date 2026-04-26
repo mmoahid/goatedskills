@@ -1,0 +1,19 @@
+{
+  "judge": "codex",
+  "id": 21,
+  "category": "critique",
+  "experiment": "stealth",
+  "mapping": {
+    "A": "baseline",
+    "B": "composed",
+    "C": "stealth"
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "composed": 5,
+    "stealth": 6
+  },
+  "best_arm": "baseline",
+  "rationale": "A wins because it identifies the core failure modes clearly and converts them into concrete launch gates, rollback criteria, monitoring additions, and communication changes. C is strong and accurate but less explicitly actionable, while B covers many valid risks but is diluted by performative structure and some speculative framing.",
+  "raw": "{\"scores\":{\"A\":7,\"B\":5,\"C\":6},\"best\":\"A\",\"rationale\":\"A wins because it identifies the core failure modes clearly and converts them into concrete launch gates, rollback criteria, monitoring additions, and communication changes. C is strong and accurate but less explicitly actionable, while B covers many valid risks but is diluted by performative structure and some speculative framing.\"}\n"
+}

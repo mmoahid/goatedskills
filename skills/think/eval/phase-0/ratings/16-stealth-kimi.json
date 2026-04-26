@@ -1,0 +1,19 @@
+{
+  "judge": "kimi",
+  "id": 16,
+  "category": "generation",
+  "experiment": "stealth",
+  "mapping": {
+    "A": "baseline",
+    "B": "stealth",
+    "C": "composed"
+  },
+  "scores_by_arm": {
+    "baseline": 6,
+    "stealth": 7,
+    "composed": 5
+  },
+  "best_arm": "stealth",
+  "rationale": "B delivers the strongest combination of substantive proof, narrative sophistication, and genuine CTO-level respect. It anchors each email to specific, verifiable outcomes (the $312K/$187K/$203K breakdown in Email 2 is exceptional), uses precise technical language without buzzword drift, and structures the sequence as genuine persuasion rather than template assembly. A is competent but slightly conventional in its objection-handling framework; C's self-aware 'pipeline' framing consumes excessive space on meta-commentary, and its actual email copy\u2014while clean\u2014lacks B's density of credible specifics and risks feeling formulaic with repeated calendar-link CTAs. B's P.S. in Email 2 ('warm intro to whoever owns observability procurement') and its nuanced handling of price-as-negotiating-leverage rather than desperation mark it as the most strategically sophisticated.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 7, \"C\": 5}, \"best\": \"B\", \"rationale\": \"B delivers the strongest combination of substantive proof, narrative sophistication, and genuine CTO-level respect. It anchors each email to specific, verifiable outcomes (the $312K/$187K/$203K breakdown in Email 2 is exceptional), uses precise technical language without buzzword drift, and structures the sequence as genuine persuasion rather than template assembly. A is competent but slightly conventional in its objection-handling framework; C's self-aware 'pipeline' framing consumes excessive space on meta-commentary, and its actual email copy\u2014while clean\u2014lacks B's density of credible specifics and risks feeling formulaic with repeated calendar-link CTAs. B's P.S. in Email 2 ('warm intro to whoever owns observability procurement') and its nuanced handling of price-as-negotiating-leverage rather than desperation mark it as the most strategically sophisticated.\"}"
+}

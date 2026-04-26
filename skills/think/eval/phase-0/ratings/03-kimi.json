@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 3,
+  "category": "decisions",
+  "mapping": {
+    "A": "composed",
+    "B": "single",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 7,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "composed": 6,
+    "single": 7,
+    "baseline": 6
+  },
+  "best_label": "B",
+  "best_arm": "single",
+  "rationale": "Answer B uniquely offers a concrete hybrid path (Rust extraction for crypto/token primitives via PyO3) that delivers audit-ready security in 8 weeks while giving the Rust camp immediate, meaningful work and a credible bridge to deeper adoption. Its decision matrix with explicit tradeoffs and weighted scoring provides actionable clarity that A's theatrical 'ECC Council' framing and C's purely deferred Rust plan lack; B's specific week-by-week hybrid execution beats C's generic Python hardening timeline, while A's pre-mortem, though vivid, doesn't produce a buildable plan.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 7, \"C\": 6}, \"best\": \"B\", \"rationale\": \"Answer B uniquely offers a concrete hybrid path (Rust extraction for crypto/token primitives via PyO3) that delivers audit-ready security in 8 weeks while giving the Rust camp immediate, meaningful work and a credible bridge to deeper adoption. Its decision matrix with explicit tradeoffs and weighted scoring provides actionable clarity that A's theatrical 'ECC Council' framing and C's purely deferred Rust plan lack; B's specific week-by-week hybrid execution beats C's generic Python hardening timeline, while A's pre-mortem, though vivid, doesn't produce a buildable plan.\"}"
+}

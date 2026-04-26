@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 29,
+  "category": "decompose",
+  "mapping": {
+    "A": "composed",
+    "B": "baseline",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "composed": 7,
+    "baseline": 6,
+    "single": 5
+  },
+  "best_label": "A",
+  "best_arm": "composed",
+  "rationale": "A best matches the prompt because it is tightly sequenced toward the month-6 production fine-tuning goal, leverages the user\u2019s backend background, and includes concrete weekly deliverables, tools, milestones, and portfolio artifacts. B is strong but somewhat over-scoped for a no-ML learner with DPO, model merging, custom autograd, and 6 weeks inside month 6; C is directionally correct but less actionable and less detailed.",
+  "raw": "{\"scores\":{\"A\":7,\"B\":6,\"C\":5},\"best\":\"A\",\"rationale\":\"A best matches the prompt because it is tightly sequenced toward the month-6 production fine-tuning goal, leverages the user\u2019s backend background, and includes concrete weekly deliverables, tools, milestones, and portfolio artifacts. B is strong but somewhat over-scoped for a no-ML learner with DPO, model merging, custom autograd, and 6 weeks inside month 6; C is directionally correct but less actionable and less detailed.\"}\n"
+}

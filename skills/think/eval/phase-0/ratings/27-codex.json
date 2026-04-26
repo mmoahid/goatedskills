@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 27,
+  "category": "decompose",
+  "mapping": {
+    "A": "baseline",
+    "B": "single",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 6,
+    "composed": 5
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "A gives the most realistic, actionable migration plan: incremental strangler approach, outbox/event backbone, first low-risk extraction, team allocation, operational guardrails, and success metrics. B is also well-structured but has some over-broad dependency claims and a slightly optimistic decommission path. C includes useful risk analysis, but it over-assumes the app domain and makes aggressive architecture choices without enough prompt evidence.",
+  "raw": "{\"scores\":{\"A\":7,\"B\":6,\"C\":5},\"best\":\"A\",\"rationale\":\"A gives the most realistic, actionable migration plan: incremental strangler approach, outbox/event backbone, first low-risk extraction, team allocation, operational guardrails, and success metrics. B is also well-structured but has some over-broad dependency claims and a slightly optimistic decommission path. C includes useful risk analysis, but it over-assumes the app domain and makes aggressive architecture choices without enough prompt evidence.\"}\n"
+}

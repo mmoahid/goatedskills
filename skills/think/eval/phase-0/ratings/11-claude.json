@@ -1,0 +1,14 @@
+{
+  "judge": "claude",
+  "id": 11,
+  "category": "verification",
+  "scores_by_arm": {
+    "baseline": 5,
+    "single": 6,
+    "composed": 7
+  },
+  "best_arm": "composed",
+  "rationale": "Composed's recursive\u2192red-team\u2192verify produces a substantively better answer for security verification: enumerates 6 attack vectors with feasibility ratings, traces the actual exploitation chain (compromise\u2192lock\u2192discover bypass_lock writable\u2192re-authenticate), audits invariants explicitly ('locked accounts unconditionally barred \u2014 VIOLATED'), and verdicts 'not a bugfix \u2014 security policy change'. Baseline asks the right questions; composed runs the analysis. Single's Plan/Locate/Extract/Solve format is methodical but doesn't go adversarial.",
+  "model": "claude-opus-4-7 (in-context)",
+  "method": "Read 3 outputs per prompt; rated 1-7 on substance/accuracy/structure/actionability/fitness-to-prompt. Disagreement-set tiebreaker."
+}

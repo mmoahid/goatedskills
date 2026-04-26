@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 7,
+  "category": "explanation",
+  "mapping": {
+    "A": "baseline",
+    "B": "single",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 5,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "baseline": 6,
+    "single": 5,
+    "composed": 6
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "Answer A delivers the most complete, well-structured walkthrough with precise technical depth at every layer\u2014HSTS preload, recursive DNS hierarchy, TLS 1.3 0-RTT, HTTP/2 framing, preload scanner, Skia/Viz compositing, and specific error codes (ERR_CERT_AUTHORITY_INVALID, etc.). It satisfies all prompt constraints: each step in 2-3 sentences with concrete failure modes, no verbosity, excellent accuracy. Answer B's Feynman technique adds unnecessary meta-commentary and its table format compresses explanations below the requested detail. Answer C's 'ecc-blueprint' and 'feynman' framing is similarly self-indulgent, and while technically sound, it wastes space on process commentary rather than substance; its final answer also slightly exceeds 2-3 sentences per step.",
+  "raw": "{\"scores\": {\"A\": 6, \"B\": 5, \"C\": 6}, \"best\": \"A\", \"rationale\": \"Answer A delivers the most complete, well-structured walkthrough with precise technical depth at every layer\u2014HSTS preload, recursive DNS hierarchy, TLS 1.3 0-RTT, HTTP/2 framing, preload scanner, Skia/Viz compositing, and specific error codes (ERR_CERT_AUTHORITY_INVALID, etc.). It satisfies all prompt constraints: each step in 2-3 sentences with concrete failure modes, no verbosity, excellent accuracy. Answer B's Feynman technique adds unnecessary meta-commentary and its table format compresses explanations below the requested detail. Answer C's 'ecc-blueprint' and 'feynman' framing is similarly self-indulgent, and while technically sound, it wastes space on process commentary rather than substance; its final answer also slightly exceeds 2-3 sentences per step.\"}"
+}

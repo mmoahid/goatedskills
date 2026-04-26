@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 19,
+  "category": "generation",
+  "mapping": {
+    "A": "baseline",
+    "B": "composed",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "composed": 6,
+    "single": 5
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "Answer A is the strongest postmortem: it delivers immediate executive clarity with the BLUF format, provides precise technical root-cause analysis with a clear failure chain, and offers granular, prioritized corrective actions with owners and timelines. Answer B's meta-commentary on its own construction process ('STEP 1,' 'STEP 2,' 'STEP 3') is distracting and structurally self-indulgent, though its final output is solid. Answer C's tournament framing is even more distracting\u2014nearly half the response is consumed by structural justification rather than content, and the final postmortem lacks the depth of A's timeline, impact metrics, and immediate action granularity.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 5}, \"best\": \"A\", \"rationale\": \"Answer A is the strongest postmortem: it delivers immediate executive clarity with the BLUF format, provides precise technical root-cause analysis with a clear failure chain, and offers granular, prioritized corrective actions with owners and timelines. Answer B's meta-commentary on its own construction process ('STEP 1,' 'STEP 2,' 'STEP 3') is distracting and structurally self-indulgent, though its final output is solid. Answer C's tournament framing is even more distracting\u2014nearly half the response is consumed by structural justification rather than content, and the final postmortem lacks the depth of A's timeline, impact metrics, and immediate action granularity.\"}"
+}

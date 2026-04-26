@@ -1,0 +1,19 @@
+{
+  "judge": "kimi",
+  "id": 18,
+  "category": "generation",
+  "experiment": "stealth",
+  "mapping": {
+    "A": "stealth",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_arm": {
+    "stealth": 7,
+    "baseline": 5,
+    "composed": 5
+  },
+  "best_arm": "stealth",
+  "rationale": "A delivers five genuinely distinctive, memorable names with rich, specific rationales that directly address the prompt's criteria\u2014each name is short, materially grounded, and naturally verb-able ('forge it,' 'flint a project'). The framing commentary shows intentional rejection of generic trends. B is competent but shallower, with weaker verb integration and less differentiated personalities. C's elaborate methodology is clever but the actual output is weaker: several names (Helm, Surge) are generic or already common in tech, 'loom' as a verb feels forced and ominous, and the process theater doesn't improve substance.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 5, \"C\": 5}, \"best\": \"A\", \"rationale\": \"A delivers five genuinely distinctive, memorable names with rich, specific rationales that directly address the prompt's criteria\u2014each name is short, materially grounded, and naturally verb-able ('forge it,' 'flint a project'). The framing commentary shows intentional rejection of generic trends. B is competent but shallower, with weaker verb integration and less differentiated personalities. C's elaborate methodology is clever but the actual output is weaker: several names (Helm, Surge) are generic or already common in tech, 'loom' as a verb feels forced and ominous, and the process theater doesn't improve substance.\"}"
+}

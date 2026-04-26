@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 13,
+  "category": "verification",
+  "mapping": {
+    "A": "single",
+    "B": "baseline",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 5,
+    "C": 6
+  },
+  "scores_by_arm": {
+    "single": 7,
+    "baseline": 5,
+    "composed": 6
+  },
+  "best_label": "A",
+  "best_arm": "single",
+  "rationale": "A correctly verifies the true accuracy as 86.1%, checks other standard metrics, and surfaces the main reporting concerns without overclaiming intent. C is also strong but uses unnecessarily accusatory language like fraud/fabricated without enough evidence, while B contains some muddled interpretation around predicted negatives and overstates several concerns.",
+  "raw": "{\"scores\":{\"A\":7,\"B\":5,\"C\":6},\"best\":\"A\",\"rationale\":\"A correctly verifies the true accuracy as 86.1%, checks other standard metrics, and surfaces the main reporting concerns without overclaiming intent. C is also strong but uses unnecessarily accusatory language like fraud/fabricated without enough evidence, while B contains some muddled interpretation around predicted negatives and overstates several concerns.\"}\n"
+}

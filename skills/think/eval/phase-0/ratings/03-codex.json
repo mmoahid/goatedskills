@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 3,
+  "category": "decisions",
+  "mapping": {
+    "A": "baseline",
+    "B": "single",
+    "C": "composed"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "single": 6,
+    "composed": 5
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "A gives the clearest risk-calibrated recommendation: harden the existing Python system before the audit and defer any Rust rewrite until there is runway and evidence. It is structured, actionable over the 8-week timeline, and directly addresses audit readiness, team split, and long-term Rust concerns without adding risky pre-audit complexity.",
+  "raw": "{\"scores\":{\"A\":7,\"B\":6,\"C\":5},\"best\":\"A\",\"rationale\":\"A gives the clearest risk-calibrated recommendation: harden the existing Python system before the audit and defer any Rust rewrite until there is runway and evidence. It is structured, actionable over the 8-week timeline, and directly addresses audit readiness, team split, and long-term Rust concerns without adding risky pre-audit complexity.\"}\n"
+}

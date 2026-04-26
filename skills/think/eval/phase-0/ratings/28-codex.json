@@ -1,0 +1,24 @@
+{
+  "judge": "codex",
+  "id": 28,
+  "category": "decompose",
+  "mapping": {
+    "A": "single",
+    "B": "composed",
+    "C": "baseline"
+  },
+  "scores_by_label": {
+    "A": 6,
+    "B": 6,
+    "C": 7
+  },
+  "scores_by_arm": {
+    "single": 6,
+    "composed": 6,
+    "baseline": 7
+  },
+  "best_label": "C",
+  "best_arm": "baseline",
+  "rationale": "C wins because it is the most directly usable 90-day roadmap: week-by-week, owner-aware, resource-constrained, and explicit about what happens after Day 90 for Type II evidence and reporting. It has a few imperfections, but it best balances accuracy, execution detail, budget/resource realism, and actionability for a 25-person SaaS startup with limited security capacity.",
+  "raw": "{\"scores\":{\"A\":6,\"B\":6,\"C\":7},\"best\":\"C\",\"rationale\":\"C wins because it is the most directly usable 90-day roadmap: week-by-week, owner-aware, resource-constrained, and explicit about what happens after Day 90 for Type II evidence and reporting. It has a few imperfections, but it best balances accuracy, execution detail, budget/resource realism, and actionability for a 25-person SaaS startup with limited security capacity.\"}\n"
+}

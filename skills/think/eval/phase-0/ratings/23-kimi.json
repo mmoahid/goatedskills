@@ -1,0 +1,24 @@
+{
+  "judge": "kimi",
+  "id": 23,
+  "category": "critique",
+  "mapping": {
+    "A": "baseline",
+    "B": "composed",
+    "C": "single"
+  },
+  "scores_by_label": {
+    "A": 7,
+    "B": 6,
+    "C": 5
+  },
+  "scores_by_arm": {
+    "baseline": 7,
+    "composed": 6,
+    "single": 5
+  },
+  "best_label": "A",
+  "best_arm": "baseline",
+  "rationale": "Answer A delivers the most comprehensive and incisive stress-test with superior analytical depth across all dimensions\u2014financial modeling, organizational absorption, talent market dynamics, and actionable alternatives\u2014while maintaining exceptional structure without procedural gimmicks. B's pre-mortem and comparative matrix are creative but slightly overwrought and less directly readable; C's pre-mortem framing is effective but narrower in scope, with weaker financial specificity and fewer concrete alternatives. A's honest assessment and alternative framing ('We need 20 senior engineers' output, not 20 engineers') demonstrate the sharpest strategic thinking.",
+  "raw": "{\"scores\": {\"A\": 7, \"B\": 6, \"C\": 5}, \"best\": \"A\", \"rationale\": \"Answer A delivers the most comprehensive and incisive stress-test with superior analytical depth across all dimensions\u2014financial modeling, organizational absorption, talent market dynamics, and actionable alternatives\u2014while maintaining exceptional structure without procedural gimmicks. B's pre-mortem and comparative matrix are creative but slightly overwrought and less directly readable; C's pre-mortem framing is effective but narrower in scope, with weaker financial specificity and fewer concrete alternatives. A's honest assessment and alternative framing ('We need 20 senior engineers' output, not 20 engineers') demonstrate the sharpest strategic thinking.\"}"
+}
