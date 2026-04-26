@@ -323,10 +323,17 @@ def fill_handoff(data: dict, output_path: Optional[str] = None) -> Path:
     set_body_para(doc, PARA_TARGETS["audit_narrative"], data.get("audit_narrative", ""))
 
     # ── TABLE 11: Top 3 pain points ──────────────────────────
-    for i, pain in enumerate(data.get("top_3_pains") or []):
-        if i >= 3 or i >= len(tbl[11].rows):
-            break
-        append_to_cell(tbl[11].rows[i].cells[1], pain)
+    top_3_pains = data.get("top_3_pains")
+    if isinstance(top_3_pains, list):
+        for i, pain in enumerate(top_3_pains):
+            if i >= 3 or i >= len(tbl[11].rows):
+                break
+            append_to_cell(tbl[11].rows[i].cells[1], pain)
+    elif top_3_pains not in (None, ""):
+        warnings.warn(
+            "top_3_pains must be a list; skipping invalid value",
+            stacklevel=2,
+        )
 
     # ── Free text: Audit lead notes ─────────────────────────
     set_body_para(doc, PARA_TARGETS["audit_lead_notes"], data.get("audit_lead_notes", ""))
