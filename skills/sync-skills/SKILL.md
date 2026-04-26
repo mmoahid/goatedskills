@@ -69,28 +69,38 @@ cd "$REPO" && git pull --ff-only origin main
 ```
 If `--ff-only` fails, try `git pull --rebase origin main`.
 
-### Step 1.5 — Refresh marketplace skill packs (non-fatal)
+### Step 1.5 — Refresh marketplace skill packs (non-fatal, auto-discovering)
 
 Some skills are managed by external marketplaces (e.g., the Corey Haines
-Marketing Skills pack via `npx skills`). Refresh them here so any upstream
-updates land in `$SKILLS` *before* the additive rsync below picks them up
-and propagates them into the repo and other consumers.
+Marketing Skills pack and the Matt Pocock Skills pack, both via `npx skills`).
+Refresh them here so any upstream updates land in `$SKILLS` *before* the
+additive rsync below picks them up and propagates them into the repo and
+other consumers.
+
+A skill is treated as a marketplace meta-skill when it has both a
+`manifest.txt` (the names it manages) and `scripts/update.sh`. Discovery is
+automatic — drop a new pack into `$SKILLS/<pack-name>/` with those two files
+and Step 1.5 picks it up next sync. No edits to this skill required.
 
 ```bash
-# marketing-skills-pack — Corey Haines marketing pack (40 skills, 52 integrations)
-MS_UPDATE="$SKILLS/marketing-skills-pack/scripts/update.sh"
-if [ -x "$MS_UPDATE" ]; then
-  bash "$MS_UPDATE" || echo "[sync-skills] marketing-skills-pack refresh non-fatal failure — continuing"
-else
-  echo "[sync-skills] marketing-skills-pack not yet installed — skip (install via its install.sh first)"
-fi
+echo "[sync-skills] Discovering marketplace meta-skills..."
+for manifest in "$SKILLS"/*/manifest.txt; do
+  [ -f "$manifest" ] || continue
+  pack_dir="$(dirname "$manifest")"
+  pack_name="$(basename "$pack_dir")"
+  update_script="$pack_dir/scripts/update.sh"
+  if [ -x "$update_script" ]; then
+    echo "[sync-skills] → refreshing $pack_name"
+    bash "$update_script" || echo "[sync-skills] $pack_name refresh non-fatal failure — continuing"
+  else
+    echo "[sync-skills] $pack_name has manifest.txt but no executable scripts/update.sh — skip"
+  fi
+done
 ```
 
 This step is intentionally non-fatal. If `npx` is unavailable or the registry
 is unreachable, sync continues with whatever marketplace state currently
-exists locally. To add another marketplace pack, mirror this pattern: install
-its meta-skill in `$SKILLS/<pack-name>/`, give it an `update.sh`, and add a
-short block here that invokes it.
+exists locally.
 
 ### Step 1.6 — Restore repo precedence over marketplace-managed names
 
